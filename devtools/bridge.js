@@ -1,3 +1,4 @@
+const logger = console;
 /* global MESSAGE_ID, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_OBSERVE, EVENT_RENDERER, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_OBJECT_DETAILS, EVENT_DEVTOOLS_READY */
 
 /**
@@ -16,15 +17,18 @@
 		class DevToolsEventTarget extends EventTarget {
 
 			constructor() {
+			logger.debug('>>> Entering constructor()');
 
 				super();
 				this._ready = false;
 				this._backlog = [];
 				this.objects = new Map();
 
+			logger.debug('<<< Exiting constructor()');
 			}
 
 			addEventListener( type, listener, options ) {
+			logger.debug(`>>> Entering addEventListener(type=${type},listener=${listener},options=${options})`);
 
 				super.addEventListener( type, listener, options );
 
@@ -36,9 +40,11 @@
 
 				}
 
+			logger.debug(`<<< Exiting addEventListener(type=${type},listener=${listener},options=${options})`);
 			}
 
 			dispatchEvent( event ) {
+			logger.debug(`>>> Entering dispatchEvent(event=${event})`);
 
 				if ( this._ready || event.type === EVENT_DEVTOOLS_READY ) {
 
@@ -56,6 +62,7 @@
 				} else {
 
 					this._backlog.push( event );
+					logger.debug(`<<< Exiting dispatchEvent(event=${event})`);
 					return false; // Return false to indicate synchronous handling
 
 				}
@@ -63,6 +70,7 @@
 			}
 
 			reset() {
+			logger.debug('>>> Entering reset()');
 
 
 				// Clear objects map
@@ -81,6 +89,7 @@
 				sceneEmptyTicks.clear();
 				removedScenes.clear();
 
+			logger.debug('<<< Exiting reset()');
 			}
 
 		}
@@ -104,10 +113,13 @@
 
 		// Shared tree traversal function
 		function traverseObjectTree( rootObject, callback, skipDuplicates = false ) {
+		logger.debug(`>>> Entering traverseObjectTree(rootObject=${rootObject},callback=${callback},skipDuplicates=${skipDuplicates})`);
 
 			const processedUUIDs = skipDuplicates ? new Set() : null;
+			logger.debug(`<<< Exiting traverseObjectTree(rootObject=${rootObject},callback=${callback},skipDuplicates=${skipDuplicates})`);
 
 			function traverse( object ) {
+			logger.debug(`>>> Entering traverse(object=${object})`);
 
 				if ( ! object || ! object.uuid ) return;
 
@@ -128,6 +140,7 @@
 
 				}
 
+			logger.debug(`<<< Exiting traverse(object=${object})`);
 			}
 
 			traverse( rootObject );
@@ -136,6 +149,7 @@
 
 		// Function to get renderer data
 		function getRendererData( renderer ) {
+		logger.debug(`>>> Entering getRendererData(renderer=${renderer})`);
 
 			try {
 
@@ -151,6 +165,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting renderer data:', error );
+				logger.debug(`<<< Exiting getRendererData(renderer=${renderer})`);
 				return null;
 
 			}
@@ -159,6 +174,7 @@
 
 		// Function to get object hierarchy
 		function getObjectData( obj ) {
+		logger.debug(`>>> Entering getObjectData(obj=${obj})`);
 
 			try {
 
@@ -212,6 +228,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting object data:', error );
+				logger.debug(`<<< Exiting getObjectData(obj=${obj})`);
 				return null;
 
 			}

@@ -1,6 +1,9 @@
+const logger = console;
 function Strings( config ) {
+logger.debug(`>>> Entering Strings(config=${config})`);
 
 	const language = config.getKey( 'language' );
+	logger.debug(`Strings(config=${config}): language → ${language}`);
 
 	const values = {
 		fa: {
@@ -2706,7 +2709,9 @@ function Strings( config ) {
 	return {
 
 		getKey: function ( key ) {
+		logger.debug(`>>> Entering getKey(key=${key})`);
 
+		logger.debug(`<<< Exiting getKey(key=${key})`);
 			return values[ language ][ key ] || '???';
 
 		}

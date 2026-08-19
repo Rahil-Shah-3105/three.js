@@ -1,15 +1,18 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UICheckbox, UIButton, UINumber } from './libs/ui.js';
 
 import { SetGeometryCommand } from './commands/SetGeometryCommand.js';
 
 function GeometryParametersPanel( editor, object ) {
+logger.debug(`>>> Entering GeometryParametersPanel(editor=${editor},object=${object})`);
 
 	const strings = editor.strings;
 	const signals = editor.signals;
 
 	const container = new UIDiv();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): container → ${container}`);
 
 	const geometry = object.geometry;
 	const parameters = geometry.parameters;
@@ -19,6 +22,7 @@ function GeometryParametersPanel( editor, object ) {
 	options.depth = options.depth != undefined ? options.depth : 1;
 	const bevelThickness = options.bevelThickness !== undefined ? options.bevelThickness : 0.2;
 	options.bevelThickness = bevelThickness;
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): options.bevelThickness → ${options.bevelThickness}`);
 	options.bevelSize = options.bevelSize !== undefined ? options.bevelSize : bevelThickness - 0.1;
 	options.bevelOffset = options.bevelOffset !== undefined ? options.bevelOffset : 0;
 	options.bevelSegments = options.bevelSegments !== undefined ? options.bevelSegments : 3;
@@ -27,7 +31,9 @@ function GeometryParametersPanel( editor, object ) {
 	// curveSegments
 
 	const curveSegmentsRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): curveSegmentsRow → ${curveSegmentsRow}`);
 	const curveSegments = new UIInteger( options.curveSegments ).onChange( update ).setRange( 1, Infinity );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): curveSegments → ${curveSegments}`);
 
 	curveSegmentsRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/curveSegments' ) ).setClass( 'Label' ) );
 	curveSegmentsRow.add( curveSegments );
@@ -37,7 +43,9 @@ function GeometryParametersPanel( editor, object ) {
 	// steps
 
 	const stepsRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): stepsRow → ${stepsRow}`);
 	const steps = new UIInteger( options.steps ).onChange( update ).setRange( 1, Infinity );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): steps → ${steps}`);
 
 	stepsRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/steps' ) ).setClass( 'Label' ) );
 	stepsRow.add( steps );
@@ -47,7 +55,9 @@ function GeometryParametersPanel( editor, object ) {
 	// depth
 
 	const depthRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): depthRow → ${depthRow}`);
 	const depth = new UINumber( options.depth ).onChange( update ).setRange( 1, Infinity );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): depth → ${depth}`);
 
 	depthRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/depth' ) ).setClass( 'Label' ) );
 	depthRow.add( depth );
@@ -57,7 +67,9 @@ function GeometryParametersPanel( editor, object ) {
 	// enabled
 
 	const enabledRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): enabledRow → ${enabledRow}`);
 	const enabled = new UICheckbox( options.bevelEnabled ).onChange( update );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): enabled → ${enabled}`);
 
 	enabledRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/bevelEnabled' ) ).setClass( 'Label' ) );
 	enabledRow.add( enabled );
@@ -67,7 +79,9 @@ function GeometryParametersPanel( editor, object ) {
 	// thickness
 
 	const thicknessRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): thicknessRow → ${thicknessRow}`);
 	const thickness = new UINumber( options.bevelThickness ).onChange( update );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): thickness → ${thickness}`);
 
 	thicknessRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/bevelThickness' ) ).setClass( 'Label' ) );
 	thicknessRow.add( thickness );
@@ -77,7 +91,9 @@ function GeometryParametersPanel( editor, object ) {
 	// size
 
 	const sizeRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): sizeRow → ${sizeRow}`);
 	const size = new UINumber( options.bevelSize ).onChange( update );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): size → ${size}`);
 
 	sizeRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/bevelSize' ) ).setClass( 'Label' ) );
 	sizeRow.add( size );
@@ -87,7 +103,9 @@ function GeometryParametersPanel( editor, object ) {
 	// offset
 
 	const offsetRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): offsetRow → ${offsetRow}`);
 	const offset = new UINumber( options.bevelOffset ).onChange( update );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): offset → ${offset}`);
 
 	offsetRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/bevelOffset' ) ).setClass( 'Label' ) );
 	offsetRow.add( offset );
@@ -97,7 +115,9 @@ function GeometryParametersPanel( editor, object ) {
 	// segments
 
 	const segmentsRow = new UIRow();
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): segmentsRow → ${segmentsRow}`);
 	const segments = new UIInteger( options.bevelSegments ).onChange( update ).setRange( 0, Infinity );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): segments → ${segments}`);
 
 	segmentsRow.add( new UIText( strings.getKey( 'sidebar/geometry/extrude_geometry/bevelSegments' ) ).setClass( 'Label' ) );
 	segmentsRow.add( segments );
@@ -107,11 +127,14 @@ function GeometryParametersPanel( editor, object ) {
 	updateBevelRow( options.bevelEnabled );
 
 	const button = new UIButton( strings.getKey( 'sidebar/geometry/extrude_geometry/shape' ) ).onClick( toShape ).setClass( 'Label' ).setMarginLeft( '120px' );
+	logger.debug(`GeometryParametersPanel(editor=${editor},object=${object}): button → ${button}`);
 	container.add( button );
 
+	logger.debug(`<<< Exiting GeometryParametersPanel(editor=${editor},object=${object})`);
 	//
 
 	function updateBevelRow( enabled ) {
+	logger.debug(`>>> Entering updateBevelRow(enabled=${enabled})`);
 
 		if ( enabled === true ) {
 
@@ -129,9 +152,11 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.debug(`<<< Exiting updateBevelRow(enabled=${enabled})`);
 	}
 
 	function refreshUI() {
+	logger.debug('>>> Entering refreshUI()');
 
 		const options = object.geometry.parameters.options;
 
@@ -146,9 +171,11 @@ function GeometryParametersPanel( editor, object ) {
 
 		updateBevelRow( options.bevelEnabled );
 
+	logger.debug('<<< Exiting refreshUI()');
 	}
 
 	signals.geometryChanged.add( function ( mesh ) {
+	logger.debug(`>>> Entering add(mesh=${mesh})`);
 
 		if ( mesh === object ) {
 
@@ -161,6 +188,7 @@ function GeometryParametersPanel( editor, object ) {
 	//
 
 	function update() {
+	logger.debug('>>> Entering update()');
 
 		updateBevelRow( enabled.getValue() );
 
@@ -178,17 +206,21 @@ function GeometryParametersPanel( editor, object ) {
 			}
 		) ) );
 
+	logger.debug('<<< Exiting update()');
 	}
 
 	function toShape() {
+	logger.debug('>>> Entering toShape()');
 
 		editor.execute( new SetGeometryCommand( editor, object, new THREE.ShapeGeometry(
 			parameters.shapes,
 			options.curveSegments
 		) ) );
 
+	logger.debug('<<< Exiting toShape()');
 	}
 
+	logger.debug(`<<< Exiting add(mesh=${mesh})`);
 	return container;
 
 }

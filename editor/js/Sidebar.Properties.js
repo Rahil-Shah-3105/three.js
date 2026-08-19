@@ -1,3 +1,4 @@
+const logger = console;
 import { UITabbedPanel } from './libs/ui.js';
 
 import { SidebarObject } from './Sidebar.Object.js';
@@ -6,10 +7,12 @@ import { SidebarMaterial } from './Sidebar.Material.js';
 import { SidebarScript } from './Sidebar.Script.js';
 
 function SidebarProperties( editor ) {
+logger.debug(`>>> Entering SidebarProperties(editor=${editor})`);
 
 	const strings = editor.strings;
 
 	const container = new UITabbedPanel();
+	logger.debug(`SidebarProperties(editor=${editor}): container → ${container}`);
 	container.setId( 'properties' );
 
 	container.addTab( 'objectTab', strings.getKey( 'sidebar/properties/object' ), new SidebarObject( editor ) );
@@ -19,9 +22,12 @@ function SidebarProperties( editor ) {
 	container.select( 'objectTab' );
 
 	function getTabByTabId( tabs, tabId ) {
+	logger.debug(`>>> Entering getTabByTabId(tabs=${tabs},tabId=${tabId})`);
 
 		return tabs.find( function ( tab ) {
+		logger.debug('>>> Entering find()');
 
+			logger.debug(`<<< Exiting getTabByTabId(tabs=${tabs},tabId=${tabId})`);
 			return tab.dom.id === tabId;
 
 		} );
@@ -33,6 +39,7 @@ function SidebarProperties( editor ) {
 	const scriptTab = getTabByTabId( container.tabs, 'scriptTab' );
 
 	function toggleTabs( object ) {
+	logger.debug(`>>> Entering toggleTabs(object=${object})`);
 
 		container.setHidden( object === null );
 
@@ -60,12 +67,14 @@ function SidebarProperties( editor ) {
 
 		}
 
+	logger.debug(`<<< Exiting toggleTabs(object=${object})`);
 	}
 
 	editor.signals.objectSelected.add( toggleTabs );
 
 	toggleTabs( editor.selected );
 
+	logger.debug(`<<< Exiting SidebarProperties(editor=${editor})`);
 	return container;
 
 }

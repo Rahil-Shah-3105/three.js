@@ -1,14 +1,17 @@
+const logger = console;
 import { UIPanel, UIText, UIRow, UIInput } from './libs/ui.js';
 
 import { MultiCmdsCommand } from './commands/MultiCmdsCommand.js';
 import { RemoveObjectCommand } from './commands/RemoveObjectCommand.js';
 
 function SidebarSettingsShortcuts( editor ) {
+logger.debug(`>>> Entering SidebarSettingsShortcuts(editor=${editor})`);
 
 	const strings = editor.strings;
 
 	const IS_MAC = navigator.platform.toUpperCase().indexOf( 'MAC' ) >= 0;
 
+	logger.debug(`SidebarSettingsShortcuts(editor=${editor}): IS_MAC → ${IS_MAC}`);
 	function isValidKeyBinding( key ) {
 
 		return key.match( /^[A-Za-z0-9]$/i ); // Can't use z currently due to undo/redo
@@ -27,11 +30,15 @@ function SidebarSettingsShortcuts( editor ) {
 	const shortcuts = [ 'translate', 'rotate', 'scale', 'undo', 'focus', 'perspective', 'orthographic' ];
 
 	function createShortcutInput( name ) {
+	logger.debug(`>>> Entering createShortcutInput(name=${name})`);
 
 		const configName = 'settings/shortcuts/' + name;
+		logger.debug(`createShortcutInput(name=${name}): configName → ${configName}`);
 		const shortcutRow = new UIRow();
+		logger.debug(`createShortcutInput(name=${name}): shortcutRow → ${shortcutRow}`);
 
 		const shortcutInput = new UIInput().setWidth( '15px' ).setFontSize( '12px' );
+		logger.debug(`createShortcutInput(name=${name}): shortcutInput → ${shortcutInput}`);
 		shortcutInput.setTextAlign( 'center' );
 		shortcutInput.setTextTransform( 'lowercase' );
 		shortcutInput.onChange( function () {
@@ -48,9 +55,11 @@ function SidebarSettingsShortcuts( editor ) {
 
 		// Automatically highlight when selecting an input field
 		shortcutInput.dom.addEventListener( 'click', function () {
+		logger.debug('>>> Entering addEventListener()');
 
 			shortcutInput.dom.select();
 
+		logger.debug('<<< Exiting addEventListener()');
 		} );
 
 		// If the value of the input field is invalid, revert the input field
@@ -88,6 +97,7 @@ function SidebarSettingsShortcuts( editor ) {
 
 		container.add( shortcutRow );
 
+	logger.debug(`<<< Exiting createShortcutInput(name=${name})`);
 	}
 
 	for ( let i = 0; i < shortcuts.length; i ++ ) {
@@ -191,6 +201,7 @@ function SidebarSettingsShortcuts( editor ) {
 
 	} );
 
+	logger.debug(`<<< Exiting SidebarSettingsShortcuts(editor=${editor})`);
 	return container;
 
 }

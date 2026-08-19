@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel } from './libs/ui.js';
 
 import { MenubarAdd } from './Menubar.Add.js';
@@ -9,8 +10,10 @@ import { MenubarHelp } from './Menubar.Help.js';
 import { MenubarStatus } from './Menubar.Status.js';
 
 function Menubar( editor ) {
+logger.debug(`>>> Entering Menubar(editor=${editor})`);
 
 	const container = new UIPanel();
+	logger.debug(`Menubar(editor=${editor}): container → ${container}`);
 	container.setId( 'menubar' );
 
 	container.add( new MenubarFile( editor ) );
@@ -22,6 +25,7 @@ function Menubar( editor ) {
 
 	container.add( new MenubarStatus( editor ) );
 
+	logger.debug(`<<< Exiting Menubar(editor=${editor})`);
 	return container;
 
 }

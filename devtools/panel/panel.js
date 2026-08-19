@@ -1,3 +1,4 @@
+const logger = console;
 /* global chrome, MESSAGE_ID, MESSAGE_INIT, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_RENDERER, EVENT_OBJECT_DETAILS, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_COMMITTED */
 
 const CONNECTION_NAME = 'three-devtools';
@@ -5,6 +6,7 @@ const STATE_POLLING_INTERVAL = 1000;
 
 // --- Utility Functions ---
 function getObjectIcon( obj ) {
+logger.debug(`>>> Entering getObjectIcon(obj=${obj})`);
 
 	if ( obj.isScene ) return '🌍';
 	if ( obj.isCamera ) return '📷';
@@ -12,51 +14,70 @@ function getObjectIcon( obj ) {
 	if ( obj.isInstancedMesh ) return '🔸';
 	if ( obj.isMesh ) return '🔷';
 	if ( obj.type === 'Group' ) return '📁';
+	logger.debug(`<<< Exiting getObjectIcon(obj=${obj})`);
 	return '📦';
 
 }
 
 function createPropertyRow( label, value ) {
+logger.debug(`>>> Entering createPropertyRow(label=${label},value=${value})`);
 
 	const row = document.createElement( 'div' );
+	logger.debug(`createPropertyRow(label=${label},value=${value}): row → ${row}`);
 	row.className = 'property-row';
 	row.style.display = 'flex';
+	logger.debug(`createPropertyRow(label=${label},value=${value}): row.className → ${row.className}`);
 	row.style.justifyContent = 'space-between';
 	row.style.marginBottom = '2px';
 
 	const labelSpan = document.createElement( 'span' );
+	logger.debug(`createPropertyRow(label=${label},value=${value}): labelSpan → ${labelSpan}`);
 	labelSpan.className = 'property-label';
 	labelSpan.textContent = `${label}`;
+	logger.debug(`createPropertyRow(label=${label},value=${value}): labelSpan.className → ${labelSpan.className}`);
+	logger.debug(`createPropertyRow(label=${label},value=${value}): labelSpan.textContent → ${labelSpan.textContent}`);
 	labelSpan.style.marginRight = '10px';
 	labelSpan.style.whiteSpace = 'nowrap';
 
 	const valueSpan = document.createElement( 'span' );
+	logger.debug(`createPropertyRow(label=${label},value=${value}): valueSpan → ${valueSpan}`);
 	valueSpan.className = 'property-value';
 	const displayValue = ( value === undefined || value === null )
 		? '–'
 		: ( typeof value === 'number' ? value.toLocaleString() : value );
 	valueSpan.textContent = displayValue;
+	logger.debug(`createPropertyRow(label=${label},value=${value}): displayValue → ${displayValue}`);
+	logger.debug(`createPropertyRow(label=${label},value=${value}): valueSpan.className → ${valueSpan.className}`);
+	logger.debug(`createPropertyRow(label=${label},value=${value}): valueSpan.textContent → ${valueSpan.textContent}`);
 	valueSpan.style.textAlign = 'right';
 
 	row.appendChild( labelSpan );
 	row.appendChild( valueSpan );
+	logger.debug(`<<< Exiting createPropertyRow(label=${label},value=${value})`);
 	return row;
 
 }
 
 function createVectorRow( label, vector ) {
+logger.debug(`>>> Entering createVectorRow(label=${label},vector=${vector})`);
 
 	const row = document.createElement( 'div' );
+	logger.debug(`createVectorRow(label=${label},vector=${vector}): row → ${row}`);
 	row.className = 'property-row';
 	row.style.marginBottom = '2px';
+	logger.debug(`createVectorRow(label=${label},vector=${vector}): row.className → ${row.className}`);
 
 	// Pad label to ensure consistent alignment
 	const paddedLabel = label.padEnd( 16, ' ' ); // Pad to 16 characters
+	logger.debug(`createVectorRow(label=${label},vector=${vector}): paddedLabel → ${paddedLabel}`);
 	const content = `${paddedLabel} ${vector.x.toFixed( 3 )}\t${vector.y.toFixed( 3 )}\t${vector.z.toFixed( 3 )}`;
+	logger.debug(`createVectorRow(label=${label},vector=${vector}): content → ${content}`);
 	row.textContent = content;
 	row.style.fontFamily = 'monospace';
+	logger.debug(`createVectorRow(label=${label},vector=${vector}): row.textContent → ${row.textContent}`);
 	row.style.whiteSpace = 'pre';
 
+	logger.debug(`<<< Exiting createVectorRow(label=${label},vector=${vector})`);
 	return row;
 
 }
@@ -94,6 +115,7 @@ backgroundPageConnection.postMessage( {
 
 // Function to scroll to canvas element
 function scrollToCanvas( rendererUuid ) {
+logger.debug(`>>> Entering scrollToCanvas(rendererUuid=${rendererUuid})`);
 
 	backgroundPageConnection.postMessage( {
 		name: MESSAGE_SCROLL_TO_CANVAS,
@@ -101,6 +123,7 @@ function scrollToCanvas( rendererUuid ) {
 		tabId: chrome.devtools.inspectedWindow.tabId
 	} );
 
+logger.debug(`<<< Exiting scrollToCanvas(rendererUuid=${rendererUuid})`);
 }
 
 const intervalId = setInterval( () => {
@@ -121,6 +144,7 @@ backgroundPageConnection.onDisconnect.addListener( () => {
 
 // Function to request object details from the bridge
 function requestObjectDetails( uuid ) {
+logger.debug(`>>> Entering requestObjectDetails(uuid=${uuid})`);
 
 	backgroundPageConnection.postMessage( {
 		name: MESSAGE_REQUEST_OBJECT_DETAILS,
@@ -128,10 +152,12 @@ function requestObjectDetails( uuid ) {
 		tabId: chrome.devtools.inspectedWindow.tabId
 	} );
 
+logger.debug(`<<< Exiting requestObjectDetails(uuid=${uuid})`);
 }
 
 // Function to highlight object in 3D scene
 function requestObjectHighlight( uuid ) {
+logger.debug(`>>> Entering requestObjectHighlight(uuid=${uuid})`);
 
 	backgroundPageConnection.postMessage( {
 		name: MESSAGE_HIGHLIGHT_OBJECT,
@@ -139,16 +165,19 @@ function requestObjectHighlight( uuid ) {
 		tabId: chrome.devtools.inspectedWindow.tabId
 	} );
 
+logger.debug(`<<< Exiting requestObjectHighlight(uuid=${uuid})`);
 }
 
 // Function to remove highlight from 3D scene
 function requestObjectUnhighlight() {
+logger.debug('>>> Entering requestObjectUnhighlight()');
 
 	backgroundPageConnection.postMessage( {
 		name: MESSAGE_UNHIGHLIGHT_OBJECT,
 		tabId: chrome.devtools.inspectedWindow.tabId
 	} );
 
+logger.debug('<<< Exiting requestObjectUnhighlight()');
 }
 
 
@@ -165,11 +194,16 @@ let sceneDirty = true;
 
 // Helper function to create properties column for renderer
 function createRendererPropertiesColumn( props ) {
+logger.debug(`>>> Entering createRendererPropertiesColumn(props=${props})`);
 
 	const propsCol = document.createElement( 'div' );
+	logger.debug(`createRendererPropertiesColumn(props=${props}): propsCol → ${propsCol}`);
 	propsCol.className = 'properties-column';
 	const propsTitle = document.createElement( 'h4' );
+	logger.debug(`createRendererPropertiesColumn(props=${props}): propsTitle → ${propsTitle}`);
+	logger.debug(`createRendererPropertiesColumn(props=${props}): propsCol.className → ${propsCol.className}`);
 	propsTitle.textContent = 'Properties';
+	logger.debug(`createRendererPropertiesColumn(props=${props}): propsTitle.textContent → ${propsTitle.textContent}`);
 	propsCol.appendChild( propsTitle );
 	propsCol.appendChild( createPropertyRow( 'Size', `${props.width}x${props.height}` ) );
 	propsCol.appendChild( createPropertyRow( 'Alpha', props.alpha ) );
@@ -185,20 +219,26 @@ function createRendererPropertiesColumn( props ) {
 	propsCol.appendChild( createPropertyRow( 'Local Clipping', props.localClipping ) );
 	propsCol.appendChild( createPropertyRow( 'Physically Correct Lights', props.physicallyCorrectLights ) );
 
+	logger.debug(`<<< Exiting createRendererPropertiesColumn(props=${props})`);
 	return propsCol;
 
 }
 
 // Helper function to create stats column for renderer
 function createRendererStatsColumn( info ) {
+logger.debug(`>>> Entering createRendererStatsColumn(info=${info})`);
 
 	const statsCol = document.createElement( 'div' );
+	logger.debug(`createRendererStatsColumn(info=${info}): statsCol → ${statsCol}`);
 	statsCol.className = 'stats-column';
 
+	logger.debug(`createRendererStatsColumn(info=${info}): statsCol.className → ${statsCol.className}`);
 	// Render Stats
 	const renderTitle = document.createElement( 'h4' );
+	logger.debug(`createRendererStatsColumn(info=${info}): renderTitle → ${renderTitle}`);
 	renderTitle.textContent = 'Render Stats';
 	statsCol.appendChild( renderTitle );
+	logger.debug(`createRendererStatsColumn(info=${info}): renderTitle.textContent → ${renderTitle.textContent}`);
 	statsCol.appendChild( createPropertyRow( 'Frame', info.render.frame ) );
 	statsCol.appendChild( createPropertyRow( 'Draw Calls', info.render.calls ) );
 	statsCol.appendChild( createPropertyRow( 'Triangles', info.render.triangles ) );
@@ -207,25 +247,31 @@ function createRendererStatsColumn( info ) {
 
 	// Memory
 	const memoryTitle = document.createElement( 'h4' );
+	logger.debug(`createRendererStatsColumn(info=${info}): memoryTitle → ${memoryTitle}`);
 	memoryTitle.textContent = 'Memory';
 	memoryTitle.style.marginTop = '10px';
+	logger.debug(`createRendererStatsColumn(info=${info}): memoryTitle.textContent → ${memoryTitle.textContent}`);
 	statsCol.appendChild( memoryTitle );
 	statsCol.appendChild( createPropertyRow( 'Geometries', info.memory.geometries ) );
 	statsCol.appendChild( createPropertyRow( 'Textures', info.memory.textures ) );
 	statsCol.appendChild( createPropertyRow( 'Shader Programs', info.memory.programs ) );
 
+	logger.debug(`<<< Exiting createRendererStatsColumn(info=${info})`);
 	return statsCol;
 
 }
 
 // Helper function to process scene batch updates
 function processSceneBatch( sceneUuid, batchObjects ) {
+logger.debug(`>>> Entering processSceneBatch(sceneUuid=${sceneUuid},batchObjects=${batchObjects})`);
 
 	// 1. Identify UUIDs in the new batch
 	const newObjectUuids = new Set( batchObjects.map( obj => obj.uuid ) );
+	logger.debug(`processSceneBatch(sceneUuid=${sceneUuid},batchObjects=${batchObjects}): newObjectUuids → ${newObjectUuids}`);
 
 	// 2. Identify current object UUIDs associated with this scene that are NOT renderers
 	const currentSceneObjectUuids = new Set();
+	logger.debug(`processSceneBatch(sceneUuid=${sceneUuid},batchObjects=${batchObjects}): currentSceneObjectUuids → ${currentSceneObjectUuids}`);
 	state.objects.forEach( ( obj, uuid ) => {
 
 		// Use the _sceneUuid property we'll add below, or check if it's the scene root itself
@@ -239,6 +285,7 @@ function processSceneBatch( sceneUuid, batchObjects ) {
 
 	// 3. Find UUIDs to remove (in current state for this scene, but not in the new batch)
 	const uuidsToRemove = new Set();
+	logger.debug(`processSceneBatch(sceneUuid=${sceneUuid},batchObjects=${batchObjects}): uuidsToRemove → ${uuidsToRemove}`);
 	currentSceneObjectUuids.forEach( uuid => {
 
 		if ( ! newObjectUuids.has( uuid ) ) {
@@ -276,12 +323,16 @@ function processSceneBatch( sceneUuid, batchObjects ) {
 
 	} );
 
+	logger.debug(`processSceneBatch(sceneUuid=${sceneUuid},batchObjects=${batchObjects}): objData._sceneUuid → ${objData._sceneUuid}`);
 	sceneDirty = true;
 
+logger.debug(`processSceneBatch(sceneUuid=${sceneUuid},batchObjects=${batchObjects}): sceneDirty → ${sceneDirty}`);
+logger.debug(`<<< Exiting processSceneBatch(sceneUuid=${sceneUuid},batchObjects=${batchObjects})`);
 }
 
 // Drop a scene and all of its objects (the bridge has determined it was disposed)
 function removeScene( sceneUuid ) {
+logger.debug(`>>> Entering removeScene(sceneUuid=${sceneUuid})`);
 
 	state.scenes.delete( sceneUuid );
 
@@ -298,10 +349,13 @@ function removeScene( sceneUuid ) {
 
 	sceneDirty = true;
 
+logger.debug(`removeScene(sceneUuid=${sceneUuid}): sceneDirty → ${sceneDirty}`);
+logger.debug(`<<< Exiting removeScene(sceneUuid=${sceneUuid})`);
 }
 
 // Clear state when panel is reloaded
 function clearState() {
+logger.debug('>>> Entering clearState()');
 
 	state.revision = null;
 	state.scenes.clear();
@@ -317,6 +371,7 @@ function clearState() {
 
 	}
 
+logger.debug('<<< Exiting clearState()');
 }
 
 // Listen for messages from the background page
@@ -331,6 +386,7 @@ backgroundPageConnection.onMessage.addListener( function ( message ) {
 } );
 
 function handleThreeEvent( message ) {
+logger.debug(`>>> Entering handleThreeEvent(message=${message})`);
 
 	switch ( message.name ) {
 
@@ -369,14 +425,18 @@ function handleThreeEvent( message ) {
 
 	}
 
+logger.debug(`<<< Exiting handleThreeEvent(message=${message})`);
 }
 
 function renderRenderer( obj, container ) {
+logger.debug(`>>> Entering renderRenderer(obj=${obj},container=${container})`);
 
 	// Create <details> element as the main container
 	const detailsElement = document.createElement( 'details' );
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): detailsElement → ${detailsElement}`);
 	detailsElement.className = 'renderer-container';
 	detailsElement.setAttribute( 'data-uuid', obj.uuid );
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): detailsElement.className → ${detailsElement.className}`);
 
 	// Set initial state
 	detailsElement.open = rendererCollapsedState.get( obj.uuid ) || false;
@@ -415,12 +475,16 @@ function renderRenderer( obj, container ) {
 	detailsElement.appendChild( summaryElem );
 
 	const propsContainer = document.createElement( 'div' );
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): propsContainer → ${propsContainer}`);
 	propsContainer.className = 'properties-list';
 	// Adjust padding calculation if needed, ensure it's a number before adding
 	const summaryPaddingLeft = parseFloat( summaryElem.style.paddingLeft ) || 0;
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): summaryPaddingLeft → ${summaryPaddingLeft}`);
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): propsContainer.className → ${propsContainer.className}`);
 	propsContainer.style.paddingLeft = `${summaryPaddingLeft + 20}px`; // Indent further
 
 	propsContainer.innerHTML = ''; // Clear placeholder
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): propsContainer.innerHTML → ${propsContainer.innerHTML}`);
 
 	if ( obj.properties ) {
 
@@ -428,6 +492,7 @@ function renderRenderer( obj, container ) {
 		const info = props.info || { render: {}, memory: {} }; // Default empty objects if info is missing
 
 		const gridContainer = document.createElement( 'div' );
+		logger.debug(`renderRenderer(obj=${obj},container=${container}): gridContainer → ${gridContainer}`);
 		gridContainer.style.display = 'grid';
 		gridContainer.style.gridTemplateColumns = 'repeat(auto-fit, minmax(200px, 1fr))'; // Responsive columns
 		gridContainer.style.gap = '10px 20px'; // Row and column gap
@@ -442,10 +507,12 @@ function renderRenderer( obj, container ) {
 
 	}
 
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): propsContainer.textContent → ${propsContainer.textContent}`);
 	detailsElement.appendChild( propsContainer );
 
 	// Add click handler for scroll to canvas button
 	const scrollBtn = detailsElement.querySelector( '.scroll-to-canvas-btn' );
+	logger.debug(`renderRenderer(obj=${obj},container=${container}): scrollBtn → ${scrollBtn}`);
 	if ( scrollBtn ) {
 
 		scrollBtn.addEventListener( 'click', ( event ) => {
@@ -460,12 +527,15 @@ function renderRenderer( obj, container ) {
 
 	container.appendChild( detailsElement ); // Append details to the main container
 
+logger.debug(`<<< Exiting renderRenderer(obj=${obj},container=${container})`);
 }
 
 // Function to render an object and its children
 function renderObject( obj, container, level = 0, parentInvisible = false ) {
+logger.debug(`>>> Entering renderObject(obj=${obj},container=${container},level=${level},parentInvisible=${parentInvisible})`);
 
 	const icon = getObjectIcon( obj );
+	logger.debug(`renderObject(obj=${obj},container=${container},level=${level},parentInvisible=${parentInvisible}): icon → ${icon}`);
 	let displayName = obj.name || obj.type;
 
 	// Collect renderable children (renderers do not show children in the tree)
@@ -475,16 +545,20 @@ function renderObject( obj, container, level = 0, parentInvisible = false ) {
 			.filter( child => child !== undefined && child.name !== '__THREE_DEVTOOLS_HIGHLIGHT__' )
 			.sort( ( a, b ) => {
 
+				logger.debug(`renderObject(obj=${obj},container=${container},level=${level},parentInvisible=${parentInvisible}): children → ${children}`);
 				const getTypeOrder = ( o ) => {
+				logger.debug(`>>> Entering getTypeOrder(o=${o})`);
 
 					if ( o.isCamera ) return 1;
 					if ( o.isLight ) return 2;
 					if ( o.isGroup ) return 3;
 					if ( o.isMesh ) return 4;
+					logger.debug(`<<< Exiting getTypeOrder(o=${o})`);
 					return 5;
 
 				};
 
+				logger.debug(`<<< Exiting renderObject(obj=${obj},container=${container},level=${level},parentInvisible=${parentInvisible})`);
 				return getTypeOrder( a ) - getTypeOrder( b );
 
 			} )
@@ -497,6 +571,7 @@ function renderObject( obj, container, level = 0, parentInvisible = false ) {
 		// Add object count for scenes
 		let objectCount = - 1;
 		function countObjects( uuid ) {
+		logger.debug(`>>> Entering countObjects(uuid=${uuid})`);
 
 			const object = state.objects.get( uuid );
 			if ( object && object.name !== '__THREE_DEVTOOLS_HIGHLIGHT__' ) {
@@ -510,6 +585,7 @@ function renderObject( obj, container, level = 0, parentInvisible = false ) {
 
 			}
 
+		logger.debug(`<<< Exiting countObjects(uuid=${uuid})`);
 		}
 
 		countObjects( obj.uuid );

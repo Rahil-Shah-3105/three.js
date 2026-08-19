@@ -1,3 +1,4 @@
+const logger = console;
 if ( ! window.frameElement && window.location.protocol !== 'file:' ) {
 
 	// navigates to docs home if direct access, e.g.
@@ -25,6 +26,7 @@ if ( typeof hljs !== 'undefined' ) {
 
 // Scroll to hash on page load
 ( function () {
+logger.debug('>>> Entering function()');
 
 	const hash = window.location.hash.substring( 1 );
 
@@ -35,9 +37,11 @@ if ( typeof hljs !== 'undefined' ) {
 		window.addEventListener( 'pageshow', function () {
 
 			const element = document.getElementById( hash );
+			logger.debug(`addEventListener(element=${element},true=${true}): element → ${element}`);
 
 			if ( element ) element.scrollIntoView();
 
+		logger.debug(`<<< Exiting addEventListener(element=${element},true=${true})`);
 		}, { once: true } );
 
 	}
@@ -48,6 +52,7 @@ if ( typeof hljs !== 'undefined' ) {
 ( function () {
 
 	const h1 = document.querySelector( 'h1' );
+	logger.debug(`function(): h1 → ${h1}`);
 	const className = h1 ? h1.textContent.trim() : null;
 
 	if ( ! className ) return;
@@ -55,29 +60,36 @@ if ( typeof hljs !== 'undefined' ) {
 	document.addEventListener( 'click', function ( event ) {
 
 		const target = event.target.closest( 'a' );
+		logger.debug(`addEventListener(target=${target}): target → ${target}`);
 
 		if ( ! target || ! target.hash ) return;
 
 		// Check if it's a same-page link (either starting with # or pointing to current page)
 		const href = target.getAttribute( 'href' );
+		logger.debug(`addEventListener(target=${target}): href → ${href}`);
 		const isSamePageLink = href.startsWith( '#' ) || ( target.hostname === window.location.hostname && target.pathname === window.location.pathname );
+		logger.debug(`addEventListener(target=${target}): isSamePageLink → ${isSamePageLink}`);
 
 		if ( ! isSamePageLink ) return;
 
 		const hash = target.hash.substring( 1 );
 		const newHash = ( hash !== className ) ? `#${className}.${hash}` : `#${hash}`;
 		const targetWindow = ( window.parent !== window ) ? window.parent : window;
+		logger.debug(`addEventListener(target=${target}): targetWindow → ${targetWindow}`);
 
 		targetWindow.history.pushState( null, '', newHash );
 
 	} );
 
+logger.debug('<<< Exiting function()');
 } )();
 
 // Add code copy buttons
 ( function addCopyButtons() {
+logger.debug('>>> Entering addCopyButtons()');
 
 	const elements = document.getElementsByTagName( 'pre' );
+	logger.debug(`addCopyButtons(): elements → ${elements}`);
 
 	for ( let i = 0; i < elements.length; i ++ ) {
 
@@ -86,8 +98,10 @@ if ( typeof hljs !== 'undefined' ) {
 		if ( element.classList.contains( 'linenums' ) === false ) {
 
 			const copyButton = document.createElement( 'button' );
+			logger.debug(`addCopyButtons(): copyButton → ${copyButton}`);
 			copyButton.className = 'copy-btn';
 
+			logger.debug(`addCopyButtons(): copyButton.className → ${copyButton.className}`);
 			element.appendChild( copyButton );
 
 			copyButton.addEventListener( 'click', function () {
@@ -111,4 +125,5 @@ if ( typeof hljs !== 'undefined' ) {
 
 	}
 
+logger.debug('<<< Exiting addCopyButtons()');
 } )();

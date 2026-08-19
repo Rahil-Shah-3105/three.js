@@ -1,7 +1,9 @@
+const logger = console;
 import { UIPanel, UIRow, UIHorizontalRule } from './libs/ui.js';
 import { FileLoader, PropertyBinding } from 'three';
 
 function MenubarFile( editor ) {
+logger.debug(`>>> Entering MenubarFile(editor=${editor})`);
 
 	const strings = editor.strings;
 
@@ -9,21 +11,26 @@ function MenubarFile( editor ) {
 	const saveString = editor.utils.saveString;
 
 	const container = new UIPanel();
+	logger.debug(`MenubarFile(editor=${editor}): container → ${container}`);
 	container.setClass( 'menu' );
 
 	const title = new UIPanel();
+	logger.debug(`MenubarFile(editor=${editor}): title → ${title}`);
 	title.setClass( 'title' );
 	title.setTextContent( strings.getKey( 'menubar/file' ) );
 	container.add( title );
 
 	const options = new UIPanel();
+	logger.debug(`MenubarFile(editor=${editor}): options → ${options}`);
 	options.setClass( 'options' );
 	container.add( options );
 
 	// New Project
 
 	const newProjectSubmenuTitle = new UIRow().setTextContent( strings.getKey( 'menubar/file/new' ) ).addClass( 'option' ).addClass( 'submenu-title' );
+	logger.debug(`MenubarFile(editor=${editor}): newProjectSubmenuTitle → ${newProjectSubmenuTitle}`);
 	newProjectSubmenuTitle.onMouseOver( function () {
+	logger.debug('>>> Entering onMouseOver()');
 
 		const { top, right } = this.dom.getBoundingClientRect();
 		const { paddingTop } = getComputedStyle( this.dom );
@@ -31,15 +38,19 @@ function MenubarFile( editor ) {
 		newProjectSubmenu.setTop( top - parseFloat( paddingTop ) + 'px' );
 		newProjectSubmenu.setDisplay( 'block' );
 
+	logger.debug('<<< Exiting onMouseOver()');
 	} );
 	newProjectSubmenuTitle.onMouseOut( function () {
+	logger.debug('>>> Entering onMouseOut()');
 
 		newProjectSubmenu.setDisplay( 'none' );
 
+	logger.debug('<<< Exiting onMouseOut()');
 	} );
 	options.add( newProjectSubmenuTitle );
 
 	const newProjectSubmenu = new UIPanel().setPosition( 'fixed' ).addClass( 'options' ).setDisplay( 'none' );
+	logger.debug(`MenubarFile(editor=${editor}): newProjectSubmenu → ${newProjectSubmenu}`);
 	newProjectSubmenuTitle.add( newProjectSubmenu );
 
 	// New Project / Empty
@@ -71,6 +82,7 @@ function MenubarFile( editor ) {
 	];
 
 	const loader = new FileLoader();
+	logger.debug(`MenubarFile(editor=${editor}): loader → ${loader}`);
 
 	for ( let i = 0; i < examples.length; i ++ ) {
 
@@ -79,6 +91,7 @@ function MenubarFile( editor ) {
 			const example = examples[ i ];
 
 			const option = new UIRow();
+			logger.debug(`function(example=${example}): option → ${option}`);
 			option.setClass( 'option' );
 			option.setTextContent( strings.getKey( example.title ) );
 			option.onClick( function () {
@@ -86,10 +99,12 @@ function MenubarFile( editor ) {
 				if ( confirm( strings.getKey( 'prompt/file/open' ) ) ) {
 
 					loader.load( 'examples/' + example.file, function ( text ) {
+					logger.debug('>>> Entering load()');
 
 						editor.clear();
 						editor.fromJSON( JSON.parse( text ) );
 
+					logger.debug('<<< Exiting load()');
 					} );
 
 				}
@@ -97,6 +112,7 @@ function MenubarFile( editor ) {
 			} );
 			newProjectSubmenu.add( option );
 
+		logger.debug(`<<< Exiting function(example=${example})`);
 		} )( i );
 
 	}
@@ -104,29 +120,38 @@ function MenubarFile( editor ) {
 	// Open
 
 	const openProjectForm = document.createElement( 'form' );
+	logger.debug(`MenubarFile(editor=${editor}): openProjectForm → ${openProjectForm}`);
 	openProjectForm.style.display = 'none';
 	document.body.appendChild( openProjectForm );
 
 	const openProjectInput = document.createElement( 'input' );
+	logger.debug(`MenubarFile(editor=${editor}): openProjectInput → ${openProjectInput}`);
 	openProjectInput.multiple = false;
 	openProjectInput.type = 'file';
+	logger.debug(`MenubarFile(editor=${editor}): openProjectInput.multiple → ${openProjectInput.multiple}`);
+	logger.debug(`MenubarFile(editor=${editor}): openProjectInput.type → ${openProjectInput.type}`);
 	openProjectInput.accept = '.json';
 	openProjectInput.addEventListener( 'change', async function () {
+	logger.debug(`<<< Exiting MenubarFile(editor=${editor})`);
 
 		const file = openProjectInput.files[ 0 ];
+		logger.debug(`MenubarFile(editor=${editor}): openProjectInput.accept → ${openProjectInput.accept}`);
 
 		if ( file === undefined ) return;
 
 		try {
 
 			const json = JSON.parse( await file.text() );
+			logger.debug(`addEventListener(file=${file}): json → ${json}`);
 
 			async function onEditorCleared() {
+			logger.debug('>>> Entering onEditorCleared()');
 
 				await editor.fromJSON( json );
 
 				editor.signals.editorCleared.remove( onEditorCleared );
 
+			logger.debug('<<< Exiting onEditorCleared()');
 			}
 
 			editor.signals.editorCleared.add( onEditorCleared );
@@ -171,7 +196,9 @@ function MenubarFile( editor ) {
 		.onClick( function () {
 
 			const json = editor.toJSON();
+			logger.debug(`onClick(json=${json}): json → ${json}`);
 			const blob = new Blob( [ JSON.stringify( json ) ], { type: 'application/json' } );
+			logger.debug(`onClick(json=${json}): blob → ${blob}`);
 			editor.utils.save( blob, 'project.json' );
 
 		} );
@@ -192,6 +219,7 @@ function MenubarFile( editor ) {
 	fileInput.multiple = true;
 	fileInput.type = 'file';
 	fileInput.addEventListener( 'change', function () {
+	logger.debug('>>> Entering addEventListener()');
 
 		editor.loader.loadFiles( fileInput.files );
 		form.reset();
@@ -262,6 +290,7 @@ function MenubarFile( editor ) {
 		};
 
 		const result = await exporter.parseAsync( object, options );
+		logger.debug(`onClick(object=${object}): result → ${result}`);
 		saveArrayBuffer( result, 'model.drc' );
 
 	} );
@@ -299,9 +328,11 @@ function MenubarFile( editor ) {
 		const exporter = new GLTFExporter();
 
 		exporter.parse( scene, function ( result ) {
+		logger.debug(`>>> Entering parse(scene=${scene},undefined=${undefined},binary=${binary})`);
 
 			saveArrayBuffer( result, 'scene.glb' );
 
+		logger.debug(`<<< Exiting parse(scene=${scene},undefined=${undefined},binary=${binary})`);
 		}, undefined, { binary: true, animations: optimizedAnimations } );
 
 	} );
@@ -325,6 +356,7 @@ function MenubarFile( editor ) {
 		}
 
 		const animations = getAnimations( scene );
+		logger.debug(`onClick(scene=${scene}): animations → ${animations}`);
 
 		const optimizedAnimations = [];
 
@@ -354,6 +386,7 @@ function MenubarFile( editor ) {
 	option.setClass( 'option' );
 	option.setTextContent( 'OBJ' );
 	option.onClick( async function () {
+	logger.debug('>>> Entering onClick()');
 
 		const object = editor.selected;
 
@@ -455,6 +488,7 @@ function MenubarFile( editor ) {
 		const { USDZExporter } = await import( 'three/addons/exporters/USDZExporter.js' );
 
 		const exporter = new USDZExporter();
+		logger.debug(`onClick(): exporter → ${exporter}`);
 
 		saveArrayBuffer( await exporter.parseAsync( editor.scene ), 'model.usdz' );
 
@@ -464,6 +498,7 @@ function MenubarFile( editor ) {
 	//
 
 	function getAnimations( scene ) {
+	logger.debug(`>>> Entering getAnimations(scene=${scene})`);
 
 		const animations = [];
 
@@ -473,13 +508,19 @@ function MenubarFile( editor ) {
 
 		} );
 
+		logger.debug('>>> Entering traverse()');
+		logger.debug(`traverse(): object.name → ${object.name}`);
+		logger.debug('<<< Exiting traverse()');
+	logger.debug(`<<< Exiting getAnimations(scene=${scene})`);
 		return animations;
 
 	}
 
 	function needsUniqueNames( scene ) {
+	logger.debug(`>>> Entering needsUniqueNames(scene=${scene})`);
 
 		const usedNames = new Set();
+		logger.debug(`needsUniqueNames(scene=${scene}): usedNames → ${usedNames}`);
 		let duplicate = false;
 		let animated = false;
 
@@ -495,6 +536,7 @@ function MenubarFile( editor ) {
 
 		} );
 
+	logger.debug(`<<< Exiting needsUniqueNames(scene=${scene})`);
 		return duplicate && animated;
 
 	}
@@ -504,6 +546,7 @@ function MenubarFile( editor ) {
 	// glTF round-trip, where the loader makes all names unique, too.
 
 	function ensureUniqueNames( scene ) {
+	logger.debug(`>>> Entering ensureUniqueNames(scene=${scene})`);
 
 		// Resolve each track's target object up front, scoped to the object that
 		// owns the clip. This disambiguates colliding names before they change.
@@ -537,6 +580,7 @@ function MenubarFile( editor ) {
 
 		let changed = false;
 		const usedNames = new Set();
+		logger.debug(`ensureUniqueNames(scene=${scene}): usedNames → ${usedNames}`);
 
 		scene.traverse( function ( object ) {
 
@@ -576,8 +620,11 @@ function MenubarFile( editor ) {
 
 		editor.signals.sceneGraphChanged.dispatch();
 
+	logger.debug(`<<< Exiting ensureUniqueNames(scene=${scene})`);
 	}
 
+	logger.debug(`<<< Exiting addEventListener(file=${file})`);
+	logger.debug('<<< Exiting onClick()');
 	return container;
 
 }

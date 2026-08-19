@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIButton, UIRow, UIInput } from './libs/ui.js';
 
 import { AddScriptCommand } from './commands/AddScriptCommand.js';
@@ -5,12 +6,14 @@ import { SetScriptValueCommand } from './commands/SetScriptValueCommand.js';
 import { RemoveScriptCommand } from './commands/RemoveScriptCommand.js';
 
 function SidebarScript( editor ) {
+logger.debug(`>>> Entering SidebarScript(editor=${editor})`);
 
 	const strings = editor.strings;
 
 	const signals = editor.signals;
 
 	const container = new UIPanel();
+	logger.debug(`SidebarScript(editor=${editor}): container → ${container}`);
 	container.setBorderTop( '0' );
 	container.setPaddingTop( '20px' );
 	container.setDisplay( 'none' );
@@ -18,9 +21,11 @@ function SidebarScript( editor ) {
 	//
 
 	const scriptsContainer = new UIRow();
+	logger.debug(`SidebarScript(editor=${editor}): scriptsContainer → ${scriptsContainer}`);
 	container.add( scriptsContainer );
 
 	const newScript = new UIButton( strings.getKey( 'sidebar/script/new' ) );
+	logger.debug(`SidebarScript(editor=${editor}): newScript → ${newScript}`);
 	newScript.onClick( function () {
 
 		const script = { name: '', source: 'function update( event ) {}' };
@@ -31,13 +36,16 @@ function SidebarScript( editor ) {
 
 	/*
 	let loadScript = new UI.Button( 'Load' );
+	logger.debug(`SidebarScript(editor=${editor}): loadScript → ${loadScript}`);
 	loadScript.setMarginLeft( '4px' );
 	container.add( loadScript );
 	*/
 
+	logger.debug(`<<< Exiting SidebarScript(editor=${editor})`);
 	//
 
 	function update() {
+	logger.debug('>>> Entering update()');
 
 		scriptsContainer.clear();
 		scriptsContainer.setDisplay( 'none' );
@@ -59,8 +67,10 @@ function SidebarScript( editor ) {
 			for ( let i = 0; i < scripts.length; i ++ ) {
 
 				( function ( object, script ) {
+				logger.debug('>>> Entering function()');
 
 					const name = new UIInput( script.name ).setWidth( '130px' ).setFontSize( '12px' );
+					logger.debug(`function(): name → ${name}`);
 					name.onChange( function () {
 
 						editor.execute( new SetScriptValueCommand( editor, editor.selected, script, 'name', this.getValue() ) );
@@ -69,8 +79,10 @@ function SidebarScript( editor ) {
 					scriptsContainer.add( name );
 
 					const edit = new UIButton( strings.getKey( 'sidebar/script/edit' ) );
+					logger.debug(`function(): edit → ${edit}`);
 					edit.setMarginLeft( '4px' );
 					edit.onClick( function () {
+					logger.debug('>>> Entering onClick()');
 
 						signals.editScript.dispatch( object, script );
 
@@ -78,6 +90,7 @@ function SidebarScript( editor ) {
 					scriptsContainer.add( edit );
 
 					const remove = new UIButton( strings.getKey( 'sidebar/script/remove' ) );
+					logger.debug(`function(): remove → ${remove}`);
 					remove.setMarginLeft( '4px' );
 					remove.onClick( function () {
 
@@ -90,8 +103,10 @@ function SidebarScript( editor ) {
 					} );
 					scriptsContainer.add( remove );
 
+					logger.debug(`<<< Exiting onClick(script=${script})`);
 					scriptsContainer.add( new UIBreak() );
 
+				logger.debug('<<< Exiting function()');
 				} )( object, scripts[ i ] );
 
 			}
@@ -103,6 +118,7 @@ function SidebarScript( editor ) {
 	// signals
 
 	signals.objectSelected.add( function ( object ) {
+	logger.debug('>>> Entering add()');
 
 		if ( object !== null && editor.camera !== object ) {
 
@@ -122,6 +138,8 @@ function SidebarScript( editor ) {
 	signals.scriptRemoved.add( update );
 	signals.scriptChanged.add( update );
 
+	logger.debug('<<< Exiting update()');
+	logger.debug('<<< Exiting add()');
 	return container;
 
 }

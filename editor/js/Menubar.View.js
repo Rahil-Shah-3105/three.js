@@ -1,19 +1,24 @@
+const logger = console;
 import { UIHorizontalRule, UIPanel, UIRow } from './libs/ui.js';
 
 function MenubarView( editor ) {
+logger.debug(`>>> Entering MenubarView(editor=${editor})`);
 
 	const signals = editor.signals;
 	const strings = editor.strings;
 
 	const container = new UIPanel();
+	logger.debug(`MenubarView(editor=${editor}): container → ${container}`);
 	container.setClass( 'menu' );
 
 	const title = new UIPanel();
+	logger.debug(`MenubarView(editor=${editor}): title → ${title}`);
 	title.setClass( 'title' );
 	title.setTextContent( strings.getKey( 'menubar/view' ) );
 	container.add( title );
 
 	const options = new UIPanel();
+	logger.debug(`MenubarView(editor=${editor}): options → ${options}`);
 	options.setClass( 'options' );
 	container.add( options );
 
@@ -31,6 +36,7 @@ function MenubarView( editor ) {
 	// Grid Helper
 
 	let option = new UIRow().addClass( 'option' ).addClass( 'toggle' ).setTextContent( strings.getKey( 'menubar/view/gridHelper' ) ).onClick( function () {
+	logger.debug('>>> Entering onClick()');
 
 		states.gridHelper = ! states.gridHelper;
 
@@ -38,6 +44,7 @@ function MenubarView( editor ) {
 
 		signals.showHelpersChanged.dispatch( states );
 
+	logger.debug('<<< Exiting onClick()');
 	} ).toggleClass( 'toggle-on', states.gridHelper );
 
 	options.add( option );
@@ -89,6 +96,7 @@ function MenubarView( editor ) {
 	// we request a viewport updated by firing the showHelpersChanged signal.
 
 	signals.helperAdded.add( function () {
+	logger.debug('>>> Entering add()');
 
 		signals.showHelpersChanged.dispatch( states );
 
@@ -142,6 +150,7 @@ function MenubarView( editor ) {
 
 			navigator.xr.isSessionSupported( 'immersive-ar' )
 				.then( function ( supported ) {
+				logger.debug('>>> Entering then()');
 
 					if ( supported ) {
 
@@ -163,6 +172,7 @@ function MenubarView( editor ) {
 								if ( supported ) {
 
 									const option = new UIRow();
+									logger.debug(`then(option=${option}): option → ${option}`);
 									option.setClass( 'option' );
 									option.setTextContent( 'VR' );
 									option.onClick( function () {
@@ -174,6 +184,7 @@ function MenubarView( editor ) {
 
 								}
 
+							logger.debug('<<< Exiting then()');
 							} );
 
 					}
@@ -186,6 +197,8 @@ function MenubarView( editor ) {
 
 	//
 
+	logger.debug('<<< Exiting add()');
+logger.debug(`<<< Exiting MenubarView(editor=${editor})`);
 	return container;
 
 }

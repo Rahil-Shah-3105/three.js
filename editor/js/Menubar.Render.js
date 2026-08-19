@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIButton, UIInteger, UISelect, UIText } from './libs/ui.js';
 
@@ -6,27 +7,33 @@ import { ViewportPathtracer } from './Viewport.Pathtracer.js';
 import { APP } from './libs/app.js';
 
 function MenubarRender( editor ) {
+logger.debug(`>>> Entering MenubarRender(editor=${editor})`);
 
 	const strings = editor.strings;
 
 	const container = new UIPanel();
+	logger.debug(`MenubarRender(editor=${editor}): container → ${container}`);
 	container.setClass( 'menu' );
 
 	const title = new UIPanel();
+	logger.debug(`MenubarRender(editor=${editor}): title → ${title}`);
 	title.setClass( 'title' );
 	title.setTextContent( strings.getKey( 'menubar/render' ) );
 	container.add( title );
 
 	const options = new UIPanel();
+	logger.debug(`MenubarRender(editor=${editor}): options → ${options}`);
 	options.setClass( 'options' );
 	container.add( options );
 
 	// Image
 
 	let option = new UIRow();
+	logger.debug(`MenubarRender(editor=${editor}): option → ${option}`);
 	option.setClass( 'option' );
 	option.setTextContent( strings.getKey( 'menubar/render/image' ) );
 	option.onClick( function () {
+	logger.debug('>>> Entering onClick()');
 
 		showImageDialog();
 
@@ -49,22 +56,29 @@ function MenubarRender( editor ) {
 
 	}
 
+	logger.debug(`<<< Exiting MenubarRender(editor=${editor})`);
 	// Image Dialog
 
 	function showImageDialog() {
+	logger.debug('>>> Entering showImageDialog()');
 
 		const dialog = new RenderImageDialog( editor, strings );
+		logger.debug(`showImageDialog(): dialog → ${dialog}`);
 		document.body.appendChild( dialog.dom );
 
+	logger.debug('<<< Exiting showImageDialog()');
 	}
 
 	// Video Dialog
 
 	function showVideoDialog() {
+	logger.debug('>>> Entering showVideoDialog()');
 
 		const dialog = new RenderVideoDialog( editor, strings );
+		logger.debug(`showVideoDialog(): dialog → ${dialog}`);
 		document.body.appendChild( dialog.dom );
 
+	logger.debug('<<< Exiting showVideoDialog()');
 	}
 
 	return container;
@@ -74,25 +88,31 @@ function MenubarRender( editor ) {
 class RenderImageDialog {
 
 	constructor( editor, strings ) {
+	logger.debug(`>>> Entering constructor(editor=${editor},strings=${strings})`);
 
 		const dom = document.createElement( 'div' );
 		dom.className = 'Dialog';
+		logger.debug(`constructor(editor=${editor},strings=${strings}): dom.className → ${dom.className}`);
 		this.dom = dom;
 
+		logger.debug(`constructor(editor=${editor},strings=${strings}): this.dom → ${this.dom}`);
 		const background = document.createElement( 'div' );
 		background.className = 'Dialog-background';
 		background.addEventListener( 'click', () => this.close() );
+		logger.debug(`constructor(editor=${editor},strings=${strings}): background.className → ${background.className}`);
 		dom.appendChild( background );
 
 		const content = document.createElement( 'div' );
 		content.className = 'Dialog-content';
 		dom.appendChild( content );
+		logger.debug(`constructor(editor=${editor},strings=${strings}): content.className → ${content.className}`);
 
 		// Title
 
 		const titleBar = document.createElement( 'div' );
 		titleBar.className = 'Dialog-title';
 		titleBar.textContent = strings.getKey( 'menubar/render' ) + ' ' + strings.getKey( 'menubar/render/image' );
+		logger.debug(`constructor(editor=${editor},strings=${strings}): titleBar.className → ${titleBar.className}`);
 		content.appendChild( titleBar );
 
 		// Body
@@ -100,12 +120,15 @@ class RenderImageDialog {
 		const body = document.createElement( 'div' );
 		body.className = 'Dialog-body';
 		content.appendChild( body );
+		logger.debug(`constructor(editor=${editor},strings=${strings}): body.className → ${body.className}`);
 
 		// Shading
 
 		const shadingRow = new UIRow();
+		logger.debug(`constructor(editor=${editor},strings=${strings}): shadingRow → ${shadingRow}`);
 		body.appendChild( shadingRow.dom );
 
+		logger.debug(`<<< Exiting constructor(editor=${editor},strings=${strings})`);
 		shadingRow.add( new UIText( strings.getKey( 'sidebar/project/shading' ) ).setClass( 'Label' ) );
 
 		const shadingTypeSelect = new UISelect().setOptions( {
@@ -124,9 +147,11 @@ class RenderImageDialog {
 		body.appendChild( samplesRow.dom );
 
 		function refreshShadingRow() {
+		logger.debug('>>> Entering refreshShadingRow()');
 
 			samplesRow.setHidden( shadingTypeSelect.getValue() !== 'realistic' );
 
+		logger.debug('<<< Exiting refreshShadingRow()');
 		}
 
 		refreshShadingRow();
@@ -285,10 +310,12 @@ class RenderImageDialog {
 					const maxSamples = Math.max( pathTracerMinSamples, Math.min( pathTracerMaxSamples, samplesNumber.getValue() ) );
 
 					function animate() {
+					logger.debug('>>> Entering animate()');
 
 						if ( output.closed === true ) return;
 
 						const samples = Math.floor( pathTracer.getSamples() ) + 1;
+						logger.debug(`animate(): samples → ${samples}`);
 
 						if ( samples < maxSamples ) {
 
@@ -299,6 +326,7 @@ class RenderImageDialog {
 						pathTracer.update();
 
 						const progress = Math.floor( samples / maxSamples * 100 );
+						logger.debug(`animate(): progress → ${progress}`);
 
 						status.textContent = `${ samples } / ${ maxSamples } ( ${ progress }% )`;
 
@@ -308,6 +336,7 @@ class RenderImageDialog {
 
 						}
 
+					logger.debug('<<< Exiting animate()');
 					}
 
 					animate();
@@ -327,12 +356,19 @@ class RenderImageDialog {
 		cancelButton.onClick( () => this.close() );
 		buttonsRow.appendChild( cancelButton.dom );
 
+	logger.debug(`constructor(editor=${editor},strings=${strings}): dom → ${dom}`);
+	logger.debug(`constructor(editor=${editor},strings=${strings}): background → ${background}`);
+	logger.debug(`constructor(editor=${editor},strings=${strings}): content → ${content}`);
+	logger.debug(`constructor(editor=${editor},strings=${strings}): titleBar → ${titleBar}`);
+	logger.debug(`constructor(editor=${editor},strings=${strings}): body → ${body}`);
 	}
 
 	close() {
+	logger.debug('>>> Entering close()');
 
 		this.dom.remove();
 
+	logger.debug('<<< Exiting close()');
 	}
 
 }
@@ -370,9 +406,11 @@ class RenderVideoDialog {
 		// Resolution
 
 		function toDiv2() {
+		logger.debug('>>> Entering toDiv2()');
 
 			this.setValue( 2 * Math.floor( this.getValue() / 2 ) );
 
+		logger.debug('<<< Exiting toDiv2()');
 		}
 
 		const resolutionRow = new UIRow();
@@ -475,6 +513,7 @@ class RenderVideoDialog {
 			output.document.body.appendChild( video );
 
 			output.addEventListener( 'unload', function () {
+			logger.debug('>>> Entering addEventListener()');
 
 				if ( video.src.startsWith( 'blob:' ) ) {
 
@@ -482,6 +521,7 @@ class RenderVideoDialog {
 
 				}
 
+			logger.debug('<<< Exiting addEventListener()');
 			} );
 
 			//
@@ -598,32 +638,42 @@ class RenderVideoDialog {
 // Simple MP4 muxer for H.264 encoded chunks
 
 function createMP4( chunks, avcC, width, height, fps ) {
+logger.debug(`>>> Entering createMP4(chunks=${chunks},avcC=${avcC},width=${width},height=${height},fps=${fps})`);
 
 	const timescale = 90000;
 	const frameDuration = timescale / fps;
 
 	function u32( value ) {
+	logger.debug(`>>> Entering u32(value=${value})`);
 
+		logger.debug(`<<< Exiting u32(value=${value})`);
 		return new Uint8Array( [ ( value >> 24 ) & 0xFF, ( value >> 16 ) & 0xFF, ( value >> 8 ) & 0xFF, value & 0xFF ] );
 
 	}
 
 	function u16( value ) {
+	logger.debug(`>>> Entering u16(value=${value})`);
 
+		logger.debug(`<<< Exiting u16(value=${value})`);
 		return new Uint8Array( [ ( value >> 8 ) & 0xFF, value & 0xFF ] );
 
 	}
 
 	function str( s ) {
+	logger.debug(`>>> Entering str(s=${s})`);
 
+		logger.debug(`<<< Exiting str(s=${s})`);
 		return new TextEncoder().encode( s );
 
 	}
 
 	function concat( ...arrays ) {
+	logger.debug(`>>> Entering concat(arrays=${arrays})`);
 
 		const totalLength = arrays.reduce( ( sum, arr ) => sum + arr.length, 0 );
+		logger.debug(`concat(arrays=${arrays}): totalLength → ${totalLength}`);
 		const result = new Uint8Array( totalLength );
+		logger.debug(`concat(arrays=${arrays}): result → ${result}`);
 		let offset = 0;
 		for ( const arr of arrays ) {
 
@@ -632,20 +682,26 @@ function createMP4( chunks, avcC, width, height, fps ) {
 
 		}
 
+		logger.debug(`<<< Exiting concat(arrays=${arrays})`);
 		return result;
 
 	}
 
 	function box( type, ...contents ) {
+	logger.debug(`>>> Entering box(type=${type},contents=${contents})`);
 
 		const data = concat( ...contents );
+		logger.debug(`box(type=${type},contents=${contents}): data → ${data}`);
 		const size = data.length + 8;
+		logger.debug(`<<< Exiting box(type=${type},contents=${contents})`);
 		return concat( u32( size ), str( type ), data );
 
 	}
 
 	function fullBox( type, version, flags, ...contents ) {
+	logger.debug(`>>> Entering fullBox(type=${type},version=${version},flags=${flags},contents=${contents})`);
 
+		logger.debug(`<<< Exiting fullBox(type=${type},version=${version},flags=${flags},contents=${contents})`);
 		return box( type, new Uint8Array( [ version, ( flags >> 16 ) & 0xFF, ( flags >> 8 ) & 0xFF, flags & 0xFF ] ), ...contents );
 
 	}
@@ -838,18 +894,23 @@ function createMP4( chunks, avcC, width, height, fps ) {
 
 	}
 
+	logger.debug(`<<< Exiting createMP4(chunks=${chunks},avcC=${avcC},width=${width},height=${height},fps=${fps})`);
 	return result;
 
 }
 
 function formatFileSize( sizeB, K = 1024 ) {
+logger.debug(`>>> Entering formatFileSize(sizeB=${sizeB},K=${K})`);
 
 	if ( sizeB === 0 ) return '0B';
 
 	const sizes = [ sizeB, sizeB / K, sizeB / K / K ].reverse();
+	logger.debug(`formatFileSize(sizeB=${sizeB},K=${K}): sizes → ${sizes}`);
 	const units = [ 'B', 'KB', 'MB' ].reverse();
+	logger.debug(`formatFileSize(sizeB=${sizeB},K=${K}): units → ${units}`);
 	const index = sizes.findIndex( size => size >= 1 );
 
+	logger.debug(`<<< Exiting formatFileSize(sizeB=${sizeB},K=${K})`);
 	return new Intl.NumberFormat( 'en-us', { useGrouping: true, maximumFractionDigits: 1 } )
 		.format( sizes[ index ] ) + units[ index ];
 

@@ -1,3 +1,4 @@
+const logger = console;
 // This script handles highlighting of Three.js objects in the 3D scene
 
 ( function () {
@@ -5,8 +6,10 @@
 	'use strict';
 
 	let highlightObject = null;
+	logger.debug(`<<< Exiting function(highlightObject=${highlightObject})`);
 
 	function cloneMaterial( material ) {
+	logger.debug(`>>> Entering cloneMaterial(material=${material})`);
 
 		// Skip MeshNormalMaterial
 		if ( material.isMeshNormalMaterial ) {
@@ -28,11 +31,14 @@
 				uniform mat4 projectionMatrix;
 				` : '' }void main() {
 					gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+					logger.debug('>>> Entering main()');
+					logger.debug('<<< Exiting main()');
 				}
 			`;
 
 			const fragmentShader = `
 				${ material.isRawShaderMaterial ? `precision highp float;
+				logger.debug('>>> Entering main()');
 				` : '' }void main() {
 					gl_FragColor = vec4( 1.0, 1.0, 0.0, 1.0 );
 				}
@@ -44,11 +50,21 @@
 			// Override with yellow wireframe settings
 			cloned.wireframe = true;
 			cloned.depthTest = false;
+			logger.debug('<<< Exiting main()');
 			cloned.depthWrite = false;
+			logger.debug(`cloneMaterial(material=${material}): cloned.vertexShader → ${cloned.vertexShader}`);
+			logger.debug(`cloneMaterial(material=${material}): cloned.fragmentShader → ${cloned.fragmentShader}`);
+			logger.debug(`cloneMaterial(material=${material}): cloned.wireframe → ${cloned.wireframe}`);
+			logger.debug(`cloneMaterial(material=${material}): cloned.depthTest → ${cloned.depthTest}`);
+			logger.debug(`cloneMaterial(material=${material}): cloned.depthWrite → ${cloned.depthWrite}`);
 			cloned.transparent = true;
+			logger.debug(`cloneMaterial(material=${material}): cloned.transparent → ${cloned.transparent}`);
 			cloned.opacity = 1;
+			logger.debug(`cloneMaterial(material=${material}): cloned.opacity → ${cloned.opacity}`);
 			cloned.toneMapped = false;
+			logger.debug(`cloneMaterial(material=${material}): cloned.toneMapped → ${cloned.toneMapped}`);
 			cloned.fog = false;
+			logger.debug(`cloneMaterial(material=${material}): cloned.fog → ${cloned.fog}`);
 
 			return cloned;
 
@@ -92,13 +108,16 @@
 		cloned.toneMapped = false;
 		cloned.fog = false;
 
+		logger.debug(`<<< Exiting cloneMaterial(material=${material})`);
 		return cloned;
 
 	}
 
 	function highlight( uuid ) {
+	logger.debug(`>>> Entering highlight(uuid=${uuid})`);
 
 		const object = __THREE_DEVTOOLS__.utils.findObjectInScenes( uuid );
+		logger.debug(`highlight(uuid=${uuid}): object → ${object}`);
 		if ( ! object ) {
 
 			// Object not in scene (e.g., renderer) - hide highlight
@@ -126,6 +145,7 @@
 		highlightObject = object.clone();
 		highlightObject.name = '__THREE_DEVTOOLS_HIGHLIGHT__';
 
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.name → ${highlightObject.name}`);
 		// Apply yellow wireframe material
 		if ( highlightObject.material ) {
 
@@ -143,14 +163,19 @@
 
 		// Disable shadows
 		highlightObject.castShadow = false;
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.castShadow → ${highlightObject.castShadow}`);
 		highlightObject.receiveShadow = false;
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.receiveShadow → ${highlightObject.receiveShadow}`);
 
 		// Render on top of everything
 		highlightObject.renderOrder = Infinity;
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.renderOrder → ${highlightObject.renderOrder}`);
 
 		// Disable auto update before adding to scene
 		highlightObject.matrixAutoUpdate = false;
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.matrixAutoUpdate → ${highlightObject.matrixAutoUpdate}`);
 		highlightObject.matrixWorldAutoUpdate = false;
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.matrixWorldAutoUpdate → ${highlightObject.matrixWorldAutoUpdate}`);
 
 		// Find the scene and add at root
 		let scene = object;
@@ -160,13 +185,17 @@
 
 		// Reuse the matrixWorld from original object (after adding to scene)
 		highlightObject.matrixWorld = object.matrixWorld;
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.matrixWorld → ${highlightObject.matrixWorld}`);
 
 		// Make sure it's visible
 		highlightObject.visible = true;
+		logger.debug(`highlight(uuid=${uuid}): highlightObject.visible → ${highlightObject.visible}`);
 
+	logger.debug(`<<< Exiting highlight(uuid=${uuid})`);
 	}
 
 	function unhighlight() {
+	logger.debug('>>> Entering unhighlight()');
 
 		if ( highlightObject ) {
 
@@ -174,6 +203,7 @@
 
 		}
 
+	logger.debug('<<< Exiting unhighlight()');
 	}
 
 	// Listen for highlight events from bridge.js

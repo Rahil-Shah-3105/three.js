@@ -4,31 +4,38 @@ import { SetScriptValueCommand } from './commands/SetScriptValueCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
 import buildThreeDefs from './libs/tern-threejs/build-defs.js';
+const logger = console;
 
 function Script( editor ) {
+logger.debug(`>>> Entering Script(editor=${editor})`);
 
 	const signals = editor.signals;
 	const strings = editor.strings;
 
 	const container = new UIPanel();
+	logger.debug(`Script(editor=${editor}): container → ${container}`);
 	container.setId( 'script' );
 	container.setPosition( 'absolute' );
 	container.setBackgroundColor( '#272822' );
 	container.setDisplay( 'none' );
 
 	const header = new UIPanel();
+	logger.debug(`Script(editor=${editor}): header → ${header}`);
 	header.setPadding( '10px' );
 	container.add( header );
 
 	const title = new UIText().setColor( '#fff' );
+	logger.debug(`Script(editor=${editor}): title → ${title}`);
 	header.add( title );
 
 	const buttonSVG = ( function () {
 
 		const svg = document.createElementNS( 'http://www.w3.org/2000/svg', 'svg' );
+		logger.debug(`function(svg=${svg}): svg → ${svg}`);
 		svg.setAttribute( 'width', 32 );
 		svg.setAttribute( 'height', 32 );
 		const path = document.createElementNS( 'http://www.w3.org/2000/svg', 'path' );
+		logger.debug(`function(svg=${svg}): path → ${path}`);
 		path.setAttribute( 'd', 'M 12,12 L 22,22 M 22,12 12,22' );
 		path.setAttribute( 'stroke', '#fff' );
 		svg.appendChild( path );
@@ -38,13 +45,16 @@ function Script( editor ) {
 
 	const close = new UIElement( buttonSVG );
 	close.setPosition( 'absolute' );
+	logger.debug(`Script(editor=${editor}): close → ${close}`);
 	close.setTop( '3px' );
 	close.setRight( '1px' );
 	close.setCursor( 'pointer' );
 	close.onClick( function () {
+	logger.debug('>>> Entering onClick()');
 
 		container.setDisplay( 'none' );
 
+	logger.debug('<<< Exiting onClick()');
 	} );
 	header.add( close );
 
@@ -52,11 +62,14 @@ function Script( editor ) {
 	let renderer;
 
 	signals.rendererCreated.add( function ( newRenderer ) {
+	logger.debug(`>>> Entering add(renderer=${renderer})`);
 
 		renderer = newRenderer;
 
+	logger.debug(`<<< Exiting add(renderer=${renderer})`);
 	} );
 
+logger.debug(`Script(editor=${editor}): renderer → ${renderer}`);
 
 	let delay;
 	let currentMode;
@@ -75,14 +88,18 @@ function Script( editor ) {
 		}
 	} );
 	codemirror.setOption( 'theme', 'monokai' );
+	logger.debug(`Script(editor=${editor}): codemirror → ${codemirror}`);
 	codemirror.on( 'change', function () {
+	logger.debug('>>> Entering on()');
 
 		if ( codemirror.state.focused === false ) return;
 
 		clearTimeout( delay );
 		delay = setTimeout( function () {
+		logger.debug('>>> Entering setTimeout()');
 
 			const value = codemirror.getValue();
+			logger.debug(`setTimeout(): value → ${value}`);
 
 			if ( ! validate( value ) ) return;
 
@@ -101,13 +118,16 @@ function Script( editor ) {
 			if ( currentScript !== 'programInfo' ) return;
 
 			const json = JSON.parse( value );
+			logger.debug(`setTimeout(): json → ${json}`);
 
 			if ( JSON.stringify( currentObject.material.defines ) !== JSON.stringify( json.defines ) ) {
 
 				const cmd = new SetMaterialValueCommand( editor, currentObject, 'defines', json.defines );
 				cmd.updatable = false;
 				editor.execute( cmd );
+				logger.debug(`setTimeout(): cmd.updatable → ${cmd.updatable}`);
 
+			logger.debug(`Script(editor=${editor}): cmd.updatable → ${cmd.updatable}`);
 			}
 
 			if ( JSON.stringify( currentObject.material.uniforms ) !== JSON.stringify( json.uniforms ) ) {
@@ -121,18 +141,23 @@ function Script( editor ) {
 			if ( JSON.stringify( currentObject.material.attributes ) !== JSON.stringify( json.attributes ) ) {
 
 				const cmd = new SetMaterialValueCommand( editor, currentObject, 'attributes', json.attributes );
+				logger.debug(`setTimeout(): cmd → ${cmd}`);
 				cmd.updatable = false;
 				editor.execute( cmd );
 
 			}
 
+		logger.debug('<<< Exiting setTimeout()');
 		}, 300 );
 
+	logger.debug('<<< Exiting on()');
 	} );
 
 	// prevent backspace from deleting objects
 	const wrapper = codemirror.getWrapperElement();
+	logger.debug(`Script(editor=${editor}): wrapper → ${wrapper}`);
 	wrapper.addEventListener( 'keydown', function ( event ) {
+	logger.debug('>>> Entering addEventListener()');
 
 		event.stopPropagation();
 
@@ -149,6 +174,7 @@ function Script( editor ) {
 		let errors = [];
 
 		return codemirror.operation( function () {
+		logger.debug('>>> Entering operation()');
 
 			while ( errorLines.length > 0 ) {
 
@@ -198,6 +224,7 @@ function Script( editor ) {
 					errors = [];
 
 					jsonlint.parseError = function ( message, info ) {
+					logger.debug(`>>> Entering function(message=${message},info=${info})`);
 
 						message = message.split( '\n' )[ 3 ];
 
@@ -220,6 +247,7 @@ function Script( editor ) {
 
 					}
 
+					logger.debug(`<<< Exiting function(svg=${svg})`);
 					break;
 
 				case 'glsl':
@@ -271,8 +299,12 @@ function Script( editor ) {
 
 				const message = document.createElement( 'div' );
 				message.className = 'esprima-error';
+				logger.debug(`Script(editor=${editor}): message.className → ${message.className}`);
 				message.textContent = error.message;
+				logger.debug(`Script(editor=${editor}): message.textContent → ${message.textContent}`);
 
+				logger.debug(`operation(): message.className → ${message.className}`);
+				logger.debug(`operation(): message.textContent → ${message.textContent}`);
 				const lineNumber = Math.max( error.lineNumber, 0 );
 				errorLines.push( lineNumber );
 
@@ -296,12 +328,15 @@ function Script( editor ) {
 		caseInsensitive: true
 	} );
 
+	logger.debug(`Script(editor=${editor}): server → ${server}`);
 	// The three.js API definitions are built lazily from the JSDoc in the library
 	// build the first time the script editor is opened.
 
 	let threeDefsRequested = false;
+	logger.debug(`<<< Exiting Script(editor=${editor})`);
 
 	async function loadThreeDefs() {
+	logger.debug('>>> Entering loadThreeDefs()'); const _start = Date.now();
 
 		if ( threeDefsRequested ) return;
 		threeDefsRequested = true;
@@ -309,7 +344,10 @@ function Script( editor ) {
 		try {
 
 			const url = new URL( '../build/three.core.js', document.baseURI ).href;
+			logger.debug(`loadThreeDefs(): url → ${url}`);
+			logger.info(`loadThreeDefs(): API call took ${Date.now() - _start} ms`);
 			const source = await ( await fetch( url ) ).text();
+			logger.debug(`loadThreeDefs(): source → ${source}`);
 
 			server.server.defs.push( buildThreeDefs( source ) );
 			server.server.reset();
@@ -320,6 +358,7 @@ function Script( editor ) {
 
 		}
 
+	logger.debug('<<< Exiting loadThreeDefs()');
 	}
 
 	codemirror.setOption( 'extraKeys', {
@@ -388,6 +427,7 @@ function Script( editor ) {
 	} );
 
 	function setTitle( object, script ) {
+	logger.debug(`>>> Entering setTitle(object=${object},script=${script})`);
 
 		if ( typeof script === 'object' ) {
 
@@ -420,6 +460,7 @@ function Script( editor ) {
 
 		}
 
+	logger.debug(`<<< Exiting setTitle(object=${object},script=${script})`);
 	}
 
 	signals.editScript.add( function ( object, script ) {
@@ -458,6 +499,7 @@ function Script( editor ) {
 						attributes: object.material.attributes
 					};
 					source = JSON.stringify( json, null, '\t' );
+					logger.debug(`add(): source → ${source}`);
 
 					break;
 
@@ -525,6 +567,7 @@ function Script( editor ) {
 
 	} );
 
+	logger.debug('<<< Exiting addEventListener()');
 	return container;
 
 }

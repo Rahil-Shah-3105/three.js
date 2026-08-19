@@ -1,14 +1,17 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIBreak, UIRow, UIColor, UISelect, UIText, UINumber } from './libs/ui.js';
 import { UIOutliner, UITexture } from './libs/ui.three.js';
 
 function SidebarScene( editor ) {
+logger.debug(`>>> Entering SidebarScene(editor=${editor})`);
 
 	const signals = editor.signals;
 	const strings = editor.strings;
 
 	const container = new UIPanel();
+	logger.debug(`SidebarScene(editor=${editor}): container → ${container}`);
 	container.setBorderTop( '0' );
 	container.setPaddingTop( '20px' );
 
@@ -17,11 +20,15 @@ function SidebarScene( editor ) {
 	const nodeStates = new WeakMap();
 
 	function buildOption( object, draggable ) {
+	logger.debug(`>>> Entering buildOption(object=${object},draggable=${draggable})`);
 
 		const option = document.createElement( 'div' );
+		logger.debug(`buildOption(object=${object},draggable=${draggable}): option → ${option}`);
 		option.draggable = draggable;
 		option.innerHTML = buildHTML( object );
+		logger.debug(`buildOption(object=${object},draggable=${draggable}): option.draggable → ${option.draggable}`);
 		option.value = object.id;
+		logger.debug(`buildOption(object=${object},draggable=${draggable}): option.value → ${option.value}`);
 
 		// opener
 
@@ -30,6 +37,7 @@ function SidebarScene( editor ) {
 			const state = nodeStates.get( object );
 
 			const opener = document.createElement( 'span' );
+			logger.debug(`buildOption(object=${object},draggable=${draggable}): opener → ${opener}`);
 			opener.classList.add( 'opener' );
 
 			if ( object.children.length > 0 ) {
@@ -39,21 +47,25 @@ function SidebarScene( editor ) {
 			}
 
 			opener.addEventListener( 'click', function () {
+			logger.debug('>>> Entering addEventListener()');
 
 				nodeStates.set( object, nodeStates.get( object ) === false ); // toggle
 				refreshUI();
 
+			logger.debug('<<< Exiting addEventListener()');
 			} );
 
 			option.insertBefore( opener, option.firstChild );
 
 		}
 
+		logger.debug(`<<< Exiting buildOption(object=${object},draggable=${draggable})`);
 		return option;
 
 	}
 
 	function getMaterialName( material ) {
+	logger.debug(`>>> Entering getMaterialName(material=${material})`);
 
 		if ( Array.isArray( material ) ) {
 
@@ -65,6 +77,7 @@ function SidebarScene( editor ) {
 
 			}
 
+		logger.debug(`<<< Exiting getMaterialName(material=${material})`);
 			return array.join( ',' );
 
 		}
@@ -74,6 +87,7 @@ function SidebarScene( editor ) {
 	}
 
 	function escapeHTML( html ) {
+	logger.debug(`>>> Entering escapeHTML(html=${html})`);
 
 		return html
 			.replace( /&/g, '&amp;' )
@@ -85,6 +99,7 @@ function SidebarScene( editor ) {
 	}
 
 	function getObjectType( object ) {
+	logger.debug(`>>> Entering getObjectType(object=${object})`);
 
 		if ( object.isScene ) return 'Scene';
 		if ( object.isCamera ) return 'Camera';
@@ -93,11 +108,13 @@ function SidebarScene( editor ) {
 		if ( object.isLine ) return 'Line';
 		if ( object.isPoints ) return 'Points';
 
+		logger.debug(`<<< Exiting getObjectType(object=${object})`);
 		return 'Object3D';
 
 	}
 
 	function buildHTML( object ) {
+	logger.debug(`>>> Entering buildHTML(object=${object})`);
 
 		let html = `<span class="type ${ getObjectType( object ) }"></span> ${ escapeHTML( object.name ) }`;
 
@@ -113,6 +130,7 @@ function SidebarScene( editor ) {
 
 		html += getScript( object.uuid );
 
+		logger.debug(`<<< Exiting buildHTML(object=${object})`);
 		return html;
 
 	}
@@ -587,6 +605,7 @@ function SidebarScene( editor ) {
 
 	} );
 
+	logger.debug(`<<< Exiting SidebarScene(editor=${editor})`);
 	return container;
 
 }
