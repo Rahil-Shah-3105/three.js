@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow } from './libs/ui.js';
 
@@ -9,40 +10,51 @@ import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
 function MenubarAdd( editor ) {
+logger.debug(`>>> Entering MenubarAdd(editor=${editor})`);
 
 	const strings = editor.strings;
 
 	const container = new UIPanel();
+	logger.debug(`MenubarAdd(editor=${editor}): container → ${container}`);
 	container.setClass( 'menu' );
 
 	const title = new UIPanel();
+	logger.debug(`MenubarAdd(editor=${editor}): title → ${title}`);
 	title.setClass( 'title' );
 	title.setTextContent( strings.getKey( 'menubar/add' ) );
 	container.add( title );
 
 	const options = new UIPanel();
+	logger.debug(`MenubarAdd(editor=${editor}): options → ${options}`);
 	options.setClass( 'options' );
 	container.add( options );
 
 	// Group
 
 	let option = new UIRow();
+	logger.debug(`MenubarAdd(editor=${editor}): option → ${option}`);
 	option.setClass( 'option' );
 	option.setTextContent( strings.getKey( 'menubar/add/group' ) );
 	option.onClick( function () {
 
 		const mesh = new THREE.Group();
+		logger.debug(`onClick(mesh=${mesh}): mesh → ${mesh}`);
 		mesh.name = 'Group';
 
+		logger.debug(`onClick(mesh=${mesh}): mesh.name → ${mesh.name}`);
 		editor.execute( new AddObjectCommand( editor, mesh ) );
+		logger.debug(`MenubarAdd(editor=${editor}): mesh.name → ${mesh.name}`);
 
+	logger.debug(`onClick(): mesh.name → ${mesh.name}`);
 	} );
 	options.add( option );
 
 	// Mesh
 
 	const meshSubmenuTitle = new UIRow().setTextContent( strings.getKey( 'menubar/add/mesh' ) ).addClass( 'option' ).addClass( 'submenu-title' );
+	logger.debug(`MenubarAdd(editor=${editor}): meshSubmenuTitle → ${meshSubmenuTitle}`);
 	meshSubmenuTitle.onMouseOver( function () {
+	logger.debug(`>>> Entering onMouseOver(right=${right})`);
 
 		const { top, right } = meshSubmenuTitle.dom.getBoundingClientRect();
 		const { paddingTop } = getComputedStyle( this.dom );
@@ -51,15 +63,19 @@ function MenubarAdd( editor ) {
 		meshSubmenu.setStyle( 'max-height', [ `calc( 100vh - ${top}px )` ] );
 		meshSubmenu.setDisplay( 'block' );
 
+	logger.debug(`<<< Exiting onMouseOver(right=${right})`);
 	} );
 	meshSubmenuTitle.onMouseOut( function () {
+	logger.debug('>>> Entering onMouseOut()');
 
 		meshSubmenu.setDisplay( 'none' );
 
+	logger.debug('<<< Exiting onMouseOut()');
 	} );
 	options.add( meshSubmenuTitle );
 
 	const meshSubmenu = new UIPanel().setPosition( 'fixed' ).addClass( 'options' ).setDisplay( 'none' );
+	logger.debug(`MenubarAdd(editor=${editor}): meshSubmenu → ${meshSubmenu}`);
 	meshSubmenuTitle.add( meshSubmenu );
 
 	// Mesh / Box
@@ -72,6 +88,9 @@ function MenubarAdd( editor ) {
 		const geometry = new THREE.BoxGeometry( 1, 1, 1, 1, 1, 1 );
 		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
 		mesh.name = 'Box';
+		logger.debug(`onClick(geometry=${geometry}): geometry → ${geometry}`);
+		logger.debug(`onClick(geometry=${geometry}): mesh → ${mesh}`);
+		logger.debug(`onClick(geometry=${geometry}): mesh.name → ${mesh.name}`);
 
 		editor.execute( new AddObjectCommand( editor, mesh ) );
 
@@ -87,6 +106,7 @@ function MenubarAdd( editor ) {
 
 		const geometry = new THREE.CapsuleGeometry( 1, 1, 4, 8, 1 );
 		const material = new THREE.MeshStandardMaterial();
+		logger.debug(`onClick(geometry=${geometry}): material → ${material}`);
 		const mesh = new THREE.Mesh( geometry, material );
 		mesh.name = 'Capsule';
 
@@ -246,11 +266,15 @@ function MenubarAdd( editor ) {
 	option.setClass( 'option' );
 	option.setTextContent( strings.getKey( 'menubar/add/mesh/sprite' ) );
 	option.onClick( function () {
+	logger.debug('>>> Entering onClick()');
 
 		const sprite = new THREE.Sprite( new THREE.SpriteMaterial() );
+		logger.debug(`onClick(sprite=${sprite}): sprite → ${sprite}`);
 		sprite.name = 'Sprite';
 
+		logger.debug(`onClick(sprite=${sprite}): sprite.name → ${sprite.name}`);
 		editor.execute( new AddObjectCommand( editor, sprite ) );
+		logger.debug(`MenubarAdd(editor=${editor}): sprite.name → ${sprite.name}`);
 
 	} );
 	meshSubmenu.add( option );
@@ -279,7 +303,9 @@ function MenubarAdd( editor ) {
 	option.onClick( function () {
 
 		const loader = new FontLoader();
+		logger.debug(`onClick(): loader → ${loader}`);
 		loader.load( '../examples/fonts/helvetiker_bold.typeface.json', function ( font ) {
+		logger.debug('>>> Entering load()');
 
 			const text = 'THREE.JS';
 
@@ -298,11 +324,16 @@ function MenubarAdd( editor ) {
 
 			} );
 
+			logger.debug(`load(): text → ${text}`);
+			logger.debug(`load(): geometry → ${geometry}`);
 			const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
 			mesh.name = 'Text';
+			logger.debug(`load(): mesh → ${mesh}`);
+			logger.debug(`load(): mesh.name → ${mesh.name}`);
 
 			editor.execute( new AddObjectCommand( editor, mesh ) );
 
+		logger.debug('<<< Exiting load()');
 		} );
 
 	} );
@@ -354,10 +385,14 @@ function MenubarAdd( editor ) {
 			new THREE.Vector3( - 2, 2, 2 )
 		] );
 
+		logger.debug(`onClick(path=${path}): path → ${path}`);
 		const geometry = new THREE.TubeGeometry( path, 64, 1, 8, false );
+		logger.debug(`onClick(path=${path}): geometry → ${geometry}`);
 		const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
+		logger.debug(`onClick(path=${path}): mesh → ${mesh}`);
 		mesh.name = 'Tube';
 
+		logger.debug(`onClick(path=${path}): mesh.name → ${mesh.name}`);
 		editor.execute( new AddObjectCommand( editor, mesh ) );
 
 	} );
@@ -366,6 +401,7 @@ function MenubarAdd( editor ) {
 	// Light
 
 	const lightSubmenuTitle = new UIRow().setTextContent( strings.getKey( 'menubar/add/light' ) ).addClass( 'option' ).addClass( 'submenu-title' );
+	logger.debug(`MenubarAdd(editor=${editor}): lightSubmenuTitle → ${lightSubmenuTitle}`);
 	lightSubmenuTitle.onMouseOver( function () {
 
 		const { top, right } = lightSubmenuTitle.dom.getBoundingClientRect();
@@ -385,6 +421,7 @@ function MenubarAdd( editor ) {
 	options.add( lightSubmenuTitle );
 
 	const lightSubmenu = new UIPanel().setPosition( 'fixed' ).addClass( 'options' ).setDisplay( 'none' );
+	logger.debug(`MenubarAdd(editor=${editor}): lightSubmenu → ${lightSubmenu}`);
 	lightSubmenuTitle.add( lightSubmenu );
 
 	// Light / Ambient
@@ -397,9 +434,12 @@ function MenubarAdd( editor ) {
 		const color = 0x222222;
 
 		const light = new THREE.AmbientLight( color );
+		logger.debug(`onClick(color=${color}): light → ${light}`);
 		light.name = 'AmbientLight';
 
+		logger.debug(`onClick(color=${color}): light.name → ${light.name}`);
 		editor.execute( new AddObjectCommand( editor, light ) );
+		logger.debug(`MenubarAdd(editor=${editor}): light.name → ${light.name}`);
 
 	} );
 	lightSubmenu.add( option );
@@ -440,8 +480,10 @@ function MenubarAdd( editor ) {
 		const intensity = 1;
 
 		const light = new THREE.HemisphereLight( skyColor, groundColor, intensity );
+		logger.debug(`onClick(skyColor=${skyColor}): light → ${light}`);
 		light.name = 'HemisphereLight';
 
+		logger.debug(`onClick(skyColor=${skyColor}): light.name → ${light.name}`);
 		light.position.set( 0, 10, 0 );
 
 		editor.execute( new AddObjectCommand( editor, light ) );
@@ -498,6 +540,7 @@ function MenubarAdd( editor ) {
 	// Camera
 
 	const cameraSubmenuTitle = new UIRow().setTextContent( strings.getKey( 'menubar/add/camera' ) ).addClass( 'option' ).addClass( 'submenu-title' );
+	logger.debug(`MenubarAdd(editor=${editor}): cameraSubmenuTitle → ${cameraSubmenuTitle}`);
 	cameraSubmenuTitle.onMouseOver( function () {
 
 		const { top, right } = cameraSubmenuTitle.dom.getBoundingClientRect();
@@ -517,6 +560,7 @@ function MenubarAdd( editor ) {
 	options.add( cameraSubmenuTitle );
 
 	const cameraSubmenu = new UIPanel().setPosition( 'fixed' ).addClass( 'options' ).setDisplay( 'none' );
+	logger.debug(`MenubarAdd(editor=${editor}): cameraSubmenu → ${cameraSubmenu}`);
 	cameraSubmenuTitle.add( cameraSubmenu );
 
 	// Camera / Orthographic
@@ -532,7 +576,9 @@ function MenubarAdd( editor ) {
 		const camera = new THREE.OrthographicCamera( - aspect, aspect );
 		camera.name = 'OrthographicCamera';
 
+		logger.debug(`onClick(aspect=${aspect}): camera.name → ${camera.name}`);
 		editor.execute( new AddObjectCommand( editor, camera ) );
+		logger.debug(`MenubarAdd(editor=${editor}): camera.name → ${camera.name}`);
 
 	} );
 	cameraSubmenu.add( option );
@@ -545,13 +591,17 @@ function MenubarAdd( editor ) {
 	option.onClick( function () {
 
 		const camera = new THREE.PerspectiveCamera();
+		logger.debug(`onClick(camera=${camera}): camera → ${camera}`);
 		camera.name = 'PerspectiveCamera';
+		logger.debug(`onClick(camera=${camera}): camera.name → ${camera.name}`);
 
 		editor.execute( new AddObjectCommand( editor, camera ) );
 
 	} );
 	cameraSubmenu.add( option );
 
+	logger.debug(`<<< Exiting onClick(geometry=${geometry})`);
+logger.debug(`<<< Exiting MenubarAdd(editor=${editor})`);
 	return container;
 
 }

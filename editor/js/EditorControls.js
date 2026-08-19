@@ -1,8 +1,10 @@
 import * as THREE from 'three';
+const logger = console;
 
 class EditorControls extends THREE.EventDispatcher {
 
 	constructor( object ) {
+	logger.debug(`>>> Entering constructor(object=${object})`);
 
 		super();
 
@@ -10,27 +12,40 @@ class EditorControls extends THREE.EventDispatcher {
 
 		this.enabled = true;
 		this.center = new THREE.Vector3();
+		logger.debug(`constructor(object=${object}): this.enabled → ${this.enabled}`);
 		this.panSpeed = 0.002;
 		this.zoomSpeed = 0.1;
 		this.rotationSpeed = 0.005;
 
+		logger.debug(`constructor(object=${object}): this.panSpeed → ${this.panSpeed}`);
 		// internals
 
+		logger.debug(`constructor(object=${object}): this.zoomSpeed → ${this.zoomSpeed}`);
 		var scope = this;
 		var vector = new THREE.Vector3();
+		logger.debug(`constructor(object=${object}): vector → ${vector}`);
+		logger.debug(`constructor(object=${object}): this.rotationSpeed → ${this.rotationSpeed}`);
 		var delta = new THREE.Vector3();
+		logger.debug(`constructor(object=${object}): delta → ${delta}`);
 		var box = new THREE.Box3();
+		logger.debug(`constructor(object=${object}): box → ${box}`);
 
 		var STATE = { NONE: - 1, ROTATE: 0, ZOOM: 1, PAN: 2 };
 		var state = STATE.NONE;
 
 		var center = this.center;
+		logger.debug(`constructor(object=${object}): center → ${center}`);
 		var normalMatrix = new THREE.Matrix3();
 		var pointer = new THREE.Vector2();
+		logger.debug(`constructor(object=${object}): normalMatrix → ${normalMatrix}`);
+		logger.debug(`constructor(object=${object}): pointer → ${pointer}`);
 		var pointerOld = new THREE.Vector2();
 		var spherical = new THREE.Spherical();
+		logger.debug(`constructor(object=${object}): pointerOld → ${pointerOld}`);
+		logger.debug(`constructor(object=${object}): spherical → ${spherical}`);
 		var sphere = new THREE.Sphere();
 
+		logger.debug(`constructor(object=${object}): sphere → ${sphere}`);
 		var pointers = [];
 		var pointerPositions = {};
 
@@ -39,11 +54,14 @@ class EditorControls extends THREE.EventDispatcher {
 		// events
 
 		var changeEvent = { type: 'change' };
+		logger.debug(`constructor(object=${object}): changeEvent → ${changeEvent}`);
 
 		this.setCamera = function ( camera ) {
+		logger.debug(`>>> Entering function(camera=${camera})`);
 
 			object = camera;
 
+		logger.debug(`<<< Exiting function(camera=${camera})`);
 		};
 
 		this.focus = function ( target ) {
@@ -109,6 +127,7 @@ class EditorControls extends THREE.EventDispatcher {
 			} else {
 
 				var distance = object.position.distanceTo( center );
+				logger.debug(`function(delta=${delta}): distance → ${distance}`);
 
 				delta.multiplyScalar( distance * scope.zoomSpeed );
 
@@ -145,9 +164,11 @@ class EditorControls extends THREE.EventDispatcher {
 
 		};
 
+		logger.debug(`<<< Exiting constructor(object=${object})`);
 		//
 
 		function onPointerDown( event ) {
+		logger.debug(`>>> Entering onPointerDown(event=${event})`);
 
 			if ( scope.enabled === false ) return;
 
@@ -178,9 +199,11 @@ class EditorControls extends THREE.EventDispatcher {
 
 			}
 
+		logger.debug(`<<< Exiting onPointerDown(event=${event})`);
 		}
 
 		function onPointerMove( event ) {
+		logger.debug(`>>> Entering onPointerMove(event=${event})`);
 
 			if ( scope.enabled === false ) return;
 
@@ -194,9 +217,11 @@ class EditorControls extends THREE.EventDispatcher {
 
 			}
 
+		logger.debug(`<<< Exiting onPointerMove(event=${event})`);
 		}
 
 		function onPointerUp( event ) {
+		logger.debug(`>>> Entering onPointerUp(event=${event})`);
 
 			removePointer( event );
 
@@ -223,11 +248,13 @@ class EditorControls extends THREE.EventDispatcher {
 
 			}
 
+		logger.debug(`<<< Exiting onPointerUp(event=${event})`);
 		}
 
 		// mouse
 
 		function onMouseDown( event ) {
+		logger.debug(`>>> Entering onMouseDown(event=${event})`);
 
 			if ( event.button === 0 ) {
 
@@ -245,9 +272,11 @@ class EditorControls extends THREE.EventDispatcher {
 
 			pointerOld.set( event.clientX, event.clientY );
 
+		logger.debug(`<<< Exiting onMouseDown(event=${event})`);
 		}
 
 		function onMouseMove( event ) {
+		logger.debug(`>>> Entering onMouseMove(event=${event})`);
 
 			pointer.set( event.clientX, event.clientY );
 
@@ -270,15 +299,19 @@ class EditorControls extends THREE.EventDispatcher {
 
 			pointerOld.set( event.clientX, event.clientY );
 
+		logger.debug(`<<< Exiting onMouseMove(event=${event})`);
 		}
 
 		function onMouseUp() {
+		logger.debug('>>> Entering onMouseUp()');
 
 			state = STATE.NONE;
 
+		logger.debug('<<< Exiting onMouseUp()');
 		}
 
 		function onMouseWheel( event ) {
+		logger.debug(`>>> Entering onMouseWheel(event=${event})`);
 
 			if ( scope.enabled === false ) return;
 
@@ -287,12 +320,15 @@ class EditorControls extends THREE.EventDispatcher {
 			// Normalize deltaY due to https://bugzilla.mozilla.org/show_bug.cgi?id=1392460
 			scope.zoom( delta.set( 0, 0, event.deltaY > 0 ? 1 : - 1 ) );
 
+		logger.debug(`<<< Exiting onMouseWheel(event=${event})`);
 		}
 
 		function contextmenu( event ) {
+		logger.debug(`>>> Entering contextmenu(event=${event})`);
 
 			event.preventDefault();
 
+		logger.debug(`<<< Exiting contextmenu(event=${event})`);
 		}
 
 		this.connect = function ( element ) {
@@ -319,6 +355,8 @@ class EditorControls extends THREE.EventDispatcher {
 
 			domElement = null;
 
+		logger.debug(`function(element=${element}): domElement → ${domElement}`);
+		logger.debug(`function(): domElement → ${domElement}`);
 		};
 
 		// touch
@@ -329,6 +367,7 @@ class EditorControls extends THREE.EventDispatcher {
 		var prevDistance = null;
 
 		function onTouchStart( event ) {
+		logger.debug(`>>> Entering onTouchStart(event=${event})`);
 
 			trackPointer( event );
 
@@ -342,6 +381,7 @@ class EditorControls extends THREE.EventDispatcher {
 				case 2:
 
 					var position = getSecondPointerPosition( event );
+					logger.debug(`onTouchStart(event=${event}): position → ${position}`);
 
 					touches[ 0 ].set( event.pageX, event.pageY, 0 ).divideScalar( window.devicePixelRatio );
 					touches[ 1 ].set( position.x, position.y, 0 ).divideScalar( window.devicePixelRatio );
@@ -353,14 +393,17 @@ class EditorControls extends THREE.EventDispatcher {
 			prevTouches[ 0 ].copy( touches[ 0 ] );
 			prevTouches[ 1 ].copy( touches[ 1 ] );
 
+		logger.debug(`<<< Exiting onTouchStart(event=${event})`);
 		}
 
 
 		function onTouchMove( event ) {
+		logger.debug(`>>> Entering onTouchMove(event=${event})`);
 
 			trackPointer( event );
 
 			function getClosest( touch, touches ) {
+			logger.debug(`>>> Entering getClosest(touch=${touch},touches=${touches})`);
 
 				var closest = touches[ 0 ];
 
@@ -370,6 +413,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 				}
 
+				logger.debug(`<<< Exiting getClosest(touch=${touch},touches=${touches})`);
 				return closest;
 
 			}
@@ -408,15 +452,19 @@ class EditorControls extends THREE.EventDispatcher {
 			prevTouches[ 0 ].copy( touches[ 0 ] );
 			prevTouches[ 1 ].copy( touches[ 1 ] );
 
+		logger.debug(`<<< Exiting onTouchMove(event=${event})`);
 		}
 
 		function addPointer( event ) {
+		logger.debug(`>>> Entering addPointer(event=${event})`);
 
 			pointers.push( event.pointerId );
 
+		logger.debug(`<<< Exiting addPointer(event=${event})`);
 		}
 
 		function removePointer( event ) {
+		logger.debug(`>>> Entering removePointer(event=${event})`);
 
 			delete pointerPositions[ event.pointerId ];
 
@@ -425,6 +473,7 @@ class EditorControls extends THREE.EventDispatcher {
 				if ( pointers[ i ] == event.pointerId ) {
 
 					pointers.splice( i, 1 );
+					logger.debug(`<<< Exiting removePointer(event=${event})`);
 					return;
 
 				}
@@ -434,6 +483,7 @@ class EditorControls extends THREE.EventDispatcher {
 		}
 
 		function isTrackingPointer( event ) {
+		logger.debug(`>>> Entering isTrackingPointer(event=${event})`);
 
 			for ( var i = 0; i < pointers.length; i ++ ) {
 
@@ -441,13 +491,16 @@ class EditorControls extends THREE.EventDispatcher {
 
 			}
 
+			logger.debug(`<<< Exiting isTrackingPointer(event=${event})`);
 			return false;
 
 		}
 
 		function trackPointer( event ) {
+		logger.debug(`>>> Entering trackPointer(event=${event})`);
 
 			var position = pointerPositions[ event.pointerId ];
+			logger.debug(`trackPointer(event=${event}): position → ${position}`);
 
 			if ( position === undefined ) {
 
@@ -458,12 +511,16 @@ class EditorControls extends THREE.EventDispatcher {
 
 			position.set( event.pageX, event.pageY );
 
+		logger.debug(`<<< Exiting trackPointer(event=${event})`);
 		}
 
 		function getSecondPointerPosition( event ) {
+		logger.debug(`>>> Entering getSecondPointerPosition(event=${event})`);
 
 			var pointerId = ( event.pointerId === pointers[ 0 ] ) ? pointers[ 1 ] : pointers[ 0 ];
+			logger.debug(`getSecondPointerPosition(event=${event}): pointerId → ${pointerId}`);
 
+			logger.debug(`<<< Exiting getSecondPointerPosition(event=${event})`);
 			return pointerPositions[ pointerId ];
 
 		}
@@ -471,13 +528,17 @@ class EditorControls extends THREE.EventDispatcher {
 	}
 
 	fromJSON( json ) {
+	logger.debug(`>>> Entering fromJSON(json=${json})`);
 
 		if ( json.center !== undefined ) this.center.fromArray( json.center );
 
+	logger.debug(`<<< Exiting fromJSON(json=${json})`);
 	}
 
 	toJSON() {
+	logger.debug('>>> Entering toJSON()');
 
+		logger.debug('<<< Exiting toJSON()');
 		return {
 			center: this.center.toArray()
 		};

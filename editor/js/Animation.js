@@ -1,14 +1,17 @@
+const logger = console;
 import { UIPanel, UIText, UIButton, UINumber } from './libs/ui.js';
 
 import { AnimationPathHelper } from 'three/addons/helpers/AnimationPathHelper.js';
 
 function Animation( editor ) {
+logger.debug(`>>> Entering Animation(editor=${editor})`);
 
 	const signals = editor.signals;
 	const strings = editor.strings;
 	const mixer = editor.mixer;
 
 	const container = new UIPanel();
+	logger.debug(`Animation(editor=${editor}): container → ${container}`);
 	container.setId( 'animation' );
 	container.dom.style.flexDirection = 'column';
 
@@ -21,10 +24,12 @@ function Animation( editor ) {
 		container.dom.style.height = height + 'px';
 		signals.animationPanelChanged.dispatch( height );
 
+	logger.debug(`<<< Exiting add(panelHeight=${panelHeight})`);
 	} );
 
 	// Top bar - playback controls
 	const controlsPanel = new UIPanel();
+	logger.debug(`Animation(editor=${editor}): controlsPanel → ${controlsPanel}`);
 	controlsPanel.dom.style.padding = '6px 10px';
 	controlsPanel.dom.style.borderBottom = '1px solid #ccc';
 	controlsPanel.dom.style.display = 'flex';
@@ -38,8 +43,10 @@ function Animation( editor ) {
 	const playIcon = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>';
 	const pauseIcon = '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>';
 	const stopIcon = '<svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" fill="currentColor"/></svg>';
+	logger.debug(`Animation(editor=${editor}): stopIcon → ${stopIcon}`);
 
 	const playButton = new UIButton();
+	logger.debug(`Animation(editor=${editor}): playButton → ${playButton}`);
 	playButton.dom.innerHTML = playIcon;
 	playButton.dom.style.width = '24px';
 	playButton.dom.style.height = '24px';
@@ -49,6 +56,7 @@ function Animation( editor ) {
 	playButton.dom.style.alignItems = 'center';
 	playButton.dom.style.justifyContent = 'center';
 	playButton.onClick( function () {
+	logger.debug('>>> Entering onClick()');
 
 		if ( currentAction ) {
 
@@ -65,10 +73,12 @@ function Animation( editor ) {
 
 		}
 
+	logger.debug('<<< Exiting onClick()');
 	} );
 	controlsPanel.add( playButton );
 
 	const pauseButton = new UIButton();
+	logger.debug(`Animation(editor=${editor}): pauseButton → ${pauseButton}`);
 	pauseButton.dom.innerHTML = pauseIcon;
 	pauseButton.dom.style.width = '24px';
 	pauseButton.dom.style.height = '24px';
@@ -89,6 +99,7 @@ function Animation( editor ) {
 	controlsPanel.add( pauseButton );
 
 	const stopButton = new UIButton();
+	logger.debug(`Animation(editor=${editor}): stopButton → ${stopButton}`);
 	stopButton.dom.innerHTML = stopIcon;
 	stopButton.dom.style.width = '24px';
 	stopButton.dom.style.height = '24px';
@@ -110,6 +121,7 @@ function Animation( editor ) {
 
 	// Time display
 	const timeDisplay = document.createElement( 'div' );
+	logger.debug(`Animation(editor=${editor}): timeDisplay → ${timeDisplay}`);
 	timeDisplay.style.display = 'flex';
 	timeDisplay.style.alignItems = 'center';
 	timeDisplay.style.justifyContent = 'center';
@@ -123,17 +135,21 @@ function Animation( editor ) {
 	controlsPanel.dom.appendChild( timeDisplay );
 
 	const timeText = new UIText( '0.00' ).setWidth( '36px' );
+	logger.debug(`Animation(editor=${editor}): timeText → ${timeText}`);
 	timeText.dom.style.textAlign = 'right';
 	timeDisplay.appendChild( timeText.dom );
 
 	const separator = new UIText( '/' );
+	logger.debug(`Animation(editor=${editor}): separator → ${separator}`);
 	timeDisplay.appendChild( separator.dom );
 
 	const durationText = new UIText( '0.00' ).setWidth( '36px' );
+	logger.debug(`Animation(editor=${editor}): durationText → ${durationText}`);
 	timeDisplay.appendChild( durationText.dom );
 
 	// Time Scale
 	const mixerTimeScaleNumber = new UINumber( 1 ).setWidth( '60px' ).setRange( - 10, 10 );
+	logger.debug(`Animation(editor=${editor}): mixerTimeScaleNumber → ${mixerTimeScaleNumber}`);
 	mixerTimeScaleNumber.onChange( function () {
 
 		mixer.timeScale = mixerTimeScaleNumber.getValue();
@@ -145,6 +161,7 @@ function Animation( editor ) {
 
 	// Timeline area with track rows
 	const timelineArea = document.createElement( 'div' );
+	logger.debug(`Animation(editor=${editor}): timelineArea → ${timelineArea}`);
 	timelineArea.style.flex = '1';
 	timelineArea.style.display = 'flex';
 	timelineArea.style.flexDirection = 'column';
@@ -154,6 +171,7 @@ function Animation( editor ) {
 
 	// Scrollable track list
 	const trackListContainer = document.createElement( 'div' );
+	logger.debug(`Animation(editor=${editor}): trackListContainer → ${trackListContainer}`);
 	trackListContainer.style.flex = '1';
 	trackListContainer.style.overflowY = 'auto';
 	trackListContainer.style.overflowX = 'hidden';
@@ -161,6 +179,7 @@ function Animation( editor ) {
 
 	// Playhead (spans entire timeline area)
 	const playhead = document.createElement( 'div' );
+	logger.debug(`Animation(editor=${editor}): playhead → ${playhead}`);
 	playhead.style.position = 'absolute';
 	playhead.style.top = '0';
 	playhead.style.bottom = '0';
@@ -174,13 +193,17 @@ function Animation( editor ) {
 	// Timeline scrubbing
 	let isDragging = false;
 	const labelWidth = 150;
+	logger.debug(`<<< Exiting Animation(editor=${editor})`);
 
 	function updateTimeFromPosition( clientX ) {
+	logger.debug(`>>> Entering updateTimeFromPosition(clientX=${clientX})`);
 
 		const rect = timelineArea.getBoundingClientRect();
+		logger.debug(`updateTimeFromPosition(clientX=${clientX}): rect → ${rect}`);
 		const timelineStart = labelWidth;
 		const timelineWidth = rect.width - labelWidth;
 		const x = Math.max( 0, Math.min( clientX - rect.left - timelineStart, timelineWidth ) );
+		logger.debug(`updateTimeFromPosition(clientX=${clientX}): x → ${x}`);
 		const percent = x / timelineWidth;
 
 		if ( currentAction && currentClip ) {
@@ -193,6 +216,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.debug(`<<< Exiting updateTimeFromPosition(clientX=${clientX})`);
 	}
 
 	timelineArea.addEventListener( 'mousedown', function ( event ) {
@@ -236,6 +260,7 @@ function Animation( editor ) {
 	};
 
 	function getTrackColor( trackName ) {
+	logger.debug(`>>> Entering getTrackColor(trackName=${trackName})`);
 
 		for ( const type in trackColors ) {
 
@@ -247,13 +272,17 @@ function Animation( editor ) {
 
 		}
 
+		logger.debug(`<<< Exiting getTrackColor(trackName=${trackName})`);
 		return trackColors.default;
 
 	}
 
 	function getTrackType( trackName ) {
+	logger.debug(`>>> Entering getTrackType(trackName=${trackName})`);
 
 		const parts = trackName.split( '.' );
+		logger.debug(`getTrackType(trackName=${trackName}): parts → ${parts}`);
+		logger.debug(`<<< Exiting getTrackType(trackName=${trackName})`);
 		return parts[ parts.length - 1 ];
 
 	}
@@ -266,12 +295,15 @@ function Animation( editor ) {
 
 	// Get all clips from scene animations
 	function getAnimationClips() {
+	logger.debug('>>> Entering getAnimationClips()');
 
 		const scene = editor.scene;
 		const clips = [];
 		const seen = new Set();
+		logger.debug(`getAnimationClips(): seen → ${seen}`);
 
 		scene.traverse( function ( object ) {
+		logger.debug(`>>> Entering traverse(clip=${clip})`);
 
 			if ( object.animations && object.animations.length > 0 ) {
 
@@ -302,24 +334,32 @@ function Animation( editor ) {
 
 		}
 
+		logger.debug(`<<< Exiting traverse(clip=${clip})`);
+	logger.debug('<<< Exiting getAnimationClips()');
 		return clips;
 
 	}
 
 	function getObjectName( trackName, root ) {
+	logger.debug(`>>> Entering getObjectName(trackName=${trackName},root=${root})`);
 
 		// Extract UUID from track name (format: uuid.property)
 		const dotIndex = trackName.lastIndexOf( '.' );
+		logger.debug(`getObjectName(trackName=${trackName},root=${root}): dotIndex → ${dotIndex}`);
 		if ( dotIndex === - 1 ) return trackName;
 
 		const uuid = trackName.substring( 0, dotIndex );
+		logger.debug(`getObjectName(trackName=${trackName},root=${root}): uuid → ${uuid}`);
 		const object = root.getObjectByProperty( 'uuid', uuid );
+		logger.debug(`getObjectName(trackName=${trackName},root=${root}): object → ${object}`);
 
+		logger.debug(`<<< Exiting getObjectName(trackName=${trackName},root=${root})`);
 		return object ? ( object.name || 'Object' ) : uuid.substring( 0, 8 );
 
 	}
 
 	function update() {
+	logger.debug('>>> Entering update()');
 
 		trackListContainer.innerHTML = '';
 
@@ -328,6 +368,7 @@ function Animation( editor ) {
 		signals.animationPanelChanged.dispatch( panelHeight );
 
 		const clips = getAnimationClips();
+		logger.debug(`update(): clips → ${clips}`);
 
 		if ( clips.length === 0 ) {
 
@@ -339,6 +380,7 @@ function Animation( editor ) {
 
 			// Clip header row
 			const clipRow = document.createElement( 'div' );
+			logger.debug(`update(): clipRow → ${clipRow}`);
 			clipRow.style.display = 'flex';
 			clipRow.style.alignItems = 'center';
 			clipRow.style.height = '24px';
@@ -347,6 +389,7 @@ function Animation( editor ) {
 			clipRow.style.background = currentClip === clip ? 'rgba(0, 136, 255, 0.1)' : '';
 
 			const clipLabel = document.createElement( 'div' );
+			logger.debug(`update(): clipLabel → ${clipLabel}`);
 			clipLabel.style.width = labelWidth + 'px';
 			clipLabel.style.padding = '0 10px';
 			clipLabel.style.fontSize = '11px';
@@ -360,12 +403,14 @@ function Animation( editor ) {
 			clipRow.appendChild( clipLabel );
 
 			const clipTimeline = document.createElement( 'div' );
+			logger.debug(`update(): clipTimeline → ${clipTimeline}`);
 			clipTimeline.style.flex = '1';
 			clipTimeline.style.height = '100%';
 			clipTimeline.style.background = 'rgba(0,0,0,0.03)';
 			clipRow.appendChild( clipTimeline );
 
 			clipRow.addEventListener( 'click', function () {
+			logger.debug('>>> Entering addEventListener()');
 
 				if ( editor.selected !== root ) {
 
@@ -395,9 +440,12 @@ function Animation( editor ) {
 					const startTime = times[ 0 ];
 					const endTime = times[ times.length - 1 ];
 					const startPercent = ( startTime / duration ) * 100;
+					logger.debug(`update(): startPercent → ${startPercent}`);
 					const widthPercent = ( ( endTime - startTime ) / duration ) * 100;
+					logger.debug(`update(): widthPercent → ${widthPercent}`);
 
 					const trackRow = document.createElement( 'div' );
+					logger.debug(`update(): trackRow → ${trackRow}`);
 					trackRow.style.display = 'flex';
 					trackRow.style.alignItems = 'center';
 					trackRow.style.height = '20px';
@@ -405,6 +453,7 @@ function Animation( editor ) {
 
 					// Track label
 					const trackLabel = document.createElement( 'div' );
+					logger.debug(`update(): trackLabel → ${trackLabel}`);
 					trackLabel.style.width = labelWidth + 'px';
 					trackLabel.style.padding = '0 10px 0 20px';
 					trackLabel.style.fontSize = '10px';
@@ -416,19 +465,23 @@ function Animation( editor ) {
 					trackLabel.style.color = '#666';
 
 					const objectName = getObjectName( track.name, root );
+					logger.debug(`update(): objectName → ${objectName}`);
 					const trackType = getTrackType( track.name );
+					logger.debug(`update(): trackType → ${trackType}`);
 					trackLabel.textContent = objectName + '.' + trackType;
 					trackLabel.title = track.name;
 					trackRow.appendChild( trackLabel );
 
 					// Track timeline with block
 					const trackTimeline = document.createElement( 'div' );
+					logger.debug(`update(): trackTimeline → ${trackTimeline}`);
 					trackTimeline.style.flex = '1';
 					trackTimeline.style.height = '100%';
 					trackTimeline.style.position = 'relative';
 					trackTimeline.style.background = 'rgba(0,0,0,0.02)';
 
 					const block = document.createElement( 'div' );
+					logger.debug(`update(): block → ${block}`);
 					block.style.position = 'absolute';
 					block.style.left = startPercent + '%';
 					block.style.width = Math.max( 0.5, widthPercent ) + '%';
@@ -445,7 +498,9 @@ function Animation( editor ) {
 					for ( let i = 0; i < times.length; i ++ ) {
 
 						const keyframePercent = ( times[ i ] / duration ) * 100;
+						logger.debug(`update(): keyframePercent → ${keyframePercent}`);
 						const keyframe = document.createElement( 'div' );
+						logger.debug(`update(): keyframe → ${keyframe}`);
 						keyframe.style.position = 'absolute';
 						keyframe.style.left = keyframePercent + '%';
 						keyframe.style.top = '50%';
@@ -467,7 +522,9 @@ function Animation( editor ) {
 					if ( track.name.endsWith( '.position' ) && track.getValueSize() === 3 ) {
 
 						const uuid = track.name.replace( '.position', '' );
+						logger.debug(`update(): uuid → ${uuid}`);
 						const object = root.getObjectByProperty( 'uuid', uuid );
+						logger.debug(`update(): object → ${object}`);
 
 						if ( object ) {
 
@@ -491,6 +548,7 @@ function Animation( editor ) {
 
 				}
 
+			logger.debug('<<< Exiting addEventListener()');
 			}
 
 		}
@@ -499,6 +557,7 @@ function Animation( editor ) {
 
 	function selectClip( clip, root ) {
 
+		logger.debug(`>>> Entering selectClip(clip=${clip},root=${root})`);
 		// Stop current action
 		if ( currentAction ) {
 
@@ -526,11 +585,13 @@ function Animation( editor ) {
 			// Update duration display
 			durationText.setValue( clip.duration.toFixed( 2 ) );
 
+		logger.debug(`<<< Exiting selectClip(clip=${clip},root=${root})`);
 		}
 
 	}
 
 	function showPath( clip, object ) {
+	logger.debug(`>>> Entering showPath(clip=${clip},object=${object})`);
 
 		hidePath();
 
@@ -538,9 +599,11 @@ function Animation( editor ) {
 		editor.sceneHelpers.add( hoverHelper );
 		signals.sceneGraphChanged.dispatch();
 
+	logger.debug(`<<< Exiting showPath(clip=${clip},object=${object})`);
 	}
 
 	function hidePath() {
+	logger.debug('>>> Entering hidePath()');
 
 		if ( hoverHelper ) {
 
@@ -551,9 +614,11 @@ function Animation( editor ) {
 
 		}
 
+	logger.debug('<<< Exiting hidePath()');
 	}
 
 	function clear() {
+	logger.debug('>>> Entering clear()');
 
 		hidePath();
 		trackListContainer.innerHTML = '';
@@ -563,10 +628,12 @@ function Animation( editor ) {
 		timeText.setValue( '0.00' );
 		durationText.setValue( '0.00' );
 
+	logger.debug('<<< Exiting clear()');
 	}
 
 	// Update time display and playhead during playback
 	function updateTime() {
+	logger.debug('>>> Entering updateTime()');
 
 		if ( currentAction && currentClip ) {
 
@@ -575,17 +642,21 @@ function Animation( editor ) {
 
 			// Update playhead position
 			const rect = timelineArea.getBoundingClientRect();
+			logger.debug(`updateTime(): rect → ${rect}`);
 			const timelineWidth = rect.width - labelWidth;
 			const playheadX = labelWidth + ( time / currentClip.duration ) * timelineWidth;
+			logger.debug(`updateTime(): playheadX → ${playheadX}`);
 			playhead.style.left = playheadX + 'px';
 
 		}
 
 		requestAnimationFrame( updateTime );
 
+	logger.debug('<<< Exiting updateTime()');
 	}
 
 	function selectDefaultClip( object ) {
+	logger.debug(`>>> Entering selectDefaultClip(object=${object})`);
 
 		if ( object !== null && object.animations && object.animations.length > 0 ) {
 
@@ -594,6 +665,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.debug(`<<< Exiting selectDefaultClip(object=${object})`);
 	}
 
 	updateTime();

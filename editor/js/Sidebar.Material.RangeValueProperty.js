@@ -1,14 +1,18 @@
+const logger = console;
 import { UINumber, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialRangeCommand } from './commands/SetMaterialRangeCommand.js';
 
 function SidebarMaterialRangeValueProperty( editor, property, name, isMin, range = [ - Infinity, Infinity ], precision = 2, step = 1, nudge = 0.01, unit = '' ) {
+logger.debug(`>>> Entering SidebarMaterialRangeValueProperty(editor=${editor},property=${property},name=${name},isMin=${isMin},range=${range},precision=${precision},step=${step},nudge=${nudge},unit=${unit})`);
 
 	const signals = editor.signals;
 
 	const container = new UIRow();
+	logger.debug(`SidebarMaterialRangeValueProperty(editor=${editor},property=${property},name=${name},isMin=${isMin},range=${range},precision=${precision},step=${step},nudge=${nudge},unit=${unit}): container → ${container}`);
 	container.add( new UIText( name ).setClass( 'Label' ) );
 
 	const number = new UINumber().setWidth( '60px' ).setRange( range[ 0 ], range[ 1 ] ).setPrecision( precision ).setStep( step ).setNudge( nudge ).setUnit( unit ).onChange( onChange );
+	logger.debug(`SidebarMaterialRangeValueProperty(editor=${editor},property=${property},name=${name},isMin=${isMin},range=${range},precision=${precision},step=${step},nudge=${nudge},unit=${unit}): number → ${number}`);
 	container.add( number );
 
 	let object = null;
@@ -29,6 +33,7 @@ function SidebarMaterialRangeValueProperty( editor, property, name, isMin, range
 	}
 
 	function update( currentObject, currentMaterialSlot = 0 ) {
+	logger.debug(`>>> Entering update(currentObject=${currentObject},currentMaterialSlot=${currentMaterialSlot})`);
 
 		object = currentObject;
 		materialSlot = currentMaterialSlot;
@@ -49,6 +54,7 @@ function SidebarMaterialRangeValueProperty( editor, property, name, isMin, range
 
 		}
 
+	logger.debug(`<<< Exiting update(currentObject=${currentObject},currentMaterialSlot=${currentMaterialSlot})`);
 	}
 
 	//
@@ -56,6 +62,7 @@ function SidebarMaterialRangeValueProperty( editor, property, name, isMin, range
 	signals.objectSelected.add( update );
 	signals.materialChanged.add( update );
 
+	logger.debug(`<<< Exiting SidebarMaterialRangeValueProperty(editor=${editor},property=${property},name=${name},isMin=${isMin},range=${range},precision=${precision},step=${step},nudge=${nudge},unit=${unit})`);
 	return container;
 
 }

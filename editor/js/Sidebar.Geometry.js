@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIText, UIInput, UIButton, UISpan, UITextArea, UINumber, UIDiv, UIBreak } from './libs/ui.js';
 
@@ -10,12 +11,14 @@ import { SidebarGeometryModifiers } from './Sidebar.Geometry.Modifiers.js';
 import { VertexNormalsHelper } from 'three/addons/helpers/VertexNormalsHelper.js';
 
 function SidebarGeometry( editor ) {
+logger.debug(`>>> Entering SidebarGeometry(editor=${editor})`);
 
 	const strings = editor.strings;
 
 	const signals = editor.signals;
 
 	const container = new UIPanel();
+	logger.debug(`SidebarGeometry(editor=${editor}): container → ${container}`);
 	container.setBorderTop( '0' );
 	container.setDisplay( 'none' );
 	container.setPaddingTop( '20px' );
@@ -35,9 +38,12 @@ function SidebarGeometry( editor ) {
 
 	} );
 	objectActions.onClick( function ( event ) {
+	logger.debug(`>>> Entering onClick(collapsing=${collapsing})`);
 
+		logger.debug(`SidebarGeometry(editor=${editor}): objectActions → ${objectActions}`);
 		event.stopPropagation(); // Avoid panel collapsing
 
+	logger.debug(`<<< Exiting onClick(collapsing=${collapsing})`);
 	} );
 	objectActions.onChange( function ( event ) {
 
@@ -88,7 +94,9 @@ function SidebarGeometry( editor ) {
 	// type
 
 	const geometryTypeRow = new UIRow();
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryTypeRow → ${geometryTypeRow}`);
 	const geometryType = new UIText();
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryType → ${geometryType}`);
 
 	geometryTypeRow.add( new UIText( strings.getKey( 'sidebar/geometry/type' ) ).setClass( 'Label' ) );
 	geometryTypeRow.add( geometryType );
@@ -98,7 +106,9 @@ function SidebarGeometry( editor ) {
 	// uuid
 
 	const geometryUUIDRow = new UIRow();
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryUUIDRow → ${geometryUUIDRow}`);
 	const geometryUUID = new UIInput().setWidth( '102px' ).setFontSize( '12px' ).setDisabled( true );
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryUUID → ${geometryUUID}`);
 	const geometryUUIDRenew = new UIButton( strings.getKey( 'sidebar/geometry/new' ) ).setMarginLeft( '7px' ).onClick( function () {
 
 		geometryUUID.setValue( THREE.MathUtils.generateUUID() );
@@ -116,6 +126,7 @@ function SidebarGeometry( editor ) {
 	// name
 
 	const geometryNameRow = new UIRow();
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryNameRow → ${geometryNameRow}`);
 	const geometryName = new UIInput().setWidth( '150px' ).setFontSize( '12px' ).onChange( function () {
 
 		editor.execute( new SetGeometryValueCommand( editor, editor.selected, 'name', geometryName.getValue() ) );
@@ -130,6 +141,7 @@ function SidebarGeometry( editor ) {
 	// parameters
 
 	const parameters = new UISpan();
+	logger.debug(`SidebarGeometry(editor=${editor}): parameters → ${parameters}`);
 	container.add( parameters );
 
 	// buffergeometry
@@ -139,8 +151,10 @@ function SidebarGeometry( editor ) {
 	// Size
 
 	const geometryBoundingBox = new UIText().setFontSize( '12px' );
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryBoundingBox → ${geometryBoundingBox}`);
 
 	const geometryBoundingBoxRow = new UIRow();
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryBoundingBoxRow → ${geometryBoundingBoxRow}`);
 	geometryBoundingBoxRow.add( new UIText( strings.getKey( 'sidebar/geometry/bounds' ) ).setClass( 'Label' ) );
 	geometryBoundingBoxRow.add( geometryBoundingBox );
 	container.add( geometryBoundingBoxRow );
@@ -148,6 +162,7 @@ function SidebarGeometry( editor ) {
 	// userData
 
 	const geometryUserDataRow = new UIRow();
+	logger.debug(`SidebarGeometry(editor=${editor}): geometryUserDataRow → ${geometryUserDataRow}`);
 	const geometryUserData = new UITextArea().setValue( '{}' ).setWidth( '150px' ).setHeight( '40px' ).setFontSize( '12px' ).onChange( function () {
 
 		try {
@@ -187,6 +202,7 @@ function SidebarGeometry( editor ) {
 
 	} );
 
+	logger.error(`Exception in SidebarGeometry(editor=${editor}): ${exception.message}`, exception);
 	geometryUserDataRow.add( new UIText( strings.getKey( 'sidebar/geometry/userdata' ) ).setClass( 'Label' ) );
 	geometryUserDataRow.add( geometryUserData );
 
@@ -195,9 +211,11 @@ function SidebarGeometry( editor ) {
 	// Helpers
 
 	const helpersRow = new UIRow().setMarginLeft( '120px' );
+	logger.debug(`SidebarGeometry(editor=${editor}): helpersRow → ${helpersRow}`);
 	container.add( helpersRow );
 
 	const vertexNormalsButton = new UIButton( strings.getKey( 'sidebar/geometry/show_vertex_normals' ) );
+	logger.debug(`SidebarGeometry(editor=${editor}): vertexNormalsButton → ${vertexNormalsButton}`);
 	vertexNormalsButton.onClick( function () {
 
 		const object = editor.selected;
@@ -236,6 +254,7 @@ function SidebarGeometry( editor ) {
 	// Export JSON
 
 	const exportJson = new UIButton( strings.getKey( 'sidebar/geometry/export' ) );
+	logger.debug(`SidebarGeometry(editor=${editor}): exportJson → ${exportJson}`);
 	exportJson.setMarginLeft( '120px' );
 	exportJson.onClick( function () {
 
@@ -243,6 +262,7 @@ function SidebarGeometry( editor ) {
 		const geometry = object.geometry;
 
 		let output = geometry.toJSON();
+		logger.debug(`onClick(object=${object}): output → ${output}`);
 
 		try {
 
@@ -263,6 +283,7 @@ function SidebarGeometry( editor ) {
 	// Morph Targets
 
 	const morphContainer = new UIDiv();
+	logger.debug(`SidebarGeometry(editor=${editor}): morphContainer → ${morphContainer}`);
 	morphContainer.setMarginTop( '20px' );
 	morphContainer.setDisplay( 'none' );
 	container.add( morphContainer );
@@ -272,11 +293,14 @@ function SidebarGeometry( editor ) {
 	morphContainer.add( new UIBreak() );
 
 	const morphList = new UIDiv();
+	logger.debug(`SidebarGeometry(editor=${editor}): morphList → ${morphList}`);
 	morphContainer.add( morphList );
 
+	logger.debug(`<<< Exiting SidebarGeometry(editor=${editor})`);
 	//
 
 	async function build() {
+	logger.debug('>>> Entering build()');
 
 		const object = editor.selected;
 
@@ -317,8 +341,11 @@ function SidebarGeometry( editor ) {
 
 			const boundingBox = geometry.boundingBox;
 			const x = Math.floor( ( boundingBox.max.x - boundingBox.min.x ) * 1000 ) / 1000;
+			logger.debug(`build(): x → ${x}`);
 			const y = Math.floor( ( boundingBox.max.y - boundingBox.min.y ) * 1000 ) / 1000;
+			logger.debug(`build(): y → ${y}`);
 			const z = Math.floor( ( boundingBox.max.z - boundingBox.min.z ) * 1000 ) / 1000;
+			logger.debug(`build(): z → ${z}`);
 
 			geometryBoundingBox.setInnerHTML( `${x}<br/>${y}<br/>${z}` );
 
@@ -347,10 +374,12 @@ function SidebarGeometry( editor ) {
 				const morphTargetDictionary = object.morphTargetDictionary;
 				const morphTargetInfluences = object.morphTargetInfluences;
 				const morphNames = Object.keys( morphTargetDictionary );
+				logger.debug(`build(): morphNames → ${morphNames}`);
 
 				for ( let i = 0; i < morphNames.length; i ++ ) {
 
 					const name = morphNames[ i ];
+					logger.debug(`build(): name → ${name}`);
 					morphList.add( new Morph( i, name, morphTargetInfluences ) );
 
 				}
@@ -365,18 +394,23 @@ function SidebarGeometry( editor ) {
 
 		}
 
+	logger.debug('<<< Exiting build()');
 	}
 
 	const morphUIElements = [];
 
 	function Morph( index, name, morphTargetInfluences ) {
+	logger.debug(`>>> Entering Morph(index=${index},name=${name},morphTargetInfluences=${morphTargetInfluences})`);
 
 		const container = new UIRow();
+		logger.debug(`Morph(index=${index},name=${name},morphTargetInfluences=${morphTargetInfluences}): container → ${container}`);
 
 		const morphName = new UIText( name ).setWidth( '200px' );
+		logger.debug(`Morph(index=${index},name=${name},morphTargetInfluences=${morphTargetInfluences}): morphName → ${morphName}`);
 		container.add( morphName );
 
 		const morphInfluence = new UINumber().setWidth( '60px' ).setRange( 0, 1 ).onChange( function updateMorphInfluence() {
+		logger.debug('>>> Entering updateMorphInfluence()');
 
 			morphTargetInfluences[ index ] = morphInfluence.getValue();
 			signals.objectChanged.dispatch( editor.selected );
@@ -387,12 +421,14 @@ function SidebarGeometry( editor ) {
 		container.add( morphInfluence );
 		morphUIElements.push( morphInfluence );
 
+		logger.debug('<<< Exiting updateMorphInfluence()');
 		return container;
 
 	}
 
 
 	function refreshUI() {
+	logger.debug('>>> Entering refreshUI()');
 
 		const object = editor.selected;
 
@@ -401,12 +437,14 @@ function SidebarGeometry( editor ) {
 			for ( let i = 0; i < morphUIElements.length; i ++ ) {
 
 				const element = morphUIElements[ i ];
+				logger.debug(`refreshUI(): element → ${element}`);
 				element.setValue( object.morphTargetInfluences[ i ] );
 
 			}
 
 		}
 
+	logger.debug('<<< Exiting refreshUI()');
 	}
 
 	signals.objectSelected.add( function () {

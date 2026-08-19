@@ -1,15 +1,19 @@
+const logger = console;
 import { UIColor, UINumber, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialColorCommand } from './commands/SetMaterialColorCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
 function SidebarMaterialColorProperty( editor, property, name ) {
+logger.debug(`>>> Entering SidebarMaterialColorProperty(editor=${editor},property=${property},name=${name})`);
 
 	const signals = editor.signals;
 
 	const container = new UIRow();
+	logger.debug(`SidebarMaterialColorProperty(editor=${editor},property=${property},name=${name}): container → ${container}`);
 	container.add( new UIText( name ).setClass( 'Label' ) );
 
 	const color = new UIColor().onInput( onChange );
+	logger.debug(`SidebarMaterialColorProperty(editor=${editor},property=${property},name=${name}): color → ${color}`);
 	container.add( color );
 
 	let intensity;
@@ -18,6 +22,7 @@ function SidebarMaterialColorProperty( editor, property, name ) {
 
 		intensity = new UINumber( 1 ).setWidth( '30px' ).setRange( 0, Infinity ).onChange( onChange );
 		container.add( intensity );
+		logger.debug(`SidebarMaterialColorProperty(editor=${editor},property=${property},name=${name}): intensity → ${intensity}`);
 
 	}
 
@@ -46,6 +51,7 @@ function SidebarMaterialColorProperty( editor, property, name ) {
 	}
 
 	function update( currentObject, currentMaterialSlot = 0 ) {
+	logger.debug(`>>> Entering update(currentObject=${currentObject},currentMaterialSlot=${currentMaterialSlot})`);
 
 		object = currentObject;
 		materialSlot = currentMaterialSlot;
@@ -73,6 +79,7 @@ function SidebarMaterialColorProperty( editor, property, name ) {
 
 		}
 
+	logger.debug(`<<< Exiting update(currentObject=${currentObject},currentMaterialSlot=${currentMaterialSlot})`);
 	}
 
 	//
@@ -80,6 +87,7 @@ function SidebarMaterialColorProperty( editor, property, name ) {
 	signals.objectSelected.add( update );
 	signals.materialChanged.add( update );
 
+	logger.debug(`<<< Exiting SidebarMaterialColorProperty(editor=${editor},property=${property},name=${name})`);
 	return container;
 
 }

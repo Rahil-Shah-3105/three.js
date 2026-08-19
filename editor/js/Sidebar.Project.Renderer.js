@@ -1,23 +1,28 @@
 import * as THREE from 'three';
+const logger = console;
 import { WebGPURenderer } from 'three/webgpu';
 
 import { UINumber, UIPanel, UIRow, UISelect, UIText } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
 
 function SidebarProjectRenderer( editor ) {
+logger.debug(`>>> Entering SidebarProjectRenderer(editor=${editor})`);
 
 	const config = editor.config;
+	logger.debug(`SidebarProjectRenderer(editor=${editor}): config → ${config}`);
 	const signals = editor.signals;
 	const strings = editor.strings;
 
 	let currentRenderer = null;
 
 	const container = new UIPanel();
+	logger.debug(`SidebarProjectRenderer(editor=${editor}): container → ${container}`);
 	container.setBorderTop( '0px' );
 
 	// Camera
 
 	const cameraRow = new UIRow();
+	logger.debug(`SidebarProjectRenderer(editor=${editor}): cameraRow → ${cameraRow}`);
 	container.add( cameraRow );
 
 	cameraRow.add( new UIText( strings.getKey( 'sidebar/project/camera' ) ).setClass( 'Label' ) );
@@ -31,6 +36,7 @@ function SidebarProjectRenderer( editor ) {
 
 	} );
 	cameraTypeSelect.setValue( config.getKey( 'project/camera' ) );
+	logger.debug(`SidebarProjectRenderer(editor=${editor}): cameraTypeSelect → ${cameraTypeSelect}`);
 	cameraRow.add( cameraTypeSelect );
 
 	if ( config.getKey( 'project/camera' ) === 'orthographic' ) {
@@ -42,8 +48,10 @@ function SidebarProjectRenderer( editor ) {
 	// Renderer
 
 	const rendererRow = new UIRow();
+	logger.debug(`SidebarProjectRenderer(editor=${editor}): rendererRow → ${rendererRow}`);
 	container.add( rendererRow );
 
+	logger.debug(`<<< Exiting SidebarProjectRenderer(editor=${editor})`);
 	rendererRow.add( new UIText( strings.getKey( 'sidebar/project/renderer' ) ).setClass( 'Label' ) );
 
 	const rendererTypeSelect = new UISelect().setOptions( {
@@ -82,12 +90,14 @@ function SidebarProjectRenderer( editor ) {
 	shadowsRow.add( shadowTypeSelect );
 
 	function updateShadows() {
+	logger.debug('>>> Entering updateShadows()');
 
 		currentRenderer.shadowMap.enabled = shadowsBoolean.getValue();
 		currentRenderer.shadowMap.type = parseFloat( shadowTypeSelect.getValue() );
 
 		signals.rendererUpdated.dispatch();
 
+	logger.debug('<<< Exiting updateShadows()');
 	}
 
 	// Tonemapping
@@ -117,6 +127,7 @@ function SidebarProjectRenderer( editor ) {
 	toneMappingRow.add( toneMappingExposure );
 
 	function updateToneMapping() {
+	logger.debug('>>> Entering updateToneMapping()');
 
 		toneMappingExposure.setDisplay( toneMappingSelect.getValue() === '0' ? 'none' : '' );
 
@@ -124,14 +135,18 @@ function SidebarProjectRenderer( editor ) {
 		currentRenderer.toneMappingExposure = toneMappingExposure.getValue();
 		signals.rendererUpdated.dispatch();
 
+	logger.debug('<<< Exiting updateToneMapping()');
 	}
 
 	//
 
 	async function createRenderer() {
+	logger.debug('>>> Entering createRenderer()');
 
 		const rendererType = rendererTypeSelect.getValue();
+		logger.debug(`createRenderer(): rendererType → ${rendererType}`);
 		const antialias = antialiasBoolean.getValue();
+		logger.debug(`createRenderer(): antialias → ${antialias}`);
 
 		if ( rendererType === 'WebGPURenderer' ) {
 
@@ -152,6 +167,7 @@ function SidebarProjectRenderer( editor ) {
 		signals.rendererCreated.dispatch( currentRenderer );
 		signals.rendererUpdated.dispatch();
 
+	logger.debug('<<< Exiting createRenderer()');
 	}
 
 	createRenderer();
@@ -160,10 +176,12 @@ function SidebarProjectRenderer( editor ) {
 	// Signals
 
 	signals.cameraResetted.add( function () {
+	logger.debug('>>> Entering add()');
 
 		const type = editor.camera.isOrthographicCamera ? 'orthographic' : 'perspective';
 
 		cameraTypeSelect.setValue( type );
+		logger.debug(`add(type=${type}): type → ${type}`);
 		config.setKey( 'project/camera', type );
 
 	} );
@@ -198,6 +216,7 @@ function SidebarProjectRenderer( editor ) {
 
 	} );
 
+	logger.debug('<<< Exiting add()');
 	return container;
 
 }

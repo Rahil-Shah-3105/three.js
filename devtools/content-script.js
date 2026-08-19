@@ -1,3 +1,4 @@
+const logger = console;
 /* global chrome */
 
 // Constants
@@ -10,6 +11,7 @@ const MESSAGE_UNHIGHLIGHT_OBJECT = 'unhighlight-object';
 
 // Helper to check if extension context is valid
 function isExtensionContextValid() {
+logger.debug('>>> Entering isExtensionContextValid()');
 
 	try {
 
@@ -17,7 +19,9 @@ function isExtensionContextValid() {
 		return true;
 
 	} catch ( error ) {
+	logger.error('Exception in isExtensionContextValid():', error.message, error);
 
+		logger.debug('<<< Exiting isExtensionContextValid()');
 		return false;
 
 	}
@@ -26,12 +30,14 @@ function isExtensionContextValid() {
 
 // Unified message handler for window messages
 function handleWindowMessage( event ) {
+logger.debug(`>>> Entering handleWindowMessage(event=${event})`);
 
 	// Only accept messages with the correct id
 	if ( ! event.data || event.data.id !== MESSAGE_ID ) return;
 
 	// Determine source: 'main' for window, 'iframe' otherwise
 	const source = event.source === window ? 'main' : 'iframe';
+	logger.debug(`handleWindowMessage(event=${event}): source → ${source}`);
 
 	if ( ! isExtensionContextValid() ) {
 
@@ -43,10 +49,12 @@ function handleWindowMessage( event ) {
 	event.data.source = source;
 	chrome.runtime.sendMessage( event.data );
 
+logger.debug(`<<< Exiting handleWindowMessage(event=${event})`);
 }
 
 // Listener for messages from the background script (originating from panel)
 function handleBackgroundMessage( message ) {
+logger.debug(`>>> Entering handleBackgroundMessage(message=${message})`);
 
 	const forwardableMessages = new Set( [
 		MESSAGE_REQUEST_STATE,
@@ -56,13 +64,16 @@ function handleBackgroundMessage( message ) {
 		MESSAGE_UNHIGHLIGHT_OBJECT
 	] );
 
+	logger.debug(`handleBackgroundMessage(message=${message}): forwardableMessages → ${forwardableMessages}`);
 	if ( forwardableMessages.has( message.name ) ) {
 
 		message.id = MESSAGE_ID;
+		logger.debug(`handleBackgroundMessage(message=${message}): message.id → ${message.id}`);
 		window.postMessage( message, '*' );
 
 	}
 
+logger.debug(`<<< Exiting handleBackgroundMessage(message=${message})`);
 }
 
 // Add event listeners

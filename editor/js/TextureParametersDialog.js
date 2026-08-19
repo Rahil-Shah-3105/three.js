@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UISelect, UIText } from './libs/ui.js';
 import { renderToCanvas } from './libs/ui.three.js';
@@ -6,28 +7,39 @@ import { renderToCanvas } from './libs/ui.three.js';
 class TextureParametersDialog {
 
 	constructor( editor, texture ) {
+	logger.debug(`>>> Entering constructor(editor=${editor},texture=${texture})`);
 
 		this.editor = editor;
 
+		logger.debug(`constructor(editor=${editor},texture=${texture}): editor → ${editor}`);
+		logger.debug(`constructor(editor=${editor},texture=${texture}): this.editor → ${this.editor}`);
+		logger.debug(`constructor(editor=${editor},texture=${texture}): texture → ${texture}`);
 		this.strings = editor.strings;
+		logger.debug(`constructor(editor=${editor},texture=${texture}): this.strings → ${this.strings}`);
 		this.texture = texture;
+		logger.debug(`constructor(editor=${editor},texture=${texture}): this.texture → ${this.texture}`);
 
 		const dom = new UIDiv();
 		dom.setClass( 'Dialog' );
+		logger.debug(`constructor(editor=${editor},texture=${texture}): dom → ${dom}`);
 		this.dom = dom.dom;
 
+		logger.debug(`constructor(editor=${editor},texture=${texture}): this.dom → ${this.dom}`);
 		const background = new UIDiv();
+		logger.debug(`constructor(editor=${editor},texture=${texture}): background → ${background}`);
 		background.setClass( 'Dialog-background' );
 		background.dom.addEventListener( 'click', () => this.cancel() );
 		dom.add( background );
 
 		const content = new UIDiv();
+		logger.debug(`constructor(editor=${editor},texture=${texture}): content → ${content}`);
 		content.setClass( 'Dialog-content TextureParametersDialog-content' );
 		dom.add( content );
 
 		// Title
 
 		const titleBar = new UIDiv();
+		logger.debug(`constructor(editor=${editor},texture=${texture}): titleBar → ${titleBar}`);
 		titleBar.setClass( 'Dialog-title' );
 		titleBar.setTextContent( this.strings.getKey( 'dialog/texture/title' ) );
 		content.add( titleBar );
@@ -35,28 +47,35 @@ class TextureParametersDialog {
 		// Body (split into preview + form)
 
 		const body = new UIDiv();
+		logger.debug(`constructor(editor=${editor},texture=${texture}): body → ${body}`);
 		body.setClass( 'Dialog-body TextureParametersDialog-body' );
 		content.add( body );
 
 		const split = new UIDiv();
+		logger.debug(`constructor(editor=${editor},texture=${texture}): split → ${split}`);
 		split.setClass( 'TextureParametersDialog-split' );
 		body.add( split );
 
 		// Preview
 
 		const previewWrapper = new UIDiv();
+		logger.debug(`constructor(editor=${editor},texture=${texture}): previewWrapper → ${previewWrapper}`);
 		previewWrapper.setClass( 'TextureParametersDialog-preview' );
 		split.add( previewWrapper );
 
 		previewWrapper.add( createGroupHeading( this.strings.getKey( 'dialog/texture/group/preview' ) ) );
 
 		const previewCanvas = document.createElement( 'canvas' );
+		logger.debug(`constructor(editor=${editor},texture=${texture}): previewCanvas → ${previewCanvas}`);
 		previewCanvas.width = 400;
+		logger.debug(`constructor(editor=${editor},texture=${texture}): previewCanvas.width → ${previewCanvas.width}`);
 		previewCanvas.height = 400;
+		logger.debug(`constructor(editor=${editor},texture=${texture}): previewCanvas.height → ${previewCanvas.height}`);
 		previewWrapper.dom.appendChild( previewCanvas );
 
 		this.previewCanvas = previewCanvas;
 		this.previewContext = previewCanvas.getContext( '2d' );
+		logger.debug(`constructor(editor=${editor},texture=${texture}): this.previewCanvas → ${this.previewCanvas}`);
 		this.previewTexture = texture.clone();
 
 		const updatePreview = () => this.updatePreview();
@@ -64,11 +83,13 @@ class TextureParametersDialog {
 		// Form
 
 		const form = new UIDiv();
+		logger.debug(`constructor(editor=${editor},texture=${texture}): form → ${form}`);
 		form.setClass( 'TextureParametersDialog-form' );
 		split.add( form );
 
 		// Mapping group
 
+		logger.debug(`<<< Exiting constructor(editor=${editor},texture=${texture})`);
 		form.add( createGroupHeading( this.strings.getKey( 'dialog/texture/group/mapping' ) ) );
 
 		this.mapping = new UISelect().setOptions( {
@@ -173,23 +194,30 @@ class TextureParametersDialog {
 		this.resolve = null;
 		this.reject = null;
 
+	logger.debug(`constructor(editor=${editor},texture=${texture}): this.resolve → ${this.resolve}`);
 	}
 
 	show() {
+	logger.debug('>>> Entering show()');
 
 		document.body.appendChild( this.dom );
 
+		logger.debug('<<< Exiting show()');
 		return new Promise( ( resolve, reject ) => {
 
 			this.resolve = resolve;
 			this.reject = reject;
+			logger.debug(`show(): this.resolve → ${this.resolve}`);
 
 		} );
 
+	logger.debug(`show(): this.reject → ${this.reject}`);
 	}
 
 	getCurrentParameters() {
+	logger.debug('>>> Entering getCurrentParameters()');
 
+		logger.debug('<<< Exiting getCurrentParameters()');
 		return {
 			mapping: parseInt( this.mapping.getValue() ),
 			wrapS: parseInt( this.wrapS.getValue() ),
@@ -208,10 +236,12 @@ class TextureParametersDialog {
 	}
 
 	updatePreview() {
+	logger.debug('>>> Entering updatePreview()');
 
 		applyParameters( this.previewTexture, this.getCurrentParameters() );
 
 		const rendered = renderToCanvas( this.previewTexture );
+		logger.debug(`updatePreview(): rendered → ${rendered}`);
 
 		const canvas = this.previewCanvas;
 		const context = this.previewContext;
@@ -220,37 +250,46 @@ class TextureParametersDialog {
 		if ( rendered.width === 0 || rendered.height === 0 ) return;
 
 		const scale = Math.min( canvas.width / rendered.width, canvas.height / rendered.height );
+		logger.debug(`updatePreview(): scale → ${scale}`);
 		const w = rendered.width * scale;
 		const h = rendered.height * scale;
 		context.drawImage( rendered, ( canvas.width - w ) / 2, ( canvas.height - h ) / 2, w, h );
 
+	logger.debug('<<< Exiting updatePreview()');
 	}
 
 	confirm() {
+	logger.debug('>>> Entering confirm()');
 
 		const result = this.getCurrentParameters();
+		logger.debug(`confirm(): result → ${result}`);
 
 		this.previewTexture.dispose();
 		this.dom.remove();
 
 		if ( this.resolve ) this.resolve( result );
 
+	logger.debug('<<< Exiting confirm()');
 	}
 
 	cancel() {
+	logger.debug('>>> Entering cancel()');
 
 		this.previewTexture.dispose();
 		this.dom.remove();
 
 		if ( this.reject ) this.reject( new Error( 'Texture parameters edit cancelled' ) );
 
+	logger.debug('<<< Exiting cancel()');
 	}
 
 }
 
 function createRow( label, ...inputs ) {
+logger.debug(`>>> Entering createRow(label=${label},inputs=${inputs})`);
 
 	const row = new UIRow();
+	logger.debug(`createRow(label=${label},inputs=${inputs}): row → ${row}`);
 	row.add( new UIText( label ).setClass( 'Label' ) );
 
 	for ( const input of inputs ) {
@@ -259,35 +298,51 @@ function createRow( label, ...inputs ) {
 
 	}
 
+	logger.debug(`<<< Exiting createRow(label=${label},inputs=${inputs})`);
 	return row;
 
 }
 
 function createGroupHeading( label ) {
+logger.debug(`>>> Entering createGroupHeading(label=${label})`);
 
 	const heading = new UIText( label );
+	logger.debug(`createGroupHeading(label=${label}): heading → ${heading}`);
 	heading.setClass( 'TextureParametersDialog-groupHeading' );
 	heading.setStyle( 'display', [ 'block' ] );
+	logger.debug(`<<< Exiting createGroupHeading(label=${label})`);
 	return heading;
 
 }
 
 function applyParameters( texture, p ) {
+logger.debug(`>>> Entering applyParameters(texture=${texture},p=${p})`);
 
 	texture.mapping = p.mapping;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.mapping → ${texture.mapping}`);
 	texture.wrapS = p.wrapS;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.wrapS → ${texture.wrapS}`);
 	texture.wrapT = p.wrapT;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.wrapT → ${texture.wrapT}`);
 	texture.magFilter = p.magFilter;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.magFilter → ${texture.magFilter}`);
 	texture.minFilter = p.minFilter;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.minFilter → ${texture.minFilter}`);
 	texture.anisotropy = p.anisotropy;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.anisotropy → ${texture.anisotropy}`);
 	texture.offset.set( p.offset.x, p.offset.y );
 	texture.repeat.set( p.repeat.x, p.repeat.y );
 	texture.center.set( p.center.x, p.center.y );
 	texture.rotation = p.rotation;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.rotation → ${texture.rotation}`);
 	texture.premultiplyAlpha = p.premultiplyAlpha;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.premultiplyAlpha → ${texture.premultiplyAlpha}`);
 	texture.colorSpace = p.colorSpace;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.colorSpace → ${texture.colorSpace}`);
 	texture.needsUpdate = true;
+	logger.debug(`applyParameters(texture=${texture},p=${p}): texture.needsUpdate → ${texture.needsUpdate}`);
 
+logger.debug(`<<< Exiting applyParameters(texture=${texture},p=${p})`);
 }
 
 export { TextureParametersDialog };

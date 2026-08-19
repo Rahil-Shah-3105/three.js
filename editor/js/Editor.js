@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { Config } from './Config.js';
 import { Loader } from './Loader.js';
@@ -14,6 +15,7 @@ _DEFAULT_CAMERA.lookAt( new THREE.Vector3() );
 const _ORTHOGRAPHIC_FRUSTUM_SIZE = 100;
 
 function Editor() {
+logger.debug('>>> Entering Editor()');
 
 	const Signal = signals.Signal; // eslint-disable-line no-undef
 
@@ -100,6 +102,7 @@ function Editor() {
 		morphTargetsUpdated: new Signal()
 
 	};
+	logger.debug(`Editor(): this.signals → ${this.signals}`);
 
 	this.config = new Config();
 	this.history = new _History( this );
@@ -123,29 +126,38 @@ function Editor() {
 	this.object = {};
 	this.geometries = {};
 	this.materials = {};
+	logger.debug(`Editor(): this.backgroundType → ${this.backgroundType}`);
 	this.textures = {};
 	this.scripts = {};
+	logger.debug(`Editor(): this.environmentType → ${this.environmentType}`);
 
 	this.materialsRefCounter = new Map(); // tracks how often is a material used by a 3D object
+	logger.debug(`Editor(): this.object → ${this.object}`);
 
 	this.mixer = new THREE.AnimationMixer( this.scene );
 
 	this.selected = null;
+	logger.debug(`Editor(): this.geometries → ${this.geometries}`);
 	this.helpers = {};
 
+	logger.debug(`Editor(): this.materials → ${this.materials}`);
 	this.cameras = {};
 
+	logger.debug(`Editor(): this.textures → ${this.textures}`);
 	this.viewportCamera = this.camera;
 	this.viewportShading = 'default';
+	logger.debug(`Editor(): this.scripts → ${this.scripts}`);
 	this.viewportColor = new THREE.Color();
 
 	this.addCamera( this.camera );
 
+logger.debug('<<< Exiting Editor()');
 }
 
 Editor.prototype = {
 
 	setScene: function ( scene ) {
+	logger.debug(`>>> Entering setScene(scene=${scene})`);
 
 		this.scene.uuid = scene.uuid;
 		this.scene.name = scene.name;
@@ -173,6 +185,7 @@ Editor.prototype = {
 
 		this.signals.sceneEnvironmentChanged.dispatch( this.environmentType, scene.environment );
 
+	logger.debug(`<<< Exiting setScene(scene=${scene})`);
 	},
 
 	//
@@ -182,6 +195,7 @@ Editor.prototype = {
 		var scope = this;
 
 		object.traverse( function ( child ) {
+		logger.debug('>>> Entering traverse()');
 
 			if ( child.geometry !== undefined ) scope.addGeometry( child.geometry );
 			if ( child.material !== undefined ) scope.addMaterial( child.material );
@@ -189,6 +203,7 @@ Editor.prototype = {
 			scope.addCamera( child );
 			scope.addHelper( child );
 
+		logger.debug('<<< Exiting traverse()');
 		} );
 
 		if ( parent === undefined ) {
@@ -205,16 +220,21 @@ Editor.prototype = {
 		this.signals.objectAdded.dispatch( object );
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.debug(`<<< Exiting addObject(object=${object},parent=${parent},index=${index})`);
 	},
 
 	nameObject: function ( object, name ) {
+	logger.debug(`>>> Entering nameObject(object=${object},name=${name})`);
 
 		object.name = name;
+		logger.debug(`nameObject(object=${object},name=${name}): object.name → ${object.name}`);
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.debug(`<<< Exiting nameObject(object=${object},name=${name})`);
 	},
 
 	removeObject: function ( object ) {
+	logger.debug(`>>> Entering removeObject(object=${object})`);
 
 		if ( object.parent === null ) return; // avoid deleting the camera or scene
 
@@ -234,12 +254,15 @@ Editor.prototype = {
 		this.signals.objectRemoved.dispatch( object );
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.debug(`<<< Exiting removeObject(object=${object})`);
 	},
 
 	addGeometry: function ( geometry ) {
+	logger.debug(`>>> Entering addGeometry(geometry=${geometry})`);
 
 		this.geometries[ geometry.uuid ] = geometry;
 
+	logger.debug(`<<< Exiting addGeometry(geometry=${geometry})`);
 	},
 
 	setGeometryName: function ( geometry, name ) {
@@ -247,9 +270,11 @@ Editor.prototype = {
 		geometry.name = name;
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.debug(`<<< Exiting setGeometryName(geometry=${geometry},name=${name})`);
 	},
 
 	addMaterial: function ( material ) {
+	logger.debug(`>>> Entering addMaterial(material=${material})`);
 
 		if ( Array.isArray( material ) ) {
 
@@ -267,13 +292,16 @@ Editor.prototype = {
 
 		this.signals.materialAdded.dispatch();
 
+	logger.debug(`<<< Exiting addMaterial(material=${material})`);
 	},
 
 	addMaterialToRefCounter: function ( material ) {
+	logger.debug(`>>> Entering addMaterialToRefCounter(material=${material})`);
 
 		var materialsRefCounter = this.materialsRefCounter;
 
 		var count = materialsRefCounter.get( material );
+		logger.debug(`addMaterialToRefCounter(material=${material}): count → ${count}`);
 
 		if ( count === undefined ) {
 
@@ -287,9 +315,11 @@ Editor.prototype = {
 
 		}
 
+	logger.debug(`<<< Exiting addMaterialToRefCounter(material=${material})`);
 	},
 
 	removeMaterial: function ( material ) {
+	logger.debug(`>>> Entering removeMaterial(material=${material})`);
 
 		if ( Array.isArray( material ) ) {
 
@@ -307,13 +337,16 @@ Editor.prototype = {
 
 		this.signals.materialRemoved.dispatch();
 
+	logger.debug(`<<< Exiting removeMaterial(material=${material})`);
 	},
 
 	removeMaterialFromRefCounter: function ( material ) {
+	logger.debug(`>>> Entering removeMaterialFromRefCounter(material=${material})`);
 
 		var materialsRefCounter = this.materialsRefCounter;
 
 		var count = materialsRefCounter.get( material );
+		logger.debug(`removeMaterialFromRefCounter(material=${material}): count → ${count}`);
 		count --;
 
 		if ( count === 0 ) {
@@ -327,24 +360,29 @@ Editor.prototype = {
 
 		}
 
+	logger.debug(`<<< Exiting removeMaterialFromRefCounter(material=${material})`);
 	},
 
 	getMaterialById: function ( id ) {
+	logger.debug(`>>> Entering getMaterialById(id=${id})`);
 
 		var material;
 		var materials = Object.values( this.materials );
+		logger.debug(`getMaterialById(id=${id}): materials → ${materials}`);
 
 		for ( var i = 0; i < materials.length; i ++ ) {
 
 			if ( materials[ i ].id === id ) {
 
 				material = materials[ i ];
+				logger.debug(`getMaterialById(id=${id}): material → ${material}`);
 				break;
 
 			}
 
 		}
 
+	logger.debug(`<<< Exiting getMaterialById(id=${id})`);
 		return material;
 
 	},
@@ -354,17 +392,21 @@ Editor.prototype = {
 		material.name = name;
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.debug(`<<< Exiting setMaterialName(material=${material},name=${name})`);
 	},
 
 	addTexture: function ( texture ) {
+	logger.debug(`>>> Entering addTexture(texture=${texture})`);
 
 		this.textures[ texture.uuid ] = texture;
 
+	logger.debug(`<<< Exiting addTexture(texture=${texture})`);
 	},
 
 	//
 
 	addCamera: function ( camera ) {
+	logger.debug(`>>> Entering addCamera(camera=${camera})`);
 
 		if ( camera.isCamera ) {
 
@@ -374,6 +416,7 @@ Editor.prototype = {
 
 		}
 
+	logger.debug(`<<< Exiting addCamera(camera=${camera})`);
 	},
 
 	removeCamera: function ( camera ) {
@@ -386,17 +429,23 @@ Editor.prototype = {
 
 		}
 
+	logger.debug(`<<< Exiting removeCamera(camera=${camera})`);
 	},
 
 	//
 
 	addHelper: function () {
+	logger.debug('>>> Entering addHelper()');
 
 		var geometry = new THREE.SphereGeometry( 2, 4, 2 );
+		logger.debug(`addHelper(): geometry → ${geometry}`);
 		var material = new THREE.MeshBasicMaterial( { color: 0xff0000, visible: false } );
+		logger.debug(`addHelper(): material → ${material}`);
 
 		return function ( object, helper ) {
+		logger.debug('>>> Entering function()');
 
+			logger.debug('<<< Exiting function()');
 			if ( helper === undefined ) {
 
 				if ( object.isCamera ) {
@@ -409,7 +458,9 @@ Editor.prototype = {
 
 					helper.matrix = new THREE.Matrix4();
 					helper.matrixAutoUpdate = true;
+					logger.debug(`addHelper(): helper.matrixAutoUpdate → ${helper.matrixAutoUpdate}`);
 
+					logger.debug(`function(object=${object},helper=${helper}): helper.matrixAutoUpdate → ${helper.matrixAutoUpdate}`);
 					const light = object;
 					const editor = this;
 
@@ -418,6 +469,7 @@ Editor.prototype = {
 						light.getWorldPosition( this.position );
 
 						const distance = editor.viewportCamera.position.distanceTo( this.position );
+						logger.debug(`function(): distance → ${distance}`);
 						this.scale.setScalar( distance / 30 );
 
 						this.updateMatrix();
@@ -466,7 +518,9 @@ Editor.prototype = {
 
 					const picker = new THREE.Mesh( geometry, material );
 					picker.name = 'picker';
+					logger.debug(`addHelper(): picker.name → ${picker.name}`);
 					picker.userData.object = object;
+					logger.debug(`function(object=${object},helper=${helper}): picker.name → ${picker.name}`);
 					helper.add( picker );
 
 				}
@@ -478,11 +532,14 @@ Editor.prototype = {
 
 			this.signals.helperAdded.dispatch( helper );
 
+		logger.debug(`function(json=${json}): this.environmentType → ${this.environmentType}`);
 		};
 
+	logger.debug('<<< Exiting addHelper()');
 	}(),
 
 	removeHelper: function ( object ) {
+	logger.debug(`>>> Entering removeHelper(object=${object})`);
 
 		if ( this.helpers[ object.id ] !== undefined ) {
 
@@ -496,6 +553,7 @@ Editor.prototype = {
 
 		}
 
+	logger.debug(`<<< Exiting removeHelper(object=${object})`);
 	},
 
 	//
@@ -512,6 +570,7 @@ Editor.prototype = {
 
 		this.signals.scriptAdded.dispatch( script );
 
+	logger.debug(`<<< Exiting addScript(object=${object},script=${script})`);
 	},
 
 	removeScript: function ( object, script ) {
@@ -528,9 +587,11 @@ Editor.prototype = {
 
 		this.signals.scriptRemoved.dispatch( script );
 
+	logger.debug(`<<< Exiting removeScript(object=${object},script=${script})`);
 	},
 
 	getObjectMaterial: function ( object, slot ) {
+	logger.debug(`>>> Entering getObjectMaterial(object=${object},slot=${slot})`);
 
 		var material = object.material;
 
@@ -540,11 +601,13 @@ Editor.prototype = {
 
 		}
 
+	logger.debug(`<<< Exiting getObjectMaterial(object=${object},slot=${slot})`);
 		return material;
 
 	},
 
 	setObjectMaterial: function ( object, slot, newMaterial ) {
+	logger.debug(`>>> Entering setObjectMaterial(object=${object},slot=${slot},newMaterial=${newMaterial})`);
 
 		if ( Array.isArray( object.material ) && slot !== undefined ) {
 
@@ -553,12 +616,15 @@ Editor.prototype = {
 		} else {
 
 			object.material = newMaterial;
+			logger.debug(`setObjectMaterial(object=${object},slot=${slot},newMaterial=${newMaterial}): object.material → ${object.material}`);
 
 		}
 
+	logger.debug(`<<< Exiting setObjectMaterial(object=${object},slot=${slot},newMaterial=${newMaterial})`);
 	},
 
 	setCameraType: function ( type ) {
+	logger.debug(`>>> Entering setCameraType(type=${type})`);
 
 		const oldCamera = this.camera;
 
@@ -569,7 +635,9 @@ Editor.prototype = {
 		// the orbit point the framing should be preserved around
 
 		const center = this.controls ? this.controls.center : new THREE.Vector3();
+		logger.debug(`setCameraType(type=${type}): center → ${center}`);
 		const distance = oldCamera.position.distanceTo( center );
+		logger.debug(`setCameraType(type=${type}): distance → ${distance}`);
 
 		let newCamera;
 
@@ -589,13 +657,16 @@ Editor.prototype = {
 
 			newCamera = new THREE.PerspectiveCamera( 50, 1, 0.001, 1e10 );
 			newCamera.quaternion.copy( oldCamera.quaternion );
+			logger.debug(`setCameraType(type=${type}): newCamera → ${newCamera}`);
 
 			// reposition along the view direction so the perspective framing matches the orthographic view
 
 			const halfFOV = THREE.MathUtils.DEG2RAD * newCamera.fov / 2;
 			const targetDistance = ( oldCamera.top - oldCamera.bottom ) / ( 2 * oldCamera.zoom * Math.tan( halfFOV ) );
+			logger.debug(`setCameraType(type=${type}): targetDistance → ${targetDistance}`);
 
 			const offset = new THREE.Vector3().subVectors( oldCamera.position, center );
+			logger.debug(`setCameraType(type=${type}): offset → ${offset}`);
 			if ( offset.lengthSq() === 0 ) offset.set( 0, 0, 1 ).applyQuaternion( oldCamera.quaternion );
 			offset.normalize().multiplyScalar( targetDistance );
 
@@ -604,11 +675,14 @@ Editor.prototype = {
 		}
 
 		newCamera.name = oldCamera.name;
+		logger.debug(`setCameraType(type=${type}): newCamera.name → ${newCamera.name}`);
 		newCamera.uuid = oldCamera.uuid;
+		logger.debug(`setCameraType(type=${type}): newCamera.uuid → ${newCamera.uuid}`);
 		newCamera.updateProjectionMatrix();
 
 		this.camera = newCamera;
 		this.cameras[ newCamera.uuid ] = newCamera;
+		logger.debug(`setCameraType(type=${type}): this.camera → ${this.camera}`);
 
 		if ( this.viewportCamera === oldCamera ) this.viewportCamera = newCamera;
 
@@ -618,31 +692,41 @@ Editor.prototype = {
 
 		if ( this.selected === oldCamera ) this.select( newCamera );
 
+	logger.debug(`<<< Exiting setCameraType(type=${type})`);
 	},
 
 	setViewportCamera: function ( uuid ) {
+	logger.debug(`>>> Entering setViewportCamera(uuid=${uuid})`);
 
 		this.viewportCamera = this.cameras[ uuid ] || this.camera;
 		this.signals.viewportCameraChanged.dispatch();
+		logger.debug(`setViewportCamera(uuid=${uuid}): this.viewportCamera → ${this.viewportCamera}`);
 
+	logger.debug(`<<< Exiting setViewportCamera(uuid=${uuid})`);
 	},
 
 	setViewportShading: function ( value ) {
+	logger.debug(`>>> Entering setViewportShading(value=${value})`);
 
 		this.viewportShading = value;
 		this.signals.viewportShadingChanged.dispatch();
+		logger.debug(`setViewportShading(value=${value}): this.viewportShading → ${this.viewportShading}`);
 
+	logger.debug(`<<< Exiting setViewportShading(value=${value})`);
 	},
 
 	//
 
 	select: function ( object ) {
+	logger.debug(`>>> Entering select(object=${object})`);
 
 		this.selector.select( object );
 
+	logger.debug(`<<< Exiting select(object=${object})`);
 	},
 
 	selectById: function ( id ) {
+	logger.debug(`>>> Entering selectById(id=${id})`);
 
 		if ( id === this.camera.id ) {
 
@@ -653,9 +737,11 @@ Editor.prototype = {
 
 		this.select( this.scene.getObjectById( id ) );
 
+	logger.debug(`<<< Exiting selectById(id=${id})`);
 	},
 
 	selectByUuid: function ( uuid ) {
+	logger.debug(`>>> Entering selectByUuid(uuid=${uuid})`);
 
 		var scope = this;
 
@@ -669,15 +755,19 @@ Editor.prototype = {
 
 		} );
 
+	logger.debug(`<<< Exiting selectByUuid(uuid=${uuid})`);
 	},
 
 	deselect: function () {
+	logger.debug('>>> Entering deselect()');
 
 		this.selector.deselect();
 
+	logger.debug('<<< Exiting deselect()');
 	},
 
 	focus: function ( object ) {
+	logger.debug(`>>> Entering focus(object=${object})`);
 
 		if ( object !== undefined ) {
 
@@ -685,15 +775,19 @@ Editor.prototype = {
 
 		}
 
+	logger.debug(`<<< Exiting focus(object=${object})`);
 	},
 
 	focusById: function ( id ) {
+	logger.debug(`>>> Entering focusById(id=${id})`);
 
 		this.focus( this.scene.getObjectById( id ) );
 
+	logger.debug(`<<< Exiting focusById(id=${id})`);
 	},
 
 	clear: function () {
+	logger.debug('>>> Entering clear()');
 
 		this.history.clear();
 		this.storage.clear();
@@ -722,21 +816,29 @@ Editor.prototype = {
 
 		this.geometries = {};
 		this.materials = {};
+		logger.debug(`clear(): this.geometries → ${this.geometries}`);
 		this.textures = {};
 		this.scripts = {};
+		logger.debug(`clear(): this.materials → ${this.materials}`);
 
 		this.materialsRefCounter.clear();
+		logger.debug(`clear(): this.textures → ${this.textures}`);
 
 		this.animations = {};
+		logger.debug(`clear(): this.scripts → ${this.scripts}`);
 		this.mixer.stopAllAction();
 
+		logger.debug(`clear(): this.animations → ${this.animations}`);
 		this.deselect();
 
 		this.backgroundType = 'Default';
 		this.environmentType = 'Default';
 
 		this.signals.editorCleared.dispatch();
+		logger.debug(`clear(): this.backgroundType → ${this.backgroundType}`);
+		logger.debug(`clear(): this.environmentType → ${this.environmentType}`);
 
+	logger.debug('<<< Exiting clear()');
 	},
 
 	//
@@ -744,7 +846,9 @@ Editor.prototype = {
 	fromJSON: async function ( json ) {
 
 		var loader = new THREE.ObjectLoader();
+		logger.debug(`function(json=${json}): loader → ${loader}`);
 		var camera = await loader.parseAsync( json.camera );
+		logger.debug(`function(json=${json}): camera → ${camera}`);
 
 		this.setCameraType( camera.isOrthographicCamera ? 'orthographic' : 'perspective' );
 
@@ -769,16 +873,20 @@ Editor.prototype = {
 		this.history.fromJSON( json.history );
 		this.scripts = json.scripts;
 
+		logger.debug(`function(json=${json}): this.scripts → ${this.scripts}`);
 		const scene = await loader.parseAsync( json.scene );
+		logger.debug(`function(json=${json}): scene → ${scene}`);
 
 		this.backgroundType = json.backgroundType || 'Default';
 		this.environmentType = json.environmentType || 'Default';
 
 		this.setScene( scene );
+		logger.debug(`function(json=${json}): this.backgroundType → ${this.backgroundType}`);
 
 	},
 
 	toJSON: function () {
+	logger.debug('>>> Entering toJSON()');
 
 		// scripts clean up
 
@@ -817,30 +925,39 @@ Editor.prototype = {
 
 		};
 
+	logger.debug('<<< Exiting toJSON()');
 	},
 
 	objectByUuid: function ( uuid ) {
+	logger.debug(`>>> Entering objectByUuid(uuid=${uuid})`);
 
+	logger.debug(`<<< Exiting objectByUuid(uuid=${uuid})`);
 		return this.scene.getObjectByProperty( 'uuid', uuid, true );
 
 	},
 
 	execute: function ( cmd, optionalName ) {
+	logger.debug(`>>> Entering execute(cmd=${cmd},optionalName=${optionalName})`);
 
 		this.history.execute( cmd, optionalName );
 
+	logger.debug(`<<< Exiting execute(cmd=${cmd},optionalName=${optionalName})`);
 	},
 
 	undo: function () {
+	logger.debug('>>> Entering undo()');
 
 		this.history.undo();
 
+	logger.debug('<<< Exiting undo()');
 	},
 
 	redo: function () {
+	logger.debug('>>> Entering redo()');
 
 		this.history.redo();
 
+	logger.debug('<<< Exiting redo()');
 	},
 
 	utils: {
@@ -857,6 +974,7 @@ Editor.prototype = {
 const link = document.createElement( 'a' );
 
 function save( blob, filename ) {
+logger.debug(`>>> Entering save(blob=${blob},filename=${filename})`);
 
 	if ( link.href ) {
 
@@ -868,22 +986,29 @@ function save( blob, filename ) {
 	link.download = filename || 'data.json';
 	link.dispatchEvent( new MouseEvent( 'click' ) );
 
+logger.debug(`<<< Exiting save(blob=${blob},filename=${filename})`);
 }
 
 function saveArrayBuffer( buffer, filename ) {
+logger.debug(`>>> Entering saveArrayBuffer(buffer=${buffer},filename=${filename})`);
 
 	save( new Blob( [ buffer ], { type: 'application/octet-stream' } ), filename );
 
+logger.debug(`<<< Exiting saveArrayBuffer(buffer=${buffer},filename=${filename})`);
 }
 
 function saveString( text, filename ) {
+logger.debug(`>>> Entering saveString(text=${text},filename=${filename})`);
 
 	save( new Blob( [ text ], { type: 'text/plain' } ), filename );
 
+logger.debug(`<<< Exiting saveString(text=${text},filename=${filename})`);
 }
 
 function formatNumber( number ) {
+logger.debug(`>>> Entering formatNumber(number=${number})`);
 
+	logger.debug(`<<< Exiting formatNumber(number=${number})`);
 	return new Intl.NumberFormat( 'en-us', { useGrouping: true } ).format( number );
 
 }

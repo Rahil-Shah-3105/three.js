@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIInput, UIButton, UIColor, UICheckbox, UIInteger, UITextArea, UIText, UINumber } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
@@ -12,12 +13,14 @@ import { SetColorCommand } from './commands/SetColorCommand.js';
 import { SetShadowValueCommand } from './commands/SetShadowValueCommand.js';
 
 function SidebarObject( editor ) {
+logger.debug(`>>> Entering SidebarObject(editor=${editor})`);
 
 	const strings = editor.strings;
 
 	const signals = editor.signals;
 
 	const container = new UIPanel();
+	logger.debug(`SidebarObject(editor=${editor}): container → ${container}`);
 	container.setBorderTop( '0' );
 	container.setPaddingTop( '20px' );
 	container.setDisplay( 'none' );
@@ -35,9 +38,12 @@ function SidebarObject( editor ) {
 
 	} );
 	objectActions.onClick( function ( event ) {
+	logger.debug(`>>> Entering onClick(collapsing=${collapsing})`);
 
+		logger.debug(`SidebarObject(editor=${editor}): objectActions → ${objectActions}`);
 		event.stopPropagation(); // Avoid panel collapsing
 
+	logger.debug(`<<< Exiting onClick(collapsing=${collapsing})`);
 	} );
 	objectActions.onChange( function ( event ) {
 
@@ -68,7 +74,9 @@ function SidebarObject( editor ) {
 	// type
 
 	const objectTypeRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectTypeRow → ${objectTypeRow}`);
 	const objectType = new UIText();
+	logger.debug(`SidebarObject(editor=${editor}): objectType → ${objectType}`);
 
 	objectTypeRow.add( new UIText( strings.getKey( 'sidebar/object/type' ) ).setClass( 'Label' ) );
 	objectTypeRow.add( objectType );
@@ -78,7 +86,9 @@ function SidebarObject( editor ) {
 	// uuid
 
 	const objectUUIDRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectUUIDRow → ${objectUUIDRow}`);
 	const objectUUID = new UIInput().setWidth( '102px' ).setFontSize( '12px' ).setDisabled( true );
+	logger.debug(`SidebarObject(editor=${editor}): objectUUID → ${objectUUID}`);
 	const objectUUIDRenew = new UIButton( strings.getKey( 'sidebar/object/new' ) ).setMarginLeft( '7px' ).onClick( function () {
 
 		objectUUID.setValue( THREE.MathUtils.generateUUID() );
@@ -96,6 +106,7 @@ function SidebarObject( editor ) {
 	// name
 
 	const objectNameRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectNameRow → ${objectNameRow}`);
 	const objectName = new UIInput().setWidth( '150px' ).setFontSize( '12px' ).onChange( function () {
 
 		editor.execute( new SetValueCommand( editor, editor.selected, 'name', objectName.getValue() ) );
@@ -110,9 +121,13 @@ function SidebarObject( editor ) {
 	// position
 
 	const objectPositionRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectPositionRow → ${objectPositionRow}`);
 	const objectPositionX = new UINumber().setPrecision( 3 ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectPositionX → ${objectPositionX}`);
 	const objectPositionY = new UINumber().setPrecision( 3 ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectPositionY → ${objectPositionY}`);
 	const objectPositionZ = new UINumber().setPrecision( 3 ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectPositionZ → ${objectPositionZ}`);
 
 	objectPositionRow.add( new UIText( strings.getKey( 'sidebar/object/position' ) ).setClass( 'Label' ) );
 	objectPositionRow.add( objectPositionX, objectPositionY, objectPositionZ );
@@ -122,9 +137,13 @@ function SidebarObject( editor ) {
 	// rotation
 
 	const objectRotationRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectRotationRow → ${objectRotationRow}`);
 	const objectRotationX = new UINumber().setStep( 10 ).setNudge( 0.1 ).setUnit( '°' ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectRotationX → ${objectRotationX}`);
 	const objectRotationY = new UINumber().setStep( 10 ).setNudge( 0.1 ).setUnit( '°' ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectRotationY → ${objectRotationY}`);
 	const objectRotationZ = new UINumber().setStep( 10 ).setNudge( 0.1 ).setUnit( '°' ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectRotationZ → ${objectRotationZ}`);
 
 	objectRotationRow.add( new UIText( strings.getKey( 'sidebar/object/rotation' ) ).setClass( 'Label' ) );
 	objectRotationRow.add( objectRotationX, objectRotationY, objectRotationZ );
@@ -134,9 +153,13 @@ function SidebarObject( editor ) {
 	// scale
 
 	const objectScaleRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectScaleRow → ${objectScaleRow}`);
 	const objectScaleX = new UINumber( 1 ).setPrecision( 3 ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectScaleX → ${objectScaleX}`);
 	const objectScaleY = new UINumber( 1 ).setPrecision( 3 ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectScaleY → ${objectScaleY}`);
 	const objectScaleZ = new UINumber( 1 ).setPrecision( 3 ).setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectScaleZ → ${objectScaleZ}`);
 
 	objectScaleRow.add( new UIText( strings.getKey( 'sidebar/object/scale' ) ).setClass( 'Label' ) );
 	objectScaleRow.add( objectScaleX, objectScaleY, objectScaleZ );
@@ -146,7 +169,9 @@ function SidebarObject( editor ) {
 	// fov
 
 	const objectFovRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectFovRow → ${objectFovRow}`);
 	const objectFov = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectFov → ${objectFov}`);
 
 	objectFovRow.add( new UIText( strings.getKey( 'sidebar/object/fov' ) ).setClass( 'Label' ) );
 	objectFovRow.add( objectFov );
@@ -156,7 +181,9 @@ function SidebarObject( editor ) {
 	// left
 
 	const objectLeftRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectLeftRow → ${objectLeftRow}`);
 	const objectLeft = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectLeft → ${objectLeft}`);
 
 	objectLeftRow.add( new UIText( strings.getKey( 'sidebar/object/left' ) ).setClass( 'Label' ) );
 	objectLeftRow.add( objectLeft );
@@ -166,7 +193,9 @@ function SidebarObject( editor ) {
 	// right
 
 	const objectRightRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectRightRow → ${objectRightRow}`);
 	const objectRight = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectRight → ${objectRight}`);
 
 	objectRightRow.add( new UIText( strings.getKey( 'sidebar/object/right' ) ).setClass( 'Label' ) );
 	objectRightRow.add( objectRight );
@@ -176,7 +205,9 @@ function SidebarObject( editor ) {
 	// top
 
 	const objectTopRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectTopRow → ${objectTopRow}`);
 	const objectTop = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectTop → ${objectTop}`);
 
 	objectTopRow.add( new UIText( strings.getKey( 'sidebar/object/top' ) ).setClass( 'Label' ) );
 	objectTopRow.add( objectTop );
@@ -186,7 +217,9 @@ function SidebarObject( editor ) {
 	// bottom
 
 	const objectBottomRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectBottomRow → ${objectBottomRow}`);
 	const objectBottom = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectBottom → ${objectBottom}`);
 
 	objectBottomRow.add( new UIText( strings.getKey( 'sidebar/object/bottom' ) ).setClass( 'Label' ) );
 	objectBottomRow.add( objectBottom );
@@ -196,7 +229,9 @@ function SidebarObject( editor ) {
 	// near
 
 	const objectNearRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectNearRow → ${objectNearRow}`);
 	const objectNear = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectNear → ${objectNear}`);
 
 	objectNearRow.add( new UIText( strings.getKey( 'sidebar/object/near' ) ).setClass( 'Label' ) );
 	objectNearRow.add( objectNear );
@@ -206,7 +241,9 @@ function SidebarObject( editor ) {
 	// far
 
 	const objectFarRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectFarRow → ${objectFarRow}`);
 	const objectFar = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectFar → ${objectFar}`);
 
 	objectFarRow.add( new UIText( strings.getKey( 'sidebar/object/far' ) ).setClass( 'Label' ) );
 	objectFarRow.add( objectFar );
@@ -216,7 +253,9 @@ function SidebarObject( editor ) {
 	// intensity
 
 	const objectIntensityRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectIntensityRow → ${objectIntensityRow}`);
 	const objectIntensity = new UINumber().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectIntensity → ${objectIntensity}`);
 
 	objectIntensityRow.add( new UIText( strings.getKey( 'sidebar/object/intensity' ) ).setClass( 'Label' ) );
 	objectIntensityRow.add( objectIntensity );
@@ -226,7 +265,9 @@ function SidebarObject( editor ) {
 	// color
 
 	const objectColorRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectColorRow → ${objectColorRow}`);
 	const objectColor = new UIColor().onInput( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectColor → ${objectColor}`);
 
 	objectColorRow.add( new UIText( strings.getKey( 'sidebar/object/color' ) ).setClass( 'Label' ) );
 	objectColorRow.add( objectColor );
@@ -236,7 +277,9 @@ function SidebarObject( editor ) {
 	// ground color
 
 	const objectGroundColorRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectGroundColorRow → ${objectGroundColorRow}`);
 	const objectGroundColor = new UIColor().onInput( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectGroundColor → ${objectGroundColor}`);
 
 	objectGroundColorRow.add( new UIText( strings.getKey( 'sidebar/object/groundcolor' ) ).setClass( 'Label' ) );
 	objectGroundColorRow.add( objectGroundColor );
@@ -246,7 +289,9 @@ function SidebarObject( editor ) {
 	// distance
 
 	const objectDistanceRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectDistanceRow → ${objectDistanceRow}`);
 	const objectDistance = new UINumber().setRange( 0, Infinity ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectDistance → ${objectDistance}`);
 
 	objectDistanceRow.add( new UIText( strings.getKey( 'sidebar/object/distance' ) ).setClass( 'Label' ) );
 	objectDistanceRow.add( objectDistance );
@@ -256,7 +301,9 @@ function SidebarObject( editor ) {
 	// angle
 
 	const objectAngleRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectAngleRow → ${objectAngleRow}`);
 	const objectAngle = new UINumber().setPrecision( 3 ).setRange( 0, Math.PI / 2 ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectAngle → ${objectAngle}`);
 
 	objectAngleRow.add( new UIText( strings.getKey( 'sidebar/object/angle' ) ).setClass( 'Label' ) );
 	objectAngleRow.add( objectAngle );
@@ -266,7 +313,9 @@ function SidebarObject( editor ) {
 	// penumbra
 
 	const objectPenumbraRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectPenumbraRow → ${objectPenumbraRow}`);
 	const objectPenumbra = new UINumber().setRange( 0, 1 ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectPenumbra → ${objectPenumbra}`);
 
 	objectPenumbraRow.add( new UIText( strings.getKey( 'sidebar/object/penumbra' ) ).setClass( 'Label' ) );
 	objectPenumbraRow.add( objectPenumbra );
@@ -276,7 +325,9 @@ function SidebarObject( editor ) {
 	// decay
 
 	const objectDecayRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectDecayRow → ${objectDecayRow}`);
 	const objectDecay = new UINumber().setRange( 0, Infinity ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectDecay → ${objectDecay}`);
 
 	objectDecayRow.add( new UIText( strings.getKey( 'sidebar/object/decay' ) ).setClass( 'Label' ) );
 	objectDecayRow.add( objectDecay );
@@ -286,13 +337,16 @@ function SidebarObject( editor ) {
 	// shadow
 
 	const objectShadowRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowRow → ${objectShadowRow}`);
 
 	objectShadowRow.add( new UIText( strings.getKey( 'sidebar/object/shadow' ) ).setClass( 'Label' ) );
 
 	const objectCastShadow = new UIBoolean( false, strings.getKey( 'sidebar/object/cast' ) ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectCastShadow → ${objectCastShadow}`);
 	objectShadowRow.add( objectCastShadow );
 
 	const objectReceiveShadow = new UIBoolean( false, strings.getKey( 'sidebar/object/receive' ) ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectReceiveShadow → ${objectReceiveShadow}`);
 	objectShadowRow.add( objectReceiveShadow );
 
 	container.add( objectShadowRow );
@@ -300,10 +354,12 @@ function SidebarObject( editor ) {
 	// shadow intensity
 
 	const objectShadowIntensityRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowIntensityRow → ${objectShadowIntensityRow}`);
 
 	objectShadowIntensityRow.add( new UIText( strings.getKey( 'sidebar/object/shadowIntensity' ) ).setClass( 'Label' ) );
 
 	const objectShadowIntensity = new UINumber( 0 ).setRange( 0, 1 ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowIntensity → ${objectShadowIntensity}`);
 	objectShadowIntensityRow.add( objectShadowIntensity );
 
 	container.add( objectShadowIntensityRow );
@@ -311,10 +367,12 @@ function SidebarObject( editor ) {
 	// shadow bias
 
 	const objectShadowBiasRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowBiasRow → ${objectShadowBiasRow}`);
 
 	objectShadowBiasRow.add( new UIText( strings.getKey( 'sidebar/object/shadowBias' ) ).setClass( 'Label' ) );
 
 	const objectShadowBias = new UINumber( 0 ).setPrecision( 5 ).setStep( 0.0001 ).setNudge( 0.00001 ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowBias → ${objectShadowBias}`);
 	objectShadowBiasRow.add( objectShadowBias );
 
 	container.add( objectShadowBiasRow );
@@ -322,10 +380,12 @@ function SidebarObject( editor ) {
 	// shadow normal offset
 
 	const objectShadowNormalBiasRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowNormalBiasRow → ${objectShadowNormalBiasRow}`);
 
 	objectShadowNormalBiasRow.add( new UIText( strings.getKey( 'sidebar/object/shadowNormalBias' ) ).setClass( 'Label' ) );
 
 	const objectShadowNormalBias = new UINumber( 0 ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowNormalBias → ${objectShadowNormalBias}`);
 	objectShadowNormalBiasRow.add( objectShadowNormalBias );
 
 	container.add( objectShadowNormalBiasRow );
@@ -333,10 +393,12 @@ function SidebarObject( editor ) {
 	// shadow radius
 
 	const objectShadowRadiusRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowRadiusRow → ${objectShadowRadiusRow}`);
 
 	objectShadowRadiusRow.add( new UIText( strings.getKey( 'sidebar/object/shadowRadius' ) ).setClass( 'Label' ) );
 
 	const objectShadowRadius = new UINumber( 1 ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectShadowRadius → ${objectShadowRadius}`);
 	objectShadowRadiusRow.add( objectShadowRadius );
 
 	container.add( objectShadowRadiusRow );
@@ -344,7 +406,9 @@ function SidebarObject( editor ) {
 	// visible
 
 	const objectVisibleRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectVisibleRow → ${objectVisibleRow}`);
 	const objectVisible = new UICheckbox().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectVisible → ${objectVisible}`);
 
 	objectVisibleRow.add( new UIText( strings.getKey( 'sidebar/object/visible' ) ).setClass( 'Label' ) );
 	objectVisibleRow.add( objectVisible );
@@ -354,7 +418,9 @@ function SidebarObject( editor ) {
 	// frustumCulled
 
 	const objectFrustumCulledRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectFrustumCulledRow → ${objectFrustumCulledRow}`);
 	const objectFrustumCulled = new UICheckbox().onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectFrustumCulled → ${objectFrustumCulled}`);
 
 	objectFrustumCulledRow.add( new UIText( strings.getKey( 'sidebar/object/frustumcull' ) ).setClass( 'Label' ) );
 	objectFrustumCulledRow.add( objectFrustumCulled );
@@ -364,7 +430,9 @@ function SidebarObject( editor ) {
 	// renderOrder
 
 	const objectRenderOrderRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectRenderOrderRow → ${objectRenderOrderRow}`);
 	const objectRenderOrder = new UIInteger().setWidth( '50px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectRenderOrder → ${objectRenderOrder}`);
 
 	objectRenderOrderRow.add( new UIText( strings.getKey( 'sidebar/object/renderorder' ) ).setClass( 'Label' ) );
 	objectRenderOrderRow.add( objectRenderOrder );
@@ -374,7 +442,9 @@ function SidebarObject( editor ) {
 	// user data
 
 	const objectUserDataRow = new UIRow();
+	logger.debug(`SidebarObject(editor=${editor}): objectUserDataRow → ${objectUserDataRow}`);
 	const objectUserData = new UITextArea().setWidth( '150px' ).setHeight( '40px' ).setFontSize( '12px' ).onChange( update );
+	logger.debug(`SidebarObject(editor=${editor}): objectUserData → ${objectUserData}`);
 	objectUserData.onKeyUp( function () {
 
 		try {
@@ -385,6 +455,7 @@ function SidebarObject( editor ) {
 			objectUserData.dom.classList.remove( 'fail' );
 
 		} catch ( error ) {
+		logger.error(`Exception in SidebarObject(editor=${editor}): ${error.message}`, error);
 
 			objectUserData.dom.classList.remove( 'success' );
 			objectUserData.dom.classList.add( 'fail' );
@@ -401,12 +472,14 @@ function SidebarObject( editor ) {
 	// Export JSON
 
 	const exportJson = new UIButton( strings.getKey( 'sidebar/object/export' ) );
+	logger.debug(`SidebarObject(editor=${editor}): exportJson → ${exportJson}`);
 	exportJson.setMarginLeft( '120px' );
 	exportJson.onClick( function () {
 
 		const object = editor.selected;
 
 		let output = object.toJSON();
+		logger.debug(`onClick(object=${object}): output → ${output}`);
 
 		try {
 
@@ -415,6 +488,7 @@ function SidebarObject( editor ) {
 
 		} catch ( error ) {
 
+			logger.error(`Exception in onClick(object=${object}): ${error.message}`, error);
 			output = JSON.stringify( output );
 
 		}
@@ -425,15 +499,18 @@ function SidebarObject( editor ) {
 	} );
 	container.add( exportJson );
 
+	logger.debug(`<<< Exiting SidebarObject(editor=${editor})`);
 	//
 
 	function update() {
+	logger.debug('>>> Entering update()');
 
 		const object = editor.selected;
 
 		if ( object !== null ) {
 
 			const newPosition = new THREE.Vector3( objectPositionX.getValue(), objectPositionY.getValue(), objectPositionZ.getValue() );
+			logger.debug(`update(): newPosition → ${newPosition}`);
 			if ( object.position.distanceTo( newPosition ) >= 0.01 ) {
 
 				editor.execute( new SetPositionCommand( editor, object, newPosition ) );
@@ -441,6 +518,7 @@ function SidebarObject( editor ) {
 			}
 
 			const newRotation = new THREE.Euler( objectRotationX.getValue() * THREE.MathUtils.DEG2RAD, objectRotationY.getValue() * THREE.MathUtils.DEG2RAD, objectRotationZ.getValue() * THREE.MathUtils.DEG2RAD );
+			logger.debug(`update(): newRotation → ${newRotation}`);
 			if ( new THREE.Vector3().setFromEuler( object.rotation ).distanceTo( new THREE.Vector3().setFromEuler( newRotation ) ) >= 0.01 ) {
 
 				editor.execute( new SetRotationCommand( editor, object, newRotation ) );
@@ -448,6 +526,7 @@ function SidebarObject( editor ) {
 			}
 
 			const newScale = new THREE.Vector3( objectScaleX.getValue(), objectScaleY.getValue(), objectScaleZ.getValue() );
+			logger.debug(`update(): newScale → ${newScale}`);
 			if ( object.scale.distanceTo( newScale ) >= 0.01 ) {
 
 				editor.execute( new SetScaleCommand( editor, object, newScale ) );
@@ -615,6 +694,7 @@ function SidebarObject( editor ) {
 			try {
 
 				const userData = JSON.parse( objectUserData.getValue() );
+				logger.debug(`update(): userData → ${userData}`);
 				if ( JSON.stringify( object.userData ) != JSON.stringify( userData ) ) {
 
 					editor.execute( new SetValueCommand( editor, object, 'userData', userData ) );
@@ -629,9 +709,11 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.debug('<<< Exiting update()');
 	}
 
 	function updateRows( object ) {
+	logger.debug(`>>> Entering updateRows(object=${object})`);
 
 		const properties = {
 			'fov': objectFovRow,
@@ -656,6 +738,7 @@ function SidebarObject( editor ) {
 		for ( const property in properties ) {
 
 			const uiElement = properties[ property ];
+			logger.debug(`updateRows(object=${object}): uiElement → ${uiElement}`);
 
 			if ( Array.isArray( uiElement ) === true ) {
 
@@ -687,9 +770,11 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.debug(`<<< Exiting updateRows(object=${object})`);
 	}
 
 	function updateTransformRows( object ) {
+	logger.debug(`>>> Entering updateTransformRows(object=${object})`);
 
 		if ( object.isLight ) {
 
@@ -703,11 +788,13 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.debug(`<<< Exiting updateTransformRows(object=${object})`);
 	}
 
 	// events
 
 	signals.objectSelected.add( function ( object ) {
+	logger.debug('>>> Entering add()');
 
 		if ( object !== null ) {
 
@@ -741,6 +828,7 @@ function SidebarObject( editor ) {
 	} );
 
 	function updateUI( object ) {
+	logger.debug(`>>> Entering updateUI(object=${object})`);
 
 		objectType.setValue( object.type );
 
@@ -883,8 +971,10 @@ function SidebarObject( editor ) {
 
 		updateTransformRows( object );
 
+	logger.debug(`<<< Exiting updateUI(object=${object})`);
 	}
 
+	logger.debug('<<< Exiting add()');
 	return container;
 
 }

@@ -1,14 +1,18 @@
+const logger = console;
 import { UICheckbox, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
 function SidebarMaterialBooleanProperty( editor, property, name ) {
+logger.debug(`>>> Entering SidebarMaterialBooleanProperty(editor=${editor},property=${property},name=${name})`);
 
 	const signals = editor.signals;
 
 	const container = new UIRow();
+	logger.debug(`SidebarMaterialBooleanProperty(editor=${editor},property=${property},name=${name}): container → ${container}`);
 	container.add( new UIText( name ).setClass( 'Label' ) );
 
 	const boolean = new UICheckbox().setLeft( '100px' ).onChange( onChange );
+	logger.debug(`SidebarMaterialBooleanProperty(editor=${editor},property=${property},name=${name}): boolean → ${boolean}`);
 	container.add( boolean );
 
 	let object = null;
@@ -26,6 +30,7 @@ function SidebarMaterialBooleanProperty( editor, property, name ) {
 	}
 
 	function update( currentObject, currentMaterialSlot = 0 ) {
+	logger.debug(`>>> Entering update(currentObject=${currentObject},currentMaterialSlot=${currentMaterialSlot})`);
 
 		object = currentObject;
 		materialSlot = currentMaterialSlot;
@@ -46,6 +51,7 @@ function SidebarMaterialBooleanProperty( editor, property, name ) {
 
 		}
 
+	logger.debug(`<<< Exiting update(currentObject=${currentObject},currentMaterialSlot=${currentMaterialSlot})`);
 	}
 
 	//
@@ -53,6 +59,7 @@ function SidebarMaterialBooleanProperty( editor, property, name ) {
 	signals.objectSelected.add( update );
 	signals.materialChanged.add( update );
 
+	logger.debug(`<<< Exiting SidebarMaterialBooleanProperty(editor=${editor},property=${property},name=${name})`);
 	return container;
 
 }
