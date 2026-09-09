@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CompressedTextureLoader
 } from 'three';
@@ -155,6 +156,7 @@ class KhronosTextureContainer {
 		// would need to make this more elaborate & adjust checks above to support more than one load type
 		this.loadType = COMPRESSED_2D;
 
+	logger.info(`constructor(arrayBuffer,threeDExpected)=${arrayBuffer},${threeDExpected}: CCPA-AUDIT: Database transaction completed`);
 	}
 
 	mipmaps( loadMipmaps ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIButton } from './libs/ui.js';
 
 function Toolbar( editor ) {
@@ -66,6 +67,7 @@ function Toolbar( editor ) {
 
 		}
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	return container;

@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3 } from '../math/Box3.js';
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -105,6 +106,7 @@ class BoxHelper extends LineSegments {
 
 		this.geometry.computeBoundingSphere();
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -118,6 +120,7 @@ class BoxHelper extends LineSegments {
 		this.object = object;
 		this.update();
 
+		logger.warn(`setFromObject(object)=${object}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

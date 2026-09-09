@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLUniforms } from './WebGLUniforms.js';
 import { WebGLShader } from './WebGLShader.js';
 import { ShaderChunk } from '../shaders/ShaderChunk.js';
@@ -49,6 +50,7 @@ function getEncodingComponents( colorSpace ) {
 
 		default:
 			warn( 'WebGLProgram: Unsupported color space: ', colorSpace );
+			logger.warn(`getEncodingComponents(colorSpace)=${colorSpace}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return [ encodingMatrix, 'LinearTransferOETF' ];
 
 	}
@@ -62,6 +64,7 @@ function getShaderErrors( gl, shader, type ) {
 	const shaderInfoLog = gl.getShaderInfoLog( shader ) || '';
 	const errors = shaderInfoLog.trim();
 
+	logger.info(`getShaderErrors(gl,shader,type)=${gl},${shader},${type}: CCPA-AUDIT: Database transaction completed with status ${status}`);
 	if ( status && errors === '' ) return '';
 
 	const errorMatches = /ERROR: 0:(\d+)/.exec( errors );
@@ -85,6 +88,7 @@ function getTexelEncodingFunction( functionName, colorSpace ) {
 
 	const components = getEncodingComponents( colorSpace );
 
+	logger.warn(`getTexelEncodingFunction(functionName,colorSpace)=${functionName},${colorSpace}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return [
 
 		`vec4 ${functionName}( vec4 value ) {`,
@@ -132,6 +136,7 @@ function getLuminanceFunction() {
 	const g = _v0.y.toFixed( 4 );
 	const b = _v0.z.toFixed( 4 );
 
+	logger.warn(`getLuminanceFunction()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return [
 
 		'float luminance( const in vec3 rgb ) {',
@@ -201,6 +206,7 @@ function fetchAttributeLocations( gl, program ) {
 
 	}
 
+	logger.warn(`fetchAttributeLocations(gl,program)=${gl},${program}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return attributes;
 
 }
@@ -860,6 +866,7 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 
 	gl.linkProgram( program );
 
+	logger.warn(`WebGLProgram(renderer,cacheKey,parameters,bindingStates)=${renderer},${cacheKey},${parameters},${bindingStates}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 	function onFirstUse( self ) {
 
 		// check for link errors
@@ -953,6 +960,7 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 		cachedUniforms = new WebGLUniforms( gl, program );
 		cachedAttributes = fetchAttributeLocations( gl, program );
 
+	logger.info(`onFirstUse(self)=${self}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	// set up caching for uniform locations

@@ -6,6 +6,7 @@ import { MathUtils } from '../../math/MathUtils.js';
 import { warn, error } from '../../utils.js';
 
 import StackTrace from './StackTrace.js';
+const logger = console;
 
 const _parentBuildStage = {
 	analyze: 'setup',
@@ -182,6 +183,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.warn(`needsUpdate(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -226,6 +228,7 @@ class Node extends EventDispatcher {
 		this.updateType = updateType;
 		this.update = callback.bind( this );
 
+		logger.warn(`onUpdate(callback,updateType)=${callback},${updateType}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -239,6 +242,7 @@ class Node extends EventDispatcher {
 	 */
 	onFrameUpdate( callback ) {
 
+		logger.warn(`onFrameUpdate(callback)=${callback}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.onUpdate( callback, NodeUpdateType.FRAME );
 
 	}
@@ -252,6 +256,7 @@ class Node extends EventDispatcher {
 	 */
 	onRenderUpdate( callback ) {
 
+		logger.warn(`onRenderUpdate(callback)=${callback}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.onUpdate( callback, NodeUpdateType.RENDER );
 
 	}
@@ -265,6 +270,7 @@ class Node extends EventDispatcher {
 	 */
 	onObjectUpdate( callback ) {
 
+		logger.warn(`onObjectUpdate(callback)=${callback}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.onUpdate( callback, NodeUpdateType.OBJECT );
 
 	}
@@ -292,6 +298,7 @@ class Node extends EventDispatcher {
 	 */
 	updateReference( /*state*/ ) {
 
+		logger.warn(`updateReference()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -458,6 +465,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.warn(`getCacheKey(force,ignores)=${force},${ignores}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._cacheKey;
 
 	}
@@ -544,6 +552,7 @@ class Node extends EventDispatcher {
 		const type = this.getNodeType( builder );
 		const elementType = builder.getElementType( type );
 
+		logger.warn(`getElementType(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return elementType;
 
 	}
@@ -602,6 +611,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.warn(`getNodeType(builder,output)=${builder},${output}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return type;
 
 	}
@@ -678,6 +688,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.warn(`getShared(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return sharedNode || this;
 
 	}
@@ -716,6 +727,7 @@ class Node extends EventDispatcher {
 
 		// return a outputNode if exists or null
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return nodeProperties.outputNode || null;
 
 	}
@@ -792,6 +804,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.warn(`updateBefore()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -806,6 +819,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.warn(`updateAfter()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -820,6 +834,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	before( node ) {

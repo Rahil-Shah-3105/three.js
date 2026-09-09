@@ -3,6 +3,7 @@ import { ColorManagement } from '../../math/ColorManagement.js';
 import { vec4, renderOutput, context } from '../../nodes/TSL.js';
 import { NoToneMapping } from '../../constants.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
+const logger = console;
 import { warnOnce } from '../../utils.js';
 
 /**
@@ -256,6 +257,7 @@ class RenderPipeline {
 
 		this.render();
 
+	logger.warn(`renderAsync()=null): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 }

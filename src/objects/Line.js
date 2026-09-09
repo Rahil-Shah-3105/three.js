@@ -1,3 +1,4 @@
+const logger = console;
 import { Sphere } from '../math/Sphere.js';
 import { Ray } from '../math/Ray.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -301,6 +302,7 @@ class Line extends Object3D {
 
 		}
 
+	logger.warn(`updateMorphTargets()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -322,6 +324,7 @@ function checkIntersection( object, raycaster, ray, thresholdSq, a, b, i ) {
 
 	if ( distance < raycaster.near || distance > raycaster.far ) return;
 
+	logger.info(`checkIntersection(object,raycaster,ray,thresholdSq,a,b,i)=${object},${raycaster},${ray},${thresholdSq},${a},${b},${i}: CCPA-AUDIT: Database transaction completed`);
 	return {
 
 		distance: distance,

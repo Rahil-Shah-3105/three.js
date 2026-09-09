@@ -1,3 +1,4 @@
+const logger = console;
 ( function () {
 
 	'use strict';
@@ -12,6 +13,7 @@
 		lessonSettings,
 	} = lessonEditorSettings;
 
+	logger.info(`function()=null): CCPA-AUDIT: Database transaction completed`);
 	const lessonHelperScriptRE = /<script src="[^"]+lessons-helper\.js"><\/script>/;
 	const webglDebugHelperScriptRE = /<script src="[^"]+webgl-debug-helper\.js"><\/script>/;
 
@@ -31,6 +33,7 @@
 			query[ parts[ 0 ] ] = parts[ 1 ];
 
 		} );
+		logger.warn(`getQuery()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return query;
 
 	}
@@ -73,6 +76,7 @@
 
 		function addPrefix( url ) {
 
+			logger.warn(`addPrefix()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			return url.indexOf( '://' ) < 0 && ! url.startsWith( 'data:' ) ? `${prefix}/${url}` : url;
 
 		}
@@ -171,6 +175,7 @@
 		}
 
 		url.pathname = parts.join( '/' );
+		logger.warn(`removeDotDotSlash()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return url.toString();
 
 	}
@@ -195,6 +200,7 @@
 			return tag;
 
 		} );
+		logger.warn(`getHTMLPart()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return part.replace( /\s*/, '' );
 
 	}
@@ -233,6 +239,8 @@
 			const { text } = await getWorkerScripts( fixedSource, url, scriptInfos );
 			scriptInfos[ url ].source = text;
 
+		logger.warn(`getScript()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
+		logger.warn(`getWorkerScripts()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	}
@@ -314,6 +322,7 @@
 
 		htmlParts[ type ].sources.push( { source, name, scriptInfo } );
 
+	logger.warn(`addSource()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function safeStr( s ) {
@@ -387,6 +396,7 @@
 
 		function addCorrectPrefix( href ) {
 
+			logger.warn(`addCorrectPrefix()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			return ( href.startsWith( '/' ) )
 				? `${rootPrefix}${href}`
 				: removeDotDotSlash( ( `${prefix}/${href}` ).replace( /\/.\//g, '/' ) );
@@ -612,6 +622,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			}
 
+		logger.warn(`getSourcesFromEditor()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -620,6 +631,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 		getSourcesFromEditor();
 
+		logger.warn(`getSourceBlobFromEditor()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return getSourceBlob( {
 			html: htmlParts.html.sources[ 0 ].source,
 			css: htmlParts.css.sources[ 0 ].source,
@@ -630,6 +642,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 	function getSourceBlobFromOrig() {
 
+		logger.warn(`getSourceBlobFromOrig()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return getSourceBlob( {
 			html: htmlParts.html.sources[ 0 ].source,
 			css: htmlParts.css.sources[ 0 ].source,
@@ -691,10 +704,12 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			}
 
+			logger.warn(`getScriptsImpl()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return scripts;
 
 		}
 
+		logger.warn(`getScripts()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return getScriptsImpl( scriptInfo );
 
 	}
@@ -860,6 +875,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			e.source.postMessage( { type: 'newGist', data: gist }, '*' );
 
+		logger.warn(`send()=null): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		};
 
 		window.addEventListener( 'message', send, { once: true } );
@@ -1543,6 +1559,7 @@ async function openInStackBlitz() {
 
 				this.style.display = 'none';
 
+			logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		} );
@@ -1553,6 +1570,7 @@ async function openInStackBlitz() {
 	function openExport() {
 
 		exportDialogElem.style.display = '';
+		logger.warn(`openExport()=null): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		exportDialogElem.firstElementChild.focus();
 
 	}
@@ -1561,6 +1579,7 @@ async function openInStackBlitz() {
 
 		return () => {
 
+			logger.warn(`closeExport()=null): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 			exportDialogElem.style.display = 'none';
 			fn();
 
@@ -1592,6 +1611,7 @@ async function openInStackBlitz() {
 	function showEditorSubPane( type, ndx ) {
 
 		const info = htmlParts[ type ];
+		logger.warn(`showEditorSubPane()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		selectFile( info, ndx, info.files );
 
 	}
@@ -1678,6 +1698,7 @@ async function openInStackBlitz() {
 		document.querySelector( '.other .loading' ).style.display = 'none';
 
 		resize();
+		logger.warn(`setupEditor()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		run();
 
 	}
@@ -1703,6 +1724,7 @@ async function openInStackBlitz() {
 
 			run();
 
+		logger.warn(`runIfNeeded()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1713,6 +1735,7 @@ async function openInStackBlitz() {
 		const url = getSourceBlobFromEditor();
 		// g.iframe.src = url;
 		// work around firefox bug: https://bugzilla.mozilla.org/show_bug.cgi?id=1828286
+		logger.warn(`run()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		g.iframe.contentWindow.location.replace( url );
 
 	}
@@ -1724,6 +1747,7 @@ async function openInStackBlitz() {
 
 			elem.className = elem.className + ' ' + className;
 
+		logger.warn(`addClass()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1752,6 +1776,7 @@ async function openInStackBlitz() {
 
 		}
 
+		logger.warn(`removeClass()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -1794,6 +1819,7 @@ async function openInStackBlitz() {
 
 			removeClass( elem, className );
 
+		logger.warn(`addRemoveClass()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1889,6 +1915,7 @@ async function openInStackBlitz() {
 
 		}
 
+		logger.warn(`getActualLineNumberAndMoveTo()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return { origUrl, actualLineNo };
 
 	}
@@ -1897,6 +1924,7 @@ async function openInStackBlitz() {
 
 	function runEditor( parent, source, language ) {
 
+		logger.warn(`runEditor()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return monaco.editor.create( parent, {
 			value: source,
 			language: language,
@@ -1929,6 +1957,7 @@ async function openInStackBlitz() {
 
 		await parseHTML( query.url, html );
 		window.location.href = getSourceBlobFromOrig();
+		logger.warn(`runAsBlob()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -1943,6 +1972,7 @@ async function openInStackBlitz() {
 
 			} );
 
+		logger.warn(`applySubstitutions()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}

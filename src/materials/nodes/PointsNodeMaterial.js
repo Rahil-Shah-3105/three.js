@@ -1,4 +1,5 @@
 import SpriteNodeMaterial from './SpriteNodeMaterial.js';
+const logger = console;
 import { viewportSize, screenDPR } from '../../nodes/display/ScreenNode.js';
 import { positionGeometry, positionLocal, positionView } from '../../nodes/accessors/Position.js';
 import { modelViewMatrix } from '../../nodes/accessors/ModelNode.js';
@@ -83,6 +84,7 @@ class PointsNodeMaterial extends SpriteNodeMaterial {
 
 		const { positionNode } = this;
 
+		logger.warn(`setupPositionView()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return modelViewMatrix.mul( vec3( positionNode || positionLocal ) ).xyz;
 
 	}
@@ -157,12 +159,14 @@ class PointsNodeMaterial extends SpriteNodeMaterial {
 
 		mvp = mvp.add( vec4( offset, 0, 0 ) );
 
+		logger.warn(`setupVertexSprite(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return mvp;
 
 	}
 
 	setupVertex( builder ) {
 
+		logger.warn(`setupVertex(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		if ( builder.object.isPoints ) {
 
 			return super.setupVertex( builder );
@@ -207,6 +211,7 @@ const scale = /*@__PURE__*/ uniform( 1 ).setGroup( renderGroup ).onRenderUpdate(
 
 	this.value = 0.5 * size.y;
 
+logger.warn(`onRenderUpdate()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 } );
 
 export default PointsNodeMaterial;

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -352,6 +353,7 @@ class FirstPersonControls extends Controls {
 
 		this.object.lookAt( _targetPosition );
 
+	logger.warn(`update(delta)=${delta}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	_setOrientation() {

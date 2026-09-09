@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This class can be used to analyse audio data.
  *
@@ -88,6 +89,7 @@ class AudioAnalyser {
 
 		}
 
+		logger.warn(`getAverageFrequency()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return value / data.length;
 
 	}

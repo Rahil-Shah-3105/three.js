@@ -1,4 +1,5 @@
 import InputNode from '../core/InputNode.js';
+const logger = console;
 import { addMethodChaining, mat3, mat4 } from '../tsl/TSLCore.js';
 import { varying } from '../core/VaryingNode.js';
 
@@ -34,6 +35,7 @@ function _getBufferAttribute( value, itemSize ) {
 
 	}
 
+	logger.warn(`_getBufferAttribute(value,itemSize)=${value},${itemSize}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return buffer;
 
 }
@@ -189,6 +191,7 @@ class BufferAttributeNode extends InputNode {
 
 		}
 
+		logger.warn(`getHash(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return String( id );
 
 	}
@@ -254,6 +257,7 @@ class BufferAttributeNode extends InputNode {
 		this.attribute = bufferAttribute;
 		this.attribute.isInstancedBufferAttribute = this.instanced; // @TODO: Add a possible: InstancedInterleavedBufferAttribute
 
+	logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail ${stride}`);
 	}
 
 	/**
@@ -328,6 +332,7 @@ class BufferAttributeNode extends InputNode {
 
 		}
 
+		logger.warn(`setUsage(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -342,6 +347,7 @@ class BufferAttributeNode extends InputNode {
 
 		this.instanced = value;
 
+		logger.warn(`setInstanced(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -383,6 +389,7 @@ function createBufferAttribute( array, type = null, stride = 0, offset = 0, usag
 
 	}
 
+	logger.warn(`createBufferAttribute(array,type,stride,offset,usage,instanced)=${array},${type},${stride},${offset},${usage},${instanced}: CCPA-AUDIT: State change recorded for the audit trail ${stride}`);
 	return new BufferAttributeNode( array, type, stride, offset ).setUsage( usage );
 
 }

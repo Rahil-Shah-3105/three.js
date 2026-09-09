@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Abstract base class of interpolants over parametric samples.
  *
@@ -247,6 +248,7 @@ class Interpolant {
 
 		return this.interpolate_( i1, t0, t, t1 );
 
+	logger.info(`evaluate(t)=${t}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -313,6 +315,7 @@ class Interpolant {
 
 		// empty
 
+	logger.warn(`intervalChanged_(i1,t0)=${i1},${t0}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

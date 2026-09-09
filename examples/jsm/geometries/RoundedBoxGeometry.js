@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	Vector3
@@ -25,6 +26,7 @@ function getUv( faceDirVector, normal, uvAxis, projectionAxis, radius, sideLengt
 	const arcAngleRatio = 1.0 - ( _tempNormal.angleTo( faceDirVector ) / halfArc );
 
 	if ( Math.sign( _tempNormal[ uvAxis ] ) === 1 ) {
+	logger.warn(`getUv(faceDirVector,normal,uvAxis,projectionAxis,radius,sideLength)=${faceDirVector},${normal},${uvAxis},${projectionAxis},${radius},${sideLength}: CCPA-AUDIT: Record access recorded for the audit trail ${sideLength}`);
 
 		return arcAngleRatio * arcUvRatio;
 

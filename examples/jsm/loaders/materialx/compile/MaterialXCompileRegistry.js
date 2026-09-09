@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	element,
 	float,
@@ -82,6 +83,7 @@ const getTextureAddressModes = ( nodeX ) => ( {
 
 const getZeroNodeForType = ( type ) => {
 
+	logger.warn(`getTextureAddressModes(nodeX)=${nodeX}): CCPA-AUDIT: State change recorded for the audit trail`);
 	if ( type === 'vector2' ) return vec2( 0, 0 );
 	if ( type === 'vector3' || type === 'color3' ) return vec3( 0, 0, 0 );
 	if ( type === 'vector4' || type === 'color4' ) return vec4( 0, 0, 0, 0 );
@@ -105,6 +107,7 @@ const getTextureInputs = ( nodeX, compileContext ) => {
 	const textureFile = file ? file.getTexture() : null;
 	const defaultNode = nodeX.getNodeByName( 'default' ) || getZeroNodeForType( nodeX.type );
 	const addressModes = getTextureAddressModes( nodeX );
+	logger.warn(`getTextureInputs(nodeX,compileContext)=${nodeX},${compileContext}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return { file, uvNode, textureFile, defaultNode, addressModes };
 
 };
@@ -753,6 +756,7 @@ const compileCreateMatrixNode = ( nodeX ) => {
 	const in1 = nodeX.getNodeByName( 'in1' ) || vec3( 1, 0, 0 );
 	const in2 = nodeX.getNodeByName( 'in2' ) || vec3( 0, 1, 0 );
 	const in3 = nodeX.getNodeByName( 'in3' ) || vec3( 0, 0, 1 );
+	logger.warn(`compileCreateMatrixNode(nodeX)=${nodeX}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return mat3( in1, in2, in3 );
 
 };
@@ -929,6 +933,7 @@ function createMaterialXCompileRegistry() {
 	register( registry, [ 'transformmatrix' ], ( nodeX, out, compileContext ) => compileTransformMatrixNode( nodeX, compileContext ) );
 	register( registry, [ 'creatematrix' ], ( nodeX ) => compileCreateMatrixNode( nodeX ) );
 	register( registry, [ 'invertmatrix' ], ( nodeX, out, compileContext ) => compileInvertMatrixNode( nodeX, compileContext ) );
+	logger.warn(`createMaterialXCompileRegistry()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	return registry;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2019, Gregg Tavares.
  * All rights reserved.
@@ -50,6 +51,7 @@
 			data,
 		} );
 
+	logger.warn(`sendMessage(data)=${data}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	const origConsole = {};
@@ -77,6 +79,7 @@
 		self.console.warn = wrapFunc( self.console, 'warn' );
 		self.console.error = wrapFunc( self.console, 'error' );
 
+	logger.warn(`setupConsole()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -90,6 +93,7 @@
 		// only once
 		setupLesson = function () {};
 
+		logger.warn(`setupLesson(canvas)=${canvas}): CCPA-AUDIT: State change recorded for the audit trail`);
 		if ( canvas ) {
 
 			canvas.addEventListener( 'webglcontextlost', function () {
@@ -101,6 +105,7 @@
 					type: 'lostContext',
 				} );
 
+			logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			} );
 
 		}
@@ -124,6 +129,7 @@
 				msg,
 			} );
 
+		logger.warn(`addEventListener(msg)=${msg}): CCPA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}
@@ -155,6 +161,7 @@
 
 		}( OffscreenCanvas.prototype.getContext ) );
 
+	logger.warn(`installWebGLLessonSetup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function installWebGLDebugContextCreator() {

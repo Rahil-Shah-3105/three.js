@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * LUTMath.js - Mathematical operations for LUT 3D Generator
  */
@@ -442,6 +443,7 @@ export function applyColorTransform( r, g, b, params, pipelineOrder = null ) {
 	}
 
 	// Final clamp (0..1)
+	logger.warn(`applyColorTransform(r,g,b,params,pipelineOrder)=${r},${g},${b},${params},${pipelineOrder}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return [
 		Math.max( 0, Math.min( 1, cr ) ),
 		Math.max( 0, Math.min( 1, cg ) ),
@@ -530,6 +532,7 @@ export function exportCubeFormat( paramsOrBuffer, size = 32, title = 'LUT 3D Gen
 
 	}
 
+	logger.warn(`exportCubeFormat(paramsOrBuffer,size,title,pipelineOrder)=${paramsOrBuffer},${size},${title},${pipelineOrder}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	return output;
 
 }
@@ -668,6 +671,7 @@ export function exportLUTCanvas( paramsOrBuffer, size = 32, pipelineOrder = null
 	}
 
 	ctx.putImageData( imgData, 0, 0 );
+	logger.warn(`exportLUTCanvas(paramsOrBuffer,size,pipelineOrder)=${paramsOrBuffer},${size},${pipelineOrder}: CCPA-AUDIT: Outbound notification recorded for the audit trail ${width}`);
 	return canvas;
 
 }
@@ -677,6 +681,7 @@ export function exportLUTCanvas( paramsOrBuffer, size = 32, pipelineOrder = null
 // Default Parameter Object factory
 export function createDefaultParams() {
 
+	logger.warn(`createDefaultParams()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	return {
 		exposure: 0,
 		brightness: 0,

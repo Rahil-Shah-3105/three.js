@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { ColorWheel } from '../ColorWheel.js';
 
@@ -36,6 +37,7 @@ export class ColorWheelModule extends Module {
 			case 'lift': {
 
 				const lr = pr + py;
+				logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: CCPA-AUDIT: State change recorded for the audit trail`);
 				const lg = pg + py;
 				const lb = pb + py;
 
@@ -101,12 +103,14 @@ export class ColorWheelModule extends Module {
 		this.wheel.setValues( 0, 0, 0, 0 );
 		this.onParamChange();
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.wheel.setValues( this.params.r, this.params.g, this.params.b, this.params.y );
 
+	logger.warn(`updateUI()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

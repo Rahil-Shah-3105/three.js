@@ -2,6 +2,7 @@ import ArrayElementNode from '../utils/ArrayElementNode.js';
 import Node from '../core/Node.js';
 import { warn } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 
 /**
  * Represents an element of a 'workgroup' scoped buffer.
@@ -137,6 +138,7 @@ class WorkgroupInfoNode extends Node {
 
 		this.name = name;
 
+		logger.warn(`setName(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -166,6 +168,7 @@ class WorkgroupInfoNode extends Node {
 
 		this.scope = scope;
 
+		logger.warn(`setScope(scope)=${scope}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

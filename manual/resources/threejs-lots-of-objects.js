@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
@@ -68,6 +69,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 		scaleCenter: {
 			create() {
 
+				logger.warn(`create()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 				return scaleCube( 0 );
 
 			},
@@ -130,6 +132,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 				gui.add( new DegRadHelper( lonHelper.rotation, 'y' ), 'value', - 180, 180 ).name( 'lonHelper x rotation' );
 				gui.add( new DegRadHelper( latHelper.rotation, 'x' ), 'value', - 90, 90 ).name( 'latHelper y rotation' );
 
+				logger.warn(`create(info)=${info}): CCPA-AUDIT: State change recorded for the audit trail ${gridHelper}`);
 				return {
 					trackball: false,
 				};

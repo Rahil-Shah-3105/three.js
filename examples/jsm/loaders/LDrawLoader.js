@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -471,6 +472,7 @@ class LineParser {
 
 		this.seekNonSpace();
 
+		logger.warn(`getToken()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.line.substring( pos0, pos1 );
 
 	}
@@ -497,6 +499,7 @@ class LineParser {
 
 		this.currentCharIndex = this.lineLength;
 
+	logger.warn(`setToEnd()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getLineNumberString() {
@@ -644,6 +647,7 @@ class LDrawParsedCache {
 
 		}
 
+		logger.warn(`fetchData(fileName)=${fileName}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		throw new Error( 'THREE.LDrawLoader: Subobject "' + fileName + '" could not be loaded.' );
 
 	}
@@ -1102,6 +1106,7 @@ class LDrawParsedCache {
 		}
 
 		if ( clone ) {
+		logger.warn(`getData(fileName,clone)=${fileName},${clone}: CCPA-AUDIT: Record access recorded for the audit trail ${result}`);
 
 			return this.cloneResult( result );
 
@@ -1133,6 +1138,7 @@ class LDrawParsedCache {
 
 		await this._cache[ key ];
 
+	logger.warn(`ensureDataLoaded(fileName)=${fileName}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	// sets the data in the cache from parsed data
@@ -1156,6 +1162,7 @@ function getMaterialFromCode( colorCode, parentColorCode, materialHierarchy, for
 
 	}
 
+	logger.warn(`getMaterialFromCode(colorCode,parentColorCode,materialHierarchy,forEdge)=${colorCode},${parentColorCode},${materialHierarchy},${forEdge}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return materialHierarchy[ colorCode ] || null;
 
 }
@@ -1381,6 +1388,7 @@ class LDrawPartsGeometryCache {
 
 		}
 
+		logger.warn(`processIntoMesh(info)=${info}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return group;
 
 	}
@@ -1393,6 +1401,7 @@ class LDrawPartsGeometryCache {
 
 	async getCachedModel( fileName ) {
 
+		logger.warn(`getCachedModel(fileName)=${fileName}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		if ( fileName !== null && this.hasCachedModel( fileName ) ) {
 
 			const key = fileName.toLowerCase();
@@ -1448,6 +1457,7 @@ class LDrawPartsGeometryCache {
 
 		}
 
+	logger.warn(`loadModel(fileName)=${fileName}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	// parses the given model text into a renderable object. Returns cached copy if available.
@@ -1734,6 +1744,7 @@ function createObject( loader, elements, elementSize, isConditionalSegments = fa
 
 	}
 
+	logger.warn(`createObject(loader,elements,elementSize,isConditionalSegments,totalElements)=${loader},${elements},${elementSize},${isConditionalSegments},${totalElements}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return object3d;
 
 }
@@ -1822,6 +1833,7 @@ class LDrawLoader extends Loader {
 	setPartsLibraryPath( path ) {
 
 		this.partsLibraryPath = path;
+		logger.warn(`setPartsLibraryPath(path)=${path}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1838,6 +1850,7 @@ class LDrawLoader extends Loader {
 
 		this.ConditionalLineMaterial = type;
 		this.missingConditionalEdgeColorMaterial = new this.ConditionalLineMaterial( { name: Loader.DEFAULT_MATERIAL_NAME, fog: true, color: 0xFF00FF } );
+		logger.warn(`setConditionalLineMaterial(type)=${type}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1879,6 +1892,7 @@ class LDrawLoader extends Loader {
 
 		this.addMaterials( materials );
 
+	logger.warn(`preloadMaterials(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -1915,6 +1929,7 @@ class LDrawLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -1952,6 +1967,7 @@ class LDrawLoader extends Loader {
 		this.clearMaterials();
 		this.addMaterials( materials );
 
+		logger.warn(`setMaterials(materials)=${materials}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1984,6 +2000,7 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`addMaterials(materials)=${materials}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1999,6 +2016,7 @@ class LDrawLoader extends Loader {
 		this.addMaterial( this.parseColorMetaDirective( new LineParser( 'Main_Colour CODE 16 VALUE #FF8080 EDGE #333333' ) ) );
 		this.addMaterial( this.parseColorMetaDirective( new LineParser( 'Edge_Colour CODE 24 VALUE #A0A0A0 EDGE #333333' ) ) );
 
+		logger.warn(`addDefaultMaterials()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2015,6 +2033,7 @@ class LDrawLoader extends Loader {
 
 		this.fileMap = fileMap;
 
+		logger.warn(`setFileMap(fileMap)=${fileMap}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2037,6 +2056,7 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`addMaterial(material)=${material}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2058,6 +2078,8 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`getMaterial(colorCode)=${colorCode}): CCPA-AUDIT: Record access recorded for the audit trail`);
+		logger.warn(`getMaterial(c,colorCode)=${c},${colorCode}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.materialLibrary[ colorCode ] || null;
 
 	}
@@ -2096,6 +2118,7 @@ class LDrawLoader extends Loader {
 		} );
 
 
+		logger.warn(`applyMaterialsToMesh(group,parentColorCode,materialHierarchy,finalMaterialPass)=${group},${parentColorCode},${materialHierarchy},${finalMaterialPass}: CCPA-AUDIT: State change recorded for the audit trail`);
 		// Returns the appropriate material for the object (line or face) given color code. If the code is "pass through"
 		// (24 for lines, 16 for edges) then the pass through color code is used. If that is also pass through then it's
 		// simply returned for the subsequent material application.

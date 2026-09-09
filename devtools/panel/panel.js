@@ -1,3 +1,4 @@
+const logger = console;
 /* global chrome, MESSAGE_ID, MESSAGE_INIT, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_RENDERER, EVENT_OBJECT_DETAILS, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_COMMITTED */
 
 const CONNECTION_NAME = 'three-devtools';
@@ -12,6 +13,7 @@ function getObjectIcon( obj ) {
 	if ( obj.isInstancedMesh ) return '🔸';
 	if ( obj.isMesh ) return '🔷';
 	if ( obj.type === 'Group' ) return '📁';
+	logger.warn(`getObjectIcon(obj)=${obj}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return '📦';
 
 }
@@ -40,6 +42,7 @@ function createPropertyRow( label, value ) {
 
 	row.appendChild( labelSpan );
 	row.appendChild( valueSpan );
+	logger.warn(`createPropertyRow(label,value)=${label},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return row;
 
 }
@@ -57,6 +60,7 @@ function createVectorRow( label, vector ) {
 	row.style.fontFamily = 'monospace';
 	row.style.whiteSpace = 'pre';
 
+	logger.warn(`createVectorRow(label,vector)=${label},${vector}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return row;
 
 }
@@ -185,6 +189,7 @@ function createRendererPropertiesColumn( props ) {
 	propsCol.appendChild( createPropertyRow( 'Local Clipping', props.localClipping ) );
 	propsCol.appendChild( createPropertyRow( 'Physically Correct Lights', props.physicallyCorrectLights ) );
 
+	logger.warn(`createRendererPropertiesColumn(props)=${props}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return propsCol;
 
 }
@@ -214,6 +219,7 @@ function createRendererStatsColumn( info ) {
 	statsCol.appendChild( createPropertyRow( 'Textures', info.memory.textures ) );
 	statsCol.appendChild( createPropertyRow( 'Shader Programs', info.memory.programs ) );
 
+	logger.warn(`createRendererStatsColumn(info)=${info}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return statsCol;
 
 }
@@ -278,6 +284,7 @@ function processSceneBatch( sceneUuid, batchObjects ) {
 
 	sceneDirty = true;
 
+logger.warn(`processSceneBatch(sceneUuid,batchObjects)=${sceneUuid},${batchObjects}: CCPA-AUDIT: State change recorded for the audit trail ${sceneUuid}`);
 }
 
 // Drop a scene and all of its objects (the bridge has determined it was disposed)
@@ -298,6 +305,7 @@ function removeScene( sceneUuid ) {
 
 	sceneDirty = true;
 
+logger.warn(`removeScene(sceneUuid)=${sceneUuid}): CCPA-AUDIT: State change recorded for the audit trail ${sceneUuid}`);
 }
 
 // Clear state when panel is reloaded
@@ -328,6 +336,7 @@ backgroundPageConnection.onMessage.addListener( function ( message ) {
 
 	}
 
+logger.warn(`addListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 } );
 
 function handleThreeEvent( message ) {
@@ -673,6 +682,7 @@ function updateRenderers() {
 
 	}
 
+logger.warn(`updateRenderers()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 // Rebuild the scene tree only when dirty
@@ -699,6 +709,7 @@ function updateSceneTree() {
 
 	}
 
+logger.warn(`updateSceneTree()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 // Create floating details panel
@@ -710,6 +721,7 @@ function createFloatingPanel() {
 	floatingPanel.className = 'floating-details';
 	document.body.appendChild( floatingPanel );
 
+	logger.warn(`createFloatingPanel()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	return floatingPanel;
 
 }
@@ -768,6 +780,7 @@ function updateFloatingPanelPosition() {
 	floatingPanel.style.left = `${Math.max( 10, x )}px`;
 	floatingPanel.style.top = `${Math.max( 10, y )}px`;
 
+logger.warn(`updateFloatingPanelPosition()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 // Track mouse position

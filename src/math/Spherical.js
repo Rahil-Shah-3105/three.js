@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 
 /**
@@ -55,6 +56,7 @@ class Spherical {
 		this.phi = phi;
 		this.theta = theta;
 
+		logger.warn(`set(radius,phi,theta)=${radius},${phi},${theta}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -99,6 +101,7 @@ class Spherical {
 	 */
 	setFromVector3( v ) {
 
+		logger.warn(`setFromVector3(v)=${v}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.setFromCartesianCoords( v.x, v.y, v.z );
 
 	}
@@ -127,6 +130,7 @@ class Spherical {
 
 		}
 
+		logger.warn(`setFromCartesianCoords(x,y,z)=${x},${y},${z}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

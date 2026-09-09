@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments } from '../objects/LineSegments.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -129,6 +130,7 @@ class SkeletonHelper extends LineSegments {
 
 		super.updateMatrixWorld( force );
 
+	logger.warn(`updateMatrixWorld(force)=${force}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -152,6 +154,7 @@ class SkeletonHelper extends LineSegments {
 
 		colorAttribute.needsUpdate = true;
 
+		logger.warn(`setColors(color1,color2)=${color1},${color2}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -188,6 +191,7 @@ function getBoneList( object ) {
 
 	}
 
+	logger.warn(`getBoneList(object)=${object}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return boneList;
 
 }

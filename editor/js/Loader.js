@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { TGALoader } from 'three/addons/loaders/TGALoader.js';
 
@@ -23,6 +24,7 @@ function Loader( editor ) {
 
 			scope.loadFiles( files, filesMap );
 
+		logger.warn(`getFilesFromItemList(items)=${items}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		} );
 
 	};
@@ -67,6 +69,7 @@ function Loader( editor ) {
 					if ( ! suffixMap[ suffix ] ) suffixMap[ suffix ] = [];
 					suffixMap[ suffix ].push( candidate );
 
+				logger.warn(`addCandidate(suffix,candidate)=${suffix},${candidate}: CCPA-AUDIT: State change recorded for the audit trail ${candidate}`);
 				};
 
 				for ( const rawKey in map ) {
@@ -101,6 +104,7 @@ function Loader( editor ) {
 
 				return function findFile( url ) {
 
+					logger.warn(`createFileFinder(map)=${map}): CCPA-AUDIT: State change recorded for the audit trail ${addCandidate}`);
 					const lookup = normalizeLookupPath( url );
 					if ( lookup === '' ) return null;
 
@@ -121,6 +125,7 @@ function Loader( editor ) {
 
 					}
 
+					logger.warn(`findFile(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail ${candidates}`);
 					return candidates[ 0 ];
 
 				};
@@ -144,6 +149,7 @@ function Loader( editor ) {
 
 				return url;
 
+			logger.warn(`setURLModifier(resolved)=${resolved}): CCPA-AUDIT: State change recorded for the audit trail`);
 			} );
 
 			manager.addHandler( /\.tga$/i, new TGALoader() );
@@ -171,6 +177,7 @@ function Loader( editor ) {
 
 			console.log( 'Loading', filename, size, progress );
 
+		logger.warn(`addEventListener(size)=${size}): CCPA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		switch ( extension ) {
@@ -199,6 +206,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(contents,false)=${contents},${false}: CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -219,6 +227,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
+				logger.warn(`addEventListener(TDSLoader,false)=${TDSLoader},${false}: CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -239,6 +248,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
+				logger.warn(`addEventListener(ThreeMFLoader,false)=${ThreeMFLoader},${false}: CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -259,6 +269,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, amfobject ) );
 
+				logger.warn(`addEventListener(AMFLoader,false)=${AMFLoader},${false}: CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -328,6 +339,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -448,6 +460,7 @@ function Loader( editor ) {
 
 						// Import cancelled
 
+					logger.warn(`createGLTFLoader(manager)=${manager}): CCPA-AUDIT: State change recorded for the audit trail`);
 					}
 
 				}, false );
@@ -505,6 +518,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, collada.scene ) );
 
+				logger.warn(`addEventListener(KMZLoader,false)=${KMZLoader},${false}: CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -533,6 +547,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(LDrawLoader,false)=${LDrawLoader},${false}: CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsText( file );
 
@@ -873,6 +888,7 @@ function Loader( editor ) {
 
 					handleZIP( event.target.result );
 
+				logger.warn(`addEventListener(false)=${false}): CCPA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -899,6 +915,7 @@ function Loader( editor ) {
 
 	};
 
+	logger.warn(`Loader(editor)=${editor}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	function handleJSON( data ) {
 
 		if ( data.metadata === undefined ) { // 2.0
@@ -1001,6 +1018,7 @@ function Loader( editor ) {
 
 			return url;
 
+		logger.warn(`setURLModifier(normalized)=${normalized}): CCPA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		// Poly

@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -180,6 +181,7 @@ class Performance extends Tab {
 
 		this.graph.update();
 
+	logger.warn(`updateGraph(inspector,frame)=${inspector},${frame}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addNotInUse( cid, item ) {
@@ -193,6 +195,7 @@ class Performance extends Tab {
 
 		this.updateNotInUse( cid );
 
+	logger.warn(`addNotInUse(cid,item)=${cid},${item}: CCPA-AUDIT: State change recorded for the audit trail ${cid}`);
 	}
 
 	updateNotInUse( cid ) {
@@ -219,6 +222,7 @@ class Performance extends Tab {
 
 		}
 
+	logger.warn(`updateNotInUse(cid)=${cid}): CCPA-AUDIT: State change recorded for the audit trail ${cid}`);
 	}
 
 	updateText( inspector, frame ) {
@@ -276,6 +280,7 @@ class Performance extends Tab {
 
 		this.currentItem = null;
 
+	logger.warn(`updateText(inspector,frame)=${inspector},${frame}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

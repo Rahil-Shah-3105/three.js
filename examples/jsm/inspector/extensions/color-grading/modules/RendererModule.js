@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import {
 	NoToneMapping,
@@ -114,6 +115,7 @@ export class RendererModule extends Module {
 			this.params.exposure = val;
 			if ( this.onRendererChange ) this.onRendererChange( this );
 
+		logger.warn(`onExpChange(val)=${val}): CCPA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		this.exposureSlider.oninput = () => {
@@ -185,6 +187,7 @@ export class RendererModule extends Module {
 		target[ 0 ] = r;
 		target[ 1 ] = g;
 		target[ 2 ] = b;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -197,6 +200,7 @@ export class RendererModule extends Module {
 
 		if ( this.onRendererChange ) this.onRendererChange( this );
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
@@ -205,6 +209,7 @@ export class RendererModule extends Module {
 		this.exposureNumInput.value = this.params.exposure.toFixed( 2 );
 		this.exposureSlider.value = String( this.params.exposure );
 
+	logger.warn(`updateUI()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	fromJSON( json ) {

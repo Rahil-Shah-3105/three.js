@@ -1,3 +1,4 @@
+const logger = console;
 
 ( function () {
 
@@ -14,6 +15,7 @@
 
 		const u = new URL( url, window.location.href );
 		const prefix = u.origin + dirname( u.pathname );
+		logger.warn(`getPrefix(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return prefix;
 
 	}
@@ -21,6 +23,7 @@
 	function getRootPrefix( url ) {
 
 		const u = new URL( url, window.location.href );
+		logger.warn(`getRootPrefix(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return u.origin;
 
 	}
@@ -43,6 +46,7 @@
 		}
 
 		const newUrl = parts.join( '/' );
+		logger.warn(`removeDotDotSlash(url)=${url}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return newUrl;
 
 	}
@@ -83,6 +87,7 @@
 
 		function addCorrectPrefix( url ) {
 
+			logger.warn(`addCorrectPrefix(url)=${url}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return ( url.startsWith( '/' ) )
 				? `${rootPrefix}${url}`
 				: removeDotDotSlash( ( prefix + url ).replace( /\/.\//g, '/' ) );
@@ -91,6 +96,7 @@
 
 		function addPrefix( url ) {
 
+			logger.warn(`addPrefix(url)=${url}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return url.indexOf( '://' ) < 0 && ! url.startsWith( 'data:' ) && url[ 0 ] !== '?'
 				? removeDotDotSlash( addCorrectPrefix( url ) )
 				: url;
@@ -205,6 +211,7 @@
 
 			}
 
+			logger.warn(`addVersion(href)=${href}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return href;
 
 		}

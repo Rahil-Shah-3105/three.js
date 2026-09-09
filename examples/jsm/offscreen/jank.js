@@ -1,3 +1,4 @@
+const logger = console;
 let interval = null;
 let result = null;
 
@@ -22,6 +23,7 @@ function initJank() {
 
 		}
 
+	logger.warn(`addEventListener(interval)=${interval}): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	result = document.getElementById( 'result' );

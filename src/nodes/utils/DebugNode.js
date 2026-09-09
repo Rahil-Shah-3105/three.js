@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
 import { log } from '../../utils.js';
 
@@ -27,6 +28,7 @@ class DebugNode extends TempNode {
 
 	setup( builder ) {
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.node.build( builder );
 
 	}

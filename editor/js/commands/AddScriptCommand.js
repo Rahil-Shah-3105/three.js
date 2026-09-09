@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class AddScriptCommand extends Command {
@@ -32,6 +33,7 @@ class AddScriptCommand extends Command {
 
 		this.editor.signals.scriptAdded.dispatch( this.script );
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {

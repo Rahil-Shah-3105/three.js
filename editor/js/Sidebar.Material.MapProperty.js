@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UIText } from './libs/ui.js';
 import { UITexture } from './libs/ui.three.js';
@@ -134,6 +135,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`onSettingsClick()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onMapChange( texture ) {
@@ -154,6 +156,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		onChange();
 
+	logger.warn(`onMapChange(texture)=${texture}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onIntensityChange() {
@@ -164,6 +167,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`onIntensityChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onScaleChange() {
@@ -174,6 +178,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`onScaleChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onScaleXYChange() {
@@ -186,6 +191,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`onScaleXYChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onRangeChange() {
@@ -198,6 +204,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`onRangeChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function update( currentObject, currentMaterialSlot = 0 ) {
@@ -256,6 +263,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -266,6 +274,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		update( selected );
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.materialChanged.add( update );

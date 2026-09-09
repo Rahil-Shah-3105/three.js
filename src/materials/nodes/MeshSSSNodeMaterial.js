@@ -1,5 +1,6 @@
 import MeshPhysicalNodeMaterial from './MeshPhysicalNodeMaterial.js';
 import PhysicalLightingModel from '../../nodes/functions/PhysicalLightingModel.js';
+const logger = console;
 import { normalView } from '../../nodes/accessors/Normal.js';
 import { positionViewDirection } from '../../nodes/accessors/Position.js';
 import { float, vec3 } from '../../nodes/tsl/TSLBase.js';
@@ -153,6 +154,7 @@ class MeshSSSNodeMaterial extends MeshPhysicalNodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return new SSSLightingModel( this.useClearcoat, this.useSheen, this.useIridescence, this.useAnisotropy, this.useTransmission, this.useDispersion, this.useSSS );
 
 	}

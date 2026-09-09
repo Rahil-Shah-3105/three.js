@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { property, vec3 } from '../tsl/TSLBase.js';
 import { hashArray } from '../core/NodeUtils.js';
 import { warn } from '../../utils.js';
@@ -202,6 +203,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`getHash(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return nodeData.lightNodesHash;
 
 	}
@@ -289,6 +291,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`setupLightsNode(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return lightNodes;
 
 	}
@@ -310,6 +313,7 @@ class LightsNode extends Node {
 			reflectedLight
 		}, builder );
 
+	logger.warn(`setupDirectLight(builder,lightNode,lightData)=${builder},${lightNode},${lightData}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -329,6 +333,7 @@ class LightsNode extends Node {
 			reflectedLight
 		}, builder );
 
+	logger.warn(`setupDirectRectAreaLight(builder,lightNode,lightData)=${builder},${lightNode},${lightData}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -346,6 +351,7 @@ class LightsNode extends Node {
 
 		}
 
+	logger.warn(`setupLights(builder,lightNodes)=${builder},${lightNodes}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getLightNodes( builder ) {
@@ -358,6 +364,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`getLightNodes(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return nodeData.lightNodes;
 
 	}
@@ -431,6 +438,7 @@ class LightsNode extends Node {
 
 		builder.lightsNode = currentLightsNode;
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return outgoingLightNode;
 
 	}
@@ -445,6 +453,7 @@ class LightsNode extends Node {
 
 		this._lights = lights;
 
+		logger.warn(`setLights(lights)=${lights}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

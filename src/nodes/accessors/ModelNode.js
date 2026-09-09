@@ -1,4 +1,5 @@
 import Object3DNode from './Object3DNode.js';
+const logger = console;
 import { Fn, nodeImmutable } from '../tsl/TSLBase.js';
 import { uniform } from '../core/UniformNode.js';
 
@@ -45,6 +46,7 @@ class ModelNode extends Object3DNode {
 
 		super.update( frame );
 
+	logger.warn(`update(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

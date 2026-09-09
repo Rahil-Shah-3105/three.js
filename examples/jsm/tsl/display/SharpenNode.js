@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, TempNode, NodeUpdateType } from 'three/webgpu';
 import { Fn, float, vec3, vec4, ivec2, int, uv, floor, abs, max, min, exp2, nodeObject, passTexture, textureSize, textureLoad, convertToTexture, context } from 'three/tsl';
 
@@ -111,6 +112,7 @@ class SharpenNode extends TempNode {
 
 		this._renderTarget.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -139,6 +141,7 @@ class SharpenNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -249,6 +252,7 @@ class SharpenNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

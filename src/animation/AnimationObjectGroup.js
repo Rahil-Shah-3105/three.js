@@ -1,3 +1,4 @@
+const logger = console;
 import { PropertyBinding } from './PropertyBinding.js';
 import { generateUUID } from '../math/MathUtils.js';
 import { error } from '../utils.js';
@@ -185,6 +186,7 @@ class AnimationObjectGroup {
 
 		this.nCachedObjects_ = nCachedObjects;
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -239,6 +241,7 @@ class AnimationObjectGroup {
 
 		this.nCachedObjects_ = nCachedObjects;
 
+	logger.warn(`remove()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Mesh,
@@ -123,6 +124,7 @@ class ShadowMesh extends Mesh {
 
 		this.matrix.multiplyMatrices( _shadowMatrix, this.meshMatrix );
 
+	logger.warn(`update(plane,lightPosition4D)=${plane},${lightPosition4D}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

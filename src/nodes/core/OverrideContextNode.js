@@ -1,4 +1,5 @@
 import ContextNode from './ContextNode.js';
+const logger = console;
 import { addMethodChaining } from '../tsl/TSLCore.js';
 
 /**
@@ -80,6 +81,7 @@ class OverrideContextNode extends ContextNode {
 		const data = super.getFlowContextData();
 		data.overrideNodes = overrideNodes;
 
+		logger.warn(`getFlowContextData()=null): CCPA-AUDIT: Record access recorded for the audit trail ${overrideNodes}`);
 		return data;
 
 	}

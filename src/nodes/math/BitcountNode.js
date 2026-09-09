@@ -1,6 +1,7 @@
 import { float, Fn, If, nodeProxyIntent, uint, int, uvec2, uvec3, uvec4, ivec2, ivec3, ivec4 } from '../tsl/TSLCore.js';
 import { bitcast, floatBitsToUint } from './BitcastNode.js';
 import MathNode, { negate } from './MathNode.js';
+const logger = console;
 
 const registeredBitcountFunctions = {};
 
@@ -384,6 +385,7 @@ class BitcountNode extends MathNode {
 
 		} );
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return output();
 
 	}

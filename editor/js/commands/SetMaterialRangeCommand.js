@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetMaterialRangeCommand extends Command {
@@ -41,6 +42,7 @@ class SetMaterialRangeCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.object );
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -59,6 +61,7 @@ class SetMaterialRangeCommand extends Command {
 
 		this.newRange = [ ...cmd.newRange ];
 
+	logger.warn(`update(cmd)=${cmd}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

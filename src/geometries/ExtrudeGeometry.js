@@ -1,6 +1,7 @@
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import * as Curves from '../extras/curves/Curves.js';
+const logger = console;
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Shape } from '../extras/core/Shape.js';
@@ -164,6 +165,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 			}
 
+			logger.warn(`addShape(shape)=${shape}): CCPA-AUDIT: State change recorded for the audit trail`);
 			/**Merges index-adjacent points that are within a threshold distance of each other. Array is modified in-place. Threshold distance is empirical, and scaled based on the magnitude of point coordinates.
 			 * @param {Array<Vector2>} points
 			*/
@@ -352,6 +354,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 				}
 
+				logger.warn(`getBevelVec(inPt,inPrev,inNext)=${inPt},${inPrev},${inNext}: CCPA-AUDIT: Record access recorded for the audit trail`);
 				return new Vector2( v_trans_x / shrink_by, v_trans_y / shrink_by );
 
 			}
@@ -736,6 +739,7 @@ class ExtrudeGeometry extends BufferGeometry {
 				verticesArray.push( placeholder[ index * 3 + 1 ] );
 				verticesArray.push( placeholder[ index * 3 + 2 ] );
 
+			logger.warn(`addVertex(index)=${index}): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 
@@ -744,6 +748,7 @@ class ExtrudeGeometry extends BufferGeometry {
 				uvArray.push( vector2.x );
 				uvArray.push( vector2.y );
 
+			logger.warn(`addUV(vector2)=${vector2}): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, TempNode, NodeUpdateType } from 'three/webgpu';
 import { Fn, float, uv, uniform, convertToTexture, vec2, vec4, passTexture, luminance, abs, exp, max, context } from 'three/tsl';
 
@@ -154,6 +155,7 @@ class BilateralBlurNode extends TempNode {
 		this._horizontalRT.setSize( width, height );
 		this._verticalRT.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -208,6 +210,7 @@ class BilateralBlurNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -314,6 +317,7 @@ class BilateralBlurNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	LightProbe,
@@ -303,6 +304,7 @@ class LightProbeGenerator {
 
 		}
 
+		logger.warn(`fromCubeRenderTarget(renderer,cubeRenderTarget)=${renderer},${cubeRenderTarget}: CCPA-AUDIT: Record access recorded for the audit trail ${imageWidth}`);
 		return new LightProbe( sh );
 
 	}

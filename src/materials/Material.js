@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../math/Color.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { FrontSide, NormalBlending, LessEqualDepth, AddEquation, OneMinusSrcAlphaFactor, SrcAlphaFactor, AlwaysStencilFunc, KeepStencilOp } from '../constants.js';
@@ -598,6 +599,7 @@ class Material extends EventDispatcher {
 
 		}
 
+	logger.warn(`setValues(values)=${values}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1228,6 +1230,7 @@ class Material extends EventDispatcher {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

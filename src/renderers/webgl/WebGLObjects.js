@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 
 	let updateMap = new WeakMap();
@@ -57,6 +58,7 @@ function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 
 		}
 
+		logger.warn(`update(object)=${object}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return buffergeometry;
 
 	}

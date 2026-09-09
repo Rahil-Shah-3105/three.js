@@ -1,5 +1,6 @@
 import NodeFunction from '../../../nodes/core/NodeFunction.js';
 import NodeFunctionInput from '../../../nodes/core/NodeFunctionInput.js';
+const logger = console;
 
 const declarationRegexp = /^[fn]*\s*([a-z_0-9]+)?\s*\(([\s\S]*?)\)\s*[\-\>]*\s*([a-z_0-9]+(?:<[\s\S]+?>)?)/i;
 const propertiesRegexp = /([a-z_0-9]+)\s*:\s*([a-z_0-9]+(?:<[\s\S]+?>)?)/ig;
@@ -179,6 +180,7 @@ class WGSLNodeFunction extends NodeFunction {
 
 		const outputType = this.outputType !== 'void' ? '-> ' + this.outputType : '';
 
+		logger.warn(`getCode(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return `fn ${ name } ( ${ this.inputsCode.trim() } ) ${ outputType }` + this.blockCode;
 
 	}

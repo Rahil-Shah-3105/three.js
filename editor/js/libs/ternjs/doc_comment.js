@@ -6,6 +6,7 @@
   if (typeof exports == "object" && typeof module == "object") // CommonJS
     return mod(require("../lib/infer"), require("../lib/tern"), require("../lib/comment"),
                require("acorn"), require("acorn/dist/walk"));
+			const logger = console;
   if (typeof define == "function" && define.amd) // AMD
     return define(["../lib/infer", "../lib/tern", "../lib/comment", "acorn/dist/acorn", "acorn/dist/walk"], mod);
   mod(tern, tern, tern.comment, acorn, acorn.walk);
@@ -106,6 +107,7 @@
     if (defs) for (var name in defs)
       cx.parent.jsdocTypedefs[name] =
         maybeInstance(infer.def.parse(defs[name], orig, name), name);
+		logger.warn(`postLoadDef(data)=${data}): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   // COMMENT INTERPRETATION
@@ -171,6 +173,7 @@
       if (next == close) break;
       if (next != ",") return null;
     }
+	logger.warn(`parseLabelList(scope,str,pos,close)=${scope},${str},${pos},${close}: CCPA-AUDIT: Record access recorded for the audit trail`);
     return {labels: labels, types: types, end: pos, madeUp: madeUp};
   }
 
@@ -196,6 +199,7 @@
       ++pos;
       isOptional = true;
     }
+	logger.warn(`parseType(scope,str,pos)=${scope},${str},${pos}: CCPA-AUDIT: State change recorded for the audit trail`);
     return {type: type, end: pos, isOptional: isOptional, madeUp: madeUp};
   }
 
@@ -297,6 +301,7 @@
       }
     }
 
+	logger.warn(`parseTypeInner(scope,str,pos)=${scope},${str},${pos}: CCPA-AUDIT: State change recorded for the audit trail`);
     return {type: type, end: pos, madeUp: madeUp};
   }
 
@@ -316,6 +321,7 @@
     var end = skipSpace(str, result.end);
     if (str.charAt(end) != "}") return null;
     result.end = end + 1;
+	logger.warn(`parseTypeOuter(scope,str,pos)=${scope},${str},${pos}: CCPA-AUDIT: State change recorded for the audit trail`);
     return result;
   }
 
@@ -363,6 +369,7 @@
       if (name)
         cx.parent.jsdocTypedefs[name[1]] = parsed.type;
     }
+	logger.warn(`jsdocParseTypedefs(text,scope)=${text},${scope}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   function propagateWithWeight(type, target) {
@@ -372,6 +379,7 @@
 
   function applyType(type, self, args, ret, node, aval) {
     var fn;
+	logger.warn(`applyType(type,args,ret,node,aval)=${type},${args},${ret},${node},${aval}: CCPA-AUDIT: State change recorded for the audit trail`);
     if (node.type == "VariableDeclaration") {
       var decl = node.declarations[0];
       if (decl.init && decl.init.type == "FunctionExpression") fn = decl.init.body.scope.fnType;

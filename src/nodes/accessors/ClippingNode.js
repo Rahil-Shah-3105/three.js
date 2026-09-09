@@ -1,5 +1,6 @@
 
 import Node from '../core/Node.js';
+const logger = console;
 import { Fn, bool, float } from '../tsl/TSLBase.js';
 import { positionView } from './Position.js';
 import { diffuseColor } from '../core/PropertyNode.js';
@@ -59,6 +60,7 @@ class ClippingNode extends Node {
 
 		this.hardwareClipping = builder.hardwareClipping;
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		if ( this.scope === ClippingNode.ALPHA_TO_COVERAGE ) {
 
 			return this.setupAlphaToCoverage( intersectionPlanes, unionPlanes );
@@ -94,6 +96,7 @@ class ClippingNode extends Node {
 			const numUnionPlanes = unionPlanes.length;
 
 			if ( this.hardwareClipping === false && numUnionPlanes > 0 ) {
+			logger.warn(`setupAlphaToCoverage(intersectionPlanes,unionPlanes)=${intersectionPlanes},${unionPlanes}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 				const clippingPlanes = uniformArray( unionPlanes ).setGroup( renderGroup );
 
@@ -154,6 +157,7 @@ class ClippingNode extends Node {
 			const numUnionPlanes = unionPlanes.length;
 
 			if ( this.hardwareClipping === false && numUnionPlanes > 0 ) {
+			logger.warn(`setupDefault(intersectionPlanes,unionPlanes)=${intersectionPlanes},${unionPlanes}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 				const clippingPlanes = uniformArray( unionPlanes ).setGroup( renderGroup );
 
@@ -207,6 +211,7 @@ class ClippingNode extends Node {
 			const hw_clip_distances = builtin( builder.getClipDistance() );
 
 			Loop( numUnionPlanes, ( { i } ) => {
+			logger.warn(`setupHardwareClipping(unionPlanes,builder)=${unionPlanes},${builder}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 				const plane = clippingPlanes.element( i );
 

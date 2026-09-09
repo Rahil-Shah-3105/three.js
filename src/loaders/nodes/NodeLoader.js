@@ -1,3 +1,4 @@
+const logger = console;
 import { float } from '../../nodes/tsl/TSLBase.js';
 
 import { Loader } from '../Loader.js';
@@ -74,6 +75,7 @@ class NodeLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -153,6 +155,7 @@ class NodeLoader extends Loader {
 	setTextures( value ) {
 
 		this.textures = value;
+		logger.warn(`setTextures(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -166,6 +169,7 @@ class NodeLoader extends Loader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.warn(`setNodes(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -185,6 +189,7 @@ class NodeLoader extends Loader {
 
 		}
 
+		logger.warn(`createNodeFromType(type)=${type}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return new this.nodes[ type ]();
 
 	}

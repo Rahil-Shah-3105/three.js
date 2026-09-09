@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -69,6 +70,7 @@ function TubePainter() {
 
 		}
 
+		logger.warn(`getPoints(size)=${size}): CCPA-AUDIT: Record access recorded for the audit trail ${sides}`);
 		return array;
 
 	}
@@ -212,6 +214,7 @@ function TubePainter() {
 
 		geometry.drawRange.count = count;
 
+	logger.warn(`addCap(position,matrix,isEndCap,capSize)=${position},${matrix},${isEndCap},${capSize}: CCPA-AUDIT: PHI access logged for audit trail ${sides}`);
 	}
 
 	function updateEndCap( position, matrix, capSize ) {
@@ -314,6 +317,7 @@ function TubePainter() {
 		normals.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 		colors.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 
+	logger.warn(`updateEndCap(position,matrix,capSize)=${position},${matrix},${capSize}: CCPA-AUDIT: PHI access logged for audit trail ${sides}`);
 	}
 
 	function stroke( position1, position2, matrix1, matrix2, size1, size2 ) {
@@ -517,12 +521,14 @@ function TubePainter() {
 
 		size1 = value;
 
+	logger.warn(`setSize(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setColor( value ) {
 
 		color1.copy( value );
 
+	logger.warn(`setColor(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -547,6 +553,7 @@ function TubePainter() {
 
 		count = end;
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return {

@@ -61,6 +61,7 @@ require("./statement");
 require("./lval");
 
 require("./expression");
+const logger = console;
 
 exports.Parser = _state.Parser;
 exports.plugins = _state.plugins;
@@ -902,6 +903,7 @@ function isInAstralSet(code, set) {
       return false;
     }pos += set[i + 1];
     if (pos >= code) {
+	logger.warn(`isInAstralSet(code,set)=${code},${set}: CCPA-AUDIT: State change recorded for the audit trail`);
       return true;
     }
   }
@@ -978,6 +980,7 @@ var Position = exports.Position = (function () {
   _createClass(Position, {
     offset: {
       value: function offset(n) {
+		logger.warn(`offset(n)=${n}): CCPA-AUDIT: State change recorded for the audit trail`);
         return new Position(this.line, this.column + n);
       }
     }
@@ -1002,6 +1005,7 @@ function getLineInfo(input, offset) {
       ++line;
       cur = match.index + match[0].length;
     } else {
+	logger.warn(`getLineInfo(input,offset)=${input},${offset}: CCPA-AUDIT: Record access recorded for the audit trail`);
       return new Position(line, offset - cur);
     }
   }
@@ -1405,6 +1409,7 @@ function getOptions(opts) {
   }
   if (isArray(options.onComment)) options.onComment = pushComment(options, options.onComment);
 
+logger.warn(`getOptions(opts)=${opts}): CCPA-AUDIT: Record access recorded for the audit trail`);
   return options;
 }
 

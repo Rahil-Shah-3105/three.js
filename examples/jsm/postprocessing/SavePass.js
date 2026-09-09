@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	HalfFloatType,
 	NoBlending,
@@ -111,6 +112,7 @@ class SavePass extends Pass {
 
 		this.renderTarget.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from 'three';
 
 /**
@@ -80,6 +81,7 @@ class TileCreasedNormalsPlugin {
 
 		} );
 
+		logger.warn(`processTileModel(scene)=${scene}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return Promise.all( promises );
 
 	}

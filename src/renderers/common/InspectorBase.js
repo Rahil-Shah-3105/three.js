@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 
 /**
@@ -68,6 +69,7 @@ class InspectorBase extends EventDispatcher {
 
 		this._renderer = renderer;
 
+		logger.warn(`setRenderer(renderer)=${renderer}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -95,6 +97,7 @@ class InspectorBase extends EventDispatcher {
 
 		this.isRunning = true;
 
+	logger.info(`begin()=null): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**

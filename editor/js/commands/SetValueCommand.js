@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetValueCommand extends Command {
@@ -30,6 +31,7 @@ class SetValueCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.object );
 		// this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -44,6 +46,7 @@ class SetValueCommand extends Command {
 
 		this.newValue = cmd.newValue;
 
+	logger.warn(`update(cmd)=${cmd}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

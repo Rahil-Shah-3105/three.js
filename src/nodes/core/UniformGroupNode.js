@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { NodeUpdateType } from './constants.js';
 
 /**
@@ -86,6 +87,7 @@ class UniformGroupNode extends Node {
 
 		this.needsUpdate = true;
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 import { Vector4 } from './Vector4.js';
 
@@ -76,6 +77,7 @@ class Triangle {
 
 		}
 
+		logger.warn(`getNormal(a,b,c,target)=${a},${b},${c},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target.set( 0, 0, 0 );
 
 	}
@@ -118,6 +120,7 @@ class Triangle {
 		const v = ( dot00 * dot12 - dot01 * dot02 ) * invDenom;
 
 		// barycentric coordinates must always sum to 1
+		logger.warn(`getBarycoord(point,a,b,c,target)=${point},${a},${b},${c},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target.set( 1 - u - v, v, u );
 
 	}
@@ -177,6 +180,7 @@ class Triangle {
 		target.addScaledVector( v2, _v3.y );
 		target.addScaledVector( v3, _v3.z );
 
+		logger.warn(`getInterpolation(point,p1,p2,p3,v1,v2,v3,target)=${point},${p1},${p2},${p3},${v1},${v2},${v3},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -207,6 +211,7 @@ class Triangle {
 		target.addScaledVector( _v41, barycoord.y );
 		target.addScaledVector( _v42, barycoord.z );
 
+		logger.warn(`getInterpolatedAttribute(attr,i1,i2,i3,barycoord,target)=${attr},${i1},${i2},${i3},${barycoord},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -244,6 +249,7 @@ class Triangle {
 		this.b.copy( b );
 		this.c.copy( c );
 
+		logger.warn(`set(a,b,c)=${a},${b},${c}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -263,6 +269,7 @@ class Triangle {
 		this.b.copy( points[ i1 ] );
 		this.c.copy( points[ i2 ] );
 
+		logger.warn(`setFromPointsAndIndices(points,i0,i1,i2)=${points},${i0},${i1},${i2}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -282,6 +289,7 @@ class Triangle {
 		this.b.fromBufferAttribute( attribute, i1 );
 		this.c.fromBufferAttribute( attribute, i2 );
 
+		logger.warn(`setFromAttributeAndIndices(attribute,i0,i1,i2)=${attribute},${i0},${i1},${i2}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -323,6 +331,7 @@ class Triangle {
 		_v0.subVectors( this.c, this.b );
 		_v1.subVectors( this.a, this.b );
 
+		logger.warn(`getArea()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return _v0.cross( _v1 ).length() * 0.5;
 
 	}
@@ -335,6 +344,7 @@ class Triangle {
 	 */
 	getMidpoint( target ) {
 
+		logger.warn(`getMidpoint(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target.addVectors( this.a, this.b ).add( this.c ).multiplyScalar( 1 / 3 );
 
 	}
@@ -347,6 +357,7 @@ class Triangle {
 	 */
 	getNormal( target ) {
 
+		logger.warn(`getNormal(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return Triangle.getNormal( this.a, this.b, this.c, target );
 
 	}
@@ -359,6 +370,7 @@ class Triangle {
 	 */
 	getPlane( target ) {
 
+		logger.warn(`getPlane(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target.setFromCoplanarPoints( this.a, this.b, this.c );
 
 	}
@@ -373,6 +385,7 @@ class Triangle {
 	 */
 	getBarycoord( point, target ) {
 
+		logger.warn(`getBarycoord(point,target)=${point},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return Triangle.getBarycoord( point, this.a, this.b, this.c, target );
 
 	}
@@ -390,6 +403,7 @@ class Triangle {
 	 */
 	getInterpolation( point, v1, v2, v3, target ) {
 
+		logger.warn(`getInterpolation(point,v1,v2,v3,target)=${point},${v1},${v2},${v3},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return Triangle.getInterpolation( point, this.a, this.b, this.c, v1, v2, v3, target );
 
 	}

@@ -15,6 +15,7 @@ import { Texture } from '../../textures/Texture.js';
 import { warn, warnOnce } from '../../utils.js';
 
 import NodeError from '../core/NodeError.js';
+const logger = console;
 
 const EmptyTexture = /*@__PURE__*/ new Texture();
 
@@ -279,6 +280,7 @@ class TextureNode extends UniformNode {
 	 */
 	updateReference( /*state*/ ) {
 
+		logger.warn(`updateReference()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.value;
 
 	}
@@ -293,6 +295,7 @@ class TextureNode extends UniformNode {
 
 		if ( this._matrixUniform === null ) this._matrixUniform = uniform( this.value.matrix );
 
+		logger.warn(`getTransformedUV(uvNode)=${uvNode}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._matrixUniform.mul( vec3( uvNode, 1 ) ).xy;
 
 	}
@@ -307,6 +310,7 @@ class TextureNode extends UniformNode {
 
 		this.updateMatrix = value;
 
+		logger.warn(`setUpdateMatrix(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -339,6 +343,7 @@ class TextureNode extends UniformNode {
 
 		}
 
+		logger.warn(`setupUV(builder,uvNode)=${builder},${uvNode}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return uvNode;
 
 	}
@@ -446,6 +451,7 @@ class TextureNode extends UniformNode {
 		properties.depthNode = this.depthNode;
 		properties.offsetNode = this.offsetNode;
 
+	logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -470,6 +476,7 @@ class TextureNode extends UniformNode {
 	 */
 	generateOffset( builder, offsetNode ) {
 
+		logger.warn(`generateOffset(builder,offsetNode)=${builder},${offsetNode}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return offsetNode.build( builder, 'ivec2' );
 
 	}
@@ -670,6 +677,7 @@ class TextureNode extends UniformNode {
 
 		this.sampler = value;
 
+		logger.warn(`setSampler(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -711,6 +719,7 @@ class TextureNode extends UniformNode {
 	 */
 	load( uvNode ) {
 
+		logger.warn(`load(uvNode)=${uvNode}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.sample( uvNode ).setSampler( false );
 
 	}
@@ -884,6 +893,7 @@ class TextureNode extends UniformNode {
 		textureNode.offsetNode = nodeObject( offsetNode );
 		textureNode.referenceNode = this.getBase();
 
+		logger.warn(`offset(offsetNode)=${offsetNode}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return nodeObject( textureNode );
 
 	}
@@ -938,6 +948,7 @@ class TextureNode extends UniformNode {
 
 		}
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

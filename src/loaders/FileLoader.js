@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { warn } from '../utils.js';
@@ -141,6 +142,7 @@ class FileLoader extends Loader {
 		fetch( req )
 			.then( response => {
 
+				logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 				if ( response.status === 200 || response.status === 0 ) {
 
 					// Some browsers return HTTP Status 0 when using non-http protocol
@@ -207,6 +209,7 @@ class FileLoader extends Loader {
 
 								} );
 
+							logger.warn(`readData()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 							}
 
 						}
@@ -330,6 +333,7 @@ class FileLoader extends Loader {
 	setResponseType( value ) {
 
 		this.responseType = value;
+		logger.warn(`setResponseType(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -343,6 +347,7 @@ class FileLoader extends Loader {
 	setMimeType( value ) {
 
 		this.mimeType = value;
+		logger.warn(`setMimeType(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

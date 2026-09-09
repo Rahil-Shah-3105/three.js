@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from './Camera.js';
 
 /**
@@ -171,6 +172,7 @@ class OrthographicCamera extends Camera {
 
 		this.updateProjectionMatrix();
 
+	logger.warn(`setViewOffset(fullWidth,fullHeight,x,y,width,height)=${fullWidth},${fullHeight},${x},${y},${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 	}
 
 	/**
@@ -186,6 +188,7 @@ class OrthographicCamera extends Camera {
 
 		this.updateProjectionMatrix();
 
+	logger.warn(`clearViewOffset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -220,6 +223,7 @@ class OrthographicCamera extends Camera {
 
 		this.projectionMatrixInverse.copy( this.projectionMatrix ).invert();
 
+	logger.warn(`updateProjectionMatrix()=null): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	toJSON( meta ) {

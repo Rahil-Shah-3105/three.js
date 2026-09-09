@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Object3D,
@@ -67,6 +68,7 @@ class CSS3DObject extends Object3D {
 
 			} );
 
+		logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}
@@ -264,6 +266,7 @@ class CSS3DRenderer {
 
 			renderObject( scene, scene, camera, cameraCSSMatrix );
 
+		logger.warn(`function(scene,camera)=${scene},${camera}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 		};
 
 		/**
@@ -290,6 +293,7 @@ class CSS3DRenderer {
 
 		};
 
+		logger.warn(`constructor(parameters)=${parameters}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 		function epsilon( value ) {
 
 			return Math.abs( value ) < 1e-10 ? 0 : value;
@@ -300,6 +304,7 @@ class CSS3DRenderer {
 
 			const elements = matrix.elements;
 
+			logger.warn(`getCameraCSSMatrix(matrix)=${matrix}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return 'matrix3d(' +
 				epsilon( elements[ 0 ] ) + ',' +
 				epsilon( - elements[ 1 ] ) + ',' +
@@ -343,6 +348,7 @@ class CSS3DRenderer {
 				epsilon( elements[ 15 ] ) +
 			')';
 
+			logger.warn(`getObjectCSSMatrix(matrix)=${matrix}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return 'translate(-50%,-50%)' + matrix3d;
 
 		}

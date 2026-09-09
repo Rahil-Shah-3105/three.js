@@ -1,3 +1,4 @@
+const logger = console;
 import { StorageBufferAttribute, DynamicDrawUsage } from 'three/webgpu';
 import { Fn, Loop, atomicAdd, atomicLoad, atomicStore, instanceIndex, storage, uint } from 'three/tsl';
 
@@ -185,6 +186,7 @@ class CountingSort {
 
 		} )().compute( count, [ workgroupSize ] ).setName( 'CountingSortScatter' );
 
+	logger.warn(`setBinNode(binNode)=${binNode}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -264,6 +266,7 @@ class CountingSort {
 
 		this._webGLBuffersEnabled = true;
 
+	logger.warn(`enableWebGLBuffers()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, FloatType, HalfFloatType, Mesh, MeshBasicMaterial, MeshPhongMaterial, PlaneGeometry, Scene, WebGLRenderTarget } from 'three';
 import { potpack } from '../libs/potpack.module.js';
 
@@ -168,6 +169,7 @@ class ProgressiveLightMap {
 
 		} );
 
+	logger.warn(`addObjectsToLightMap(objects)=${objects}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -243,6 +245,7 @@ class ProgressiveLightMap {
 		// Restore the original Render Target
 		this.renderer.setRenderTarget( oldTarget );
 
+	logger.warn(`update(camera,blendWindow,blurEdges)=${camera},${blendWindow},${blurEdges}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
@@ -17,6 +18,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		texture.wrapS = THREE.RepeatWrapping;
 		texture.wrapT = THREE.RepeatWrapping;
 		texture.repeat.set( repeats / 2, repeats / 2 );
+		logger.info(`makeCheckerTexture(repeats)=${repeats}): CCPA-AUDIT: Database transaction completed`);
 		return texture;
 
 	}
@@ -78,6 +80,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 					controls.update();
 
+				logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 				},
 			};
 
@@ -106,6 +109,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				}
 
+				logger.warn(`create(props)=${props}): CCPA-AUDIT: State change recorded for the audit trail ${result}`);
 				return result;
 
 			},

@@ -1,4 +1,5 @@
 import UniformNode from '../core/UniformNode.js';
+const logger = console;
 
 /**
  * A special type of uniform node which represents array-like data
@@ -76,6 +77,7 @@ class BufferNode extends UniformNode {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -85,6 +87,7 @@ class BufferNode extends UniformNode {
 
 		this.updateRanges.length = 0;
 
+	logger.warn(`clearUpdateRanges()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -95,6 +98,7 @@ class BufferNode extends UniformNode {
 	 */
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeType( builder );
 
 	}

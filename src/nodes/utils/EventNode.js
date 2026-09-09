@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 
 /**
@@ -85,6 +86,7 @@ class EventNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}
@@ -93,18 +95,21 @@ class EventNode extends Node {
 
 		this.callback( frame );
 
+	logger.warn(`update(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateBefore( frame ) {
 
 		this.callback( frame );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateAfter( frame ) {
 
 		this.callback( frame );
 
+	logger.warn(`updateAfter(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

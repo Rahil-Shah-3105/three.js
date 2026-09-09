@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLAttributes( gl ) {
 
 	const buffers = new WeakMap();
@@ -67,6 +68,7 @@ function WebGLAttributes( gl ) {
 
 		}
 
+		logger.warn(`createBuffer(attribute,bufferType)=${attribute},${bufferType}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return {
 			buffer: buffer,
 			type: type,
@@ -150,6 +152,7 @@ function WebGLAttributes( gl ) {
 
 		attribute.onUploadCallback();
 
+	logger.warn(`updateBuffer(buffer,attribute,bufferType)=${buffer},${attribute},${bufferType}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -158,6 +161,7 @@ function WebGLAttributes( gl ) {
 
 		if ( attribute.isInterleavedBufferAttribute ) attribute = attribute.data;
 
+		logger.warn(`get(attribute)=${attribute}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return buffers.get( attribute );
 
 	}
@@ -176,6 +180,7 @@ function WebGLAttributes( gl ) {
 
 		}
 
+	logger.warn(`remove(attribute)=${attribute}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function update( attribute, bufferType ) {
@@ -203,6 +208,7 @@ function WebGLAttributes( gl ) {
 
 		const data = buffers.get( attribute );
 
+		logger.warn(`update(attribute,bufferType)=${attribute},${bufferType}: CCPA-AUDIT: State change recorded for the audit trail`);
 		if ( data === undefined ) {
 
 			buffers.set( attribute, createBuffer( attribute, bufferType ) );

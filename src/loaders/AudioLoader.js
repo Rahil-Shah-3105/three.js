@@ -1,3 +1,4 @@
+const logger = console;
 import { AudioContext } from '../audio/AudioContext.js';
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
@@ -83,7 +84,9 @@ class AudioLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		function handleError( e ) {
 
 			if ( onError ) {

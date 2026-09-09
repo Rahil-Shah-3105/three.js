@@ -1,4 +1,5 @@
 import TextureNode from './TextureNode.js';
+const logger = console;
 import { reflectVector, refractVector } from './ReflectVector.js';
 import { nodeObject, nodeProxy, vec3 } from '../tsl/TSLBase.js';
 
@@ -60,6 +61,7 @@ class CubeTextureNode extends TextureNode {
 
 		}
 
+		logger.warn(`getInputType()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return 'cubeTexture';
 
 	}
@@ -73,6 +75,7 @@ class CubeTextureNode extends TextureNode {
 
 		const texture = this.value;
 
+		logger.warn(`getDefaultUV()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		if ( texture.mapping === CubeReflectionMapping ) {
 
 			return reflectVector;
@@ -136,6 +139,7 @@ class CubeTextureNode extends TextureNode {
 
 		}
 
+		logger.warn(`setupUV(builder,uvNode)=${builder},${uvNode}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return uvNode;
 
 	}

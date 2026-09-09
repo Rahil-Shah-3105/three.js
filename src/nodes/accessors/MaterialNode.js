@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { reference } from './ReferenceNode.js';
 import { materialReference } from './MaterialReferenceNode.js';
 import { normalView } from './Normal.js';
@@ -65,6 +66,7 @@ class MaterialNode extends Node {
 
 		}
 
+		logger.warn(`getCache(property,type)=${property},${type}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return node;
 
 	}
@@ -77,6 +79,7 @@ class MaterialNode extends Node {
 	 */
 	getFloat( property ) {
 
+		logger.warn(`getFloat(property)=${property}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getCache( property, 'float' );
 
 	}
@@ -89,6 +92,7 @@ class MaterialNode extends Node {
 	 */
 	getColor( property ) {
 
+		logger.warn(`getColor(property)=${property}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getCache( property, 'color' );
 
 	}
@@ -101,6 +105,7 @@ class MaterialNode extends Node {
 	 */
 	getTexture( property ) {
 
+		logger.warn(`getTexture(property)=${property}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getCache( property === 'map' ? 'map' : property + 'Map', 'texture' );
 
 	}
@@ -422,6 +427,7 @@ class MaterialNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return node;
 
 	}

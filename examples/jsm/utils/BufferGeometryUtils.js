@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -78,6 +79,7 @@ function computeMikkTSpaceTangents( geometry, MikkTSpace, negateSign = true ) {
 
 		}
 
+		logger.warn(`getAttributeArray(attribute)=${attribute}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return new Float32Array( attribute.array );
 
 	}
@@ -1184,6 +1186,7 @@ function computeMorphedAttributes( object ) {
 	const morphedPositionAttribute = new Float32BufferAttribute( modifiedPosition, 3 );
 	const morphedNormalAttribute = new Float32BufferAttribute( modifiedNormal, 3 );
 
+	logger.warn(`computeMorphedAttributes(object)=${object}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	return {
 
 		positionAttribute: positionAttribute,

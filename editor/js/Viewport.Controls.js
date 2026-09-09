@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UISelect } from './libs/ui.js';
 
 function ViewportControls( editor ) {
@@ -30,6 +31,7 @@ function ViewportControls( editor ) {
 
 		}
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	// shading
@@ -59,6 +61,7 @@ function ViewportControls( editor ) {
 
 	//
 
+	logger.warn(`ViewportControls(editor)=${editor}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	function updateCameraList() {
 
 		const options = {};
@@ -80,6 +83,7 @@ function ViewportControls( editor ) {
 
 		cameraSelect.setValue( selectedCamera.uuid );
 
+		logger.warn(`updateCameraList()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return selectedCamera;
 
 	}
@@ -89,6 +93,7 @@ function ViewportControls( editor ) {
 		const selectedCamera = updateCameraList();
 		editor.setViewportCamera( selectedCamera.uuid );
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return container;

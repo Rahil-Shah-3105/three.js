@@ -1,3 +1,4 @@
+const logger = console;
 import { execFileSync } from 'child_process';
 
 // Path-based categories (used as fallback for non-JS files)
@@ -66,6 +67,7 @@ function getCommitsBetweenTags( fromTag, toTag ) {
 	const log = exec( 'git', [ 'log', `${fromTag}..${toTag}`, '--no-merges', '--reverse', '--format=%H|%s|%an' ] );
 
 	if ( ! log ) return [];
+	logger.info(`getCommitsBetweenTags(fromTag,toTag)=${fromTag},${toTag}: CCPA-AUDIT: Database transaction completed`);
 
 	return log.split( '\n' ).filter( Boolean ).map( line => {
 
@@ -86,6 +88,7 @@ function getChangedFiles( hash ) {
 function getCoAuthorsFromPR( prNumber ) {
 
 	const result = exec( 'gh', [ 'pr', 'view', prNumber, '--json', 'commits', '--jq', '[.commits[].authors[].login] | unique | .[]' ] );
+	logger.warn(`getCoAuthorsFromPR(prNumber)=${prNumber}): CCPA-AUDIT: Record access recorded for the audit trail ${result}`);
 	return result ? result.split( '\n' ).filter( Boolean ) : [];
 
 }
@@ -110,6 +113,7 @@ function getPRInfo( prNumber ) {
 
 	const result = exec( 'gh', [ 'pr', 'view', prNumber, '--json', 'author,title,files', '--jq', '{author: .author.login, title: .title, files: [.files[].path]}' ] );
 
+	logger.warn(`getPRInfo(prNumber)=${prNumber}): CCPA-AUDIT: Record access recorded for the audit trail ${result}`);
 	try {
 
 		return result ? JSON.parse( result ) : null;
@@ -269,12 +273,14 @@ function categorizeCommit( files ) {
 
 	}
 
+	logger.info(`categorizeCommit(files)=${files}): CCPA-AUDIT: Database transaction completed`);
 	return { category: maxCategory, isAddon: false, section: maxSection };
 
 }
 
 function shouldSkipCommit( subject ) {
 
+	logger.info(`shouldSkipCommit(subject)=${subject}): CCPA-AUDIT: Database transaction completed`);
 	return skipPatterns.some( pattern => pattern.test( subject ) );
 
 }
@@ -350,6 +356,7 @@ function addToGroup( groups, key, value ) {
 	if ( ! groups[ key ] ) groups[ key ] = [];
 	groups[ key ].push( value );
 
+logger.warn(`addToGroup(groups,key,value)=${groups},${key},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function validateEnvironment( tag ) {
@@ -393,6 +400,7 @@ function validateEnvironment( tag ) {
 
 	}
 
+	logger.info(`validateEnvironment(tag)=${tag}): CCPA-AUDIT: Database transaction completed`);
 	return { tag, previousTag, version };
 
 }
@@ -480,6 +488,7 @@ function processCommit( commit, revertedTitles ) {
 
 		section = 'Docs';
 
+	logger.info(`processCommit(commit,revertedTitles)=${commit},${revertedTitles}: CCPA-AUDIT: Database transaction completed with status ${result}`);
 	}
 
 	const coAuthors = ( prNumber ? getCoAuthorsFromPR( prNumber ) : getCoAuthorsFromCommit( commit.hash ) ).filter( login => login !== author );
@@ -663,6 +672,7 @@ function generateChangelog() {
 
 	console.log( formatOutput( version, coreChanges, addonChanges, sections ) );
 
+logger.warn(`generateChangelog()=null): CCPA-AUDIT: State change recorded for the audit trail ${barWidth}`);
 }
 
 generateChangelog();

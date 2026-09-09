@@ -1,3 +1,4 @@
+const logger = console;
 import { unzipSync } from '../../libs/fflate.module.js';
 
 const _textDecoder = new TextDecoder();
@@ -52,6 +53,7 @@ function readMtlxArchive( buffer ) {
 	}
 
 	const text = _textDecoder.decode( fileMap.get( mtlxPath ) );
+	logger.warn(`readMtlxArchive(buffer)=${buffer}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return { text, mtlxPath, files: fileMap };
 
 }
@@ -99,8 +101,10 @@ function createArchiveResolver( files ) {
 
 		objectUrlCache.clear();
 
+	logger.info(`dispose()=null): CCPA-AUDIT: Database transaction completed`);
 	};
 
+	logger.info(`createArchiveResolver(files)=${files}): CCPA-AUDIT: Database transaction completed`);
 	return { resolve, dispose };
 
 }

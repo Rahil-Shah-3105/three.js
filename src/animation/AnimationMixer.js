@@ -1,3 +1,4 @@
+const logger = console;
 import { AnimationAction } from './AnimationAction.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { LinearInterpolant } from '../math/interpolants/LinearInterpolant.js';
@@ -706,6 +707,7 @@ class AnimationMixer extends EventDispatcher {
 
 		}
 
+		logger.warn(`update(deltaTime)=${deltaTime}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -728,6 +730,7 @@ class AnimationMixer extends EventDispatcher {
 
 		}
 
+		logger.warn(`setTime(time)=${time}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.update( time ); // Update used to set exact time. Returns "this" AnimationMixer object.
 
 	}

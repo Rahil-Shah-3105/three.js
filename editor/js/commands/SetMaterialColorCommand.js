@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetMaterialColorCommand extends Command {
@@ -38,6 +39,7 @@ class SetMaterialColorCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -54,6 +56,7 @@ class SetMaterialColorCommand extends Command {
 
 		this.newValue = cmd.newValue;
 
+	logger.warn(`update(cmd)=${cmd}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

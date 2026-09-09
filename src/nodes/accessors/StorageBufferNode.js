@@ -1,4 +1,5 @@
 import BufferNode from './BufferNode.js';
+const logger = console;
 import { bufferAttribute } from './BufferAttributeNode.js';
 import { varying } from '../tsl/TSLBase.js';
 import { storageElement } from '../utils/StorageArrayElementNode.js';
@@ -192,6 +193,7 @@ class StorageBufferNode extends BufferNode {
 
 		}
 
+		logger.warn(`getHash(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return String( id );
 
 	}
@@ -230,6 +232,7 @@ class StorageBufferNode extends BufferNode {
 
 		this.isPBO = value;
 
+		logger.warn(`setPBO(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -255,6 +258,7 @@ class StorageBufferNode extends BufferNode {
 
 		this.access = value;
 
+		logger.warn(`setAccess(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -266,6 +270,7 @@ class StorageBufferNode extends BufferNode {
 	 */
 	toReadOnly() {
 
+		logger.warn(`toReadOnly()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.setAccess( NodeAccess.READ_ONLY );
 
 	}
@@ -280,6 +285,7 @@ class StorageBufferNode extends BufferNode {
 
 		this.isAtomic = value;
 
+		logger.warn(`setAtomic(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -309,6 +315,7 @@ class StorageBufferNode extends BufferNode {
 
 		}
 
+		logger.warn(`getAttributeData()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return {
 			attribute: this._attribute,
 			varying: this._varying
@@ -358,6 +365,7 @@ class StorageBufferNode extends BufferNode {
 
 		}
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return 'void';
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { ArrayCamera } from '../../cameras/ArrayCamera.js';
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { PerspectiveCamera } from '../../cameras/PerspectiveCamera.js';
@@ -628,6 +629,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.warn(`onInputSourcesChange(event)=${event}): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		//
@@ -706,6 +708,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.warn(`setProjectionFromUnion(camera,cameraL,cameraR)=${camera},${cameraL},${cameraR}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function updateCamera( camera, parent ) {
@@ -722,6 +725,7 @@ class WebXRManager extends EventDispatcher {
 
 			camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
+		logger.warn(`updateCamera(camera,parent)=${camera},${parent}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**
@@ -833,6 +837,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.warn(`updateUserCamera(camera,cameraXR,parent)=${camera},${cameraXR},${parent}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**

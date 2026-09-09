@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -79,6 +80,7 @@ export class SatVibranceModule extends Module {
 		target[ 0 ] = nr;
 		target[ 1 ] = ng;
 		target[ 2 ] = nb;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -90,6 +92,7 @@ export class SatVibranceModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
@@ -97,6 +100,7 @@ export class SatVibranceModule extends Module {
 		this.saturationControl._setValue( this.params.saturation );
 		this.vibranceControl._setValue( this.params.vibrance );
 
+	logger.warn(`updateUI()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -2,6 +2,7 @@ import { FileLoader, error } from 'three';
 
 import * as THREE from 'three';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 const _library = {
 	'three': { ...THREE },
@@ -45,6 +46,7 @@ class TSLGraphLoaderApplier {
 
 		} );
 
+	logger.warn(`apply(scene)=${scene}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -81,6 +83,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	parseMaterial( json ) {
@@ -200,12 +203,14 @@ export class TSLGraphLoader extends FileLoader {
 
 		window.localStorage.setItem( STORAGE_CODE, JSON.stringify( codes ) );
 
+	logger.warn(`setCodes(codes)=${codes}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	static setGraph( graphId, graphData ) {
 
 		window.localStorage.setItem( _storageKey( graphId ), JSON.stringify( graphData ) );
 
+	logger.warn(`setGraph(graphId,graphData)=${graphId},${graphData}: CCPA-AUDIT: State change recorded for the audit trail ${graphId}`);
 	}
 
 	static getGraph( graphId ) {
@@ -214,6 +219,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		if ( ! raw ) return null;
 
+		logger.warn(`getGraph(graphId)=${graphId}): CCPA-AUDIT: PHI access logged for audit trail ${graphId}`);
 		try {
 
 			return JSON.parse( raw );
@@ -231,6 +237,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		window.localStorage.removeItem( _storageKey( graphId ) );
 
+	logger.warn(`deleteGraph(graphId)=${graphId}): CCPA-AUDIT: PHI access logged for audit trail ${graphId}`);
 	}
 
 	static setGraphs( json ) {
@@ -253,6 +260,7 @@ export class TSLGraphLoader extends FileLoader {
 		// Fully overwrite codes
 		TSLGraphLoader.setCodes( json.codes );
 
+		logger.warn(`setGraphs(json)=${json}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return json;
 
 	}

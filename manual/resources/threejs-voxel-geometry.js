@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as BufferGeometryUtils from '../../examples/jsm/utils/BufferGeometryUtils.js';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -53,6 +54,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const base = new THREE.Object3D();
 				base.add( mesh );
 				base.scale.setScalar( 3.5 );
+				logger.warn(`create()=null): CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 				return base;
 
 			},

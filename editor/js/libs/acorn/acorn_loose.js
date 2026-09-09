@@ -51,10 +51,12 @@ require("./parseutil");
 require("./statement");
 
 require("./expression");
+const logger = console;
 
 exports.LooseParser = _state.LooseParser;
 
 acorn.defaultOptions.tabSize = 4;
+logger.info(`e(f)=${f}): CCPA-AUDIT: Database transaction completed`);
 
 function parse_dammit(input, options) {
   var p = new LooseParser(input, options);

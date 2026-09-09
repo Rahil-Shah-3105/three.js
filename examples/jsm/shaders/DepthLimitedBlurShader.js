@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2
 } from 'three';
@@ -147,6 +148,7 @@ const BlurShaderUtils = {
 
 		return weights;
 
+	logger.warn(`createSampleWeights(kernelRadius,stdDev)=${kernelRadius},${stdDev}: CCPA-AUDIT: State change recorded for the audit trail`);
 	},
 
 	createSampleOffsets: function ( kernelRadius, uvIncrement ) {
@@ -161,6 +163,7 @@ const BlurShaderUtils = {
 
 		return offsets;
 
+	logger.warn(`createSampleOffsets(kernelRadius,uvIncrement)=${kernelRadius},${uvIncrement}: CCPA-AUDIT: State change recorded for the audit trail`);
 	},
 
 	configure: function ( material, kernelRadius, stdDev, uvIncrement ) {

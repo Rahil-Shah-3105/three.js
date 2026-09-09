@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 
 /**
@@ -188,6 +189,7 @@ class PropertyMixer {
 		this._mixBufferRegionAdditive( buffer, offset, 0, weight, stride );
 		this.cumulativeWeightAdditive += weight;
 
+	logger.warn(`accumulateAdditive(weight)=${weight}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -241,6 +243,7 @@ class PropertyMixer {
 
 		}
 
+	logger.warn(`apply(accuIndex)=${accuIndex}): CCPA-AUDIT: State change recorded for the audit trail ${stride}`);
 	}
 
 
@@ -271,6 +274,7 @@ class PropertyMixer {
 		this.cumulativeWeight = 0;
 		this.cumulativeWeightAdditive = 0;
 
+	logger.warn(`saveOriginalState()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -281,6 +285,7 @@ class PropertyMixer {
 		const originalValueOffset = this.valueSize * 3;
 		this.binding.setValue( this.buffer, originalValueOffset );
 
+	logger.warn(`restoreOriginalState()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// internals

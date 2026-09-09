@@ -1,3 +1,4 @@
+const logger = console;
 import { Parameters } from './Parameters.js';
 import { WebGPURenderer, WebGLBackend, Node } from 'three/webgpu';
 import { getItem, setItem } from '../Inspector.js';
@@ -68,6 +69,7 @@ function _loadState() {
 
 	}
 
+	logger.warn(`_loadState()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return _state;
 
 }
@@ -81,6 +83,7 @@ function _saveState() {
 		storage: _state.storage
 	} );
 
+logger.warn(`_saveState()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 _loadState();
@@ -235,6 +238,7 @@ Shares the same state across any page within the current origin.` );
 
 		}
 
+	logger.warn(`setActiveExtension(name,value)=${name},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	_updateExtensionUI( extension ) {

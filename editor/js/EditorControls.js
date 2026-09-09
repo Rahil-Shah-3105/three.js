@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 class EditorControls extends THREE.EventDispatcher {
 
@@ -81,6 +82,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			scope.dispatchEvent( changeEvent );
 
+		logger.warn(`function(target)=${target}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 		};
 
 		this.pan = function ( delta ) {
@@ -97,6 +99,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			scope.dispatchEvent( changeEvent );
 
+		logger.warn(`function(delta)=${delta}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 		};
 
 		this.zoom = function ( delta ) {
@@ -147,6 +150,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 		//
 
+		logger.warn(`constructor(object)=${object}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 		function onPointerDown( event ) {
 
 			if ( scope.enabled === false ) return;
@@ -370,6 +374,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 				}
 
+				logger.warn(`getClosest(touch,touches)=${touch},${touches}: CCPA-AUDIT: Record access recorded for the audit trail`);
 				return closest;
 
 			}
@@ -414,6 +419,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			pointers.push( event.pointerId );
 
+		logger.warn(`addPointer(event)=${event}): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function removePointer( event ) {
@@ -425,6 +431,7 @@ class EditorControls extends THREE.EventDispatcher {
 				if ( pointers[ i ] == event.pointerId ) {
 
 					pointers.splice( i, 1 );
+					logger.warn(`removePointer(event)=${event}): CCPA-AUDIT: State change recorded for the audit trail`);
 					return;
 
 				}
@@ -464,6 +471,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			var pointerId = ( event.pointerId === pointers[ 0 ] ) ? pointers[ 1 ] : pointers[ 0 ];
 
+			logger.warn(`getSecondPointerPosition(event)=${event}): CCPA-AUDIT: Record access recorded for the audit trail ${pointerId}`);
 			return pointerPositions[ pointerId ];
 
 		}

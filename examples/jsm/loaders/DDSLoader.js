@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CompressedTextureLoader,
 	RGBAFormat,
@@ -130,6 +131,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 			}
 
+			logger.warn(`loadARGBMip(buffer,dataOffset,width,height)=${buffer},${dataOffset},${width},${height}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return byteArray;
 
 		}
@@ -157,6 +159,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 			}
 
+			logger.warn(`loadRGBMip(buffer,dataOffset,width,height)=${buffer},${dataOffset},${width},${height}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return byteArray;
 
 		}

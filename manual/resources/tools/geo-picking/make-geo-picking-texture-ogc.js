@@ -1,3 +1,4 @@
+const logger = console;
 /* global parseGeom */
 const fs = require( 'fs' );
 const path = require( 'path' );
@@ -7,6 +8,7 @@ const baseDir = process.argv[ 2 ];
 
 function readJSON( name ) {
 
+	logger.warn(`readJSON(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return JSON.parse( fs.readFileSync( path.join( baseDir, name ), { encoding: 'utf-8' } ) );
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class RemoveScriptCommand extends Command {
@@ -38,6 +39,7 @@ class RemoveScriptCommand extends Command {
 
 		this.editor.signals.scriptRemoved.dispatch( this.script );
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {

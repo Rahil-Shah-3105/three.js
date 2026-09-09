@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIButton, UIRow, UIInput } from './libs/ui.js';
 
 import { AddScriptCommand } from './commands/AddScriptCommand.js';
@@ -100,6 +101,7 @@ function SidebarScript( editor ) {
 
 	}
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	// signals
 
 	signals.objectSelected.add( function ( object ) {
@@ -116,6 +118,7 @@ function SidebarScript( editor ) {
 
 		}
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.scriptAdded.add( update );

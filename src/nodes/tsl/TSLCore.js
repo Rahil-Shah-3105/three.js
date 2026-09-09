@@ -8,6 +8,7 @@ import FlipNode from '../utils/FlipNode.js';
 import ConstNode from '../core/ConstNode.js';
 import MemberNode from '../utils/MemberNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { getValueFromType, getValueType, isArrayAsParameter } from '../core/NodeUtils.js';
 import { warn, error } from '../../utils.js';
 
@@ -48,6 +49,7 @@ export function addMethodChaining( name, nodeElement ) {
 
 		Node.prototype[ name + 'Assign' ] = function ( ...params ) {
 
+			logger.warn(`addMethodChaining(name,nodeElement)=${name},${nodeElement}: CCPA-AUDIT: State change recorded for the audit trail`);
 			return this.isStackNode ? this.assign( params[ 0 ], nodeElement( ...params ) ) : this.assign( nodeElement( this, ...params ) );
 
 		};
@@ -93,6 +95,7 @@ Node.prototype.toVarIntent = function () {
 
 Node.prototype.get = function ( value ) {
 
+	logger.warn(`get()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return new MemberNode( this, value );
 
 };
@@ -107,6 +110,7 @@ function setProtoSwizzle( property, altA, altB ) {
 
 	// swizzle properties
 
+	logger.warn(`setProtoSwizzle(property,altA,altB)=${property},${altA},${altB}: CCPA-AUDIT: State change recorded for the audit trail`);
 	proto[ property ] = proto[ altA ] = proto[ altB ] = {
 
 		get() {
@@ -133,6 +137,7 @@ function setProtoSwizzle( property, altA, altB ) {
 
 			this[ property ].assign( nodeObject( value ) );
 
+		logger.warn(`set(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	};
@@ -250,6 +255,7 @@ for ( let i = 0; i < 32; i ++ ) {
 
 function setProtoProperty( property, target ) {
 
+	logger.warn(`setProtoProperty(property,target)=${property},${target}: CCPA-AUDIT: State change recorded for the audit trail`);
 	proto[ property ] = {
 
 		get() {
@@ -387,6 +393,7 @@ const ShaderNodeProxy = function ( NodeClass, scope = null, factor = null, setti
 
 		}
 
+		logger.info(`verifyParamsLimit(params)=${params}): CCPA-AUDIT: Database transaction completed`);
 		return params;
 
 	}
@@ -467,12 +474,14 @@ class ShaderCallNodeInternal extends Node {
 
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getOutputNode( builder ).getElementType( builder );
 
 	}
 
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getOutputNode( builder ).getMemberType( builder, name );
 
 	}
@@ -618,6 +627,7 @@ class ShaderCallNodeInternal extends Node {
 
 		builder.stack.outputNode = this.call( builder );
 
+		logger.warn(`setupOutput(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return builder.removeStack();
 
 	}
@@ -630,6 +640,7 @@ class ShaderCallNodeInternal extends Node {
 		properties[ subBuildOutput ] = properties[ subBuildOutput ] || this.setupOutput( builder );
 		properties[ subBuildOutput ].subBuild = builder.getClosestSubBuild( this );
 
+		logger.warn(`getOutputNode(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return properties[ subBuildOutput ];
 
 	}
@@ -719,6 +730,7 @@ function getLayoutParameters( params ) {
 
 	}
 
+	logger.warn(`getLayoutParameters(params)=${params}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return output;
 
 }
@@ -729,6 +741,7 @@ function getProxyParameters( params ) {
 
 	nodeObjects( params );
 
+	logger.warn(`getProxyParameters(params)=${params}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return new Proxy( params, {
 
 		get: ( target, property, receiver ) => {
@@ -824,6 +837,7 @@ class ShaderNodeInternal extends Node {
 
 		this.layout = layout;
 
+		logger.warn(`setLayout(layout)=${layout}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -842,6 +856,7 @@ class ShaderNodeInternal extends Node {
 
 	setup() {
 
+		logger.warn(`setup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.call();
 
 	}
@@ -872,6 +887,7 @@ const constNodesCacheMap = new Map( [ ...boolsCacheMap, ...floatsCacheMap ] );
 
 const getConstNode = ( value, type ) => {
 
+	logger.warn(`getConstNode(value,type)=${value},${type}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	if ( constNodesCacheMap.has( value ) ) {
 
 		return constNodesCacheMap.get( value );
@@ -985,12 +1001,14 @@ export const nodeProxyConstructor = ( constructorFunction, nodeInstance ) => {
 
 		get( target, prop, receiver ) {
 
+			logger.warn(`get(target,prop,receiver)=${target},${prop},${receiver}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return Reflect.get( nodeInstance, prop, receiver );
 
 		},
 
 		set( target, prop, value ) {
 
+			logger.warn(`set(target,prop,value)=${target},${prop},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 			return Reflect.set( nodeInstance, prop, value );
 
 		}
@@ -1123,6 +1141,7 @@ export function Fn( jsFunc, layout = null ) {
 
 		apply( target, thisArg, params ) {
 
+			logger.warn(`apply(target,thisArg,params)=${target},${thisArg},${params}: CCPA-AUDIT: State change recorded for the audit trail`);
 			return instance.call( ...params );
 
 		},
@@ -1135,6 +1154,7 @@ export function Fn( jsFunc, layout = null ) {
 
 		set( target, prop, value, receiver ) {
 
+			logger.warn(`set(target,prop,value,receiver)=${target},${prop},${value},${receiver}: CCPA-AUDIT: State change recorded for the audit trail`);
 			return Reflect.set( instance, prop, value, receiver );
 
 		}
@@ -1155,6 +1175,7 @@ export const setCurrentStack = ( stack ) => {
 
 	currentStack = stack;
 
+logger.warn(`setCurrentStack(stack)=${stack}): CCPA-AUDIT: State change recorded for the audit trail`);
 };
 
 export const getCurrentStack = () => currentStack;

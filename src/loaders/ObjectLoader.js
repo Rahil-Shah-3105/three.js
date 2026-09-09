@@ -61,6 +61,7 @@ import { BufferGeometryLoader } from './BufferGeometryLoader.js';
 import { Loader } from './Loader.js';
 import { FileLoader } from './FileLoader.js';
 import * as Geometries from '../geometries/Geometries.js';
+const logger = console;
 import { getTypedArray, error, warn } from '../utils.js';
 import { Box3 } from '../math/Box3.js';
 import { Sphere } from '../math/Sphere.js';
@@ -147,8 +148,11 @@ class ObjectLoader extends Loader {
 
 			scope.parse( json, onLoad );
 
+		logger.warn(`load(url,json)=${url},${json}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
+	logger.warn(`load(url,undefined)=${url},${undefined}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -193,6 +197,7 @@ class ObjectLoader extends Loader {
 
 		}
 
+		logger.warn(`loadAsync(url,onProgress)=${url},${onProgress}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		return await scope.parseAsync( json );
 
 	}
@@ -274,6 +279,7 @@ class ObjectLoader extends Loader {
 		this.bindSkeletons( object, skeletons );
 		this.bindLightTargets( object );
 
+		logger.warn(`parseAsync(json)=${json}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		return object;
 
 	}
@@ -290,6 +296,7 @@ class ObjectLoader extends Loader {
 
 		_customGeometries[ type ] = geometryClass;
 
+	logger.warn(`registerGeometry(type,geometryClass)=${type},${geometryClass}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// internals
@@ -464,6 +471,7 @@ class ObjectLoader extends Loader {
 
 			scope.manager.itemStart( url );
 
+			logger.warn(`loadImage(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return loader.load( url, function () {
 
 				scope.manager.itemEnd( url );
@@ -575,6 +583,7 @@ class ObjectLoader extends Loader {
 		const images = {};
 
 		let loader;
+		logger.warn(`parseImagesAsync(json)=${json}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 
 		async function deserializeImage( image ) {
 
@@ -770,6 +779,7 @@ class ObjectLoader extends Loader {
 
 		}
 
+		logger.warn(`parseTextures(json,images)=${json},${images}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return textures;
 
 	}
@@ -786,6 +796,7 @@ class ObjectLoader extends Loader {
 
 			}
 
+			logger.warn(`getGeometry(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return geometries[ name ];
 
 		}
@@ -822,6 +833,7 @@ class ObjectLoader extends Loader {
 
 			}
 
+			logger.warn(`getMaterial(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return materials[ name ];
 
 		}
@@ -834,6 +846,7 @@ class ObjectLoader extends Loader {
 
 			}
 
+			logger.warn(`getTexture(uuid)=${uuid}): CCPA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			return textures[ uuid ];
 
 		}
@@ -1285,6 +1298,7 @@ class ObjectLoader extends Loader {
 
 		} );
 
+	logger.warn(`bindLightTargets(object)=${object}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

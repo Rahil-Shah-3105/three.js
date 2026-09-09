@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetShadowValueCommand extends Command {
@@ -29,6 +30,7 @@ class SetShadowValueCommand extends Command {
 		this.object.shadow[ this.attributeName ] = this.newValue;
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -42,6 +44,7 @@ class SetShadowValueCommand extends Command {
 
 		this.newValue = cmd.newValue;
 
+	logger.warn(`update(cmd)=${cmd}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

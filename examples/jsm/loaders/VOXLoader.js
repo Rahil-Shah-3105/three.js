@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -28,6 +29,7 @@ function readString( data, offset ) {
 
 	}
 
+	logger.warn(`readString(data,offset)=${data},${offset}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return { value: str, size: 4 + size };
 
 }
@@ -55,6 +57,7 @@ function readDict( data, offset ) {
 
 	}
 
+	logger.warn(`readDict(data,offset)=${data},${offset}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return { value: dict, size: totalSize };
 
 }
@@ -146,6 +149,7 @@ function applyTransform( object, node ) {
 
 	}
 
+logger.warn(`applyTransform(object,node)=${object},${node}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 // Recursively build Three.js object graph from VOX nodes
@@ -283,7 +287,9 @@ class VOXLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -585,6 +591,7 @@ class VOXLoader extends Loader {
 
 				}
 
+				logger.warn(`get(target,prop)=${target},${prop}: CCPA-AUDIT: Record access recorded for the audit trail`);
 				return target[ prop ];
 
 			}

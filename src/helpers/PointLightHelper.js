@@ -1,3 +1,4 @@
+const logger = console;
 import { Mesh } from '../objects/Mesh.js';
 import { MeshBasicMaterial } from '../materials/MeshBasicMaterial.js';
 import { SphereGeometry } from '../geometries/SphereGeometry.js';
@@ -107,6 +108,7 @@ class PointLightHelper extends Mesh {
 		}
 		*/
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

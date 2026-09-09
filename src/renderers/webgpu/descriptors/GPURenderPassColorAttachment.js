@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPURenderPassColorAttachment`, the type of each
  * entry in `GPURenderPassDescriptor.colorAttachments`.
@@ -65,6 +66,7 @@ class GPURenderPassColorAttachment {
 		this.loadOp = undefined;
 		this.storeOp = undefined;
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

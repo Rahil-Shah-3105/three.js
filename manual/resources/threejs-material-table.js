@@ -1,3 +1,4 @@
+const logger = console;
 const materials = [
 	{
 		name: 'MeshBasicMaterial',
@@ -230,6 +231,7 @@ function addElem( type, parent, content ) {
 
 	}
 
+	logger.warn(`addElem(type,parent,content)=${type},${parent},${content}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return elem;
 
 }

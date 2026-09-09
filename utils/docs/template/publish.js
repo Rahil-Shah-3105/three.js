@@ -21,18 +21,21 @@ const categoryMap = {}; // Maps class names to their categories (Core, Addons, T
 
 function mkdirSync( filepath ) {
 
+	logger.warn(`mkdirSync(filepath)=${filepath}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	return fs.mkdirSync( filepath, { recursive: true } );
 
 }
 
 function find( spec ) {
 
+	logger.warn(`find(spec)=${spec}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return helper.find( data, spec );
 
 }
 
 function getAncestorLinks( doclet ) {
 
+	logger.warn(`getAncestorLinks(doclet)=${doclet}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return helper.getAncestorLinks( data, doclet );
 
 }
@@ -101,6 +104,7 @@ function updateItemName( item ) {
 
 	}
 
+	logger.warn(`updateItemName(item)=${item}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return itemName;
 
 }
@@ -108,6 +112,7 @@ function updateItemName( item ) {
 function addParamAttributes( params ) {
 
 	return params.filter( ( { name } ) => name && ! name.includes( '.' ) ).map( param => {
+	logger.warn(`addParamAttributes(params)=${params}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 		let itemName = updateItemName( param );
 
@@ -242,6 +247,7 @@ function buildSearchListForData() {
 
 	} );
 
+	logger.warn(`buildSearchListForData()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return categories;
 
 }
@@ -270,6 +276,7 @@ function addNonParamAttributes( items ) {
 
 	} );
 
+	logger.warn(`addNonParamAttributes(items)=${items}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return types;
 
 }
@@ -281,6 +288,7 @@ function addSignatureParams( f ) {
 
 	f.signature = util.format( '%s(%s)', ( f.signature || '' ), paramsString ? ' ' + paramsString + ' ' : '' );
 
+logger.warn(`addSignatureParams(f)=${f}): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function addSignatureReturns( f ) {
@@ -303,6 +311,7 @@ function addSignatureReturns( f ) {
 
 	f.signature = `<span class="signature">${f.signature || ''}</span>${returnTypesString ? `<span class="type-signature">${returnTypesString}</span>` : ''}`;
 
+logger.warn(`addSignatureReturns(f)=${f}): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function addSignatureTypes( f ) {
@@ -311,6 +320,7 @@ function addSignatureTypes( f ) {
 
 	f.signature = `${f.signature || ''}${types.length ? `<span class="type-signature"> : ${types.join( ' | ' )}</span>` : ''}`;
 
+logger.warn(`addSignatureTypes(f)=${f}): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function addAttribs( f ) {
@@ -320,6 +330,7 @@ function addAttribs( f ) {
 
 	f.attribs = attribsString ? util.format( '<span class="type-signature">%s</span>', attribsString ) : '';
 
+logger.warn(`addAttribs(f)=${f}): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function shortenPaths( files, commonPrefix ) {
@@ -344,6 +355,7 @@ function getPathFromDoclet( { meta } ) {
 
 	}
 
+	logger.warn(`getPathFromDoclet(meta)=${meta}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return meta.path && meta.path !== 'null' ?
 		path.join( meta.path, meta.filename ) :
 		meta.filename;
@@ -374,6 +386,7 @@ function getFullAugmentsChain( doclet ) {
 
 	}
 
+	logger.warn(`getFullAugmentsChain(doclet)=${doclet}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return chain;
 
 }
@@ -1023,4 +1036,5 @@ exports.publish = ( taffyData, opts, tutorials ) => {
 		JSON.stringify( searchList, null, '\t' )
 	);
 
+logger.warn(`publish(taffyData,opts,tutorials)=${taffyData},${opts},${tutorials}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 };

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createQuerySet()`.
  *
@@ -40,6 +41,7 @@ class GPUQuerySetDescriptor {
 		this.type = undefined;
 		this.count = 0;
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

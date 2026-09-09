@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 import { Style } from './Style.js';
 import { Graph } from './Graph.js';
@@ -59,6 +60,7 @@ export class Profiler extends EventDispatcher {
 		}
 
 		if ( this.position === 'right' ) {
+		logger.warn(`getSize()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
 			return { width: this.panel.offsetWidth, height: 0 };
 
@@ -112,6 +114,7 @@ export class Profiler extends EventDispatcher {
 
 			}
 
+		logger.warn(`handleOrientationChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		// Initial check
@@ -121,6 +124,7 @@ export class Profiler extends EventDispatcher {
 		window.addEventListener( 'orientationchange', handleOrientationChange );
 		window.addEventListener( 'resize', handleOrientationChange );
 
+	logger.warn(`setupOrientationListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setupWindowResizeListener() {
@@ -203,6 +207,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+	logger.warn(`setupWindowResizeListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	constrainWindowToBounds( windowPanel ) {
@@ -371,6 +376,7 @@ export class Profiler extends EventDispatcher {
 		this.toggleGraph.domElement.className = 'profiler-toggle-graph';
 		this.toggleButton.appendChild( this.toggleGraph.domElement );
 
+	logger.warn(`setupShell()=null): CCPA-AUDIT: State change recorded for the audit trail ${hideBtn}`);
 	}
 
 	setupResizing() {
@@ -458,6 +464,7 @@ export class Profiler extends EventDispatcher {
 
 		resizer.addEventListener( 'pointerdown', onStart );
 
+	logger.warn(`setupResizing()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toggleMaximize() {
@@ -615,6 +622,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`addTab(tab)=${tab}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addBuiltinTab( tab ) {
@@ -690,6 +698,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`addBuiltinTab(tab)=${tab}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	removeTab( tab ) {
@@ -782,6 +791,7 @@ export class Profiler extends EventDispatcher {
 		tab.onVisibilityChange = null;
 		tab.profiler = null;
 
+	logger.warn(`removeTab(tab)=${tab}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updatePanelSize() {
@@ -849,6 +859,7 @@ export class Profiler extends EventDispatcher {
 		this.dispatchEvent( { type: 'resize' } );
 		this.checkHeaderScroll();
 
+	logger.warn(`updatePanelSize()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	checkHeaderScroll() {
@@ -871,6 +882,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.info(`checkHeaderScroll()=null): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	setupTabDragAndDrop( tab ) {
@@ -1005,6 +1017,7 @@ export class Profiler extends EventDispatcher {
 		// Set cursor to grab for tabs that can be detached
 		tab.button.style.cursor = 'grab';
 
+	logger.warn(`setupTabDragAndDrop(tab)=${tab}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	createPreviewWindow( tab, x, y ) {
@@ -1047,6 +1060,7 @@ export class Profiler extends EventDispatcher {
 
 		this.domElement.appendChild( windowPanel );
 
+		logger.warn(`createPreviewWindow(tab,x,y)=${tab},${x},${y}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return windowPanel;
 
 	}
@@ -1264,6 +1278,7 @@ export class Profiler extends EventDispatcher {
 		// Use the same z-index that was set on the preview window
 		windowPanel.style.setProperty( 'z-index', this.maxZIndex, 'important' );
 
+		logger.warn(`createDetachedWindow(tab,x,y)=${tab},${x},${y}: CCPA-AUDIT: State change recorded for the audit trail ${windowWidth}`);
 		return { panel: windowPanel, tab: tab };
 
 	}
@@ -1435,6 +1450,7 @@ export class Profiler extends EventDispatcher {
 
 		header.style.cursor = 'grab';
 
+	logger.warn(`setupDetachedWindowDrag(windowPanel,header,tab)=${windowPanel},${header},${tab}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setupDetachedWindowResize( windowPanel, resizerTop, resizerRight, resizerBottom, resizerLeft, resizerCorner ) {
@@ -1583,6 +1599,7 @@ export class Profiler extends EventDispatcher {
 		setupResizer( resizerLeft, 'left' );
 		setupResizer( resizerCorner, 'corner' );
 
+	logger.warn(`setupDetachedWindowResize(windowPanel,resizerTop,resizerRight,resizerBottom,resizerLeft,resizerCorner)=${windowPanel},${resizerTop},${resizerRight},${resizerBottom},${resizerLeft},${resizerCorner}: CCPA-AUDIT: State change recorded for the audit trail ${minWidth}`);
 	}
 
 	reattachTab( tab ) {
@@ -1690,6 +1707,7 @@ export class Profiler extends EventDispatcher {
 		this.saveLayout();
 		this.checkHeaderScroll();
 
+	logger.warn(`setActiveTab(id)=${id}): CCPA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	togglePanel() {
@@ -1803,6 +1821,7 @@ export class Profiler extends EventDispatcher {
 		// Save layout after position change
 		this.saveLayout();
 
+	logger.warn(`setPosition(targetPosition)=${targetPosition}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	saveLayout() {
@@ -1851,6 +1870,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`saveLayout()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	loadLayout() {
@@ -2032,6 +2052,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`loadLayout()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	restoreDetachedTabs() {
@@ -2133,6 +2154,7 @@ export class Profiler extends EventDispatcher {
 		// Update panel size after restoring detached tabs
 		this.updatePanelSize();
 
+	logger.warn(`restoreDetachedTabs()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setHorizontalAlign( value ) {
@@ -2140,6 +2162,7 @@ export class Profiler extends EventDispatcher {
 		this.horizontalAlign = value;
 		this.updateWidgetPosition();
 
+		logger.warn(`setHorizontalAlign(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2149,6 +2172,7 @@ export class Profiler extends EventDispatcher {
 		this.verticalAlign = value;
 		this.updateWidgetPosition();
 
+		logger.warn(`setVerticalAlign(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2225,6 +2249,7 @@ export class Profiler extends EventDispatcher {
 
 		this.notifyLayoutChange();
 
+	logger.warn(`updateWidgetPosition()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	isVertical() {
@@ -2241,6 +2266,7 @@ export class Profiler extends EventDispatcher {
 		this.dispatchEvent( { type: 'orientationchange', position: this.position, isVertical: isVert } );
 		this.dispatchEvent( { type: 'layoutchange', position: this.position, isVertical: isVert } );
 
+	logger.warn(`notifyLayoutChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

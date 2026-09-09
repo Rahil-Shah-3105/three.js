@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Raycaster,
@@ -151,6 +152,7 @@ class InteractiveGroup extends Group {
 		this.element.addEventListener( 'mousemove', this._onPointerEvent );
 		this.element.addEventListener( 'click', this._onPointerEvent );
 
+	logger.warn(`listenToPointerEvents(renderer,camera)=${renderer},${camera}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -186,6 +188,7 @@ class InteractiveGroup extends Group {
 		controller.addEventListener( 'selectstart', this._onXRControllerEvent );
 		controller.addEventListener( 'selectend', this._onXRControllerEvent );
 
+	logger.warn(`listenToXRControllerEvents(controller)=${controller}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

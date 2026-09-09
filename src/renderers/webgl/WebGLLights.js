@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -73,6 +74,7 @@ function UniformsCache() {
 
 			lights[ light.id ] = uniforms;
 
+			logger.warn(`get(light)=${light}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return uniforms;
 
 		}
@@ -544,6 +546,7 @@ function WebGLLights( extensions ) {
 
 		}
 
+	logger.warn(`setup(lights)=${lights}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setupView( lights, camera ) {
@@ -557,6 +560,7 @@ function WebGLLights( extensions ) {
 
 		const viewMatrix = camera.matrixWorldInverse;
 
+		logger.warn(`setupView(lights,camera)=${lights},${camera}: CCPA-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = lights.length; i < l; i ++ ) {
 
 			const light = lights[ i ];

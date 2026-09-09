@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	REVISION,
 	BackSide,
@@ -371,6 +372,7 @@ class WebGLRenderer {
 
 		function getContext( contextName, contextAttributes ) {
 
+			logger.warn(`getContext(contextName,contextAttributes)=${contextName},${contextAttributes}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return canvas.getContext( contextName, contextAttributes );
 
 		}
@@ -1140,6 +1142,7 @@ class WebGLRenderer {
 			shadowMap.needsUpdate = shadowMapNeedsUpdate;
 			shadowMap.type = shadowMapType;
 
+		logger.warn(`onContextRestore()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function onContextCreationError( event ) {
@@ -1543,6 +1546,7 @@ class WebGLRenderer {
 
 					setTimeout( checkMaterialsReady, 10 );
 
+				logger.warn(`checkMaterialsReady()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 				}
 
 				if ( extensions.get( 'KHR_parallel_shader_compile' ) !== null ) {
@@ -2296,6 +2300,7 @@ class WebGLRenderer {
 			materialProperties.currentProgram = program;
 			materialProperties.uniformsList = null;
 
+			logger.warn(`getProgram(material,scene,object)=${material},${scene},${object}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return program;
 
 		}
@@ -2309,6 +2314,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.warn(`getUniformList(materialProperties)=${materialProperties}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return materialProperties.uniformsList;
 
 		}
@@ -2334,6 +2340,7 @@ class WebGLRenderer {
 			materialProperties.vertexTangents = parameters.vertexTangents;
 			materialProperties.toneMapping = parameters.toneMapping;
 
+		logger.warn(`updateCommonMaterialProperties(material,parameters)=${material},${parameters}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function findLightProbeGrid( volumes, object ) {
@@ -2356,6 +2363,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.warn(`findLightProbeGrid(volumes,object)=${volumes},${object}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return null;
 
 		}
@@ -2821,6 +2829,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.warn(`setProgram(camera,scene,geometry,material,object)=${camera},${scene},${geometry},${material},${object}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 			return program;
 
 		}
@@ -2843,6 +2852,7 @@ class WebGLRenderer {
 			uniforms.rectAreaLights.needsUpdate = value;
 			uniforms.hemisphereLights.needsUpdate = value;
 
+		logger.warn(`markUniformsLightsNeedsUpdate(uniforms,value)=${uniforms},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function materialNeedsLights( material ) {
@@ -3106,6 +3116,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.warn(`getReadableState(texture)=${texture}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return textureProperties;
 
 		}

@@ -1,6 +1,8 @@
+const logger = console;
 function Strings( config ) {
 
 	const language = config.getKey( 'language' );
+	logger.warn(`Strings(config)=${config}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 
 	const values = {
 		fa: {

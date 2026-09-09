@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 
 /**
@@ -43,6 +44,7 @@ class Color4 extends Color {
 
 		this.a = a;
 
+		logger.warn(`set(r,g,b,a)=${r},${g},${b},${a}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return super.set( r, g, b );
 
 	}

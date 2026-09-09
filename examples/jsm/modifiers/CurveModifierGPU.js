@@ -1,3 +1,4 @@
+const logger = console;
 // Original src: https://github.com/zz85/threejs-path-flow
 const CHANNELS = 4;
 const TEXTURE_WIDTH = 1024;
@@ -78,6 +79,7 @@ function updateSplineTexture( texture, splineCurve, offset = 0 ) {
 
 	texture.needsUpdate = true;
 
+logger.warn(`updateSplineTexture(texture,splineCurve,offset)=${texture},${splineCurve},${offset}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 
@@ -92,6 +94,7 @@ function setTextureValue( texture, index, x, y, z, o ) {
 	data[ index * CHANNELS + i + 2 ] = DataUtils.toHalfFloat( z );
 	data[ index * CHANNELS + i + 3 ] = DataUtils.toHalfFloat( 1 );
 
+logger.warn(`setTextureValue(texture,index,x,y,z,o)=${texture},${index},${x},${y},${z},${o}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -103,6 +106,7 @@ function setTextureValue( texture, index, x, y, z, o ) {
  */
 function getUniforms( splineTexture ) {
 
+	logger.warn(`getUniforms(splineTexture)=${splineTexture}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return {
 		spineTexture: splineTexture,
 		pathOffset: 0, // time of path curve
@@ -157,6 +161,7 @@ function modifyShader( material, uniforms, numberOfCurves ) {
 
 	material.normalNode = varyingProperty( 'vec3', 'curveNormal' );
 
+logger.warn(`modifyShader(material,uniforms,numberOfCurves)=${material},${uniforms},${numberOfCurves}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -240,6 +245,7 @@ export class Flow {
 
 		updateSplineTexture( this.splineTexture, curve, index );
 
+	logger.warn(`updateCurve(index,curve)=${index},${curve}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

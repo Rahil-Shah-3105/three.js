@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptDecoder = (function () {
@@ -95,6 +96,7 @@ var MeshoptDecoder = (function () {
 			delete worker.requests[data.id];
 		};
 
+		logger.warn(`createWorker(url)=${url}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return worker;
 	}
 
@@ -124,6 +126,7 @@ var MeshoptDecoder = (function () {
 		workers.length = count;
 
 		URL.revokeObjectURL(url);
+		logger.info(`initWorkers(count)=${count}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	function decodeWorker(count, size, source, mode, filter) {
@@ -147,6 +150,7 @@ var MeshoptDecoder = (function () {
 
 	function workerProcess(event) {
 		var data = event.data;
+		logger.warn(`workerProcess(event)=${event}): CCPA-AUDIT: State change recorded for the audit trail`);
 		self.ready.then(function (instance) {
 			if (!data.id) {
 				return self.close();
@@ -189,6 +193,7 @@ var MeshoptDecoder = (function () {
 				decode(instance, instance.exports[decoders[mode]], target, count, size, source, instance.exports[filters[filter]]);
 				return target;
 			});
+			logger.warn(`decodeGltfBufferAsync(count,size,source,mode,filter)=${count},${size},${source},${mode},${filter}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		},
 	};
 })();

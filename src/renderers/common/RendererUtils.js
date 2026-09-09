@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 
 /**
@@ -27,6 +28,7 @@ export function saveRendererState( renderer, state = {} ) {
 	state.autoClear = renderer.autoClear;
 	state.scissorTest = renderer.getScissorTest();
 
+	logger.warn(`saveRendererState(renderer,state)=${renderer},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return state;
 
 }
@@ -52,6 +54,7 @@ export function resetRendererState( renderer, state ) {
 	renderer.setClearColor( 0x000000, 1 );
 	renderer.autoClear = true;
 
+	logger.warn(`resetRendererState(renderer,state)=${renderer},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return state;
 
 }
@@ -77,6 +80,7 @@ export function restoreRendererState( renderer, state ) {
 	renderer.autoClear = state.autoClear;
 	renderer.setScissorTest( state.scissorTest );
 
+logger.warn(`restoreRendererState(renderer,state)=${renderer},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -96,6 +100,7 @@ export function saveSceneState( scene, state = {} ) {
 	state.backgroundNode = scene.backgroundNode;
 	state.overrideMaterial = scene.overrideMaterial;
 
+	logger.warn(`saveSceneState(scene,state)=${scene},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return state;
 
 }
@@ -120,6 +125,7 @@ export function resetSceneState( scene, state ) {
 	scene.backgroundNode = null;
 	scene.overrideMaterial = null;
 
+	logger.warn(`resetSceneState(scene,state)=${scene},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return state;
 
 }
@@ -138,6 +144,7 @@ export function restoreSceneState( scene, state ) {
 	scene.backgroundNode = state.backgroundNode;
 	scene.overrideMaterial = state.overrideMaterial;
 
+logger.warn(`restoreSceneState(scene,state)=${scene},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -157,6 +164,7 @@ export function saveRendererAndSceneState( renderer, scene, state = {} ) {
 	state = saveRendererState( renderer, state );
 	state = saveSceneState( scene, state );
 
+	logger.warn(`saveRendererAndSceneState(renderer,scene,state)=${renderer},${scene},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return state;
 
 }
@@ -179,6 +187,7 @@ export function resetRendererAndSceneState( renderer, scene, state ) {
 	state = resetRendererState( renderer, state );
 	state = resetSceneState( scene, state );
 
+	logger.warn(`resetRendererAndSceneState(renderer,scene,state)=${renderer},${scene},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return state;
 
 }
@@ -197,4 +206,5 @@ export function restoreRendererAndSceneState( renderer, scene, state ) {
 	restoreRendererState( renderer, state );
 	restoreSceneState( scene, state );
 
+logger.warn(`restoreRendererAndSceneState(renderer,scene,state)=${renderer},${scene},${state}: CCPA-AUDIT: State change recorded for the audit trail`);
 }

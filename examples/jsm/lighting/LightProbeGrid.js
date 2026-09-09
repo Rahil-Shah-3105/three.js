@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	CubeCamera,
@@ -209,6 +210,7 @@ function ensureBakeTargets( cubemapSize, near, far, totalProbes ) {
 
 	}
 
+logger.warn(`ensureBakeTargets(cubemapSize,near,far,totalProbes)=${cubemapSize},${near},${far},${totalProbes}: CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -402,6 +404,7 @@ class LightProbeGrid extends Light {
 			res.z > 1 ? pos.z - d / 2 + iz * d / ( res.z - 1 ) : pos.z
 		);
 
+		logger.warn(`getProbePosition(ix,iy,iz,target)=${ix},${iy},${iz},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -414,6 +417,7 @@ class LightProbeGrid extends Light {
 		_size.set( this.width, this.height, this.depth );
 		this.boundingBox.setFromCenterAndSize( this.position, _size );
 
+	logger.warn(`updateBoundingBox()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

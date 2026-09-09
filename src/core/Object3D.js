@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -146,12 +147,14 @@ class Object3D extends EventDispatcher {
 
 			quaternion.setFromEuler( rotation, false );
 
+		logger.warn(`onRotationChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function onQuaternionChange() {
 
 			rotation.setFromQuaternion( quaternion, undefined, false );
 
+		logger.warn(`onQuaternionChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		rotation._onChange( onRotationChange );
@@ -453,6 +456,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrix.decompose( this.position, this.quaternion, this.scale );
 
+	logger.warn(`applyMatrix4(matrix)=${matrix}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -465,6 +469,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.premultiply( q );
 
+		logger.warn(`applyQuaternion(q)=${q}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -481,6 +486,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.setFromAxisAngle( axis, angle );
 
+	logger.warn(`setRotationFromAxisAngle(axis,angle)=${axis},${angle}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -492,6 +498,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.setFromEuler( euler, true );
 
+	logger.warn(`setRotationFromEuler(euler)=${euler}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -506,6 +513,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.setFromRotationMatrix( m );
 
+	logger.warn(`setRotationFromMatrix(m)=${m}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -519,6 +527,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.copy( q );
 
+	logger.warn(`setRotationFromQuaternion(q)=${q}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -782,6 +791,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`add(object)=${object}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -824,6 +834,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`remove(object)=${object}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -845,6 +856,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`removeFromParent()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -916,6 +928,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getObjectById( id ) {
 
+		logger.warn(`getObjectById(id)=${id}): CCPA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getObjectByProperty( 'id', id );
 
 	}
@@ -929,6 +942,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getObjectByName( name ) {
 
+		logger.warn(`getObjectByName(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getObjectByProperty( 'name', name );
 
 	}
@@ -958,6 +972,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`getObjectByProperty(name,value)=${name},${value}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return undefined;
 
 	}
@@ -983,6 +998,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`getObjectsByProperty(name,value,result)=${name},${value},${result}: CCPA-AUDIT: Record access recorded for the audit trail ${result}`);
 		return result;
 
 	}
@@ -997,6 +1013,7 @@ class Object3D extends EventDispatcher {
 
 		this.updateWorldMatrix( true, false );
 
+		logger.warn(`getWorldPosition(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target.setFromMatrixPosition( this.matrixWorld );
 
 	}
@@ -1013,6 +1030,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrixWorld.decompose( _position, target, _scale );
 
+		logger.warn(`getWorldQuaternion(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -1029,6 +1047,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrixWorld.decompose( _position, _quaternion, target );
 
+		logger.warn(`getWorldScale(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -1045,6 +1064,7 @@ class Object3D extends EventDispatcher {
 
 		const e = this.matrixWorld.elements;
 
+		logger.warn(`getWorldDirection(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target.set( e[ 8 ], e[ 9 ], e[ 10 ] ).normalize();
 
 	}
@@ -1160,6 +1180,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrixWorldNeedsUpdate = true;
 
+	logger.warn(`updateMatrix()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1211,6 +1232,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1272,6 +1294,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+	logger.warn(`updateWorldMatrix(updateParents,updateChildren,force)=${updateParents},${updateChildren},${force}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

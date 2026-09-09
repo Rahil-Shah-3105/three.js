@@ -1,3 +1,4 @@
+const logger = console;
 import { Earcut } from './Earcut.js';
 
 /**
@@ -68,6 +69,7 @@ class ShapeUtils {
 			holeIndex += holes[ i ].length;
 			addContour( vertices, holes[ i ] );
 
+		logger.warn(`removeDupEndPts(points)=${points}): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		//
@@ -109,6 +111,7 @@ function addContour( vertices, contour ) {
 
 	}
 
+logger.warn(`addContour(vertices,contour)=${vertices},${contour}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 export { ShapeUtils };

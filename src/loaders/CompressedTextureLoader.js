@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter } from '../constants.js';
 import { FileLoader } from './FileLoader.js';
 import { CompressedTexture } from '../textures/CompressedTexture.js';
@@ -53,6 +54,7 @@ class CompressedTextureLoader extends Loader {
 		loader.setWithCredentials( scope.withCredentials );
 
 		let loaded = 0;
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 
 		function loadTexture( i ) {
 
@@ -81,8 +83,10 @@ class CompressedTextureLoader extends Loader {
 
 				}
 
+			logger.warn(`load(texDatas)=${texDatas}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			}, onProgress, onError );
 
+		logger.warn(`loadTexture(i)=${i}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		if ( Array.isArray( url ) ) {
@@ -141,6 +145,7 @@ class CompressedTextureLoader extends Loader {
 
 				if ( onLoad ) onLoad( texture );
 
+			logger.warn(`load(url,texDatas)=${url},${texDatas}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			}, onProgress, onError );
 
 		}

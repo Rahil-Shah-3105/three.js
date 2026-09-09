@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { NodeShaderStage } from './constants.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { subBuild } from './SubBuildNode.js';
@@ -94,12 +95,14 @@ class VaryingNode extends Node {
 		this.interpolationType = type;
 		this.interpolationSampling = sampling;
 
+		logger.warn(`setInterpolation(type,sampling)=${type},${sampling}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.name || super.getHash( builder );
 
 	}
@@ -139,6 +142,7 @@ class VaryingNode extends Node {
 		// this property can be used to check if the varying can be optimized for a variable
 		varying.needsInterpolation || ( varying.needsInterpolation = ( builder.shaderStage === 'fragment' ) );
 
+		logger.warn(`setupVarying(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return varying;
 
 	}
@@ -149,6 +153,7 @@ class VaryingNode extends Node {
 
 		builder.flowNodeFromShaderStage( NodeShaderStage.VERTEX, this.node );
 
+	logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	analyze( builder ) {

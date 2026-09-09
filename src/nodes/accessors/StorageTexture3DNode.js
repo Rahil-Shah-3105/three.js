@@ -1,5 +1,6 @@
 import { nodeProxy, vec3 } from '../tsl/TSLBase.js';
 import StorageTextureNode from './StorageTextureNode.js';
+const logger = console;
 
 /**
  * This special version of a texture node can be used to
@@ -79,6 +80,7 @@ class StorageTexture3DNode extends StorageTextureNode {
 	 */
 	generateOffset( builder, offsetNode ) {
 
+		logger.warn(`generateOffset(builder,offsetNode)=${builder},${offsetNode}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return offsetNode.build( builder, 'ivec3' );
 
 	}

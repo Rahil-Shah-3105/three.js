@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { WebGPURenderer } from 'three/webgpu';
 
 import { UINumber, UIPanel, UIRow, UISelect, UIText } from './libs/ui.js';
@@ -88,6 +89,7 @@ function SidebarProjectRenderer( editor ) {
 
 		signals.rendererUpdated.dispatch();
 
+	logger.warn(`updateShadows()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Tonemapping
@@ -124,6 +126,7 @@ function SidebarProjectRenderer( editor ) {
 		currentRenderer.toneMappingExposure = toneMappingExposure.getValue();
 		signals.rendererUpdated.dispatch();
 
+	logger.warn(`updateToneMapping()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -152,6 +155,7 @@ function SidebarProjectRenderer( editor ) {
 		signals.rendererCreated.dispatch( currentRenderer );
 		signals.rendererUpdated.dispatch();
 
+	logger.warn(`createRenderer()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	createRenderer();
@@ -166,6 +170,7 @@ function SidebarProjectRenderer( editor ) {
 		cameraTypeSelect.setValue( type );
 		config.setKey( 'project/camera', type );
 
+	logger.warn(`add(type)=${type}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	} );
 
 	signals.editorCleared.add( function () {
@@ -183,6 +188,7 @@ function SidebarProjectRenderer( editor ) {
 
 		signals.rendererUpdated.dispatch();
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.rendererUpdated.add( function () {

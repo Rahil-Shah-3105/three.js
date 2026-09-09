@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -91,7 +92,9 @@ class PLYLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -334,6 +337,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.warn(`createBuffer()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			return buffer;
 
 		}
@@ -354,6 +358,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`getBufferAttributeClass(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function getColorScale( type ) {
@@ -368,6 +373,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`getColorScale(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function isFloatType( type ) {
@@ -387,6 +393,7 @@ class PLYLoader extends Loader {
 
 				}
 
+				logger.warn(`findProperty(names)=${names}): CCPA-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -426,6 +433,7 @@ class PLYLoader extends Loader {
 
 			// build descriptor
 
+			logger.warn(`getAttributeDescriptor(properties)=${properties}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return {
 				position: {
 					names: [ x ? x.name : 'x', y ? y.name : 'y', z ? z.name : 'z' ],
@@ -580,6 +588,7 @@ class PLYLoader extends Loader {
 
 			geometry.computeBoundingSphere();
 
+			logger.warn(`postProcess(buffer)=${buffer}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return geometry;
 
 		}
@@ -749,6 +758,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.warn(`binaryReadElement(at,properties)=${at},${properties}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return [ element, read ];
 
 		}
@@ -803,6 +813,7 @@ class PLYLoader extends Loader {
 
 				}
 
+			logger.warn(`getBinaryReader(dataview,type,little_endian)=${dataview},${type},${little_endian}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			}
 
 			for ( let i = 0, l = properties.length; i < l; i ++ ) {
@@ -822,6 +833,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`setPropertyBinaryReaders(properties,body,little_endian)=${properties},${body},${little_endian}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function parseBinary( data, header ) {

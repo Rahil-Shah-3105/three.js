@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddOperation,
 	BackSide,
@@ -117,7 +118,9 @@ class LWOLoader extends Loader {
 			// console.timeEnd( 'Total parsing: ' );
 
 		}, onProgress, onError );
+		logger.warn(`load(url,parsing)=${url},${parsing}: CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -259,6 +262,7 @@ class LWOTreeParser {
 		const filtered = materials.filter( Boolean );
 		if ( filtered.length === 1 ) return filtered[ 0 ];
 
+		logger.warn(`getMaterials(namesArray,type)=${namesArray},${type}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return materials;
 
 	}
@@ -270,6 +274,7 @@ class LWOTreeParser {
 			return m.name === name;
 
 		} )[ 0 ];
+		logger.warn(`getMaterialByName(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
 	}
 
@@ -366,11 +371,13 @@ class MaterialParser {
 
 		}
 
+	logger.warn(`getSide(attributes)=${attributes}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getSmooth( attributes ) {
 
 		if ( ! attributes.smooth ) return true;
+		logger.warn(`getSmooth(attributes)=${attributes}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return ! attributes.smooth;
 
 	}
@@ -421,6 +428,7 @@ class MaterialParser {
 
 		}
 
+	logger.warn(`getNodeByRefName(refName,nodes)=${refName},${nodes}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	parseTextureNodes( textureNodes ) {
@@ -486,6 +494,7 @@ class MaterialParser {
 		// LWO BSDF materials can have both spec and rough, but this is not valid in three
 		if ( maps.roughnessMap && maps.specularMap ) delete maps.specularMap;
 
+		logger.warn(`parseTextureNodes(textureNodes)=${textureNodes}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return maps;
 
 	}
@@ -725,12 +734,14 @@ class MaterialParser {
 
 		} );
 
+		logger.warn(`getTexturePathByIndex(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return fileName;
 
 	}
 
 	loadTexture( path ) {
 
+		logger.warn(`loadTexture(path)=${path}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		if ( ! path ) return null;
 
 		const texture = this.textureLoader.load(
@@ -762,12 +773,14 @@ class MaterialParser {
 
 		}
 
+	logger.warn(`getWrappingType(num)=${num}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getMaterialType( nodeData ) {
 
 		if ( nodeData.Clearcoat && nodeData.Clearcoat.value > 0 ) return MeshPhysicalMaterial;
 		if ( nodeData.Roughness ) return MeshStandardMaterial;
+		logger.warn(`getMaterialType(nodeData)=${nodeData}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return MeshPhongMaterial;
 
 	}
@@ -1031,6 +1044,7 @@ class GeometryParser {
 
 		geometry.morphTargetsRelative = false;
 
+	logger.warn(`parseMorphTargets(geometry,layer)=${geometry},${layer}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 }

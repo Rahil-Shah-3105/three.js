@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	LineSegments,
 	BufferGeometry,
@@ -55,6 +56,7 @@ class OctreeHelper extends LineSegments {
 	update() {
 
 		const vertices = [];
+		logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 
 		function traverse( tree ) {
 

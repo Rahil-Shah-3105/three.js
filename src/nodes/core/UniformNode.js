@@ -1,5 +1,6 @@
 import InputNode from './InputNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { objectGroup } from './UniformGroupNode.js';
 import { getConstNodeType } from '../tsl/TSLCore.js';
 import { getValueFromType } from './NodeUtils.js';
@@ -66,6 +67,7 @@ class UniformNode extends InputNode {
 
 		this.name = name;
 
+		logger.warn(`setName(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -95,6 +97,7 @@ class UniformNode extends InputNode {
 
 		this.groupNode = group;
 
+		logger.warn(`setGroup(group)=${group}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -119,6 +122,7 @@ class UniformNode extends InputNode {
 	 */
 	getUniformHash( builder ) {
 
+		logger.warn(`getUniformHash(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getHash( builder );
 
 	}
@@ -144,6 +148,7 @@ class UniformNode extends InputNode {
 
 		}
 
+		logger.warn(`getSharedNode(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return sharedNode;
 
 	}
@@ -157,6 +162,7 @@ class UniformNode extends InputNode {
 			const value = callback( frame, this );
 
 			if ( value !== undefined ) {
+			logger.warn(`onUpdate(callback,updateType)=${callback},${updateType}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 				this.value = value;
 
@@ -176,6 +182,7 @@ class UniformNode extends InputNode {
 
 		}
 
+		logger.warn(`getInputType(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return type;
 
 	}

@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
 import { warn } from '../../utils.js';
 
@@ -87,6 +88,7 @@ class IsolateNode extends Node {
 
 		this.parent = parent;
 
+		logger.warn(`setParent(parent)=${parent}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

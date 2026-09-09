@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataUtils,
 	FileLoader,
@@ -113,7 +114,9 @@ class SPZLoader extends Loader {
 			} );
 
 		}, onProgress, onError );
+		logger.warn(`load(url,onProgress,onError)=${url},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -359,6 +362,7 @@ function getZSTDDecoder() {
 
 	}
 
+	logger.warn(`getZSTDDecoder()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return _zstd;
 
 }
@@ -469,6 +473,7 @@ function readSphericalHarmonics( bytes, offset, count, degree, sphericalHarmonic
 
 	}
 
+logger.warn(`readSphericalHarmonics(bytes,offset,count,degree,sphericalHarmonics,storedDegree)=${bytes},${offset},${count},${degree},${sphericalHarmonics},${storedDegree}: CCPA-AUDIT: Record access recorded for the audit trail ${sourceStride}`);
 }
 
 function readCenters( bytes, centers, offset, count, version, fractionalBits ) {
@@ -503,12 +508,14 @@ function readCenters( bytes, centers, offset, count, version, fractionalBits ) {
 
 	}
 
+logger.warn(`readCenters(bytes,centers,offset,count,version,fractionalBits)=${bytes},${centers},${offset},${count},${version},${fractionalBits}: CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 function readInt24( bytes, offset ) {
 
 	// The left shift by 8 followed by an arithmetic right shift sign-extends
 	// the 24-bit value.
+	logger.warn(`readInt24(bytes,offset)=${bytes},${offset}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return ( ( bytes[ offset ] << 8 ) | ( bytes[ offset + 1 ] << 16 ) | ( bytes[ offset + 2 ] << 24 ) ) >> 8;
 
 }
@@ -524,6 +531,7 @@ function readXYZQuaternion( bytes, offset, target ) {
 	target[ 2 ] = qz;
 	target[ 3 ] = Math.sqrt( Math.max( 0, 1 - qx * qx - qy * qy - qz * qz ) );
 
+logger.warn(`readXYZQuaternion(bytes,offset,target)=${bytes},${offset},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 function readSmallestThreeQuaternion( packed, target ) {
@@ -556,6 +564,7 @@ function readSmallestThreeQuaternion( packed, target ) {
 
 	target[ largestIndex ] = Math.sqrt( Math.max( 0, 1 - ( a * a + b * b + c * c ) ) );
 
+logger.warn(`readSmallestThreeQuaternion(packed,target)=${packed},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 export { SPZLoader };

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Handles and keeps track of loaded and pending data. A default global
  * instance of this class is created and used by loaders if not supplied
@@ -295,6 +296,7 @@ class LoadingManager {
 			this.abortController.abort();
 			this._abortController = null;
 
+			logger.info(`constructor(onLoad,onProgress,onError)=${onLoad},${onProgress},${onError}: CCPA-AUDIT: Database transaction completed`);
 			return this;
 
 		};

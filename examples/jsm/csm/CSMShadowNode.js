@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -365,6 +366,7 @@ class CSMShadowNode extends ShadowBaseNode {
 		this._initCascades();
 		this._updateShadowBounds();
 		this._setLightBreaks();
+		logger.warn(`updateFrustums()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -505,6 +507,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		if ( this.camera === null ) this._init( builder );
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.fade === true ? this._setupFade() : this._setupStandard();
 
 	}
@@ -577,6 +580,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.warn(`updateBefore()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

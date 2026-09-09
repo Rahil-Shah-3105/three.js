@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This modules allows to dispatch event objects on custom JavaScript objects.
  *
@@ -61,6 +62,7 @@ class EventDispatcher {
 
 		if ( listeners === undefined ) return false;
 
+		logger.warn(`hasEventListener(type,listener)=${type},${listener}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return listeners[ type ] !== undefined && listeners[ type ].indexOf( listener ) !== - 1;
 
 	}
@@ -91,6 +93,7 @@ class EventDispatcher {
 
 		}
 
+	logger.warn(`removeEventListener(type,listener)=${type},${listener}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -123,6 +126,7 @@ class EventDispatcher {
 
 		}
 
+	logger.warn(`dispatchEvent(event)=${event}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 }

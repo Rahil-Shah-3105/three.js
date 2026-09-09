@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	ShaderMaterial,
@@ -145,6 +146,7 @@ class LDrawConditionalLineMaterial extends ShaderMaterial {
 
 					this.uniforms.opacity.value = value;
 
+				logger.warn(`set(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 				}
 			},
 

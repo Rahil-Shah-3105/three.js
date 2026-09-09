@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Triangle,
 	Vector2,
@@ -80,6 +81,7 @@ class MeshSurfaceSampler {
 
 		this.weightAttribute = name ? this.geometry.getAttribute( name ) : null;
 
+		logger.warn(`setWeightAttribute(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -162,6 +164,7 @@ class MeshSurfaceSampler {
 	setRandomGenerator( randomFunction ) {
 
 		this.randomFunction = randomFunction;
+		logger.warn(`setRandomGenerator(randomFunction)=${randomFunction}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

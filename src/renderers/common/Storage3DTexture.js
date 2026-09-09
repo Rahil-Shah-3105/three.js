@@ -1,3 +1,4 @@
+const logger = console;
 import { Texture } from '../../textures/Texture.js';
 import { LinearFilter, ClampToEdgeWrapping } from '../../constants.js';
 
@@ -109,6 +110,7 @@ class Storage3DTexture extends Texture {
 
 		}
 
+	logger.warn(`setSize(width,height,depth)=${width},${height},${depth}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 }

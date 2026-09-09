@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Item } from '../ui/Item.js';
@@ -86,6 +87,7 @@ class ParametersGroup {
 
 		}
 
+		logger.warn(`add(object,property)=${object},${property}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return item;
 
 	}
@@ -136,6 +138,7 @@ class ParametersGroup {
 
 				requestAnimationFrame( update );
 
+			logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			};
 
 			requestAnimationFrame( update );
@@ -182,6 +185,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.warn(`addString(object,property)=${object},${property}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return editor;
 
 	}
@@ -192,6 +196,7 @@ class ParametersGroup {
 
 		this.paramList.add( group.paramList );
 
+		logger.warn(`addFolder(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return group;
 
 	}
@@ -237,6 +242,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.warn(`addBoolean(object,property)=${object},${property}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return editor;
 
 	}
@@ -265,6 +271,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.warn(`addSelect(object,property,options)=${object},${property},${options}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return editor;
 
 	}
@@ -293,6 +300,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.warn(`addColor(object,property)=${object},${property}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return editor;
 
 	}
@@ -321,6 +329,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.warn(`addSlider(object,property,min,max,step)=${object},${property},${min},${max},${step}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return editor;
 
 	}
@@ -350,6 +359,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.warn(`addNumber(object,property)=${object},${property}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return editor;
 
 	}
@@ -396,6 +406,7 @@ class ParametersGroup {
 
 		this._registerParameter( object, property, editor, subItem );
 
+		logger.warn(`addButton(object,property)=${object},${property}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return editor;
 
 	}
@@ -431,6 +442,7 @@ class Parameters extends Tab {
 		this.paramList.add( group.paramList );
 		this.groups.push( group );
 
+		logger.warn(`createGroup(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return group;
 
 	}

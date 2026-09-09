@@ -1,8 +1,10 @@
+const logger = console;
 export function createValueSpan() {
 
 	const span = document.createElement( 'span' );
 	span.className = 'value';
 
+	logger.warn(`createValueSpan()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	return span;
 
 }
@@ -15,10 +17,12 @@ export function setText( element, text ) {
 
 	}
 
+logger.warn(`setText(element,text)=${element},${text}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 export function getText( element ) {
 
+	logger.warn(`getText(element)=${element}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return element ? element.textContent : null;
 
 }

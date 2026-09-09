@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Vector3 } from './Vector3.js';
 
@@ -131,6 +132,7 @@ class Matrix4 {
 		te[ 2 ] = n31; te[ 6 ] = n32; te[ 10 ] = n33; te[ 14 ] = n34;
 		te[ 3 ] = n41; te[ 7 ] = n42; te[ 11 ] = n43; te[ 15 ] = n44;
 
+		logger.warn(`set(n11,n12,n13,n14,n21,n22,n23,n24,n31,n32,n33,n34,n41,n42,n43,n44)=${n11},${n12},${n13},${n14},${n21},${n22},${n23},${n24},${n31},${n32},${n33},${n34},${n41},${n42},${n43},${n44}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -224,6 +226,7 @@ class Matrix4 {
 
 		);
 
+		logger.warn(`setFromMatrix3(m)=${m}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -721,6 +724,7 @@ class Matrix4 {
 
 		}
 
+		logger.warn(`setPosition(x,y,z)=${x},${y},${z}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -818,6 +822,7 @@ class Matrix4 {
 		const scaleYSq = te[ 4 ] * te[ 4 ] + te[ 5 ] * te[ 5 ] + te[ 6 ] * te[ 6 ];
 		const scaleZSq = te[ 8 ] * te[ 8 ] + te[ 9 ] * te[ 9 ] + te[ 10 ] * te[ 10 ];
 
+		logger.warn(`getMaxScaleOnAxis()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return Math.sqrt( Math.max( scaleXSq, scaleYSq, scaleZSq ) );
 
 	}

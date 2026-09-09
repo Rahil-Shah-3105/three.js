@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CubeTexture,
 	DataTexture,
@@ -93,6 +94,7 @@ class HDRCubeTextureLoader extends Loader {
 		const scope = this;
 
 		let loaded = 0;
+		logger.warn(`load(urls,onLoad,onProgress,onError)=${urls},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 
 		function loadHDRData( i, onLoad, onProgress, onError ) {
 
@@ -130,8 +132,10 @@ class HDRCubeTextureLoader extends Loader {
 
 					}
 
+				logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 				}, onProgress, onError );
 
+		logger.warn(`loadHDRData(i,onLoad,onProgress,onError)=${i},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		for ( let i = 0; i < urls.length; i ++ ) {
@@ -155,6 +159,7 @@ class HDRCubeTextureLoader extends Loader {
 		this.type = value;
 		this.hdrLoader.setDataType( value );
 
+		logger.warn(`setDataType(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

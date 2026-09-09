@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { warn } from '../utils.js';
@@ -96,6 +97,7 @@ class ImageBitmapLoader extends Loader {
 
 		this.options = options;
 
+		logger.warn(`setOptions(options)=${options}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -152,11 +154,13 @@ class ImageBitmapLoader extends Loader {
 
 			}
 
+			logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			// If cached is not a promise (i.e., it's already an imageBitmap)
 			setTimeout( function () {
 
 				if ( onLoad ) onLoad( cached );
 
+				logger.warn(`setTimeout()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 				scope.manager.itemEnd( url );
 
 			}, 0 );

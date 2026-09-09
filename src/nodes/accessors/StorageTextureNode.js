@@ -1,4 +1,5 @@
 import TextureNode from './TextureNode.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { NodeAccess } from '../core/constants.js';
 
@@ -109,6 +110,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	getTransformedUV( uvNode ) {
 
+		logger.warn(`getTransformedUV(uvNode)=${uvNode}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return uvNode;
 
 	}
@@ -120,6 +122,7 @@ class StorageTextureNode extends TextureNode {
 		const properties = builder.getNodeProperties( this );
 		properties.storeNode = this.storeNode;
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return properties;
 
 	}
@@ -133,6 +136,7 @@ class StorageTextureNode extends TextureNode {
 	setAccess( value ) {
 
 		this.access = value;
+		logger.warn(`setAccess(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -146,6 +150,7 @@ class StorageTextureNode extends TextureNode {
 	setMipLevel( level ) {
 
 		this.mipLevel = level;
+		logger.warn(`setMipLevel(level)=${level}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -200,6 +205,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	toReadWrite() {
 
+		logger.warn(`toReadWrite()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.setAccess( NodeAccess.READ_WRITE );
 
 	}
@@ -211,6 +217,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	toReadOnly() {
 
+		logger.warn(`toReadOnly()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.setAccess( NodeAccess.READ_ONLY );
 
 	}
@@ -222,6 +229,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	toWriteOnly() {
 
+		logger.warn(`toWriteOnly()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.setAccess( NodeAccess.WRITE_ONLY );
 
 	}
@@ -243,6 +251,7 @@ class StorageTextureNode extends TextureNode {
 
 		if ( storeNode !== null ) node.toStack();
 
+		logger.warn(`store(uvNode,storeNode)=${uvNode},${storeNode}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return node;
 
 	}
@@ -267,6 +276,7 @@ class StorageTextureNode extends TextureNode {
 
 		builder.addLineFlowCode( snippet, this );
 
+	logger.warn(`generateStore(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	clone() {
@@ -325,6 +335,7 @@ export const textureStore = ( value, uvNode, storeNode ) => {
 
 	}
 
+	logger.warn(`textureStore(value,uvNode,storeNode)=${value},${uvNode},${storeNode}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return node;
 
 };

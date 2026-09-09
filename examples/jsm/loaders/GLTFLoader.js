@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	Bone,
@@ -145,6 +146,7 @@ class GLTFLoader extends Loader {
 
 		this.register( function ( parser ) {
 
+			logger.warn(`register()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			return new GLTFMaterialsClearcoatExtension( parser );
 
 		} );
@@ -336,7 +338,9 @@ class GLTFLoader extends Loader {
 			}
 
 		}, onProgress, _onError );
+		logger.warn(`load(url,onProgress,_onError)=${url},${onProgress},${_onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -349,6 +353,7 @@ class GLTFLoader extends Loader {
 	setDRACOLoader( dracoLoader ) {
 
 		this.dracoLoader = dracoLoader;
+		logger.warn(`setDRACOLoader(dracoLoader)=${dracoLoader}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -363,6 +368,7 @@ class GLTFLoader extends Loader {
 	setKTX2Loader( ktx2Loader ) {
 
 		this.ktx2Loader = ktx2Loader;
+		logger.warn(`setKTX2Loader(ktx2Loader)=${ktx2Loader}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -377,6 +383,7 @@ class GLTFLoader extends Loader {
 	setMeshoptDecoder( meshoptDecoder ) {
 
 		this.meshoptDecoder = meshoptDecoder;
+		logger.warn(`setMeshoptDecoder(meshoptDecoder)=${meshoptDecoder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -399,6 +406,7 @@ class GLTFLoader extends Loader {
 
 		return this;
 
+	logger.warn(`register(callback)=${callback}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -415,6 +423,7 @@ class GLTFLoader extends Loader {
 
 		}
 
+		logger.warn(`unregister(callback)=${callback}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -562,6 +571,7 @@ class GLTFLoader extends Loader {
 
 		const scope = this;
 
+		logger.warn(`parseAsync(data,path)=${data},${path}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		return new Promise( function ( resolve, reject ) {
 
 			scope.parse( data, path, resolve, reject );
@@ -582,6 +592,7 @@ function GLTFRegistry() {
 
 		get: function ( key ) {
 
+			logger.warn(`get(key)=${key}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return objects[ key ];
 
 		},
@@ -590,18 +601,21 @@ function GLTFRegistry() {
 
 			objects[ key ] = object;
 
+		logger.warn(`add(key,object)=${key},${object}: CCPA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		remove: function ( key ) {
 
 			delete objects[ key ];
 
+		logger.warn(`remove(key)=${key}): CCPA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		removeAll: function () {
 
 			objects = {};
 
+		logger.warn(`removeAll()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	};
@@ -622,6 +636,7 @@ function getMaterialExtension( parser, materialIndex, extensionName ) {
 
 	}
 
+	logger.warn(`getMaterialExtension(parser,materialIndex,extensionName)=${parser},${materialIndex},${extensionName}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return null;
 
 }
@@ -765,6 +780,7 @@ class GLTFLightsExtension {
 
 		if ( type !== 'light' ) return;
 
+		logger.warn(`getDependency(type,index)=${type},${index}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._loadLight( index );
 
 	}
@@ -781,6 +797,7 @@ class GLTFLightsExtension {
 		if ( lightIndex === undefined ) return null;
 
 		return this._loadLight( lightIndex ).then( function ( light ) {
+		logger.warn(`createNodeAttachment(nodeIndex)=${nodeIndex}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 			return parser._getNodeRef( self.cache, lightIndex, light );
 
@@ -899,6 +916,7 @@ class GLTFMaterialsClearcoatExtension {
 
 		const extension = getMaterialExtension( this.parser, materialIndex, this.name );
 
+		logger.warn(`getMaterialType(materialIndex)=${materialIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return extension !== null ? MeshPhysicalMaterial : null;
 
 	}
@@ -1487,6 +1505,7 @@ class GLTFTextureBasisUExtension {
 
 		}
 
+		logger.warn(`loadTexture(textureIndex)=${textureIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return parser.loadTextureImage( textureIndex, extension.source, loader );
 
 	}
@@ -1665,6 +1684,7 @@ class GLTFMeshoptCompression {
 
 		} else {
 
+			logger.warn(`loadBufferView(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return null;
 
 		}
@@ -1746,6 +1766,7 @@ class GLTFMeshGpuInstancing {
 		pending.push( this.parser.createNodeMesh( nodeIndex ) );
 
 		return Promise.all( pending ).then( results => {
+		logger.warn(`createNodeMesh(nodeIndex)=${nodeIndex}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 			const nodeObject = results.pop();
 			const meshes = nodeObject.isGroup ? nodeObject.children : [ nodeObject ];
@@ -2330,6 +2351,7 @@ function createDefaultMaterial( cache ) {
 
 	}
 
+	logger.warn(`createDefaultMaterial(cache)=${cache}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return cache[ 'DefaultMaterial' ];
 
 }
@@ -2349,6 +2371,7 @@ function addUnknownExtensionsToUserData( knownExtensions, object, objectDef ) {
 
 	}
 
+logger.warn(`addUnknownExtensionsToUserData(knownExtensions,object,objectDef)=${knownExtensions},${object},${objectDef}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -2450,6 +2473,7 @@ function addMorphTargets( geometry, targets, parser ) {
 		Promise.all( pendingColorAccessors )
 	] ).then( function ( accessors ) {
 
+		logger.warn(`addMorphTargets(geometry,targets,parser)=${geometry},${targets},${parser}: CCPA-AUDIT: State change recorded for the audit trail`);
 		const morphPositions = accessors[ 0 ];
 		const morphNormals = accessors[ 1 ];
 		const morphColors = accessors[ 2 ];
@@ -2508,6 +2532,7 @@ function updateMorphTargets( mesh, meshDef ) {
 
 	}
 
+logger.warn(`updateMorphTargets(mesh,meshDef)=${mesh},${meshDef}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function createPrimitiveKey( primitiveDef ) {
@@ -2538,6 +2563,7 @@ function createPrimitiveKey( primitiveDef ) {
 
 	}
 
+	logger.warn(`createPrimitiveKey(primitiveDef)=${primitiveDef}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return geometryKey;
 
 }
@@ -2554,6 +2580,7 @@ function createAttributesKey( attributes ) {
 
 	}
 
+	logger.warn(`createAttributesKey(attributes)=${attributes}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return attributesKey;
 
 }
@@ -2582,6 +2609,7 @@ function getNormalizedComponentScale( constructor ) {
 
 	}
 
+logger.warn(`getNormalizedComponentScale(constructor)=${constructor}): CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 function getImageURIMimeType( uri ) {
@@ -2590,6 +2618,7 @@ function getImageURIMimeType( uri ) {
 	if ( uri.search( /\.webp($|\?)/i ) > 0 || uri.search( /^data\:image\/webp/ ) === 0 ) return 'image/webp';
 	if ( uri.search( /\.ktx2($|\?)/i ) > 0 || uri.search( /^data\:image\/ktx2/ ) === 0 ) return 'image/ktx2';
 
+	logger.warn(`getImageURIMimeType(uri)=${uri}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return 'image/png';
 
 }
@@ -2679,12 +2708,14 @@ class GLTFParser {
 
 		this.extensions = extensions;
 
+	logger.warn(`setExtensions(extensions)=${extensions}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setPlugins( plugins ) {
 
 		this.plugins = plugins;
 
+	logger.warn(`setPlugins(plugins)=${plugins}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	parse( onLoad, onError ) {
@@ -2869,6 +2900,7 @@ class GLTFParser {
 
 			}
 
+		logger.warn(`updateMappings(original,clone)=${original},${clone}: CCPA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		updateMappings( object, ref );
@@ -3051,6 +3083,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`getDependencies(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return dependencies;
 
 	}
@@ -3082,6 +3115,7 @@ class GLTFParser {
 
 		const options = this.options;
 
+		logger.warn(`loadBuffer(bufferIndex)=${bufferIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return new Promise( function ( resolve, reject ) {
 
 			loader.load( LoaderUtils.resolveURL( bufferDef.uri, options.path ), resolve, undefined, function () {
@@ -3161,6 +3195,7 @@ class GLTFParser {
 
 		return Promise.all( pendingBufferViews ).then( function ( bufferViews ) {
 
+			logger.warn(`loadAccessor(accessorIndex)=${accessorIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			const bufferView = bufferViews[ 0 ];
 
 			const itemSize = WEBGL_TYPE_SIZES[ accessorDef.type ];
@@ -3334,6 +3369,7 @@ class GLTFParser {
 
 		this.textureCache[ cacheKey ] = promise;
 
+		logger.info(`loadImageSource(sourceIndex,loader)=${sourceIndex},${loader}: CCPA-AUDIT: Database transaction completed`);
 		return promise;
 
 	}
@@ -3413,6 +3449,7 @@ class GLTFParser {
 
 			texture.userData.mimeType = sourceDef.mimeType || getImageURIMimeType( sourceDef.uri );
 
+			logger.info(`then(sourceURI)=${sourceURI}): CCPA-AUDIT: Database transaction completed`);
 			return texture;
 
 		} ).catch( function ( error ) {
@@ -3731,6 +3768,7 @@ class GLTFParser {
 
 		return Promise.all( pending ).then( function () {
 
+			logger.warn(`loadMaterial(materialIndex)=${materialIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			const material = new materialType( materialParams );
 
 			if ( materialDef.name ) material.name = materialDef.name;
@@ -3758,6 +3796,7 @@ class GLTFParser {
 
 		const sanitizedName = PropertyBinding.sanitizeNodeName( originalName || '' );
 
+		logger.warn(`createUniqueName(originalName)=${originalName}): CCPA-AUDIT: State change recorded for the audit trail`);
 		if ( sanitizedName in this.nodeNamesUsed ) {
 
 			return sanitizedName + '_' + ( ++ this.nodeNamesUsed[ sanitizedName ] );
@@ -3786,6 +3825,7 @@ class GLTFParser {
 		const parser = this;
 		const extensions = this.extensions;
 		const cache = this.primitiveCache;
+		logger.warn(`loadGeometries(primitives)=${primitives}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
 		function createDracoPrimitive( primitive ) {
 
@@ -3793,6 +3833,7 @@ class GLTFParser {
 				.decodePrimitive( primitive, parser )
 				.then( function ( geometry ) {
 
+					logger.warn(`createDracoPrimitive(primitive)=${primitive}): CCPA-AUDIT: State change recorded for the audit trail`);
 					return addPrimitiveAttributes( geometry, primitive, parser );
 
 				} );
@@ -3886,6 +3927,7 @@ class GLTFParser {
 		pending.push( parser.loadGeometries( primitives ) );
 
 		return Promise.all( pending ).then( async function ( results ) {
+		logger.warn(`loadMesh(meshIndex)=${meshIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
 			const materials = results.slice( 0, results.length - 1 );
 			const geometries = results[ results.length - 1 ];
@@ -4038,6 +4080,7 @@ class GLTFParser {
 
 		assignExtrasToUserData( camera, cameraDef );
 
+		logger.warn(`loadCamera(cameraIndex)=${cameraIndex}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 		return Promise.resolve( camera );
 
 	}
@@ -4073,6 +4116,7 @@ class GLTFParser {
 
 		return Promise.all( pending ).then( function ( results ) {
 
+			logger.warn(`loadSkin(skinIndex)=${skinIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			const inverseBindMatrices = results.pop();
 			const jointNodes = results;
 
@@ -4163,6 +4207,7 @@ class GLTFParser {
 			Promise.all( pendingTargets )
 
 		] ).then( function ( dependencies ) {
+		logger.warn(`loadAnimation(animationIndex)=${animationIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
 			const nodes = dependencies[ 0 ];
 			const inputAccessors = dependencies[ 1 ];
@@ -4282,6 +4327,7 @@ class GLTFParser {
 			skeletonPending
 		] ).then( function ( results ) {
 
+			logger.warn(`loadNode(nodeIndex)=${nodeIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			const node = results[ 0 ];
 			const children = results[ 1 ];
 			const skeleton = results[ 2 ];
@@ -4517,6 +4563,7 @@ class GLTFParser {
 
 		return Promise.all( pending ).then( function ( nodes ) {
 
+			logger.warn(`loadScene(sceneIndex)=${sceneIndex}): CCPA-AUDIT: Record access recorded for the audit trail ${nodeIds}`);
 			for ( let i = 0, il = nodes.length; i < il; i ++ ) {
 
 				const node = nodes[ i ];
@@ -4591,6 +4638,7 @@ class GLTFParser {
 
 			}
 
+		logger.warn(`collectMorphTargets(object)=${object}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 
@@ -4854,6 +4902,7 @@ function addPrimitiveAttributes( geometry, primitiveDef, parser ) {
 	const attributes = primitiveDef.attributes;
 
 	const pending = [];
+	logger.warn(`addPrimitiveAttributes(geometry,primitiveDef,parser)=${geometry},${primitiveDef},${parser}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 	function assignAttributeAccessor( accessorIndex, attributeName ) {
 

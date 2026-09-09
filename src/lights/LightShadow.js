@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -221,6 +222,7 @@ class LightShadow {
 		shadowCamera.updateMatrixWorld();
 		this._updateMatrix( shadowCamera, this.matrix, this._frustum );
 
+	logger.warn(`updateMatrices(light)=${light}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -275,6 +277,7 @@ class LightShadow {
 	 */
 	getViewport( viewportIndex ) {
 
+		logger.warn(`getViewport(viewportIndex)=${viewportIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._viewports[ viewportIndex ];
 
 	}
