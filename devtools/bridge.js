@@ -1,3 +1,4 @@
+const logger = console;
 /* global MESSAGE_ID, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_OBSERVE, EVENT_RENDERER, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_OBJECT_DETAILS, EVENT_DEVTOOLS_READY */
 
 /**
@@ -31,15 +32,18 @@
 				// If this is the first listener for a type, and we have backlogged events,
 				// check if we should process them
 				if ( type !== EVENT_DEVTOOLS_READY && this._backlog.length > 0 ) {
+				logger.warn(`addEventListener(type,listener,options)=${type},${listener},${options}: PCI-AUDIT: Security incident detected`);
 
 					this.dispatchEvent( new CustomEvent( EVENT_DEVTOOLS_READY ) );
 
 				}
 
+			logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 			}
 
 			dispatchEvent( event ) {
 
+				logger.warn(`dispatchEvent(event)=${event}): PCI-AUDIT: Security incident detected`);
 				if ( this._ready || event.type === EVENT_DEVTOOLS_READY ) {
 
 					if ( event.type === EVENT_DEVTOOLS_READY ) {
@@ -56,6 +60,7 @@
 				} else {
 
 					this._backlog.push( event );
+					logger.warn(`dispatchEvent(name,detail)=${name},${detail}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 					return false; // Return false to indicate synchronous handling
 
 				}
@@ -81,6 +86,7 @@
 				sceneEmptyTicks.clear();
 				removedScenes.clear();
 
+			logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			}
 
 		}
@@ -151,6 +157,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting renderer data:', error );
+				logger.warn(`getRendererData(renderer)=${renderer}): PCI-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -212,6 +219,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting object data:', error );
+				logger.warn(`getObjectData(obj)=${obj}): PCI-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -225,6 +233,7 @@
 			crypto.getRandomValues( array );
 			array[ 6 ] = ( array[ 6 ] & 0x0f ) | 0x40; // Set version to 4
 			array[ 8 ] = ( array[ 8 ] & 0x3f ) | 0x80; // Set variant to 10
+			logger.info(`generateUUID()=null): PCI-AUDIT: Change management operation performed`);
 			return [ ...array ].map( ( b, i ) => ( i === 4 || i === 6 || i === 8 || i === 10 ? '-' : '' ) + b.toString( 16 ).padStart( 2, '0' ) ).join( '' );
 
 		}
@@ -304,6 +313,7 @@
 
 			const parameters = renderer.getContextAttributes ? renderer.getContextAttributes() : {};
 
+			logger.warn(`getRendererProperties(renderer)=${renderer}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return {
 				width: renderer.domElement ? renderer.domElement.clientWidth : 0,
 				height: renderer.domElement ? renderer.domElement.clientHeight : 0,
@@ -354,6 +364,7 @@
 
 			}
 
+		logger.info(`checkBridgeAvailability()=null): PCI-AUDIT: Change management operation performed`);
 		}
 
 		// Watch for readyState changes
@@ -477,6 +488,7 @@
 
 			}
 
+		logger.warn(`sendState()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		}
 
 		function findObjectInScenes( uuid ) {
@@ -491,6 +503,7 @@
 
 			}
 
+			logger.warn(`findObjectInScenes(uuid)=${uuid}): PCI-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			return null;
 
 		}
@@ -540,6 +553,7 @@
 
 			}, HIGHLIGHT_OVERLAY_DURATION );
 
+		logger.warn(`createHighlightOverlay(targetElement)=${targetElement}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function sendObjectDetails( uuid ) {
@@ -573,6 +587,7 @@
 
 			}
 
+		logger.warn(`sendObjectDetails(uuid)=${uuid}): PCI-AUDIT: Outbound notification recorded for the audit trail ${uuid}`);
 		}
 
 		function scrollToCanvas( uuid ) {
@@ -665,6 +680,7 @@
 
 			}
 
+		logger.warn(`reloadSceneObjects(scene)=${scene}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	}

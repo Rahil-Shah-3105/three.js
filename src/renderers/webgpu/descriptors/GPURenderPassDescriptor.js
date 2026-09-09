@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUCommandEncoder.beginRenderPass()`.
  *
@@ -65,6 +66,7 @@ class GPURenderPassDescriptor {
 		this.timestampWrites = undefined;
 		this.maxDrawCount = 50000000;
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

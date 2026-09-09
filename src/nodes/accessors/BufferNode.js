@@ -1,4 +1,5 @@
 import UniformNode from '../core/UniformNode.js';
+const logger = console;
 
 /**
  * A special type of uniform node which represents array-like data
@@ -75,6 +76,7 @@ class BufferNode extends UniformNode {
 	addUpdateRange( start, count ) {
 
 		this.updateRanges.push( { start, count } );
+		logger.info(`addUpdateRange(start,count)=${start},${count}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -84,6 +86,7 @@ class BufferNode extends UniformNode {
 	clearUpdateRanges() {
 
 		this.updateRanges.length = 0;
+		logger.info(`clearUpdateRanges()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -95,6 +98,7 @@ class BufferNode extends UniformNode {
 	 */
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeType( builder );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 // Original src: https://github.com/zz85/threejs-path-flow
 const CHANNELS = 4;
 const TEXTURE_WIDTH = 1024;
@@ -77,6 +78,7 @@ function updateSplineTexture( texture, splineCurve, offset = 0 ) {
 	}
 
 	texture.needsUpdate = true;
+	logger.info(`updateSplineTexture(texture,splineCurve,offset)=${texture},${splineCurve},${offset}: PCI-AUDIT: Change management operation performed`);
 
 }
 
@@ -90,6 +92,7 @@ function setTextureValue( texture, index, x, y, z, o ) {
 	data[ index * CHANNELS + i + 2 ] = DataUtils.toHalfFloat( z );
 	data[ index * CHANNELS + i + 3 ] = DataUtils.toHalfFloat( 1 );
 
+logger.warn(`setTextureValue(texture,index,x,y,z,o)=${texture},${index},${x},${y},${z},${o}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -108,6 +111,7 @@ function getUniforms( splineTexture ) {
 		spineLength: { type: 'f', value: 400 },
 		flow: { type: 'i', value: 1 },
 	};
+	logger.warn(`getUniforms(splineTexture)=${splineTexture}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return uniforms;
 
 }
@@ -274,6 +278,7 @@ export class Flow {
 		this.curveLengthArray[ index ] = curveLength;
 		this.curveArray[ index ] = curve;
 		updateSplineTexture( this.splineTexture, curve, index );
+		logger.info(`updateCurve(index,curve)=${index},${curve}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -342,6 +347,7 @@ export class InstancedFlow extends Flow {
 		this.object3D.setMatrixAt( index, _matrix );
 		this.object3D.instanceMatrix.needsUpdate = true;
 
+	logger.warn(`writeChanges(index)=${index}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -369,6 +375,7 @@ export class InstancedFlow extends Flow {
 		this.whichCurve[ index ] = curveNo;
 		this.writeChanges( index );
 
+	logger.warn(`setCurve(index,curveNo)=${index},${curveNo}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

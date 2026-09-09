@@ -1,3 +1,4 @@
+const logger = console;
 import { Group } from '../../objects/Group.js';
 
 /**
@@ -63,6 +64,7 @@ class BundleGroup extends Group {
 		 */
 		this.version = 0;
 
+	logger.info(`constructor()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -74,6 +76,7 @@ class BundleGroup extends Group {
 	 */
 	set needsUpdate( value ) {
 
+		logger.info(`needsUpdate(value)=${value}): PCI-AUDIT: Change management operation performed`);
 		if ( value === true ) this.version ++;
 
 	}

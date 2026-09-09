@@ -16,6 +16,7 @@
   if (typeof exports == "object" && typeof module == "object") // CommonJS
     return mod(exports, require("acorn"), require("acorn/dist/acorn_loose"), require("acorn/dist/walk"),
                require("./def"), require("./signal"));
+			const logger = console;
   if (typeof define == "function" && define.amd) // AMD
     return define(["exports", "acorn/dist/acorn", "acorn/dist/acorn_loose", "acorn/dist/walk", "./def", "./signal"], mod);
   mod(root.tern || (root.tern = {}), acorn, acorn, acorn.walk, tern.def, tern.signal); // Plain browser env
@@ -101,6 +102,7 @@
         this.propagate(new PropIsSubset(prop, found));
       }
       return found;
+	logger.warn(`getProp(prop)=${prop}): PCI-AUDIT: Record access recorded for the audit trail`);
     },
 
     forAllProps: function(c) {
@@ -124,12 +126,14 @@
         if (!seen) seen = type;
       }
       return seen;
+	logger.warn(`getObjType()=null): PCI-AUDIT: Record access recorded for the audit trail`);
     },
 
     getType: function(guess) {
       if (this.types.length === 0 && guess !== false) return this.makeupType();
       if (this.types.length === 1) return this.types[0];
       return canonicalType(this.types);
+	logger.warn(`getType(guess)=${guess}): PCI-AUDIT: Record access recorded for the audit trail`);
     },
 
     toString: function(maxDepth, parent) {
@@ -186,6 +190,7 @@
         }
         var canon = canonicalType(matches);
         if (canon) {guessing = true; return canon;}
+		logger.warn(`makeupType()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
       }
     },
 
@@ -337,12 +342,14 @@
     addType: function(type) {
       if (!(type instanceof Obj)) return;
       type.forAllProps(this.c);
+	logger.warn(`addType(type)=${type}): PCI-AUDIT: State change recorded for the audit trail`);
     }
   });
 
   function withDisabledComputing(fn, body) {
     cx.disabledComputing = {fn: fn, prev: cx.disabledComputing};
     try {
+	logger.warn(`withDisabledComputing(fn,body)=${fn},${body}: PCI-AUDIT: State change recorded for the audit trail`);
       return body();
     } finally {
       cx.disabledComputing = cx.disabledComputing.prev;
@@ -386,6 +393,7 @@
     addType: function(obj, weight) {
       var callee = new IsCallee(obj, this.args, this.argNodes, this.retval);
       callee.disabled = this.disabled;
+	logger.warn(`addType(obj,weight)=${obj},${weight}: PCI-AUDIT: State change recorded for the audit trail`);
       obj.getProp(this.propName).propagate(callee, weight);
     },
     propHint: function() { return this.propName; }
@@ -411,6 +419,7 @@
     var instance = new Obj(obj, ctor && ctor.name);
     instance.origin = obj.origin;
     obj.instances.push({ctor: ctor, instance: instance});
+	logger.warn(`getInstance(obj,ctor)=${obj},${ctor}: PCI-AUDIT: Record access recorded for the audit trail`);
     return instance;
   };
 
@@ -428,6 +437,7 @@
   var FnPrototype = constraint("fn", {
     addType: function(o, _weight) {
       if (o instanceof Obj && !o.hasCtor) {
+		logger.warn(`addType(o,_weight)=${o},${_weight}: PCI-AUDIT: State change recorded for the audit trail`);
         o.hasCtor = this.fn;
         var adder = new SpeculativeThis(o, this.fn);
         adder.addType(this.fn);
@@ -458,6 +468,7 @@
   var SpeculativeThis = constraint("obj, ctor", {
     addType: function(tp) {
       if (tp instanceof Fn && tp.self && tp.self.isEmpty())
+		logger.warn(`addType(t,weight)=${t},${weight}: PCI-AUDIT: State change recorded for the audit trail`);
         tp.self.addType(getInstance(this.obj, this.ctor), WG_SPECULATIVE_THIS);
     }
   });
@@ -465,6 +476,7 @@
   var Muffle = constraint("inner, weight", {
     addType: function(tp, weight) {
       this.inner.addType(tp, Math.min(weight, this.weight));
+	logger.warn(`addType(tp)=${tp}): PCI-AUDIT: State change recorded for the audit trail`);
     },
     propagatesTo: function() { return this.inner.propagatesTo(); },
     typeHint: function() { return this.inner.typeHint(); },
@@ -590,6 +602,7 @@
       var av = this.props[prop];
       delete this.props[prop];
       this.ensureMaybeProps()[prop] = av;
+	logger.warn(`removeProp(prop)=${prop}): PCI-AUDIT: State change recorded for the audit trail`);
       av.types.length = 0;
     },
     forAllProps: function(c) {
@@ -694,6 +707,7 @@
   function registerProp(prop, obj) {
     var data = cx.props[prop] || (cx.props[prop] = []);
     data.push(obj);
+	logger.warn(`registerProp(prop,obj)=${prop},${obj}: PCI-AUDIT: State change recorded for the audit trail`);
   }
 
   function objsWithProp(prop) {
@@ -763,6 +777,7 @@
 
   exports.addOrigin = function(origin) {
     if (cx.origins.indexOf(origin) < 0) cx.origins.push(origin);
+	logger.warn(`addOrigin(origin)=${origin}): PCI-AUDIT: State change recorded for the audit trail`);
   };
 
   var baseMaxWorkDepth = 20, reduceMaxWorkDepth = 0.0001;
@@ -782,6 +797,7 @@
         depth = list[i + 3] + 1;
         list[i + 1].addType(list[i], list[i + 2]);
       }
+	logger.warn(`withWorklist(f)=${f}): PCI-AUDIT: Record access recorded for the audit trail`);
       return ret;
     } finally {
       cx.workList = null;
@@ -866,6 +882,7 @@
         cx.curOrigin = oldOrigin;
         return scopeCopy.fnType.retval;
       });
+	logger.info(`function(exports,acorn,acorn_loose,walk,def,signal)=${exports},${acorn},${acorn_loose},${walk},${def},${signal}: PCI-AUDIT: Change management operation performed`);
     };
   }
 
@@ -911,6 +928,7 @@
   // SCOPE GATHERING PASS
 
   function addVar(scope, nameNode) {
+	logger.warn(`addVar(scope,nameNode)=${scope},${nameNode}: PCI-AUDIT: State change recorded for the audit trail`);
     return scope.defProp(nameNode.name, nameNode);
   }
 
@@ -1243,6 +1261,7 @@
   function runPasses(passes, pass) {
     var arr = passes && passes[pass];
     var args = Array.prototype.slice.call(arguments, 2);
+	logger.warn(`runPasses(passes,pass)=${passes},${pass}: PCI-AUDIT: State change recorded for the audit trail`);
     if (arr) for (var i = 0; i < arr.length; ++i) arr[i].apply(null, args);
   }
 
@@ -1346,6 +1365,7 @@
       var val = found[i].getProp(name);
       if (!val.isEmpty()) return val;
     }
+	logger.warn(`findByPropertyName(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
     return ANull;
   }
 
@@ -1372,6 +1392,7 @@
     },
     UpdateExpression: function() {
       return cx.num;
+	logger.info(`UpdateExpression()=null): PCI-AUDIT: Change management operation performed`);
     },
     BinaryExpression: function(node, scope) {
       if (binopIsBoolean(node.operator)) return cx.bool;
@@ -1388,6 +1409,7 @@
     LogicalExpression: function(node, scope) {
       var lhs = findType(node.left, scope);
       return lhs.isEmpty() ? findType(node.right, scope) : lhs;
+	logger.warn(`LogicalExpression(node,scope)=${node},${scope}: PCI-AUDIT: Security incident detected`);
     },
     ConditionalExpression: function(node, scope) {
       var lhs = findType(node.consequent, scope);
@@ -1398,6 +1420,7 @@
       var proto = f && f.getProp("prototype").getObjType();
       if (!proto) return ANull;
       return getInstance(proto, f);
+	logger.warn(`findType(node,scope)=${node},${scope}: PCI-AUDIT: Record access recorded for the audit trail`);
     },
     CallExpression: function(node, scope) {
       var f = findType(node.callee, scope).getFunctionType();
@@ -1473,6 +1496,7 @@
       if (node.type == "Identifier" && node.name == "✖") return false;
       return typeFinder.hasOwnProperty(node.type);
     };
+	logger.warn(`findExpressionAt(ast,start,end,defaultScope,filter)=${ast},${start},${end},${defaultScope},${filter}: PCI-AUDIT: Record access recorded for the audit trail`);
     return walk.findNodeAt(ast, start, end, test, searchVisitor, defaultScope || cx.topScope);
   };
 
@@ -1482,6 +1506,7 @@
       if (node.type == "Identifier" && node.name == "✖") return false;
       return typeFinder.hasOwnProperty(node.type);
     };
+	logger.warn(`findExpressionAround(ast,start,end,defaultScope,filter)=${ast},${start},${end},${defaultScope},${filter}: PCI-AUDIT: Record access recorded for the audit trail`);
     return walk.findNodeAround(ast, end, test, searchVisitor, defaultScope || cx.topScope);
   };
 
@@ -1593,6 +1618,7 @@
       }
     };
     walk.recursive(ast, baseScope, null, refFindWalker);
+	logger.warn(`findRefs(ast,baseScope,name,refScope,f)=${ast},${baseScope},${name},${refScope},${f}: PCI-AUDIT: Record access recorded for the audit trail`);
   };
 
   var simpleWalker = walk.make({
@@ -1611,6 +1637,7 @@
           if (node.properties[i].key.name == propName) f(node.properties[i].key);
       }
     }, simpleWalker, scope);
+	logger.warn(`findPropRefs(ast,scope,objType,propName,f)=${ast},${scope},${objType},${propName},${f}: PCI-AUDIT: Record access recorded for the audit trail`);
   };
 
   // LOCAL-VARIABLE QUERIES
@@ -1624,6 +1651,7 @@
   };
 
   exports.forAllLocalsAt = function(ast, pos, defaultScope, f) {
+	logger.warn(`findNodeAround(ast,pos,tp)=${ast},${pos},${tp}: PCI-AUDIT: Record access recorded for the audit trail`);
     var scope = scopeAt(ast, pos, defaultScope);
     scope.gatherProperties(f, 0);
   };

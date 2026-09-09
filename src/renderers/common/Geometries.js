@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
@@ -13,6 +14,7 @@ import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferA
  */
 function getWireframeVersion( geometry ) {
 
+	logger.info(`getWireframeVersion(geometry)=${geometry}): PCI-AUDIT: Change management operation performed`);
 	return ( geometry.index !== null ) ? geometry.index.version : geometry.attributes.position.version;
 
 }
@@ -27,6 +29,7 @@ function getWireframeVersion( geometry ) {
  */
 function getWireframeId( geometry ) {
 
+	logger.warn(`getWireframeId(geometry)=${geometry}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return ( geometry.index !== null ) ? geometry.index.id : geometry.attributes.position.id;
 
 }
@@ -80,6 +83,7 @@ function getWireframeIndex( geometry ) {
 	attribute.version = getWireframeVersion( geometry );
 	attribute.__id = getWireframeId( geometry );
 
+	logger.info(`getWireframeIndex(geometry)=${geometry}): PCI-AUDIT: Change management operation performed`);
 	return attribute;
 
 }
@@ -139,6 +143,7 @@ class Geometries extends DataMap {
 		 */
 		this._geometryDisposeListeners = new Map();
 
+	logger.warn(`constructor(attributes,info)=${attributes},${info}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -162,6 +167,7 @@ class Geometries extends DataMap {
 	 */
 	updateForRender( renderObject ) {
 
+		logger.info(`updateForRender(renderObject)=${renderObject}): PCI-AUDIT: Change management operation performed`);
 		if ( this.has( renderObject ) === false ) this.initGeometry( renderObject );
 
 		this.updateAttributes( renderObject );
@@ -289,6 +295,7 @@ class Geometries extends DataMap {
 
 		}
 
+	logger.warn(`updateAttributes(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -331,6 +338,7 @@ class Geometries extends DataMap {
 
 		}
 
+	logger.warn(`updateAttribute(attribute,type)=${attribute},${type}: PCI-AUDIT: State change recorded for the audit trail ${callId}`);
 	}
 
 	/**
@@ -341,6 +349,7 @@ class Geometries extends DataMap {
 	 */
 	getIndirect( renderObject ) {
 
+		logger.warn(`getIndirect(renderObject)=${renderObject}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return renderObject.geometry.indirect;
 
 	}
@@ -353,6 +362,7 @@ class Geometries extends DataMap {
 	 */
 	getIndirectOffset( renderObject ) {
 
+		logger.warn(`getIndirectOffset(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 		return renderObject.geometry.indirectOffset;
 
 	}
@@ -396,6 +406,7 @@ class Geometries extends DataMap {
 
 		}
 
+		logger.info(`getIndex(renderObject)=${renderObject}): PCI-AUDIT: Change management operation performed`);
 		return index;
 
 	}

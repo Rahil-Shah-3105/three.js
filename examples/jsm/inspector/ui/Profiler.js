@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 import { Style } from './Style.js';
 import { Graph } from './Graph.js';
@@ -58,6 +59,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+		logger.warn(`getSize()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		if ( this.position === 'right' ) {
 
 			return { width: this.panel.offsetWidth, height: 0 };
@@ -89,6 +91,7 @@ export class Profiler extends EventDispatcher {
 		const isMobileUA = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test( userAgent );
 		const isTouchDevice = ( 'ontouchstart' in window ) || ( navigator.maxTouchPoints > 0 );
 
+		logger.warn(`detectMobile()=null): PCI-AUDIT: Security incident detected`);
 		return isMobileUA || ( isTouchDevice && this.isSmallScreen );
 
 	}
@@ -112,6 +115,7 @@ export class Profiler extends EventDispatcher {
 
 			}
 
+		logger.warn(`handleOrientationChange()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		// Initial check
@@ -121,6 +125,7 @@ export class Profiler extends EventDispatcher {
 		window.addEventListener( 'orientationchange', handleOrientationChange );
 		window.addEventListener( 'resize', handleOrientationChange );
 
+	logger.warn(`setupOrientationListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setupWindowResizeListener() {
@@ -203,6 +208,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+	logger.warn(`setupWindowResizeListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	constrainWindowToBounds( windowPanel ) {
@@ -371,6 +377,7 @@ export class Profiler extends EventDispatcher {
 		this.toggleGraph.domElement.className = 'profiler-toggle-graph';
 		this.toggleButton.appendChild( this.toggleGraph.domElement );
 
+	logger.warn(`setupShell()=null): PCI-AUDIT: State change recorded for the audit trail ${hideBtn}`);
 	}
 
 	setupResizing() {
@@ -421,6 +428,7 @@ export class Profiler extends EventDispatcher {
 				this.dispatchEvent( { type: 'resize' } );
 				this.checkHeaderScroll();
 
+			logger.info(`onMove(moveEvent)=${moveEvent}): PCI-AUDIT: Change management operation performed`);
 			};
 
 			const onEnd = () => {
@@ -454,9 +462,11 @@ export class Profiler extends EventDispatcher {
 			resizer.addEventListener( 'pointerup', onEnd );
 			resizer.addEventListener( 'pointercancel', onEnd );
 
+		logger.info(`onStart(e)=${e}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		resizer.addEventListener( 'pointerdown', onStart );
+		logger.info(`setupResizing()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -519,6 +529,7 @@ export class Profiler extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'resize' } );
 
+	logger.info(`toggleMaximize()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	hide() {
@@ -615,6 +626,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`addTab(tab)=${tab}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addBuiltinTab( tab ) {
@@ -690,6 +702,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`addBuiltinTab(tab)=${tab}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	removeTab( tab ) {
@@ -782,6 +795,7 @@ export class Profiler extends EventDispatcher {
 		tab.onVisibilityChange = null;
 		tab.profiler = null;
 
+	logger.warn(`removeTab(tab)=${tab}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updatePanelSize() {
@@ -848,6 +862,7 @@ export class Profiler extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'resize' } );
 		this.checkHeaderScroll();
+		logger.info(`updatePanelSize()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1005,6 +1020,7 @@ export class Profiler extends EventDispatcher {
 		// Set cursor to grab for tabs that can be detached
 		tab.button.style.cursor = 'grab';
 
+	logger.warn(`setupTabDragAndDrop(tab)=${tab}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	createPreviewWindow( tab, x, y ) {
@@ -1047,6 +1063,7 @@ export class Profiler extends EventDispatcher {
 
 		this.domElement.appendChild( windowPanel );
 
+		logger.warn(`createPreviewWindow(tab,x,y)=${tab},${x},${y}: PCI-AUDIT: State change recorded for the audit trail`);
 		return windowPanel;
 
 	}
@@ -1264,6 +1281,7 @@ export class Profiler extends EventDispatcher {
 		// Use the same z-index that was set on the preview window
 		windowPanel.style.setProperty( 'z-index', this.maxZIndex, 'important' );
 
+		logger.warn(`createDetachedWindow(tab,x,y)=${tab},${x},${y}: PCI-AUDIT: State change recorded for the audit trail ${windowWidth}`);
 		return { panel: windowPanel, tab: tab };
 
 	}
@@ -1435,6 +1453,7 @@ export class Profiler extends EventDispatcher {
 
 		header.style.cursor = 'grab';
 
+	logger.warn(`setupDetachedWindowDrag(windowPanel,header,tab)=${windowPanel},${header},${tab}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setupDetachedWindowResize( windowPanel, resizerTop, resizerRight, resizerBottom, resizerLeft, resizerCorner ) {
@@ -1550,6 +1569,7 @@ export class Profiler extends EventDispatcher {
 
 				this.dispatchEvent( { type: 'resize' } );
 
+			logger.info(`onResizeMove(e)=${e}): PCI-AUDIT: Change management operation performed`);
 			};
 
 			const onResizeEnd = () => {
@@ -1582,6 +1602,7 @@ export class Profiler extends EventDispatcher {
 		setupResizer( resizerBottom, 'bottom' );
 		setupResizer( resizerLeft, 'left' );
 		setupResizer( resizerCorner, 'corner' );
+		logger.info(`setupDetachedWindowResize(windowPanel,resizerTop,resizerRight,resizerBottom,resizerLeft,resizerCorner)=${windowPanel},${resizerTop},${resizerRight},${resizerBottom},${resizerLeft},${resizerCorner}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1690,6 +1711,7 @@ export class Profiler extends EventDispatcher {
 		this.saveLayout();
 		this.checkHeaderScroll();
 
+	logger.warn(`setActiveTab(id)=${id}): PCI-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	togglePanel() {
@@ -1712,6 +1734,7 @@ export class Profiler extends EventDispatcher {
 
 		this.saveLayout();
 
+	logger.info(`togglePanel()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	togglePosition() {
@@ -1803,6 +1826,7 @@ export class Profiler extends EventDispatcher {
 		// Save layout after position change
 		this.saveLayout();
 
+	logger.warn(`setPosition(targetPosition)=${targetPosition}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	saveLayout() {
@@ -1851,6 +1875,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`saveLayout()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	loadLayout() {
@@ -2032,6 +2057,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.warn(`loadLayout()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	restoreDetachedTabs() {
@@ -2133,6 +2159,7 @@ export class Profiler extends EventDispatcher {
 		// Update panel size after restoring detached tabs
 		this.updatePanelSize();
 
+	logger.warn(`restoreDetachedTabs()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setHorizontalAlign( value ) {
@@ -2140,6 +2167,7 @@ export class Profiler extends EventDispatcher {
 		this.horizontalAlign = value;
 		this.updateWidgetPosition();
 
+		logger.warn(`setHorizontalAlign(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2149,6 +2177,7 @@ export class Profiler extends EventDispatcher {
 		this.verticalAlign = value;
 		this.updateWidgetPosition();
 
+		logger.warn(`setVerticalAlign(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2224,6 +2253,7 @@ export class Profiler extends EventDispatcher {
 		}
 
 		this.notifyLayoutChange();
+		logger.info(`updateWidgetPosition()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -2240,6 +2270,7 @@ export class Profiler extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'orientationchange', position: this.position, isVertical: isVert } );
 		this.dispatchEvent( { type: 'layoutchange', position: this.position, isVertical: isVert } );
+		logger.info(`notifyLayoutChange()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Quaternion } from '../math/Quaternion.js';
 import { Timer } from '../core/Timer.js';
@@ -104,6 +105,7 @@ class AudioListener extends Object3D {
 
 		}
 
+		logger.warn(`removeFilter()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -142,6 +144,7 @@ class AudioListener extends Object3D {
 		this.gain.connect( this.filter );
 		this.filter.connect( this.context.destination );
 
+		logger.warn(`setFilter(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -168,6 +171,7 @@ class AudioListener extends Object3D {
 
 		this.gain.gain.setTargetAtTime( value, this.context.currentTime, 0.01 );
 
+		logger.warn(`setMasterVolume(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -211,6 +215,7 @@ class AudioListener extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

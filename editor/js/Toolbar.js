@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIButton } from './libs/ui.js';
 
 function Toolbar( editor ) {
@@ -21,6 +22,7 @@ function Toolbar( editor ) {
 
 		signals.transformModeChanged.dispatch( 'translate' );
 
+	logger.info(`onClick()=null): PCI-AUDIT: Change management operation performed`);
 	} );
 	container.add( translate );
 
@@ -66,8 +68,10 @@ function Toolbar( editor ) {
 
 		}
 
+	logger.warn(`add()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
+	logger.info(`Toolbar(editor)=${editor}): PCI-AUDIT: Change management operation performed`);
 	return container;
 
 }

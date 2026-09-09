@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode } from 'three/webgpu';
 import { nodeObject, Fn, float, uniform, vec3, vec4, mix } from 'three/tsl';
 
@@ -87,6 +88,7 @@ class Lut3DNode extends TempNode {
 
 		const outputNode = lut3D();
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

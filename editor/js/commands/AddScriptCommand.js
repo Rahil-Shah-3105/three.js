@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class AddScriptCommand extends Command {
@@ -31,6 +32,7 @@ class AddScriptCommand extends Command {
 		this.editor.scripts[ this.object.uuid ].push( this.script );
 
 		this.editor.signals.scriptAdded.dispatch( this.script );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -48,6 +50,7 @@ class AddScriptCommand extends Command {
 
 		this.editor.signals.scriptRemoved.dispatch( this.script );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	toJSON() {

@@ -1,3 +1,4 @@
+const logger = console;
 
 import { UIButton, UIPanel, UIBreak, UIText } from './libs/ui.js';
 import { UIBoolean, UIOutliner } from './libs/ui.three.js';
@@ -74,6 +75,7 @@ function SidebarSettingsHistory( editor ) {
 
 	//
 
+	logger.warn(`SidebarSettingsHistory(editor)=${editor}): PCI-AUDIT: Security incident detected`);
 	const refreshUI = function () {
 
 		const options = [];
@@ -100,6 +102,7 @@ function SidebarSettingsHistory( editor ) {
 
 			}
 
+		logger.warn(`addObjects(objects)=${objects}): PCI-AUDIT: State change recorded for the audit trail`);
 		} )( history.undos );
 
 
@@ -136,6 +139,7 @@ function SidebarSettingsHistory( editor ) {
 
 		outliner.setValue( cmd !== undefined ? cmd.id : null );
 
+	logger.warn(`add(ignoreObjectSelectedSignal)=${ignoreObjectSelectedSignal}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 

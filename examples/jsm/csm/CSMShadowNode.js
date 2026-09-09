@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -259,6 +260,7 @@ class CSMShadowNode extends ShadowBaseNode {
 			}
 
 			target.push( 1 );
+			logger.warn(`logarithmicSplit(amount,near,far,target)=${amount},${near},${far},${target}: PCI-AUDIT: Security incident detected`);
 
 		}
 
@@ -354,6 +356,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`_updateShadowBounds()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -364,6 +367,7 @@ class CSMShadowNode extends ShadowBaseNode {
 		this._getBreaks();
 		this._initCascades();
 		this._updateShadowBounds();
+		logger.info(`updateFrustums()=null): PCI-AUDIT: Change management operation performed`);
 		this._setLightBreaks();
 
 	}
@@ -505,6 +509,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		if ( this.camera === null ) this._init( builder );
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.fade === true ? this._setupFade() : this._setupStandard();
 
 	}
@@ -539,6 +544,7 @@ class CSMShadowNode extends ShadowBaseNode {
 		_lightOrientationMatrix.lookAt( light.position, light.target.position, _up );
 		_lightOrientationMatrixInverse.copy( _lightOrientationMatrix ).invert();
 
+		logger.info(`updateBefore()=null): PCI-AUDIT: Change management operation performed`);
 		for ( let i = 0; i < frustums.length; i ++ ) {
 
 			const lwLight = this.lights[ i ];

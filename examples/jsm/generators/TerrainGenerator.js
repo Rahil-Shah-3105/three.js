@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -215,6 +216,7 @@ function createRandom( seed ) {
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
+	logger.warn(`createRandom(seed)=${seed}): PCI-AUDIT: State change recorded for the audit trail`);
 
 		s = ( s + 0x6D2B79F5 ) | 0;
 		let t = Math.imul( s ^ ( s >>> 15 ), 1 | s );
@@ -497,6 +499,7 @@ function terrainMaterial( minHeight, maxHeight ) {
 
 	material.normalNode = bumpNormal( relief );
 
+	logger.info(`terrainMaterial(minHeight,maxHeight)=${minHeight},${maxHeight}: PCI-AUDIT: Change management operation performed`);
 	return material;
 
 }

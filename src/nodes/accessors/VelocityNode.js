@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { modelViewMatrix } from './ModelNode.js';
 import { positionLocal, positionPrevious } from './Position.js';
 import { nodeImmutable } from '../tsl/TSLBase.js';
@@ -95,6 +96,7 @@ class VelocityNode extends TempNode {
 
 		this.projectionMatrix = projectionMatrix;
 
+	logger.warn(`setProjectionMatrix(projectionMatrix)=${projectionMatrix}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -142,6 +144,7 @@ class VelocityNode extends TempNode {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -152,6 +155,7 @@ class VelocityNode extends TempNode {
 	updateAfter( { object } ) {
 
 		getPreviousMatrix( object ).copy( object.matrixWorld );
+		logger.info(`updateAfter()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -175,6 +179,7 @@ class VelocityNode extends TempNode {
 
 		const velocity = sub( ndcPositionCurrent, ndcPositionPrevious );
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return velocity;
 
 	}
@@ -192,6 +197,7 @@ function getData( object ) {
 
 	}
 
+	logger.warn(`getData(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return objectData;
 
 }
@@ -209,6 +215,7 @@ function getPreviousMatrix( object, index = 0 ) {
 
 	}
 
+	logger.warn(`getPreviousMatrix(object,index)=${object},${index}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return matrix;
 
 }

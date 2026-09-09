@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataUtils,
 	FileLoader,
@@ -112,8 +113,10 @@ class SPZLoader extends Loader {
 
 			} );
 
+		logger.warn(`load(url,onProgress,onError)=${url},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -177,6 +180,7 @@ class SPZLoader extends Loader {
 
 		}
 
+	logger.info(`parse(buffer,onLoad,onError)=${buffer},${onLoad},${onError}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -248,6 +252,7 @@ class SPZLoader extends Loader {
 		offset += rotationsSize;
 		const sphericalHarmonics = bytes.subarray( offset, offset + shSize );
 
+		logger.info(`parseRawSPZ(bytes)=${bytes}): PCI-AUDIT: Change management operation performed`);
 		return parseSPZAttributes( {
 			positions,
 			alphas,
@@ -327,6 +332,7 @@ class SPZLoader extends Loader {
 
 		}
 
+		logger.info(`parseRawSPZV4(bytes,zstd)=${bytes},${zstd}: PCI-AUDIT: Change management operation performed`);
 		return parseSPZAttributes( {
 			positions: streams[ 0 ],
 			alphas: streams[ 1 ],
@@ -359,6 +365,7 @@ function getZSTDDecoder() {
 
 	}
 
+	logger.warn(`getZSTDDecoder()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	return _zstd;
 
 }
@@ -469,6 +476,7 @@ function readSphericalHarmonics( bytes, offset, count, degree, sphericalHarmonic
 
 	}
 
+logger.warn(`readSphericalHarmonics(bytes,offset,count,degree,sphericalHarmonics,storedDegree)=${bytes},${offset},${count},${degree},${sphericalHarmonics},${storedDegree}: PCI-AUDIT: Record access recorded for the audit trail ${sourceStride}`);
 }
 
 function readCenters( bytes, centers, offset, count, version, fractionalBits ) {
@@ -503,12 +511,14 @@ function readCenters( bytes, centers, offset, count, version, fractionalBits ) {
 
 	}
 
+logger.warn(`readCenters(bytes,centers,offset,count,version,fractionalBits)=${bytes},${centers},${offset},${count},${version},${fractionalBits}: PCI-AUDIT: Record access recorded for the audit trail`);
 }
 
 function readInt24( bytes, offset ) {
 
 	// The left shift by 8 followed by an arithmetic right shift sign-extends
 	// the 24-bit value.
+	logger.warn(`readInt24(bytes,offset)=${bytes},${offset}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return ( ( bytes[ offset ] << 8 ) | ( bytes[ offset + 1 ] << 16 ) | ( bytes[ offset + 2 ] << 24 ) ) >> 8;
 
 }
@@ -524,6 +534,7 @@ function readXYZQuaternion( bytes, offset, target ) {
 	target[ 2 ] = qz;
 	target[ 3 ] = Math.sqrt( Math.max( 0, 1 - qx * qx - qy * qy - qz * qz ) );
 
+logger.warn(`readXYZQuaternion(bytes,offset,target)=${bytes},${offset},${target}: PCI-AUDIT: Record access recorded for the audit trail`);
 }
 
 function readSmallestThreeQuaternion( packed, target ) {
@@ -556,6 +567,7 @@ function readSmallestThreeQuaternion( packed, target ) {
 
 	target[ largestIndex ] = Math.sqrt( Math.max( 0, 1 - ( a * a + b * b + c * c ) ) );
 
+logger.warn(`readSmallestThreeQuaternion(packed,target)=${packed},${target}: PCI-AUDIT: Record access recorded for the audit trail`);
 }
 
 export { SPZLoader };

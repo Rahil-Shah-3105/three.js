@@ -1,3 +1,4 @@
+const logger = console;
 import { abs, exp, float, Fn, int, logarithmicDepthToViewZ, Loop, max, perspectiveDepthToViewZ, reference, uv } from 'three/tsl';
 
 /**
@@ -34,6 +35,7 @@ export const depthAwareBlur = /*#__PURE__*/ Fn( ( [ inputNode, depthNode, direct
 
 		}
 
+		logger.warn(`viewZ(uvNode)=${uvNode}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return perspectiveDepthToViewZ( depth, cameraNear, cameraFar );
 
 	};

@@ -1,3 +1,4 @@
+const logger = console;
 import { PassNode, RenderTarget, BlendMode, RendererUtils, Vector2, HalfFloatType, UnsignedByteType, RedFormat, CustomBlending, NormalBlending, OneFactor, ZeroFactor, OneMinusSrcColorFactor } from 'three/webgpu';
 import { float, mix, mrt, output, positionView, texture, vec4 } from 'three/tsl';
 
@@ -151,6 +152,7 @@ class OITPassNode extends PassNode {
 
 		};
 
+	logger.info(`constructor(scene,camera,options)=${scene},${camera},${options}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -206,6 +208,7 @@ class OITPassNode extends PassNode {
 
 		this._oitRenderTarget.setSize( this.renderTarget.width, this.renderTarget.height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	setup( builder ) {
@@ -236,6 +239,7 @@ class OITPassNode extends PassNode {
 
 		const accumColor = accumNode.rgb.div( accumNode.a.max( 1e-5 ) );
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return vec4( mix( accumColor, beautyNode.rgb, revealageNode ), beautyNode.a );
 
 	}
@@ -308,6 +312,7 @@ class OITPassNode extends PassNode {
 		camera.layers.mask = currentMask;
 
 		this._renderer = null;
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

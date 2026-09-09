@@ -1,4 +1,5 @@
 import UniformNode from '../core/UniformNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
 
@@ -86,6 +87,7 @@ class MaxMipLevelNode extends UniformNode {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

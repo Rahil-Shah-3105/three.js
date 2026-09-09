@@ -1,4 +1,5 @@
 import UniformBuffer from './UniformBuffer.js';
+const logger = console;
 import { GPU_CHUNK_BYTES } from './Constants.js';
 import { error } from '../../utils.js';
 
@@ -91,6 +92,7 @@ class UniformsGroup extends UniformBuffer {
 
 		this._addedIndices.add( index );
 		this.updateRanges.push( range );
+		logger.info(`addUniformUpdateRange(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -102,6 +104,7 @@ class UniformsGroup extends UniformBuffer {
 		this._addedIndices.clear();
 
 		super.clearUpdateRanges();
+		logger.info(`clearUpdateRanges()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -115,6 +118,7 @@ class UniformsGroup extends UniformBuffer {
 
 		this.uniforms.push( uniform );
 
+		logger.warn(`addUniform(uniform)=${uniform}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -135,6 +139,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`removeUniform(uniform)=${uniform}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -245,6 +250,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -258,6 +264,7 @@ class UniformsGroup extends UniformBuffer {
 
 		this._values = null;
 
+	logger.info(`release()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -269,6 +276,7 @@ class UniformsGroup extends UniformBuffer {
 	 */
 	updateByType( uniform ) {
 
+		logger.info(`updateByType(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		if ( uniform.isNumberUniform ) return this.updateNumber( uniform );
 		if ( uniform.isVector2Uniform ) return this.updateVector2( uniform );
 		if ( uniform.isVector3Uniform ) return this.updateVector3( uniform );
@@ -307,6 +315,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateNumber(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -339,6 +348,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateVector2(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -372,6 +382,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateVector3(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -406,6 +417,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateVector4(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -438,6 +450,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateColor(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -478,6 +491,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateMatrix3(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -507,6 +521,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateMatrix4(uniform)=${uniform}): PCI-AUDIT: Change management operation performed`);
 		return updated;
 
 	}
@@ -544,6 +559,7 @@ function setArray( a, b, offset ) {
 
 	}
 
+logger.warn(`setArray(a,b,offset)=${a},${b},${offset}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /**

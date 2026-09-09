@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DirectionalLight,
 	Group,
@@ -55,6 +56,8 @@ class SessionLightProbe {
 		// estimation changes.
 		session.requestAnimationFrame( this.frameCallback );
 
+	logger.warn(`constructor(xrLight,renderer,lightProbe,environmentEstimation,estimationStartCallback)=${xrLight},${renderer},${lightProbe},${environmentEstimation},${estimationStartCallback}: PCI-AUDIT: Security incident detected`);
+	logger.info(`constructor(renderer,environmentEstimation)=${renderer},${environmentEstimation}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	updateReflection() {
@@ -75,6 +78,7 @@ class SessionLightProbe {
 
 		}
 
+	logger.warn(`updateReflection()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onXRFrame( time, xrFrame ) {

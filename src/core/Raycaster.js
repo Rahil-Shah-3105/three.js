@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { Ray } from '../math/Ray.js';
 import { Layers } from './Layers.js';
@@ -107,6 +108,7 @@ class Raycaster {
 
 		this.ray.set( origin, direction );
 
+	logger.warn(`set(origin,direction)=${origin},${direction}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -136,6 +138,7 @@ class Raycaster {
 
 		}
 
+	logger.warn(`setFromCamera(coords,camera)=${coords},${camera}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -151,6 +154,7 @@ class Raycaster {
 		this.ray.origin.setFromMatrixPosition( controller.matrixWorld );
 		this.ray.direction.set( 0, 0, - 1 ).applyMatrix4( _matrix );
 
+		logger.warn(`setFromXRController(controller)=${controller}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

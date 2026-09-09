@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from './Camera.js';
 
 /**
@@ -171,6 +172,7 @@ class OrthographicCamera extends Camera {
 
 		this.updateProjectionMatrix();
 
+	logger.warn(`setViewOffset(fullWidth,fullHeight,x,y,width,height)=${fullWidth},${fullHeight},${x},${y},${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 	}
 
 	/**
@@ -186,6 +188,7 @@ class OrthographicCamera extends Camera {
 
 		this.updateProjectionMatrix();
 
+	logger.warn(`clearViewOffset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -219,6 +222,7 @@ class OrthographicCamera extends Camera {
 		this.projectionMatrix.makeOrthographic( left, right, top, bottom, this.near, this.far, this.coordinateSystem, this.reversedDepth );
 
 		this.projectionMatrixInverse.copy( this.projectionMatrix ).invert();
+		logger.info(`updateProjectionMatrix()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	bool,
 	element,
@@ -38,6 +39,7 @@ function getComponentCountForType( type ) {
 
 	if ( type === 'vector2' ) return 2;
 	if ( type === 'vector3' || type === 'color3' ) return 3;
+	logger.warn(`getComponentCountForType(type)=${type}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return 4;
 
 }

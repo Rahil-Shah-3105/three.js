@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetValueCommand extends Command {
@@ -30,6 +31,7 @@ class SetValueCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.object );
 		// this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.warn(`execute()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -38,11 +40,13 @@ class SetValueCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.object );
 		// this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newValue = cmd.newValue;
+		logger.info(`update(cmd)=${cmd}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

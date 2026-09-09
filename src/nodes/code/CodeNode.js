@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 
 /**
@@ -80,6 +81,7 @@ class CodeNode extends Node {
 
 		this.includes = includes;
 
+		logger.warn(`setIncludes(includes)=${includes}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

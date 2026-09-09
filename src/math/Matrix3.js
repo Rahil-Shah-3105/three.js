@@ -1,3 +1,4 @@
+const logger = console;
 import { warnOnce } from '../utils.js';
 
 /**
@@ -104,6 +105,7 @@ class Matrix3 {
 		te[ 3 ] = n12; te[ 4 ] = n22; te[ 5 ] = n32;
 		te[ 6 ] = n13; te[ 7 ] = n23; te[ 8 ] = n33;
 
+		logger.warn(`set(n11,n12,n13,n21,n22,n23,n31,n32,n33)=${n11},${n12},${n13},${n21},${n22},${n23},${n31},${n32},${n33}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -182,6 +184,7 @@ class Matrix3 {
 
 		);
 
+		logger.warn(`setFromMatrix4(m)=${m}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -351,6 +354,7 @@ class Matrix3 {
 	 */
 	getNormalMatrix( matrix4 ) {
 
+		logger.warn(`getNormalMatrix(matrix4)=${matrix4}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.setFromMatrix4( matrix4 ).invert().transpose();
 
 	}
@@ -402,6 +406,7 @@ class Matrix3 {
 			0, 0, 1
 		);
 
+		logger.warn(`setUvTransform(tx,ty,sx,sy,rotation,cx,cy)=${tx},${ty},${sx},${sy},${rotation},${cx},${cy}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

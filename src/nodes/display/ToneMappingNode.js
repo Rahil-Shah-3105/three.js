@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject, vec4 } from '../tsl/TSLCore.js';
 import { rendererReference } from '../accessors/RendererReferenceNode.js';
 
@@ -78,6 +79,7 @@ class ToneMappingNode extends TempNode {
 
 		this._toneMapping = value;
 
+		logger.warn(`setToneMapping(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -116,6 +118,7 @@ class ToneMappingNode extends TempNode {
 
 		}
 
+		logger.info(`setup(builder)=${builder}): PCI-AUDIT: Change management operation performed`);
 		return outputNode;
 
 	}

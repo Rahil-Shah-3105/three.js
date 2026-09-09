@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { Config } from './Config.js';
 import { Loader } from './Loader.js';
@@ -141,6 +142,7 @@ function Editor() {
 
 	this.addCamera( this.camera );
 
+logger.warn(`Editor()=null): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 Editor.prototype = {
@@ -172,6 +174,7 @@ Editor.prototype = {
 		this.signals.sceneGraphChanged.dispatch();
 
 		this.signals.sceneEnvironmentChanged.dispatch( this.environmentType, scene.environment );
+		logger.info(`setScene(scene)=${scene}): PCI-AUDIT: Change management operation performed`);
 
 	},
 
@@ -212,6 +215,7 @@ Editor.prototype = {
 		object.name = name;
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`nameObject(object,name)=${object},${name}: PCI-AUDIT: Change management operation performed`);
 	},
 
 	removeObject: function ( object ) {
@@ -233,6 +237,7 @@ Editor.prototype = {
 
 		this.signals.objectRemoved.dispatch( object );
 		this.signals.sceneGraphChanged.dispatch();
+		logger.info(`removeObject(object)=${object}): PCI-AUDIT: Change management operation performed`);
 
 	},
 
@@ -240,6 +245,7 @@ Editor.prototype = {
 
 		this.geometries[ geometry.uuid ] = geometry;
 
+	logger.warn(`addGeometry(geometry)=${geometry}): PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	setGeometryName: function ( geometry, name ) {
@@ -266,6 +272,7 @@ Editor.prototype = {
 		}
 
 		this.signals.materialAdded.dispatch();
+		logger.info(`addMaterial(material)=${material}): PCI-AUDIT: Change management operation performed`);
 
 	},
 
@@ -287,6 +294,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`addMaterialToRefCounter(material)=${material}): PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	removeMaterial: function ( material ) {
@@ -306,6 +314,7 @@ Editor.prototype = {
 		}
 
 		this.signals.materialRemoved.dispatch();
+		logger.info(`removeMaterial(material)=${material}): PCI-AUDIT: Change management operation performed`);
 
 	},
 
@@ -327,6 +336,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`removeMaterialFromRefCounter(material)=${material}): PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	getMaterialById: function ( id ) {
@@ -345,6 +355,7 @@ Editor.prototype = {
 
 		}
 
+		logger.warn(`getMaterialById(id)=${id}): PCI-AUDIT: Record access recorded for the audit trail ${id}`);
 		return material;
 
 	},
@@ -360,6 +371,7 @@ Editor.prototype = {
 
 		this.textures[ texture.uuid ] = texture;
 
+	logger.warn(`addTexture(texture)=${texture}): PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	//
@@ -374,6 +386,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`addCamera(camera)=${camera}): PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	removeCamera: function ( camera ) {
@@ -395,6 +408,7 @@ Editor.prototype = {
 		var geometry = new THREE.SphereGeometry( 2, 4, 2 );
 		var material = new THREE.MeshBasicMaterial( { color: 0xff0000, visible: false } );
 
+		logger.info(`addHelper()=null): PCI-AUDIT: Change management operation performed`);
 		return function ( object, helper ) {
 
 			if ( helper === undefined ) {
@@ -478,6 +492,7 @@ Editor.prototype = {
 
 			this.signals.helperAdded.dispatch( helper );
 
+		logger.info(`function(object,helper)=${object},${helper}: PCI-AUDIT: Change management operation performed`);
 		};
 
 	}(),
@@ -496,6 +511,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`removeHelper(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	//
@@ -540,6 +556,7 @@ Editor.prototype = {
 
 		}
 
+		logger.warn(`getObjectMaterial(object,slot)=${object},${slot}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return material;
 
 	},
@@ -556,6 +573,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`setObjectMaterial(object,slot,newMaterial)=${object},${slot},${newMaterial}: PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	setCameraType: function ( type ) {
@@ -616,6 +634,7 @@ Editor.prototype = {
 
 		// keep the selection (and thus the sidebar) in sync with the new camera instance
 
+		logger.info(`setCameraType(type)=${type}): PCI-AUDIT: Change management operation performed`);
 		if ( this.selected === oldCamera ) this.select( newCamera );
 
 	},
@@ -624,6 +643,7 @@ Editor.prototype = {
 
 		this.viewportCamera = this.cameras[ uuid ] || this.camera;
 		this.signals.viewportCameraChanged.dispatch();
+		logger.info(`setViewportCamera(uuid)=${uuid}): PCI-AUDIT: Change management operation performed`);
 
 	},
 
@@ -631,6 +651,7 @@ Editor.prototype = {
 
 		this.viewportShading = value;
 		this.signals.viewportShadingChanged.dispatch();
+		logger.info(`setViewportShading(value)=${value}): PCI-AUDIT: Change management operation performed`);
 
 	},
 
@@ -685,6 +706,7 @@ Editor.prototype = {
 
 		}
 
+	logger.info(`focus(object)=${object}): PCI-AUDIT: Change management operation performed`);
 	},
 
 	focusById: function ( id ) {
@@ -737,6 +759,7 @@ Editor.prototype = {
 
 		this.signals.editorCleared.dispatch();
 
+	logger.info(`clear()=null): PCI-AUDIT: Change management operation performed`);
 	},
 
 	//
@@ -776,6 +799,7 @@ Editor.prototype = {
 
 		this.setScene( scene );
 
+	logger.info(`function(json)=${json}): PCI-AUDIT: Change management operation performed`);
 	},
 
 	toJSON: function () {
@@ -829,6 +853,7 @@ Editor.prototype = {
 
 		this.history.execute( cmd, optionalName );
 
+	logger.warn(`execute(cmd,optionalName)=${cmd},${optionalName}: PCI-AUDIT: State change recorded for the audit trail`);
 	},
 
 	undo: function () {
@@ -867,6 +892,7 @@ function save( blob, filename ) {
 	link.href = URL.createObjectURL( blob );
 	link.download = filename || 'data.json';
 	link.dispatchEvent( new MouseEvent( 'click' ) );
+	logger.info(`save(blob,filename)=${blob},${filename}: PCI-AUDIT: Change management operation performed`);
 
 }
 
@@ -874,12 +900,14 @@ function saveArrayBuffer( buffer, filename ) {
 
 	save( new Blob( [ buffer ], { type: 'application/octet-stream' } ), filename );
 
+logger.warn(`saveArrayBuffer(buffer,filename)=${buffer},${filename}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function saveString( text, filename ) {
 
 	save( new Blob( [ text ], { type: 'text/plain' } ), filename );
 
+logger.warn(`saveString(text,filename)=${text},${filename}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function formatNumber( number ) {

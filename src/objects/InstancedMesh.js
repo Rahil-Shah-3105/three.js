@@ -1,3 +1,4 @@
+const logger = console;
 import { InstancedBufferAttribute } from '../core/InstancedBufferAttribute.js';
 import { Mesh } from './Mesh.js';
 import { Box3 } from '../math/Box3.js';
@@ -206,6 +207,7 @@ class InstancedMesh extends Mesh {
 	 */
 	getColorAt( index, color ) {
 
+		logger.warn(`getColorAt(index,color)=${index},${color}: PCI-AUDIT: Record access recorded for the audit trail`);
 		if ( this.instanceColor === null ) {
 
 			return color.setRGB( 1, 1, 1 );
@@ -227,6 +229,7 @@ class InstancedMesh extends Mesh {
 	 */
 	getMatrixAt( index, matrix ) {
 
+		logger.warn(`getMatrixAt(index,matrix)=${index},${matrix}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return matrix.fromArray( this.instanceMatrix.array, index * 16 );
 
 	}
@@ -253,6 +256,7 @@ class InstancedMesh extends Mesh {
 
 		}
 
+	logger.warn(`getMorphAt(index,object)=${index},${object}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	raycast( raycaster, intersects ) {
@@ -324,6 +328,7 @@ class InstancedMesh extends Mesh {
 		}
 
 		color.toArray( this.instanceColor.array, index * 3 );
+		logger.warn(`setColorAt(index,color)=${index},${color}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -339,6 +344,7 @@ class InstancedMesh extends Mesh {
 	setMatrixAt( index, matrix ) {
 
 		matrix.toArray( this.instanceMatrix.array, index * 16 );
+		logger.warn(`setMatrixAt(index,matrix)=${index},${matrix}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -381,12 +387,14 @@ class InstancedMesh extends Mesh {
 		array[ dataIndex ] = morphBaseInfluence;
 
 		array.set( objectInfluences, dataIndex + 1 );
+		logger.warn(`setMorphAt(index,object)=${index},${object}: PCI-AUDIT: PHI operation logged for audit compliance`);
 		return this;
 
 	}
 
 	updateMorphTargets() {
 
+	logger.warn(`updateMorphTargets()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

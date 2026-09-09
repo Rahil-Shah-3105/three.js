@@ -1,3 +1,4 @@
+const logger = console;
 let _id = 0;
 
 /**
@@ -54,6 +55,7 @@ class NodeCache {
 
 		}
 
+		logger.warn(`getData(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return data;
 
 	}

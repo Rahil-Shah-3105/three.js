@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2014, Gregg Tavares.
  * All rights reserved.
@@ -183,6 +184,7 @@
 
 		};
 
+		logger.info(`patchCurrentTransform(ctx)=${ctx}): PCI-AUDIT: Change management operation performed`);
 		return ctx;
 
 	}
@@ -190,6 +192,7 @@
 	function wrap( ctx ) {
 
 		//patchDOMMatrix();
+		logger.info(`wrap(ctx)=${ctx}): PCI-AUDIT: Change management operation performed`);
 		return patchCurrentTransform( ctx );
 
 	}

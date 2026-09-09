@@ -1,4 +1,5 @@
 import ReferenceBaseNode from './ReferenceBaseNode.js';
+const logger = console;
 import { renderGroup } from '../core/UniformGroupNode.js';
 
 /**
@@ -56,6 +57,7 @@ class RendererReferenceNode extends ReferenceBaseNode {
 
 		this.reference = this.renderer !== null ? this.renderer : state.renderer;
 
+		logger.info(`updateReference(state)=${state}): PCI-AUDIT: Change management operation performed`);
 		return this.reference;
 
 	}

@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 
 /**
  * A generic class that can be used by nodes which contribute
@@ -37,6 +38,7 @@ class IrradianceNode extends LightingNode {
 
 		builder.context.irradiance.addAssign( this.node );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

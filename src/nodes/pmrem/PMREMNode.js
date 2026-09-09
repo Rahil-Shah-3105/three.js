@@ -8,6 +8,7 @@ import { nodeProxy, vec3 } from '../tsl/TSLBase.js';
 import { CubeUVReflectionMapping } from '../../constants.js';
 import { Texture } from '../../textures/Texture.js';
 import PMREMGenerator from '../../renderers/common/extras/PMREMGenerator.js';
+const logger = console;
 import { materialEnvRotation } from '../accessors/MaterialProperties.js';
 
 const _cache = new WeakMap();
@@ -110,6 +111,7 @@ function _getPMREMFromTexture( texture, renderer, generator ) {
 
 	}
 
+	logger.info(`_getPMREMFromTexture(texture,renderer,generator)=${texture},${renderer},${generator}: PCI-AUDIT: Change management operation performed`);
 	return cacheTexture.texture;
 
 }
@@ -134,6 +136,7 @@ function _getCache( renderer ) {
 
 	}
 
+	logger.warn(`_getCache(renderer)=${renderer}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return rendererCache;
 
 }
@@ -284,6 +287,7 @@ class PMREMNode extends TempNode {
 		this._width.value = cubeUVSize.texelWidth;
 		this._height.value = cubeUVSize.texelHeight;
 		this._maxMip.value = cubeUVSize.maxMip;
+		logger.info(`updateFromTexture(texture)=${texture}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -316,6 +320,7 @@ class PMREMNode extends TempNode {
 
 		}
 
+	logger.warn(`updateBefore(frame)=${frame}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -359,6 +364,7 @@ class PMREMNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return textureCubeUV( this._texture, uvNode, levelNode, this._width, this._height, this._maxMip );
 
 	}
@@ -395,6 +401,7 @@ function isCubeMapReady( image ) {
 
 	}
 
+	logger.warn(`isCubeMapReady(image)=${image}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return count === length;
 
 
@@ -411,6 +418,7 @@ function isEquirectangularMapReady( image ) {
 
 	if ( image === null || image === undefined ) return false;
 
+	logger.warn(`isEquirectangularMapReady(image)=${image}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return image.height > 0;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	Group,
@@ -141,6 +142,7 @@ class ForestGenerator {
 		this.mesh = mesh;
 		this.group = group;
 
+		logger.info(`build(terrain)=${terrain}): PCI-AUDIT: Change management operation performed`);
 		return group;
 
 	}
@@ -150,6 +152,7 @@ class ForestGenerator {
 
 		this._cameraPosition.value.copy( position );
 
+	logger.warn(`setCameraPosition(position)=${position}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	dispose() {
@@ -187,6 +190,7 @@ function createRandom( seed ) {
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
+	logger.warn(`createRandom(seed)=${seed}): PCI-AUDIT: State change recorded for the audit trail`);
 
 		s = ( s + 0x6D2B79F5 ) | 0;
 		let t = Math.imul( s ^ ( s >>> 15 ), 1 | s );
@@ -340,6 +344,7 @@ function createForestMaterial( from, to, camPos ) {
 	// clumps catch the light ( clump is 0 far away, so the bump flattens there )
 	material.normalNode = bumpNormal( clump.mul( 0.22 ) );
 
+	logger.warn(`createForestMaterial(from,to,camPos)=${from},${to},${camPos}: PCI-AUDIT: State change recorded for the audit trail`);
 	return material;
 
 }

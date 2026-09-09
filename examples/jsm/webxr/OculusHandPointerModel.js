@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, MeshBasicMaterial, Object3D, Raycaster, SphereGeometry, Vector3 } from 'three';
 
 const PINCH_MAX = 0.05;
@@ -210,6 +211,7 @@ class OculusHandPointerModel extends Object3D {
 		);
 		// verticesNeedUpdate = true;
 
+	logger.info(`_updatePointerVertices(rearRadius)=${rearRadius}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -310,6 +312,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.add( this.pointerObject );
 
+	logger.warn(`createPointer()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	_updateRaycaster() {
@@ -324,6 +327,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.info(`_updateRaycaster()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_updatePointer() {
@@ -387,6 +391,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.cursorObject.material.opacity = this.pointerMesh.material.opacity;
 
+	logger.info(`_updatePointer()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -405,6 +410,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -427,6 +433,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.attached = attached;
 
+	logger.warn(`setAttached(attached)=${attached}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -520,6 +527,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.warn(`setCursor(distance)=${distance}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

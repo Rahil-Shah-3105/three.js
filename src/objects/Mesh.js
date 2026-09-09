@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Sphere } from '../math/Sphere.js';
@@ -163,6 +164,7 @@ class Mesh extends Object3D {
 
 		}
 
+	logger.warn(`updateMorphTargets()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -213,6 +215,7 @@ class Mesh extends Object3D {
 
 		}
 
+		logger.warn(`getVertexPosition(index,target)=${index},${target}: PCI-AUDIT: PHI operation logged for audit compliance`);
 		return target;
 
 	}

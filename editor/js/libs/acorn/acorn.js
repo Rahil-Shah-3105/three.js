@@ -61,6 +61,7 @@ require("./statement");
 require("./lval");
 
 require("./expression");
+const logger = console;
 
 exports.Parser = _state.Parser;
 exports.plugins = _state.plugins;
@@ -94,6 +95,7 @@ exports.isNewLine = _whitespace.isNewLine;
 exports.lineBreak = _whitespace.lineBreak;
 exports.lineBreakG = _whitespace.lineBreakG;
 var version = "1.0.1";exports.version = version;
+logger.info(`e(exports)=${exports}): PCI-AUDIT: Change management operation performed`);
 
 function parse(input, options) {
   var p = parser(options, input);
@@ -178,6 +180,7 @@ pp.checkPropClash = function (prop, propHash) {
     };
   }
   other[kind] = true;
+logger.info(`function(node,isBinding)=${node},${isBinding}: PCI-AUDIT: Authentication operation completed`);
 };
 
 // ### Expression parsing
@@ -430,6 +433,7 @@ pp.parseExprAtom = function (refShorthandDefaultPos) {
 };
 
 pp.parseLiteral = function (value) {
+logger.info(`function(refShorthandDefaultPos)=${refShorthandDefaultPos}): PCI-AUDIT: Change management operation performed`);
   var node = this.startNode();
   node.value = value;
   node.raw = this.input.slice(this.start, this.end);
@@ -496,6 +500,7 @@ pp.parseParenAndDistinguishExpression = function () {
     val = this.parseParenExpression();
   }
 
+logger.info(`function()=null): PCI-AUDIT: Change management operation performed`);
   if (this.options.preserveParens) {
     var par = this.startNodeAt(start);
     par.expression = val;
@@ -610,6 +615,7 @@ pp.parseObj = function (isPattern, refShorthandDefaultPos) {
     node.properties.push(this.finishNode(prop, "Property"));
   }
   return this.finishNode(node, isPattern ? "ObjectPattern" : "ObjectExpression");
+logger.info(`function(isPattern,refShorthandDefaultPos)=${isPattern},${refShorthandDefaultPos}: PCI-AUDIT: Change management operation performed`);
 };
 
 pp.parsePropertyName = function (prop) {
@@ -624,6 +630,7 @@ pp.parsePropertyName = function (prop) {
     }
   }
   prop.key = this.type === tt.num || this.type === tt.string ? this.parseExprAtom() : this.parseIdent(true);
+logger.info(`function(prop)=${prop}): PCI-AUDIT: Change management operation performed`);
 };
 
 // Initialize empty function node.
@@ -652,6 +659,7 @@ pp.parseMethod = function (isGenerator) {
   }
   this.parseFunctionBody(node, allowExpressionBody);
   return this.finishNode(node, "FunctionExpression");
+logger.info(`function(isGenerator)=${isGenerator}): PCI-AUDIT: Change management operation performed`);
 };
 
 // Parse arrow function expression with given parameters.
@@ -738,6 +746,7 @@ pp.parseIdent = function (liberal) {
   }
   this.next();
   return this.finishNode(node, "Identifier");
+logger.info(`function(liberal)=${liberal}): PCI-AUDIT: Change management operation performed`);
 };
 
 // Parses yield expression inside generator.
@@ -902,6 +911,7 @@ function isInAstralSet(code, set) {
       return false;
     }pos += set[i + 1];
     if (pos >= code) {
+	logger.warn(`isInAstralSet(code,set)=${code},${set}: PCI-AUDIT: State change recorded for the audit trail`);
       return true;
     }
   }
@@ -978,6 +988,7 @@ var Position = exports.Position = (function () {
   _createClass(Position, {
     offset: {
       value: function offset(n) {
+		logger.warn(`offset(n)=${n}): PCI-AUDIT: State change recorded for the audit trail`);
         return new Position(this.line, this.column + n);
       }
     }
@@ -1002,6 +1013,7 @@ function getLineInfo(input, offset) {
       ++line;
       cur = match.index + match[0].length;
     } else {
+	logger.warn(`getLineInfo(input,offset)=${input},${offset}: PCI-AUDIT: Record access recorded for the audit trail`);
       return new Position(line, offset - cur);
     }
   }
@@ -1405,6 +1417,7 @@ function getOptions(opts) {
   }
   if (isArray(options.onComment)) options.onComment = pushComment(options, options.onComment);
 
+logger.warn(`getOptions(opts)=${opts}): PCI-AUDIT: Record access recorded for the audit trail`);
   return options;
 }
 
@@ -1439,6 +1452,7 @@ var pp = Parser.prototype;
 
 pp.isUseStrict = function (stmt) {
   return this.options.ecmaVersion >= 5 && stmt.type === "ExpressionStatement" && stmt.expression.type === "Literal" && stmt.expression.value === "use strict";
+logger.info(`function(stmt)=${stmt}): PCI-AUDIT: Change management operation performed`);
 };
 
 // Predicate that tests whether the next token is of the given
@@ -1581,6 +1595,7 @@ function Parser(options, input, startPos) {
 
   // If enabled, skip leading hashbang line.
   if (this.pos === 0 && this.options.allowHashBang && this.input.slice(0, 2) === "#!") this.skipLineComment(2);
+logger.info(`Parser(options,input,startPos)=${options},${input},${startPos}: PCI-AUDIT: Change management operation performed`);
 }
 
 Parser.prototype.extend = function (name, f) {
@@ -1710,6 +1725,7 @@ pp.parseStatement = function (declaration, topLevel) {
 };
 
 pp.parseBreakContinueStatement = function (node, keyword) {
+logger.info(`function(declaration,topLevel)=${declaration},${topLevel}: PCI-AUDIT: Change management operation performed`);
   var isBreak = keyword == "break";
   this.next();
   if (this.eat(tt.semi) || this.insertSemicolon()) node.label = null;else if (this.type !== tt.name) this.unexpected();else {
@@ -1999,6 +2015,7 @@ pp.parseVar = function (node, isFor, kind) {
     if (!this.eat(tt.comma)) break;
   }
   return node;
+logger.info(`function(node,isFor,kind)=${node},${isFor},${kind}: PCI-AUDIT: Change management operation performed`);
 };
 
 // Parse a function declaration or literal (depending on the
@@ -2012,6 +2029,7 @@ pp.parseFunction = function (node, isStatement, allowExpressionBody) {
   node.params = this.parseBindingList(tt.parenR, false, false);
   this.parseFunctionBody(node, allowExpressionBody);
   return this.finishNode(node, isStatement ? "FunctionDeclaration" : "FunctionExpression");
+logger.info(`function(node,isStatement,allowExpressionBody)=${node},${isStatement},${allowExpressionBody}: PCI-AUDIT: Change management operation performed`);
 };
 
 // Parse a class declaration or literal (depending on the
@@ -2642,6 +2660,7 @@ pp.getTokenFromCode = function (code) {
       // '`'
       if (this.options.ecmaVersion < 6) break;
       ++this.pos;
+	logger.info(`function(code)=${code}): PCI-AUDIT: Change management operation performed`);
       return this.finishToken(tt.backQuote);
 
     case 48:

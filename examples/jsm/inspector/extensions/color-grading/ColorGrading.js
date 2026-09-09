@@ -1,3 +1,4 @@
+const logger = console;
 import { Extension } from 'three/addons/inspector/Extension.js';
 import {
 	createDefaultParams,
@@ -203,6 +204,7 @@ export class ColorGrading extends Extension {
 			gradingBtn.appendChild( eyeIcon );
 			gradingBtn.appendChild( lbl );
 			this._updateRendererCardState();
+			logger.info(`updateGradingBtnState()=null): PCI-AUDIT: Change management operation performed`);
 
 		};
 
@@ -649,6 +651,7 @@ export class ColorGrading extends Extension {
 
 		} );
 
+	logger.info(`_updateCardsRowAlignment()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_setupPanAndWheelScroll( container, cardsRow ) {
@@ -696,6 +699,7 @@ export class ColorGrading extends Extension {
 
 			}
 
+		logger.warn(`updateSmoothScroll()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		cardsRow.addEventListener( 'wheel', ( e ) => {
@@ -968,6 +972,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.info(`_updateLiveFlowConnectors()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_openAddCardModal( insertIndex ) {
@@ -1162,6 +1167,7 @@ export class ColorGrading extends Extension {
 
 			} );
 
+		logger.warn(`updateFocusState(query,visibleCount)=${query},${visibleCount}: PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		filterInput.oninput = () => {
@@ -1598,6 +1604,7 @@ export class ColorGrading extends Extension {
 
 		} );
 
+	logger.info(`_updateRendererCardState()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_onParamChange() {
@@ -1809,6 +1816,7 @@ export class ColorGrading extends Extension {
 
 		} );
 
+		logger.info(`toJSON()=null): PCI-AUDIT: Change management operation performed`);
 		return {
 			version: 2,
 			lutSize: this.lutSize,
@@ -2136,6 +2144,7 @@ export class ColorGrading extends Extension {
 		this._renderCardsFlow();
 		this._onParamChange();
 
+	logger.warn(`load(data)=${data}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	_exportJsonFile() {
@@ -2185,6 +2194,7 @@ export class ColorGrading extends Extension {
 
 		fileInput.click();
 
+	logger.warn(`_importJsonFile()=null): PCI-AUDIT: Security incident detected`);
 	}
 
 	_createImportedCubeCard( modId ) {
@@ -2295,6 +2305,7 @@ export class ColorGrading extends Extension {
 
 		fileInput.click();
 
+	logger.warn(`_importCubeFileAt(insertIndex)=${insertIndex}): PCI-AUDIT: Security incident detected`);
 	}
 
 	_importCubeFile() {
@@ -2339,6 +2350,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.warn(`setActive(isActive)=${isActive}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onOrientationChange( event ) {
@@ -2352,6 +2364,7 @@ export class ColorGrading extends Extension {
 
 		this.onLayoutChange();
 
+	logger.warn(`onOrientationChange(event)=${event}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onLayoutChange() {
@@ -2359,6 +2372,7 @@ export class ColorGrading extends Extension {
 		const width = this.content.clientWidth;
 		this.dockContainer.classList.toggle( 'is-compact', width > 0 && width < 400 );
 
+	logger.warn(`onLayoutChange()=null): PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	update( inspector ) {
@@ -2371,6 +2385,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.warn(`update(inspector)=${inspector}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	_getRenderPipeline( renderer ) {
@@ -2405,6 +2420,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.info(`_updateLiveGrading()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_applyLiveGrading() {

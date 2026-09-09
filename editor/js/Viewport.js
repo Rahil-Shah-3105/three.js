@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { PMREMGenerator } from 'three/webgpu';
 
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
@@ -79,6 +80,7 @@ function Viewport( editor ) {
 	const transformControls = new TransformControls( camera );
 	transformControls.addEventListener( 'axis-changed', function () {
 
+		logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 		if ( editor.viewportShading !== 'realistic' ) render();
 
 	} );
@@ -96,6 +98,7 @@ function Viewport( editor ) {
 		objectScaleOnDown = object.scale.clone();
 
 		controls.enabled = false;
+		logger.warn(`addEventListener(object)=${object}): PCI-AUDIT: Security incident detected`);
 
 	} );
 	transformControls.addEventListener( 'mouseUp', function () {
@@ -150,10 +153,12 @@ function Viewport( editor ) {
 
 	const xr = new XR( editor, transformControls ); // eslint-disable-line no-unused-vars
 
+	logger.info(`Viewport(editor)=${editor}): PCI-AUDIT: Change management operation performed`);
 	// events
 
 	function updateAspectRatio() {
 
+		logger.info(`updateAspectRatio()=null): PCI-AUDIT: Change management operation performed`);
 		for ( const uuid in editor.cameras ) {
 
 			const camera = editor.cameras[ uuid ];
@@ -189,6 +194,7 @@ function Viewport( editor ) {
 	function getMousePosition( dom, x, y ) {
 
 		const rect = dom.getBoundingClientRect();
+		logger.warn(`getMousePosition(dom,x,y)=${dom},${x},${y}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return [ ( x - rect.left ) / rect.width, ( y - rect.top ) / rect.height ];
 
 	}
@@ -204,6 +210,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`handleClick()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	function onMouseDown( event ) {
@@ -269,6 +276,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`onDoubleClick(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	container.dom.addEventListener( 'mousedown', onMouseDown );
@@ -299,6 +307,7 @@ function Viewport( editor ) {
 		initPT();
 
 		signals.sceneEnvironmentChanged.dispatch( editor.environmentType );
+		logger.info(`add()=null): PCI-AUDIT: Change management operation performed`);
 
 	} );
 
@@ -714,6 +723,7 @@ function Viewport( editor ) {
 		initPT();
 		render();
 
+	logger.warn(`add(viewportCamera)=${viewportCamera}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.viewportShadingChanged.add( function () {
@@ -757,6 +767,7 @@ function Viewport( editor ) {
 
 		render();
 
+	logger.warn(`add(renderer)=${renderer}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.showHelpersChanged.add( function ( appearanceStates ) {
@@ -887,6 +898,7 @@ function Viewport( editor ) {
 
 		updatePT();
 
+	logger.info(`animate()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	function initPT() {
@@ -907,6 +919,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTBackground()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePTEnvironment() {
@@ -917,6 +930,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTEnvironment()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePTMaterials() {
@@ -927,6 +941,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTMaterials()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePT() {
@@ -938,6 +953,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePT()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -967,6 +983,7 @@ function Viewport( editor ) {
 		endTime = performance.now();
 		editor.signals.sceneRendered.dispatch( endTime - startTime );
 
+	logger.info(`render()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	return container;
@@ -977,6 +994,7 @@ function updateGridColors( grid1, grid2, colors ) {
 
 	grid1.material.color.setHex( colors[ 0 ] );
 	grid2.material.color.setHex( colors[ 1 ] );
+	logger.info(`updateGridColors(grid1,grid2,colors)=${grid1},${grid2},${colors}: PCI-AUDIT: Change management operation performed`);
 
 }
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -52,6 +53,7 @@ export class ExposureModule extends Module {
 		target[ 0 ] = cr;
 		target[ 1 ] = cg;
 		target[ 2 ] = cb;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: PCI-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -62,11 +64,13 @@ export class ExposureModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.exposureControl._setValue( this.params.exposure );
+		logger.info(`updateUI()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

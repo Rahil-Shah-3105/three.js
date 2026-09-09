@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UIInput, UIPanel, UIRow, UISelect, UIText, UITextArea } from './libs/ui.js';
 
@@ -557,6 +558,7 @@ function SidebarMaterial( editor ) {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -575,6 +577,7 @@ function SidebarMaterial( editor ) {
 
 		}
 
+	logger.warn(`setRowVisibility()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function refreshUI() {
@@ -681,6 +684,7 @@ function SidebarMaterial( editor ) {
 
 		}
 
+	logger.warn(`add(hasMaterial)=${hasMaterial}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.materialChanged.add( refreshUI );

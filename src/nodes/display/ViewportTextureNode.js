@@ -1,4 +1,5 @@
 import TextureNode from '../accessors/TextureNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { screenUV } from './ScreenNode.js';
@@ -138,6 +139,7 @@ class ViewportTextureNode extends TextureNode {
 
 		}
 
+		logger.warn(`getTextureForReference(reference)=${reference}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return cacheTextures.get( reference );
 
 	}
@@ -152,6 +154,7 @@ class ViewportTextureNode extends TextureNode {
 
 		this.value = this.getTextureForReference( reference );
 
+		logger.info(`updateReference(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 		return this.value;
 
 	}
@@ -198,6 +201,7 @@ class ViewportTextureNode extends TextureNode {
 		renderer.copyFramebufferToTexture( framebufferTexture );
 
 		framebufferTexture.generateMipmaps = currentGenerateMipmaps;
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

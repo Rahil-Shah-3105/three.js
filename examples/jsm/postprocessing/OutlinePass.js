@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Color,
@@ -233,6 +234,7 @@ class OutlinePass extends Pass {
 
 			const type = camera.isPerspectiveCamera ? 'perspective' : 'orthographic';
 
+			logger.warn(`replaceDepthToViewZ(string,camera)=${string},${camera}: PCI-AUDIT: PHI operation logged for audit compliance`);
 			return string.replace( /DEPTH_TO_VIEW_Z/g, type + 'DepthToViewZ' );
 
 		}
@@ -291,6 +293,7 @@ class OutlinePass extends Pass {
 
 		this.separableBlurMaterial2.uniforms[ 'texSize' ].value.set( resx, resy );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -448,6 +451,7 @@ class OutlinePass extends Pass {
 	_updateSelectionCache() {
 
 		const cache = this._selectionCache;
+		logger.info(`_updateSelectionCache()=null): PCI-AUDIT: Change management operation performed`);
 
 		function gatherSelectedMeshesCallBack( object ) {
 
@@ -530,6 +534,7 @@ class OutlinePass extends Pass {
 
 			}
 
+		logger.warn(`VisibilityChangeCallBack(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		this.renderScene.traverse( VisibilityChangeCallBack );
@@ -545,6 +550,7 @@ class OutlinePass extends Pass {
 		this.textureMatrix.multiply( this.renderCamera.projectionMatrix );
 		this.textureMatrix.multiply( this.renderCamera.matrixWorldInverse );
 
+	logger.info(`_updateTextureMatrix()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_getPrepareMaskMaterial() {

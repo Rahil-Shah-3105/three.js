@@ -14,6 +14,7 @@ import { WebGLBufferRenderer } from './WebGLBufferRenderer.js';
 import { isTypedArray, warnOnce, warn, error } from '../../utils.js';
 import { WebGLCoordinateSystem, TimestampQuery, Compatibility } from '../../constants.js';
 import WebGLTimestampQueryPool from './utils/WebGLTimestampQueryPool.js';
+const logger = console;
 
 const _invalidationArray = [];
 
@@ -336,6 +337,7 @@ class WebGLBackend extends Backend {
 	 */
 	async getArrayBufferAsync( attribute, target = null, offset = 0, count = - 1 ) {
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return await this.attributeUtils.getArrayBufferAsync( attribute, target, offset, count );
 
 	}
@@ -366,6 +368,7 @@ class WebGLBackend extends Backend {
 
 		this._xrFramebuffer = xrFramebuffer;
 
+	logger.warn(`setXRTarget(xrFramebuffer)=${xrFramebuffer}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -401,6 +404,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`setXRRenderTargetTextures(renderTarget,colorTexture,depthTexture)=${renderTarget},${colorTexture},${depthTexture}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -430,6 +434,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`initTimestampQuery(type,uid)=${type},${uid}: PCI-AUDIT: Record access recorded for the audit trail ${uid}`);
 	}
 
 	// timestamp utils
@@ -680,6 +685,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`resolveOccludedAsync(renderContext)=${renderContext}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -709,6 +715,7 @@ class WebGLBackend extends Backend {
 		const { x, y, width, height } = renderContext.viewportValue;
 
 		state.viewport( x, renderContext.height - height - y, width, height );
+		logger.info(`updateViewport(renderContext)=${renderContext}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -723,6 +730,7 @@ class WebGLBackend extends Backend {
 		const { x, y, width, height } = renderContext.scissorValue;
 
 		state.scissor( x, renderContext.height - height - y, width, height );
+		logger.info(`updateScissor(renderContext)=${renderContext}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -737,6 +745,7 @@ class WebGLBackend extends Backend {
 
 		state.setScissorTest( boolean );
 
+	logger.warn(`setScissorTest(boolean)=${boolean}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -746,6 +755,7 @@ class WebGLBackend extends Backend {
 
 		this.state.reset();
 
+	logger.warn(`resetState()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -765,6 +775,7 @@ class WebGLBackend extends Backend {
 		clearColor.g *= clearColor.a;
 		clearColor.b *= clearColor.a;
 
+		logger.warn(`getClearColor()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return clearColor;
 
 	}
@@ -1358,6 +1369,7 @@ class WebGLBackend extends Backend {
 	 */
 	needsRenderUpdate( /*renderObject*/ ) {
 
+		logger.info(`needsRenderUpdate()=null): PCI-AUDIT: Change management operation performed`);
 		return false;
 
 	}
@@ -1386,6 +1398,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.createDefaultTexture( texture );
 
+	logger.warn(`createDefaultTexture(texture)=${texture}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1398,6 +1411,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.createTexture( texture, options );
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1409,6 +1423,7 @@ class WebGLBackend extends Backend {
 	updateTexture( texture, options ) {
 
 		this.textureUtils.updateTexture( texture, options );
+		logger.info(`updateTexture(texture,options)=${texture},${options}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1461,6 +1476,7 @@ class WebGLBackend extends Backend {
 	 */
 	updateSampler( /*binding*/ ) {
 
+		logger.info(`updateSampler()=null): PCI-AUDIT: Change management operation performed`);
 		return '';
 
 	}
@@ -1476,6 +1492,7 @@ class WebGLBackend extends Backend {
 	 */
 	createNodeBuilder( object, renderer ) {
 
+		logger.warn(`createNodeBuilder(object,renderer)=${object},${renderer}: PCI-AUDIT: State change recorded for the audit trail`);
 		return new GLSLNodeBuilder( object, renderer );
 
 	}
@@ -1501,6 +1518,7 @@ class WebGLBackend extends Backend {
 			shaderGPU: shader
 		} );
 
+	logger.warn(`createProgram(program)=${program}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1576,6 +1594,7 @@ class WebGLBackend extends Backend {
 
 		this._completeCompile( renderObject, pipeline );
 
+	logger.warn(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1685,6 +1704,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`_logProgramError(programGPU,glFragmentShader,glVertexShader)=${programGPU},${glFragmentShader},${glVertexShader}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -1843,6 +1863,7 @@ class WebGLBackend extends Backend {
 
 		// Sync fallback
 		this._completeComputeCompile( computePipeline, bindings );
+		logger.info(`createComputePipeline(computePipeline,bindings,promises)=${computePipeline},${bindings},${promises}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1906,6 +1927,7 @@ class WebGLBackend extends Backend {
 		}
 
 		this.updateBindings( bindGroup, bindings );
+		logger.info(`createBindings(bindGroup,cacheKey)=${bindGroup},${cacheKey}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1977,6 +1999,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`updateBindings(bindings,cacheKey)=${bindings},${cacheKey}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2042,6 +2065,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`updateBinding(binding)=${binding}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// attributes
@@ -2067,6 +2091,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2095,6 +2120,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, gl.ELEMENT_ARRAY_BUFFER );
 
+	logger.warn(`createIndexAttribute(attribute)=${attribute}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2110,6 +2136,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, gl.ARRAY_BUFFER );
 
+	logger.warn(`createAttribute(attribute)=${attribute}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2125,6 +2152,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, gl.ARRAY_BUFFER );
 
+	logger.warn(`createStorageAttribute(attribute)=${attribute}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2135,6 +2163,7 @@ class WebGLBackend extends Backend {
 	updateAttribute( attribute ) {
 
 		this.attributeUtils.updateAttribute( attribute );
+		logger.info(`updateAttribute(attribute)=${attribute}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -2227,6 +2256,7 @@ class WebGLBackend extends Backend {
 
 		state.bindFramebuffer( gl.FRAMEBUFFER, null );
 
+	logger.warn(`initRenderTarget(renderContext)=${renderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

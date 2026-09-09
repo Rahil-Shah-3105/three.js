@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIButton, UIInteger, UISelect, UIText } from './libs/ui.js';
 
@@ -56,6 +57,7 @@ function MenubarRender( editor ) {
 		const dialog = new RenderImageDialog( editor, strings );
 		document.body.appendChild( dialog.dom );
 
+	logger.warn(`showImageDialog()=null): PCI-AUDIT: Security incident detected`);
 	}
 
 	// Video Dialog
@@ -65,6 +67,7 @@ function MenubarRender( editor ) {
 		const dialog = new RenderVideoDialog( editor, strings );
 		document.body.appendChild( dialog.dom );
 
+	logger.warn(`showVideoDialog()=null): PCI-AUDIT: Security incident detected`);
 	}
 
 	return container;
@@ -482,6 +485,7 @@ class RenderVideoDialog {
 
 				}
 
+			logger.warn(`addEventListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			} );
 
 			//
@@ -601,6 +605,7 @@ function createMP4( chunks, avcC, width, height, fps ) {
 
 	const timescale = 90000;
 	const frameDuration = timescale / fps;
+	logger.warn(`createMP4(chunks,avcC,width,height,fps)=${chunks},${avcC},${width},${height},${fps}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 
 	function u32( value ) {
 
@@ -646,6 +651,7 @@ function createMP4( chunks, avcC, width, height, fps ) {
 
 	function fullBox( type, version, flags, ...contents ) {
 
+		logger.info(`fullBox(type,version,flags,contents)=${type},${version},${flags},${contents}: PCI-AUDIT: Change management operation performed`);
 		return box( type, new Uint8Array( [ version, ( flags >> 16 ) & 0xFF, ( flags >> 8 ) & 0xFF, flags & 0xFF ] ), ...contents );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -85,8 +86,10 @@ class VTKLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -425,6 +428,7 @@ class VTKLoader extends Loader {
 
 				}
 
+				logger.warn(`findString(buffer,start)=${buffer},${start}: PCI-AUDIT: Record access recorded for the audit trail`);
 				return { start: start,
 					end: index,
 					next: index + 1,

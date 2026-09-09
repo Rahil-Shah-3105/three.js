@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from './Camera.js';
 import { RAD2DEG, DEG2RAD } from '../math/MathUtils.js';
 import { Vector2 } from '../math/Vector2.js';
@@ -169,6 +170,7 @@ class PerspectiveCamera extends Camera {
 		this.fov = RAD2DEG * 2 * Math.atan( vExtentSlope );
 		this.updateProjectionMatrix();
 
+	logger.warn(`setFocalLength(focalLength)=${focalLength}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -241,6 +243,7 @@ class PerspectiveCamera extends Camera {
 
 		maxTarget.set( _v3.x, _v3.y ).multiplyScalar( - distance / _v3.z );
 
+	logger.warn(`getViewBounds(distance,minTarget,maxTarget)=${distance},${minTarget},${maxTarget}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -254,6 +257,7 @@ class PerspectiveCamera extends Camera {
 
 		this.getViewBounds( distance, _minTarget, _maxTarget );
 
+		logger.warn(`getViewSize(distance,target)=${distance},${target}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.subVectors( _maxTarget, _minTarget );
 
 	}
@@ -329,6 +333,7 @@ class PerspectiveCamera extends Camera {
 
 		this.updateProjectionMatrix();
 
+	logger.warn(`setViewOffset(fullWidth,fullHeight,x,y,width,height)=${fullWidth},${fullHeight},${x},${y},${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 	}
 
 	/**
@@ -344,6 +349,7 @@ class PerspectiveCamera extends Camera {
 
 		this.updateProjectionMatrix();
 
+	logger.warn(`clearViewOffset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -377,6 +383,7 @@ class PerspectiveCamera extends Camera {
 		this.projectionMatrix.makePerspective( left, left + width, top, top - height, near, this.far, this.coordinateSystem, this.reversedDepth );
 
 		this.projectionMatrixInverse.copy( this.projectionMatrix ).invert();
+		logger.info(`updateProjectionMatrix()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

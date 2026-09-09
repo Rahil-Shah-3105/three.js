@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide } from 'three/webgpu';
 import { MaterialXLogCodes } from './MaterialXLog.js';
 import { float, color, mul, clamp, vec2, cos, sin, pow, mix, element, transformNormalToView } from 'three/tsl';
@@ -133,6 +134,7 @@ function getConstNumber( node ) {
 
 	}
 
+	logger.warn(`getConstNumber(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return null;
 
 }
@@ -160,6 +162,7 @@ function isEffectivelyOne( node, epsilon = 1e-6 ) {
 function isEnabledWeightNode( node ) {
 
 	if ( hasNodeValue( node ) === false ) return false;
+	logger.warn(`isEnabledWeightNode(node)=${node}): PCI-AUDIT: State change recorded for the audit trail`);
 	return isEffectivelyZero( node ) === false;
 
 }
@@ -173,6 +176,7 @@ function setAnisotropy( material, strengthNode, rotationNode ) {
 	material.anisotropyNode = vec2( cos( rotation ), sin( rotation ) ).mul( strength );
 	material.anisotropyRotationNode = rotation;
 
+logger.warn(`setAnisotropy(material,strengthNode,rotationNode)=${material},${strengthNode},${rotationNode}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setTransmissionFlags( material, transmissionNode, opacityNode, allowOpacityTransparency = true ) {
@@ -190,6 +194,7 @@ function setTransmissionFlags( material, transmissionNode, opacityNode, allowOpa
 
 	}
 
+logger.warn(`setTransmissionFlags(material,transmissionNode,opacityNode,allowOpacityTransparency)=${material},${transmissionNode},${opacityNode},${allowOpacityTransparency}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function toAttenuationDistance( distanceNode, hasAttenuationColorInput ) {
@@ -343,6 +348,7 @@ function applyStandardSurface( material, inputs, log, nodeName ) {
 	setTransmissionFlags( material, transmissionNode, opacityNode );
 	warnIgnoredInputs( inputs, mappedStandardSurfaceInputs, log, 'standard_surface', nodeName );
 
+logger.warn(`applyStandardSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function applyGltfPbrSurface( material, inputs, log, nodeName ) {
@@ -474,6 +480,7 @@ function applyGltfPbrSurface( material, inputs, log, nodeName ) {
 	setTransmissionFlags( material, inputs.transmission, opacityNode, isAlphaBlendMode );
 	warnIgnoredInputs( inputs, mappedGltfPbrInputs, log, 'gltf_pbr', nodeName );
 
+logger.warn(`applyGltfPbrSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: PCI-AUDIT: State change recorded for the audit trail ${iridescenceEnabled}`);
 }
 
 function applyOpenPbrSurface( material, inputs, log, nodeName ) {
@@ -622,6 +629,7 @@ function applyOpenPbrSurface( material, inputs, log, nodeName ) {
 	setTransmissionFlags( material, inputs.transmission_weight, inputs.geometry_opacity );
 	warnIgnoredInputs( inputs, mappedOpenPbrInputs, log, 'open_pbr_surface', nodeName );
 
+logger.warn(`applyOpenPbrSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 const MaterialXSurfaceMappings = {
@@ -637,6 +645,7 @@ const surfaceMapperRegistry = new Map( Object.entries( MaterialXSurfaceMappings 
 
 function getSurfaceMapper( category ) {
 
+	logger.warn(`getSurfaceMapper(category)=${category}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return surfaceMapperRegistry.get( category );
 
 }

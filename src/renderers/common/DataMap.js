@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Data structure for the renderer. It is intended to manage
  * data of objects in dictionaries.
@@ -38,6 +39,7 @@ class DataMap {
 
 		}
 
+		logger.warn(`get(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return map;
 
 	}
@@ -60,6 +62,7 @@ class DataMap {
 
 		}
 
+		logger.warn(`delete(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 		return map;
 
 	}

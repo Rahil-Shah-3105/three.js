@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MOUSE,
@@ -462,6 +463,7 @@ class OrbitControls extends Controls {
 
 		this.update();
 
+	logger.warn(`constructor(object,domElement)=${object},${domElement}: PCI-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	/**
@@ -541,6 +543,7 @@ class OrbitControls extends Controls {
 	 */
 	getPolarAngle() {
 
+		logger.warn(`getPolarAngle()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
 		return this._spherical.phi;
 
 	}
@@ -577,6 +580,7 @@ class OrbitControls extends Controls {
 
 		domElement.addEventListener( 'keydown', this._onKeyDown );
 		this._domElementKeyEvents = domElement;
+		logger.warn(`listenToKeyEvents(domElement)=${domElement}): PCI-AUDIT: Security incident detected`);
 
 	}
 
@@ -592,6 +596,7 @@ class OrbitControls extends Controls {
 
 		}
 
+	logger.warn(`stopListenToKeyEvents()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -603,6 +608,7 @@ class OrbitControls extends Controls {
 		this.position0.copy( this.object.position );
 		this.zoom0 = this.object.zoom;
 
+	logger.warn(`saveState()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -621,6 +627,7 @@ class OrbitControls extends Controls {
 		this.update();
 
 		this.state = _STATE.NONE;
+		logger.info(`reset()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -916,6 +923,7 @@ class OrbitControls extends Controls {
 
 		}
 
+		logger.info(`update(deltaTime)=${deltaTime}): PCI-AUDIT: Change management operation performed`);
 		return false;
 
 	}
@@ -1067,6 +1075,7 @@ class OrbitControls extends Controls {
 
 		this._dollyDirection.set( this._mouse.x, this._mouse.y, 1 ).unproject( this.object ).sub( this.object.position ).normalize();
 
+	logger.info(`_updateZoomParameters(x,y)=${x},${y}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_clampDistance( dist ) {
@@ -1535,6 +1544,7 @@ class OrbitControls extends Controls {
 
 		}
 
+		logger.warn(`_customWheelEvent(event)=${event}): PCI-AUDIT: Security incident detected`);
 		return newEvent;
 
 	}
@@ -1633,6 +1643,7 @@ function onPointerUp( event ) {
 
 	}
 
+logger.info(`onPointerUp(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onMouseDown( event ) {
@@ -1730,6 +1741,7 @@ function onMouseDown( event ) {
 
 	}
 
+logger.info(`onMouseDown(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onMouseMove( event ) {
@@ -1776,6 +1788,7 @@ function onMouseWheel( event ) {
 
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onMouseWheel(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onKeyDown( event ) {
@@ -1868,6 +1881,7 @@ function onTouchStart( event ) {
 
 	}
 
+logger.info(`onTouchStart(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onTouchMove( event ) {

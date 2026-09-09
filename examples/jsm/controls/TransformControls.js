@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferGeometry,
@@ -125,6 +126,7 @@ class TransformControls extends Controls {
 
 					}
 
+				logger.warn(`set(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 				}
 
 			} );
@@ -133,6 +135,7 @@ class TransformControls extends Controls {
 			plane[ propName ] = defaultValue;
 			gizmo[ propName ] = defaultValue;
 
+		logger.info(`defineProperty(propName,defaultValue)=${propName},${defaultValue}: PCI-AUDIT: Change management operation performed`);
 		}
 
 		// Define properties with getters/setter
@@ -507,6 +510,7 @@ class TransformControls extends Controls {
 
 		}
 
+	logger.info(`pointerDown(pointer)=${pointer}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	pointerMove( pointer ) {
@@ -768,6 +772,7 @@ class TransformControls extends Controls {
 		this.dispatchEvent( _changeEvent );
 		this.dispatchEvent( _objectChangeEvent );
 
+	logger.info(`pointerMove(pointer)=${pointer}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	pointerUp( pointer ) {
@@ -784,6 +789,7 @@ class TransformControls extends Controls {
 		this.dragging = false;
 		this.axis = null;
 
+	logger.info(`pointerUp(pointer)=${pointer}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	dispose() {
@@ -845,6 +851,7 @@ class TransformControls extends Controls {
 
 		}
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -879,6 +886,7 @@ class TransformControls extends Controls {
 
 		this.mode = mode;
 
+	logger.warn(`setMode(mode)=${mode}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -890,6 +898,7 @@ class TransformControls extends Controls {
 
 		this.translationSnap = translationSnap;
 
+	logger.warn(`setTranslationSnap(translationSnap)=${translationSnap}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -901,6 +910,7 @@ class TransformControls extends Controls {
 
 		this.rotationSnap = rotationSnap;
 
+	logger.warn(`setRotationSnap(rotationSnap)=${rotationSnap}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -912,6 +922,7 @@ class TransformControls extends Controls {
 
 		this.scaleSnap = scaleSnap;
 
+	logger.warn(`setScaleSnap(scaleSnap)=${scaleSnap}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -923,6 +934,7 @@ class TransformControls extends Controls {
 
 		this.size = size;
 
+	logger.warn(`setSize(size)=${size}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -934,6 +946,7 @@ class TransformControls extends Controls {
 
 		this.space = space;
 
+	logger.warn(`setSpace(space)=${space}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -968,6 +981,7 @@ class TransformControls extends Controls {
 		if ( materialLib.zAxisTransparent._color ) materialLib.zAxisTransparent._color.set( zAxis );
 		if ( materialLib.activeTransparent._color ) materialLib.activeTransparent._color.set( active );
 
+	logger.warn(`setColors(xAxis,yAxis,zAxis,active)=${xAxis},${yAxis},${zAxis},${active}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -1007,6 +1021,7 @@ function getPointer( event ) {
 
 		}
 
+		logger.warn(`getPointer(event)=${event}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return {
 			x: ( event.clientX - rect.left - originX ) / regionWidth * 2 - 1,
 			y: - ( event.clientY - rect.top - originY ) / regionHeight * 2 + 1,
@@ -1067,6 +1082,7 @@ function onPointerUp( event ) {
 
 	this.pointerUp( this._getPointer( event ) );
 
+logger.info(`onPointerUp(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function intersectObjectWithRay( object, raycaster, includeInvisible ) {
@@ -1171,6 +1187,7 @@ class TransformControlsRoot extends Object3D {
 
 		super.updateMatrixWorld( force );
 
+	logger.info(`updateMatrixWorld(force)=${force}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	dispose() {
@@ -1550,6 +1567,7 @@ class TransformControlsGizmo extends Object3D {
 
 			}
 
+			logger.warn(`setupGizmo(gizmoMap)=${gizmoMap}): PCI-AUDIT: State change recorded for the audit trail`);
 			return gizmo;
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import { AnalyticLightNode, Vector3 } from 'three/webgpu';
 import { array, getShIrradianceAt, normalWorld, positionWorld, texture3D, uniform, vec3 } from 'three/tsl';
 
@@ -88,6 +89,7 @@ class LightProbeGridNode extends AnalyticLightNode {
 		this._resolution.value.copy( light.resolution );
 		this._intensity.value = light.intensity;
 		this._falloff.value = light.falloff;
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -129,6 +131,7 @@ class LightProbeGridNode extends AnalyticLightNode {
 
 		builder.context.irradiance.addAssign( irradiance );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail ${result}`);
 	}
 
 }

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 
 /**
@@ -85,6 +86,7 @@ class EventNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}
@@ -92,18 +94,21 @@ class EventNode extends Node {
 	update( frame ) {
 
 		this.callback( frame );
+		logger.info(`update(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
 	updateBefore( frame ) {
 
 		this.callback( frame );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
 	updateAfter( frame ) {
 
 		this.callback( frame );
+		logger.info(`updateAfter(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

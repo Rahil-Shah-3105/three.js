@@ -1,3 +1,4 @@
+const logger = console;
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Object3D } from '../core/Object3D.js';
@@ -110,6 +111,7 @@ class ArrowHelper extends Object3D {
 
 		}
 
+	logger.warn(`setDirection(dir)=${dir}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -128,6 +130,7 @@ class ArrowHelper extends Object3D {
 		this.cone.position.y = length;
 		this.cone.updateMatrix();
 
+	logger.warn(`setLength(length,headLength,headWidth)=${length},${headLength},${headWidth}: PCI-AUDIT: State change recorded for the audit trail ${headWidth}`);
 	}
 
 	/**
@@ -140,6 +143,7 @@ class ArrowHelper extends Object3D {
 		this.line.material.color.set( color );
 		this.cone.material.color.set( color );
 
+	logger.warn(`setColor(color)=${color}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	copy( source ) {

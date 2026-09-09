@@ -1,3 +1,4 @@
+const logger = console;
 import { Texture } from './Texture.js';
 import { ClampToEdgeWrapping, NearestFilter } from '../constants.js';
 
@@ -133,6 +134,7 @@ class DataArrayTexture extends Texture {
 	addLayerUpdate( layerIndex ) {
 
 		this.layerUpdates.add( layerIndex );
+		logger.info(`addLayerUpdate(layerIndex)=${layerIndex}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -142,6 +144,7 @@ class DataArrayTexture extends Texture {
 	clearLayerUpdates() {
 
 		this.layerUpdates.clear();
+		logger.info(`clearLayerUpdates()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

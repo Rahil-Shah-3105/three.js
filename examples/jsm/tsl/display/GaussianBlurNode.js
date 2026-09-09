@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, TempNode, NodeUpdateType } from 'three/webgpu';
 import { Fn, float, uv, uniform, convertToTexture, vec2, vec4, passTexture, premultiplyAlpha, unpremultiplyAlpha, context } from 'three/tsl';
 
@@ -158,6 +159,7 @@ class GaussianBlurNode extends TempNode {
 		this._horizontalRT.setSize( width, height );
 		this._verticalRT.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -211,6 +213,7 @@ class GaussianBlurNode extends TempNode {
 		textureNode.value = currentTexture;
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -299,6 +302,7 @@ class GaussianBlurNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

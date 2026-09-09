@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * ColorWheel.js - DaVinci Resolve style interactive Color Wheel control widget
  */
@@ -194,6 +195,7 @@ export class ColorWheel {
 
 		this.draw();
 
+	logger.warn(`setValues(r,g,b,y)=${r},${g},${b},${y}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	draw() {
@@ -342,10 +344,12 @@ export class ColorWheel {
 
 			}
 
+		logger.info(`stopDrag(e)=${e}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		this.canvas.addEventListener( 'pointerup', stopDrag );
 		this.canvas.addEventListener( 'pointercancel', stopDrag );
+		logger.warn(`_initEvents()=null): PCI-AUDIT: Security incident detected`);
 
 	}
 

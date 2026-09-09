@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2012, Gregg Tavares.
  * All rights reserved.
@@ -70,6 +71,7 @@
 
 	function updateCSSIfInIFrame() {
 
+		logger.info(`updateCSSIfInIFrame()=null): PCI-AUDIT: Change management operation performed`);
 		if ( isInIFrame() ) {
 
 			try {
@@ -223,6 +225,7 @@
 			//
 			// div.scrollIntoView();
 
+		logger.warn(`addLine(type,str,prefix)=${type},${str},${prefix}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function addLines( type, str, prefix ) {
@@ -235,6 +238,7 @@
 			}
 
 			addLine( type, str, prefix );
+			logger.warn(`addLines(type,str,prefix)=${type},${str},${prefix}: PCI-AUDIT: State change recorded for the audit trail`);
 
 		}
 
@@ -262,6 +266,7 @@
 		window.console.log = wrapFunc( window.console, 'log', '' );
 		window.console.warn = wrapFunc( window.console, 'warn', '⚠' );
 		window.console.error = wrapFunc( window.console, 'error', '❌' );
+		logger.warn(`setupConsole()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -279,6 +284,7 @@
 
 		}
     console.error(url, "line:", lineNo, ":", msg);  // eslint-disable-line
+	logger.warn(`reportJSError(url,lineNo,colNo,msg)=${url},${lineNo},${colNo},${msg}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -384,6 +390,7 @@
 
 			const { logType, msg } = data;
 			console[ logType ]( '[Worker]', msg );
+			logger.warn(`log(data)=${data}): PCI-AUDIT: Security incident detected`);
 
 		}
 
@@ -468,6 +475,7 @@
 					set( fn ) {
 
 						listener = fn;
+						logger.warn(`set(fn)=${fn}): PCI-AUDIT: State change recorded for the audit trail`);
 
 					},
 				} );
@@ -476,6 +484,7 @@
 
 		}
 		self.Worker = WrappedWorker;
+		logger.warn(`setupWorkerSupport()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -486,10 +495,12 @@
 		div.innerHTML = '<div>Context Lost: Click To Reload</div>';
 		div.addEventListener( 'click', function () {
 
+			logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 			window.location.reload();
 
 		} );
 		document.body.appendChild( div );
+		logger.warn(`addContextLostHTML()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -529,6 +540,7 @@
 
 		}
 
+	logger.warn(`setupLesson(canvas)=${canvas}): PCI-AUDIT: State change recorded for the audit trail`);
 	};
 
 	// Replace requestAnimationFrame and cancelAnimationFrame with one
@@ -562,6 +574,7 @@
 
 				}
 
+			logger.warn(`rAFHandler(time)=${time}): PCI-AUDIT: State change recorded for the audit trail ${ids}`);
 			}
 
 			function startRAFIfIntersectingAndNeeded() {
@@ -621,12 +634,14 @@
 			function betterCancelRAF( id ) {
 
 				fakeRAFIdToCallbackMap.delete( id );
+				logger.warn(`betterCancelRAF(id)=${id}): PCI-AUDIT: State change recorded for the audit trail ${id}`);
 
 			}
 
 			topWindow.cancelAnimationFrame = betterCancelRAF;
 
 			return function ( callback ) {
+			logger.warn(`function()=null): PCI-AUDIT: State change recorded for the audit trail ${nextFakeRAFId}`);
 
 				// we need to lazy init this because this code gets parsed
 				// before body exists. We could fix it by moving lesson-helper.js
@@ -701,6 +716,7 @@
 			version: m[ 1 ],
 		};
 
+	logger.info(`function(w)=${w}): PCI-AUDIT: Change management operation performed by initiator ${userAgent}`);
 	}
 
 	const canvasesToTimeoutMap = new Map();
@@ -708,9 +724,11 @@
 	const isWebGL2RE = /^webgl2$/i;
 	function installWebGLLessonSetup() {
 
+		logger.info(`installWebGLLessonSetup()=null): PCI-AUDIT: Change management operation performed`);
 		HTMLCanvasElement.prototype.getContext = ( function ( oldFn ) {
 
 			return function () {
+			logger.warn(`function(this)=${this}): PCI-AUDIT: State change recorded for the audit trail`);
 
 				const timeoutId = canvasesToTimeoutMap.get( this );
 				if ( timeoutId ) {
@@ -828,6 +846,7 @@
 			};
 
 		}( HTMLCanvasElement.prototype.getContext ) );
+		logger.info(`installWebGLDebugContextCreator()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

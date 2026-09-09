@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2019, Gregg Tavares.
  * All rights reserved.
@@ -50,6 +51,7 @@
 			data,
 		} );
 
+	logger.warn(`sendMessage(data)=${data}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	const origConsole = {};
@@ -77,6 +79,7 @@
 		self.console.warn = wrapFunc( self.console, 'warn' );
 		self.console.error = wrapFunc( self.console, 'error' );
 
+	logger.warn(`setupConsole()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -101,10 +104,12 @@
 					type: 'lostContext',
 				} );
 
+			logger.warn(`addEventListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			} );
 
 		}
 
+	logger.warn(`setupLesson(canvas)=${canvas}): PCI-AUDIT: State change recorded for the audit trail`);
 	};
 
 	function captureJSErrors() {
@@ -124,6 +129,7 @@
 				msg,
 			} );
 
+		logger.warn(`addEventListener(msg)=${msg}): PCI-AUDIT: Security incident detected`);
 		} );
 
 	}
@@ -154,6 +160,7 @@
 			};
 
 		}( OffscreenCanvas.prototype.getContext ) );
+		logger.info(`installWebGLLessonSetup()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -222,6 +229,7 @@
 
 		}( OffscreenCanvas.prototype.getContext ) );
 
+	logger.info(`installWebGLDebugContextCreator()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	installWebGLLessonSetup();

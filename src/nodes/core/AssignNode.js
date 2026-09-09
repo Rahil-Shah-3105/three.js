@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { vectorComponents } from '../core/constants.js';
 
@@ -106,6 +107,7 @@ class AssignNode extends TempNode {
 		properties.sourceNode = sourceNode;
 		properties.targetNode = targetNode.context( { assign: true } );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	generate( builder, output ) {

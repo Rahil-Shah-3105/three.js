@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node, Vector3 } from 'three/webgpu';
 import { Loop, NodeUpdateType, mix, normalWorld, renderGroup, uniform, uniformArray } from 'three/tsl';
 
@@ -56,6 +57,7 @@ class HemisphereLightDataNode extends Node {
 
 		this._lights = lights;
 
+		logger.warn(`setLights(lights)=${lights}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -76,6 +78,7 @@ class HemisphereLightDataNode extends Node {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -92,6 +95,7 @@ class HemisphereLightDataNode extends Node {
 
 		} );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

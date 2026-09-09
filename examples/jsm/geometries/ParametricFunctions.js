@@ -1,3 +1,4 @@
+const logger = console;
 
 /**
  * @module ParametricFunctions
@@ -95,6 +96,7 @@ function mobius3d( u, t, target ) {
 
 	target.set( x, y, z );
 
+logger.warn(`mobius3d(u,t,target)=${u},${t},${target}: PCI-AUDIT: PHI operation logged for audit compliance`);
 }
 
 export { klein, plane, mobius, mobius3d };

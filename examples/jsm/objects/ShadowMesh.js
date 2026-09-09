@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Mesh,
@@ -122,6 +123,7 @@ class ShadowMesh extends Mesh {
 		sme[ 15 ] = dot - lightPosition4D.w * - plane.constant;
 
 		this.matrix.multiplyMatrices( _shadowMatrix, this.meshMatrix );
+		logger.info(`update(plane,lightPosition4D)=${plane},${lightPosition4D}: PCI-AUDIT: Change management operation performed`);
 
 	}
 

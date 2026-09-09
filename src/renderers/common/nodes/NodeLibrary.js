@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../../../utils.js';
 
 /**
@@ -105,6 +106,7 @@ class NodeLibrary {
 	 */
 	getMaterialNodeClass( materialType ) {
 
+		logger.warn(`getMaterialNodeClass(materialType)=${materialType}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.materialNodes.get( materialType ) || null;
 
 	}
@@ -119,6 +121,7 @@ class NodeLibrary {
 
 		this.addType( materialNodeClass, materialClassType, this.materialNodes );
 
+	logger.warn(`addMaterial(materialNodeClass,materialClassType)=${materialNodeClass},${materialClassType}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -129,6 +132,7 @@ class NodeLibrary {
 	 */
 	getLightNodeClass( light ) {
 
+		logger.warn(`getLightNodeClass(light)=${light}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.lightNodes.get( light ) || null;
 
 	}
@@ -143,6 +147,7 @@ class NodeLibrary {
 
 		this.addClass( lightNodeClass, lightClass, this.lightNodes );
 
+	logger.warn(`addLight(lightNodeClass,lightClass)=${lightNodeClass},${lightClass}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -166,6 +171,7 @@ class NodeLibrary {
 
 		library.set( type, nodeClass );
 
+	logger.warn(`addType(nodeClass,type,library)=${nodeClass},${type},${library}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -189,6 +195,7 @@ class NodeLibrary {
 
 		library.set( baseClass, nodeClass );
 
+	logger.warn(`addClass(nodeClass,baseClass,library)=${nodeClass},${baseClass},${library}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

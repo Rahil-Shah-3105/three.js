@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -158,6 +159,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		smoothShading: {
 			create() {
 
+				logger.warn(`create()=null): PCI-AUDIT: State change recorded for the audit trail`);
 				return smoothOrFlat( false );
 
 			},
@@ -281,6 +283,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		MeshStandardMaterial: {
 			create( props ) {
 
+				logger.warn(`create(props)=${props}): PCI-AUDIT: State change recorded for the audit trail`);
 				return makeStandardPhysicalMaterialGrid( props.renderInfo.elem, false );
 
 			},
@@ -326,9 +329,11 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 						width: '3em',
 					} );
 
+					logger.warn(`addRange(elem,obj,prop,min,max)=${elem},${obj},${prop},${min},${max}: PCI-AUDIT: State change recorded for the audit trail`);
 					function updateNum() {
 
 						num.textContent = obj[ prop ].toFixed( 2 );
+						logger.info(`updateNum()=null): PCI-AUDIT: Change management operation performed`);
 
 					}
 

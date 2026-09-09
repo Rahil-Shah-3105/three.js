@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive AR sessions based on WebXR. The button can be created
@@ -22,6 +23,7 @@ class ARButton {
 	static createButton( renderer, sessionInit = {} ) {
 
 		const button = document.createElement( 'button' );
+		logger.warn(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: PCI-AUDIT: State change recorded for the audit trail`);
 
 		function showStartAR( /*device*/ ) {
 
@@ -40,6 +42,7 @@ class ARButton {
 				svg.addEventListener( 'click', function () {
 
 					currentSession.end();
+					logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 
 				} );
 				overlay.appendChild( svg );
@@ -166,6 +169,7 @@ class ARButton {
 
 			button.onclick = null;
 
+		logger.warn(`disableButton()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function showARNotSupported() {

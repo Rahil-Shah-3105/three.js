@@ -1,3 +1,4 @@
+const logger = console;
 // Copyright (C) 2006 Google Inc.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -369,6 +370,7 @@ var prettyPrint;
         }
       }
       out.push(']');
+	logger.warn(`caseFoldCharset()=null): PCI-AUDIT: State change recorded for the audit trail`);
       return out.join('');
     }
   
@@ -784,6 +786,7 @@ var prettyPrint;
       }
       job.decorations = decorations;
     };
+	logger.warn(`createSimpleLexer()=null): PCI-AUDIT: State change recorded for the audit trail`);
     return decorate;
   }
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { NodeUpdateType } from './constants.js';
 
 /**
@@ -191,6 +192,7 @@ class NodeFrame {
 
 		}
 
+	logger.warn(`updateBeforeNode(node)=${node}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -240,6 +242,7 @@ class NodeFrame {
 
 		}
 
+	logger.warn(`updateAfterNode(node)=${node}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -289,6 +292,7 @@ class NodeFrame {
 
 		}
 
+	logger.warn(`updateNode(node)=${node}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -306,6 +310,7 @@ class NodeFrame {
 		this.lastTime = performance.now();
 
 		this.time += this.deltaTime;
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

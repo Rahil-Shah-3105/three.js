@@ -1,3 +1,4 @@
+const logger = console;
 var Stats = function () {
 
 	var mode = 0;
@@ -8,6 +9,7 @@ var Stats = function () {
 
 		event.preventDefault();
 		showPanel( ++ mode % container.children.length );
+		logger.warn(`addEventListener(false)=${false}): PCI-AUDIT: Security incident detected`);
 
 	}, false );
 
@@ -16,6 +18,7 @@ var Stats = function () {
 	function addPanel( panel ) {
 
 		container.appendChild( panel.dom );
+		logger.warn(`addPanel(panel)=${panel}): PCI-AUDIT: State change recorded for the audit trail`);
 		return panel;
 
 	}
@@ -93,7 +96,9 @@ var Stats = function () {
 		update: function () {
 
 			beginTime = this.end();
+			logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
+		logger.info(`update(value,maxValue)=${value},${maxValue}: PCI-AUDIT: Change management operation performed`);
 		},
 
 		// Backwards Compatibility

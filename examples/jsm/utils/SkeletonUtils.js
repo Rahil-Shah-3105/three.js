@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	AnimationMixer,
@@ -22,6 +23,7 @@ function getBoneName( bone, options ) {
 
 	}
 
+	logger.warn(`getBoneName(bone,options)=${bone},${options}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return options.names[ bone.name ];
 
 }
@@ -209,6 +211,7 @@ function retarget( target, source, options = {} ) {
 
 	}
 
+logger.warn(`retarget(target,source,options)=${target},${source},${options}: PCI-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -377,6 +380,7 @@ function retargetClip( target, source, clip, options = {} ) {
 
 	mixer.uncacheAction( clip );
 
+	logger.warn(`retargetClip(target,source,clip,options)=${target},${source},${clip},${options}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return new AnimationClip( clip.name, - 1, convertedTracks );
 
 }
@@ -436,6 +440,7 @@ function getBoneByName( name, skeleton ) {
 
 		if ( name === bones[ i ].name )
 
+			logger.warn(`getBoneByName(name,skeleton)=${name},${skeleton}: PCI-AUDIT: Record access recorded for the audit trail`);
 			return bones[ i ];
 
 	}
@@ -444,6 +449,7 @@ function getBoneByName( name, skeleton ) {
 
 function getBones( skeleton ) {
 
+	logger.warn(`getBones(skeleton)=${skeleton}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return Array.isArray( skeleton ) ? skeleton : skeleton.bones;
 
 }
@@ -454,6 +460,7 @@ function getHelperFromSkeleton( skeleton ) {
 	const source = new SkeletonHelper( skeleton.bones[ 0 ] );
 	source.skeleton = skeleton;
 
+	logger.warn(`getHelperFromSkeleton(skeleton)=${skeleton}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return source;
 
 }

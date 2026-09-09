@@ -1,4 +1,5 @@
 import UniformBuffer from '../UniformBuffer.js';
+const logger = console;
 import { getFloatLength } from '../BufferUtils.js';
 
 let _id = 0;
@@ -57,7 +58,9 @@ class NodeUniformBuffer extends UniformBuffer {
 	set updateRanges( value ) {
 
 		this.nodeUniform.updateRanges = value;
+		logger.info(`updateRanges(value)=${value}): PCI-AUDIT: Change management operation performed`);
 
+	logger.info(`updateRanges()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -67,6 +70,7 @@ class NodeUniformBuffer extends UniformBuffer {
 	 */
 	get updateRanges() {
 
+		logger.warn(`updateRanges()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.nodeUniform.updateRanges;
 
 	}
@@ -80,6 +84,7 @@ class NodeUniformBuffer extends UniformBuffer {
 	addUpdateRange( start, count ) {
 
 		this.nodeUniform.addUpdateRange( start, count );
+		logger.info(`addUpdateRange(start,count)=${start},${count}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -89,6 +94,7 @@ class NodeUniformBuffer extends UniformBuffer {
 	clearUpdateRanges() {
 
 		this.nodeUniform.clearUpdateRanges();
+		logger.info(`clearUpdateRanges()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -146,12 +147,14 @@ class Object3D extends EventDispatcher {
 
 			quaternion.setFromEuler( rotation, false );
 
+		logger.warn(`onRotationChange()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function onQuaternionChange() {
 
 			rotation.setFromQuaternion( quaternion, undefined, false );
 
+		logger.warn(`onQuaternionChange()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		rotation._onChange( onRotationChange );
@@ -453,6 +456,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrix.decompose( this.position, this.quaternion, this.scale );
 
+	logger.warn(`applyMatrix4(matrix)=${matrix}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -465,6 +469,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.premultiply( q );
 
+		logger.warn(`applyQuaternion(q)=${q}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -481,6 +486,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.setFromAxisAngle( axis, angle );
 
+	logger.warn(`setRotationFromAxisAngle(axis,angle)=${axis},${angle}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -492,6 +498,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.setFromEuler( euler, true );
 
+	logger.warn(`setRotationFromEuler(euler)=${euler}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -506,6 +513,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.setFromRotationMatrix( m );
 
+	logger.warn(`setRotationFromMatrix(m)=${m}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -519,6 +527,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.copy( q );
 
+	logger.warn(`setRotationFromQuaternion(q)=${q}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -782,6 +791,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.info(`add(object)=${object}): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -824,6 +834,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.info(`remove(object)=${object}): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -845,6 +856,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`removeFromParent()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -903,6 +915,7 @@ class Object3D extends EventDispatcher {
 		this.dispatchEvent( _childaddedEvent );
 		_childaddedEvent.child = null;
 
+		logger.info(`attach(object)=${object}): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -916,6 +929,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getObjectById( id ) {
 
+		logger.warn(`getObjectById(id)=${id}): PCI-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getObjectByProperty( 'id', id );
 
 	}
@@ -929,6 +943,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getObjectByName( name ) {
 
+		logger.warn(`getObjectByName(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.getObjectByProperty( 'name', name );
 
 	}
@@ -958,6 +973,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`getObjectByProperty(name,value)=${name},${value}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return undefined;
 
 	}
@@ -983,6 +999,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`getObjectsByProperty(name,value,result)=${name},${value},${result}: PCI-AUDIT: Record access recorded for the audit trail ${result}`);
 		return result;
 
 	}
@@ -997,6 +1014,7 @@ class Object3D extends EventDispatcher {
 
 		this.updateWorldMatrix( true, false );
 
+		logger.warn(`getWorldPosition(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.setFromMatrixPosition( this.matrixWorld );
 
 	}
@@ -1013,6 +1031,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrixWorld.decompose( _position, target, _scale );
 
+		logger.warn(`getWorldQuaternion(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -1029,6 +1048,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrixWorld.decompose( _position, _quaternion, target );
 
+		logger.warn(`getWorldScale(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -1045,6 +1065,7 @@ class Object3D extends EventDispatcher {
 
 		const e = this.matrixWorld.elements;
 
+		logger.warn(`getWorldDirection(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.set( e[ 8 ], e[ 9 ], e[ 10 ] ).normalize();
 
 	}
@@ -1159,6 +1180,7 @@ class Object3D extends EventDispatcher {
 		}
 
 		this.matrixWorldNeedsUpdate = true;
+		logger.info(`updateMatrix()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1211,6 +1233,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1272,6 +1295,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+	logger.warn(`updateWorldMatrix(updateParents,updateChildren,force)=${updateParents},${updateChildren},${force}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1406,6 +1430,7 @@ class Object3D extends EventDispatcher {
 
 		//
 
+		logger.info(`toJSON(meta)=${meta}): PCI-AUDIT: Change management operation performed`);
 		function serialize( library, element ) {
 
 			if ( library[ element.uuid ] === undefined ) {
@@ -1672,6 +1697,7 @@ class Object3D extends EventDispatcher {
 		 */
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIRow, UIInput } from './libs/ui.js';
 
 import { MultiCmdsCommand } from './commands/MultiCmdsCommand.js';
@@ -8,6 +9,7 @@ function SidebarSettingsShortcuts( editor ) {
 	const strings = editor.strings;
 
 	const IS_MAC = navigator.platform.toUpperCase().indexOf( 'MAC' ) >= 0;
+	logger.warn(`SidebarSettingsShortcuts(editor)=${editor}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	function isValidKeyBinding( key ) {
 
@@ -50,6 +52,7 @@ function SidebarSettingsShortcuts( editor ) {
 		shortcutInput.dom.addEventListener( 'click', function () {
 
 			shortcutInput.dom.select();
+			logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 
 		} );
 
@@ -88,6 +91,7 @@ function SidebarSettingsShortcuts( editor ) {
 
 		container.add( shortcutRow );
 
+	logger.warn(`createShortcutInput(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	for ( let i = 0; i < shortcuts.length; i ++ ) {

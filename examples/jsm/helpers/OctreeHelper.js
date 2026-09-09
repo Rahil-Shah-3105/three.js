@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	LineSegments,
 	BufferGeometry,
@@ -54,6 +55,7 @@ class OctreeHelper extends LineSegments {
 	 */
 	update() {
 
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 		const vertices = [];
 
 		function traverse( tree ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -182,6 +183,7 @@ class PolyhedronGeometry extends BufferGeometry {
 
 			}
 
+		logger.warn(`applyRadius(radius)=${radius}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function generateUVs() {
@@ -249,6 +251,7 @@ class PolyhedronGeometry extends BufferGeometry {
 			vertex.y = vertices[ stride + 1 ];
 			vertex.z = vertices[ stride + 2 ];
 
+		logger.warn(`getVertexByIndex(index,vertex)=${index},${vertex}: PCI-AUDIT: Record access recorded for the audit trail ${stride}`);
 		}
 
 		function correctUVs() {

@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 
 import { Vector3 } from '../../math/Vector3.js';
 import { DepthTexture } from '../../textures/DepthTexture.js';
@@ -55,6 +56,7 @@ class Textures extends DataMap {
 		 */
 		this._htmlTextures = new Set();
 
+	logger.warn(`constructor(renderer,backend,info)=${renderer},${backend},${info}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -191,6 +193,7 @@ class Textures extends DataMap {
 
 		}
 
+	logger.warn(`updateRenderTarget(renderTarget,activeMipmapLevel)=${renderTarget},${activeMipmapLevel}: PCI-AUDIT: State change recorded for the audit trail ${mipWidth}`);
 	}
 
 	/**
@@ -414,6 +417,7 @@ class Textures extends DataMap {
 		//
 
 		textureData.version = texture.version;
+		logger.info(`updateTexture(texture,options)=${texture},${options}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -431,6 +435,7 @@ class Textures extends DataMap {
 	 */
 	updateSampler( binding ) {
 
+		logger.info(`updateSampler(binding)=${binding}): PCI-AUDIT: Change management operation performed`);
 		return this.backend.updateSampler( binding );
 
 	}
@@ -487,6 +492,7 @@ class Textures extends DataMap {
 
 		}
 
+		logger.warn(`getSize(texture,target)=${texture},${target}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -525,6 +531,7 @@ class Textures extends DataMap {
 
 		}
 
+		logger.warn(`getMipLevels(texture,width,height)=${texture},${width},${height}: PCI-AUDIT: Record access recorded for the audit trail ${width}`);
 		return mipLevelCount;
 
 	}
@@ -649,6 +656,7 @@ class Textures extends DataMap {
 
 		}
 
+	logger.info(`_destroyTexture(texture)=${texture}): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

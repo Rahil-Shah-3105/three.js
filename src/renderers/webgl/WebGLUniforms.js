@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Uniforms of a program.
  * Those form a tree structure with a special top-level container for the root,
@@ -170,6 +171,7 @@ function setValueV1f( gl, v ) {
 
 	cache[ 0 ] = v;
 
+logger.warn(`setValueV1f(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Single float vector (from flat array or THREE.VectorN)
@@ -199,6 +201,7 @@ function setValueV2f( gl, v ) {
 
 	}
 
+logger.warn(`setValueV2f(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3f( gl, v ) {
@@ -239,6 +242,7 @@ function setValueV3f( gl, v ) {
 
 	}
 
+logger.warn(`setValueV3f(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4f( gl, v ) {
@@ -268,6 +272,7 @@ function setValueV4f( gl, v ) {
 
 	}
 
+logger.warn(`setValueV4f(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Single matrix (from flat array or THREE.MatrixN)
@@ -297,6 +302,7 @@ function setValueM2( gl, v ) {
 
 	}
 
+logger.warn(`setValueM2(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueM3( gl, v ) {
@@ -324,6 +330,7 @@ function setValueM3( gl, v ) {
 
 	}
 
+logger.warn(`setValueM3(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueM4( gl, v ) {
@@ -351,6 +358,7 @@ function setValueM4( gl, v ) {
 
 	}
 
+logger.warn(`setValueM4(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Single integer / boolean
@@ -365,6 +373,7 @@ function setValueV1i( gl, v ) {
 
 	cache[ 0 ] = v;
 
+logger.warn(`setValueV1i(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Single integer / boolean vector (from flat array or THREE.VectorN)
@@ -394,6 +403,7 @@ function setValueV2i( gl, v ) {
 
 	}
 
+logger.warn(`setValueV2i(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3i( gl, v ) {
@@ -422,6 +432,7 @@ function setValueV3i( gl, v ) {
 
 	}
 
+logger.warn(`setValueV3i(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4i( gl, v ) {
@@ -451,6 +462,7 @@ function setValueV4i( gl, v ) {
 
 	}
 
+logger.warn(`setValueV4i(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Single unsigned integer
@@ -465,6 +477,7 @@ function setValueV1ui( gl, v ) {
 
 	cache[ 0 ] = v;
 
+logger.warn(`setValueV1ui(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Single unsigned integer vector (from flat array or THREE.VectorN)
@@ -494,6 +507,7 @@ function setValueV2ui( gl, v ) {
 
 	}
 
+logger.warn(`setValueV2ui(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3ui( gl, v ) {
@@ -522,6 +536,7 @@ function setValueV3ui( gl, v ) {
 
 	}
 
+logger.warn(`setValueV3ui(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4ui( gl, v ) {
@@ -551,6 +566,7 @@ function setValueV4ui( gl, v ) {
 
 	}
 
+logger.warn(`setValueV4ui(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 
@@ -583,6 +599,7 @@ function setValueT1( gl, v, textures ) {
 
 	textures.setTexture2D( v || emptyTexture2D, unit );
 
+logger.warn(`setValueT1(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueT3D1( gl, v, textures ) {
@@ -599,6 +616,7 @@ function setValueT3D1( gl, v, textures ) {
 
 	textures.setTexture3D( v || empty3dTexture, unit );
 
+logger.warn(`setValueT3D1(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueT6( gl, v, textures ) {
@@ -615,6 +633,7 @@ function setValueT6( gl, v, textures ) {
 
 	textures.setTextureCube( v || emptyCubeTexture, unit );
 
+logger.warn(`setValueT6(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueT2DArray1( gl, v, textures ) {
@@ -631,6 +650,7 @@ function setValueT2DArray1( gl, v, textures ) {
 
 	textures.setTexture2DArray( v || emptyArrayTexture, unit );
 
+logger.warn(`setValueT2DArray1(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Helper to pick the right setter for the singular case
@@ -680,6 +700,7 @@ function getSingularSetter( type ) {
 		case 0x8dcf: // INT_SAMPLER_2D_ARRAY
 		case 0x8dd7: // UNSIGNED_INT_SAMPLER_2D_ARRAY
 		case 0x8dc4: // SAMPLER_2D_ARRAY_SHADOW
+			logger.warn(`getSingularSetter(type)=${type}): PCI-AUDIT: State change recorded for the audit trail`);
 			return setValueT2DArray1;
 
 	}
@@ -693,6 +714,7 @@ function setValueV1fArray( gl, v ) {
 
 	gl.uniform1fv( this.addr, v );
 
+logger.warn(`setValueV1fArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of vectors (from flat array or array of THREE.VectorN)
@@ -703,6 +725,7 @@ function setValueV2fArray( gl, v ) {
 
 	gl.uniform2fv( this.addr, data );
 
+logger.warn(`setValueV2fArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3fArray( gl, v ) {
@@ -711,6 +734,7 @@ function setValueV3fArray( gl, v ) {
 
 	gl.uniform3fv( this.addr, data );
 
+logger.warn(`setValueV3fArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4fArray( gl, v ) {
@@ -719,6 +743,7 @@ function setValueV4fArray( gl, v ) {
 
 	gl.uniform4fv( this.addr, data );
 
+logger.warn(`setValueV4fArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of matrices (from flat array or array of THREE.MatrixN)
@@ -729,6 +754,7 @@ function setValueM2Array( gl, v ) {
 
 	gl.uniformMatrix2fv( this.addr, false, data );
 
+logger.warn(`setValueM2Array(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueM3Array( gl, v ) {
@@ -737,6 +763,7 @@ function setValueM3Array( gl, v ) {
 
 	gl.uniformMatrix3fv( this.addr, false, data );
 
+logger.warn(`setValueM3Array(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueM4Array( gl, v ) {
@@ -745,6 +772,7 @@ function setValueM4Array( gl, v ) {
 
 	gl.uniformMatrix4fv( this.addr, false, data );
 
+logger.warn(`setValueM4Array(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of integer / boolean
@@ -753,6 +781,7 @@ function setValueV1iArray( gl, v ) {
 
 	gl.uniform1iv( this.addr, v );
 
+logger.warn(`setValueV1iArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of integer / boolean vectors (from flat array)
@@ -761,18 +790,21 @@ function setValueV2iArray( gl, v ) {
 
 	gl.uniform2iv( this.addr, v );
 
+logger.warn(`setValueV2iArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3iArray( gl, v ) {
 
 	gl.uniform3iv( this.addr, v );
 
+logger.warn(`setValueV3iArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4iArray( gl, v ) {
 
 	gl.uniform4iv( this.addr, v );
 
+logger.warn(`setValueV4iArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of unsigned integer
@@ -781,6 +813,7 @@ function setValueV1uiArray( gl, v ) {
 
 	gl.uniform1uiv( this.addr, v );
 
+logger.warn(`setValueV1uiArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of unsigned integer vectors (from flat array)
@@ -789,18 +822,21 @@ function setValueV2uiArray( gl, v ) {
 
 	gl.uniform2uiv( this.addr, v );
 
+logger.warn(`setValueV2uiArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3uiArray( gl, v ) {
 
 	gl.uniform3uiv( this.addr, v );
 
+logger.warn(`setValueV3uiArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4uiArray( gl, v ) {
 
 	gl.uniform4uiv( this.addr, v );
 
+logger.warn(`setValueV4uiArray(gl,v)=${gl},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 
@@ -840,6 +876,7 @@ function setValueT1Array( gl, v, textures ) {
 
 	}
 
+logger.warn(`setValueT1Array(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueT3DArray( gl, v, textures ) {
@@ -864,6 +901,7 @@ function setValueT3DArray( gl, v, textures ) {
 
 	}
 
+logger.warn(`setValueT3DArray(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueT6Array( gl, v, textures ) {
@@ -888,6 +926,7 @@ function setValueT6Array( gl, v, textures ) {
 
 	}
 
+logger.warn(`setValueT6Array(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueT2DArrayArray( gl, v, textures ) {
@@ -912,6 +951,7 @@ function setValueT2DArrayArray( gl, v, textures ) {
 
 	}
 
+logger.warn(`setValueT2DArrayArray(gl,v,textures)=${gl},${v},${textures}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 
@@ -962,6 +1002,7 @@ function getPureArraySetter( type ) {
 		case 0x8dcf: // INT_SAMPLER_2D_ARRAY
 		case 0x8dd7: // UNSIGNED_INT_SAMPLER_2D_ARRAY
 		case 0x8dc4: // SAMPLER_2D_ARRAY_SHADOW
+			logger.warn(`getPureArraySetter(type)=${type}): PCI-AUDIT: State change recorded for the audit trail`);
 			return setValueT2DArrayArray;
 
 	}
@@ -1049,6 +1090,7 @@ function addUniform( container, uniformObject ) {
 	container.seq.push( uniformObject );
 	container.map[ uniformObject.id ] = uniformObject;
 
+logger.warn(`addUniform(container,uniformObject)=${container},${uniformObject}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function parseUniform( activeInfo, addr, container ) {
@@ -1163,6 +1205,7 @@ class WebGLUniforms {
 
 		if ( v !== undefined ) this.setValue( gl, name, v );
 
+	logger.warn(`setOptional(gl,object,name)=${gl},${object},${name}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	static upload( gl, seq, values, textures ) {
@@ -1181,6 +1224,7 @@ class WebGLUniforms {
 
 		}
 
+	logger.warn(`upload(gl,seq,values,textures)=${gl},${seq},${values},${textures}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	static seqWithValue( seq, values ) {

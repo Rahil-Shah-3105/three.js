@@ -1,4 +1,5 @@
 import ReferenceNode from './ReferenceNode.js';
+const logger = console;
 
 /**
  * A special type of reference node that allows to link values in
@@ -55,6 +56,7 @@ class UserDataNode extends ReferenceNode {
 
 		this.reference = this.userData !== null ? this.userData : state.object.userData;
 
+		logger.info(`updateReference(state)=${state}): PCI-AUDIT: Change management operation performed`);
 		return this.reference;
 
 	}

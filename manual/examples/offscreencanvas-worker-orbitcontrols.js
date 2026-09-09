@@ -1,3 +1,4 @@
+const logger = console;
 import { init } from './shared-orbitcontrols.js';
 import { EventDispatcher } from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
 
@@ -28,6 +29,7 @@ class ElementProxyReceiver extends EventDispatcher {
 	releasePointerCapture() { }
 	getBoundingClientRect() {
 
+		logger.warn(`getBoundingClientRect()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return {
 			left: this.left,
 			top: this.top,
@@ -53,6 +55,7 @@ class ElementProxyReceiver extends EventDispatcher {
 		data.preventDefault = noop;
 		data.stopPropagation = noop;
 		this.dispatchEvent( data );
+		logger.warn(`handleEvent(data)=${data}): PCI-AUDIT: Security incident detected`);
 
 	}
 	focus() {
@@ -78,6 +81,7 @@ class ProxyManager {
 	}
 	getProxy( id ) {
 
+		logger.warn(`getProxy(id)=${id}): PCI-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.targets[ id ];
 
 	}

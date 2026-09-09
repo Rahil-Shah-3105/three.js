@@ -2,6 +2,7 @@ import DataMap from '../DataMap.js';
 import ChainMap from '../ChainMap.js';
 import NodeBuilderState from './NodeBuilderState.js';
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { cubeMapNode } from '../../../nodes/utils/CubeMapNode.js';
 import { NodeFrame, NodeUpdateType, StackTrace } from '../../../nodes/Nodes.js';
 import { renderGroup, cubeTexture, texture, fog, rangeFogFactor, densityFogFactor, reference, pmremTexture, screenUV, uniform } from '../../../nodes/TSL.js';
@@ -138,6 +139,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.info(`updateGroup(nodeUniformsGroup)=${nodeUniformsGroup}): PCI-AUDIT: Change management operation performed`);
 		return false;
 
 	}
@@ -150,6 +152,7 @@ class NodeManager extends DataMap {
 	 */
 	getForRenderCacheKey( renderObject ) {
 
+		logger.warn(`getForRenderCacheKey(renderObject)=${renderObject}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return renderObject.initialCacheKey;
 
 	}
@@ -304,6 +307,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForRender(renderObject,useAsync)=${renderObject},${useAsync}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return nodeBuilderState;
 
 	}
@@ -326,6 +330,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForRenderAsync(renderObject)=${renderObject}): PCI-AUDIT: Outbound notification recorded for the audit trail ${result}`);
 		return Promise.resolve( result );
 
 	}
@@ -383,6 +388,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForRenderDeferred(renderObject)=${renderObject}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return null; // Not ready
 
 	}
@@ -442,6 +448,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`delete(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 		return super.delete( object );
 
 	}
@@ -490,6 +497,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.info(`getForCompute(computeNode,useAsync)=${computeNode},${useAsync}: PCI-AUDIT: Change management operation performed`);
 		return nodeBuilderState;
 
 	}
@@ -511,6 +519,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForComputeAsync(computeNode)=${computeNode}): PCI-AUDIT: Outbound notification recorded for the audit trail ${result}`);
 		return Promise.resolve( result );
 
 	}
@@ -571,6 +580,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getEnvironmentNode(scene)=${scene}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return environmentNode;
 
 	}
@@ -604,6 +614,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getBackgroundNode(scene)=${scene}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return backgroundNode;
 
 	}
@@ -618,6 +629,7 @@ class NodeManager extends DataMap {
 
 		this.updateFog( scene );
 
+		logger.warn(`getFogNode(scene)=${scene}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return scene.fogNode || this.get( scene ).fogNode || null;
 
 	}
@@ -757,6 +769,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateBackground(scene)=${scene}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -803,6 +816,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getCacheNode(type,object,callback,forceUpdate)=${type},${object},${callback},${forceUpdate}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return node;
 
 	}
@@ -859,6 +873,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateFog(scene)=${scene}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -906,6 +921,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateEnvironment(scene)=${scene}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getNodeFrame( renderer = this.renderer, scene = null, object = null, camera = null, material = null ) {
@@ -917,12 +933,14 @@ class NodeManager extends DataMap {
 		nodeFrame.camera = camera;
 		nodeFrame.material = material;
 
+		logger.warn(`getNodeFrame(renderer,scene,object,camera,material)=${renderer},${scene},${object},${camera},${material}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return nodeFrame;
 
 	}
 
 	getNodeFrameForRender( renderObject ) {
 
+		logger.warn(`getNodeFrameForRender(renderObject)=${renderObject}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeFrame( renderObject.renderer, renderObject.scene, renderObject.object, renderObject.camera, renderObject.material );
 
 	}
@@ -971,6 +989,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getOutputNode(outputTarget)=${outputTarget}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return output;
 
 	}
@@ -985,6 +1004,7 @@ class NodeManager extends DataMap {
 
 		_outputLayerIndex.value = index;
 
+	logger.warn(`setOutputLayerIndex(index)=${index}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1005,6 +1025,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateBefore(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1025,6 +1046,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateAfter(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1044,6 +1066,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateForCompute(computeNode)=${computeNode}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1063,6 +1086,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

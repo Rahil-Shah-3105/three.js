@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetShadowValueCommand extends Command {
@@ -28,6 +29,7 @@ class SetShadowValueCommand extends Command {
 
 		this.object.shadow[ this.attributeName ] = this.newValue;
 		this.editor.signals.objectChanged.dispatch( this.object );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -36,11 +38,13 @@ class SetShadowValueCommand extends Command {
 		this.object.shadow[ this.attributeName ] = this.oldValue;
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newValue = cmd.newValue;
+		logger.info(`update(cmd)=${cmd}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

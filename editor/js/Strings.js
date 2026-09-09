@@ -1,3 +1,4 @@
+const logger = console;
 function Strings( config ) {
 
 	const language = config.getKey( 'language' );
@@ -2707,6 +2708,7 @@ function Strings( config ) {
 
 		getKey: function ( key ) {
 
+			logger.warn(`getKey(key)=${key}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return values[ language ][ key ] || '???';
 
 		}

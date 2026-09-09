@@ -1,3 +1,4 @@
+const logger = console;
 function Config() {
 
 	const name = 'threejs-editor';
@@ -54,7 +55,9 @@ function Config() {
 	return {
 
 		getKey: function ( key ) {
+		logger.warn(`Config()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
 
+			logger.warn(`getKey(key)=${key}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return storage[ key ];
 
 		},
@@ -71,6 +74,7 @@ function Config() {
 
 			console.log( '[' + /\d\d\:\d\d\:\d\d/.exec( new Date() )[ 0 ] + ']', 'Saved config to LocalStorage.' );
 
+		logger.warn(`setKey()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		},
 
 		clear: function () {

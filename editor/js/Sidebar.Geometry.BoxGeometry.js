@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UINumber, UIInteger } from './libs/ui.js';
 
@@ -97,6 +98,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`add(mesh)=${mesh}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -112,6 +114,7 @@ function GeometryParametersPanel( editor, object ) {
 			depthSegments.getValue()
 		) ) );
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return container;

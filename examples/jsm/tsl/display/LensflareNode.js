@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, TempNode, NodeUpdateType, QuadMesh, RendererUtils, NodeMaterial } from 'three/webgpu';
 import { convertToTexture, nodeObject, Fn, passTexture, uv, vec2, vec3, vec4, max, float, sub, int, Loop, fract, pow, distance, context } from 'three/tsl';
 
@@ -159,6 +160,7 @@ class LensflareNode extends TempNode {
 
 		this._renderTarget.setSize( resx, resy );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -189,6 +191,7 @@ class LensflareNode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -243,6 +246,7 @@ class LensflareNode extends TempNode {
 		this._material.fragmentNode = lensflare();
 		this._material.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

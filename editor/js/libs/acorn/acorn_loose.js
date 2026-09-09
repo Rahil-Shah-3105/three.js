@@ -51,6 +51,7 @@ require("./parseutil");
 require("./statement");
 
 require("./expression");
+const logger = console;
 
 exports.LooseParser = _state.LooseParser;
 
@@ -95,6 +96,7 @@ lp.checkLVal = function (expr) {
     default:
       return this.dummyIdent();
   }
+logger.info(`function(node)=${node}): PCI-AUDIT: Change management operation performed`);
 };
 
 lp.parseExpression = function (noIn) {
@@ -359,6 +361,7 @@ lp.parseNew = function () {
     node.arguments = [];
   }
   return this.finishNode(node, "NewExpression");
+logger.info(`function()=null): PCI-AUDIT: Change management operation performed`);
 };
 
 lp.parseTemplateElement = function () {
@@ -472,6 +475,7 @@ lp.parsePropertyName = function (prop) {
   }
   var key = this.tok.type === tt.num || this.tok.type === tt.string ? this.parseExprAtom() : this.parseIdent();
   prop.key = key || this.dummyIdent();
+logger.info(`function(prop)=${prop}): PCI-AUDIT: Change management operation performed`);
 };
 
 lp.parsePropertyAccessor = function () {
@@ -547,6 +551,7 @@ lp.parseMethod = function (isGenerator) {
   node.expression = this.options.ecmaVersion >= 6 && this.tok.type !== tt.braceL;
   node.body = node.expression ? this.parseMaybeAssign() : this.parseBlock();
   return this.finishNode(node, "FunctionExpression");
+logger.info(`function(isGenerator)=${isGenerator}): PCI-AUDIT: Change management operation performed`);
 };
 
 lp.parseArrowExpression = function (node, params) {
@@ -997,6 +1002,7 @@ lp.parseVar = function (noIn) {
   }
   if (!noIn) this.semicolon();
   return this.finishNode(node, "VariableDeclaration");
+logger.info(`function(noIn)=${noIn}): PCI-AUDIT: Change management operation performed`);
 };
 
 lp.parseClass = function (isStatement) {
@@ -1057,6 +1063,7 @@ lp.parseClass = function (isStatement) {
   this.semicolon();
   this.finishNode(node.body, "ClassBody");
   return this.finishNode(node, isStatement ? "ClassDeclaration" : "ClassExpression");
+logger.info(`function(isStatement)=${isStatement}): PCI-AUDIT: Change management operation performed`);
 };
 
 lp.parseFunction = function (node, isStatement) {
@@ -1068,6 +1075,7 @@ lp.parseFunction = function (node, isStatement) {
   node.params = this.parseFunctionParams();
   node.body = this.parseBlock();
   return this.finishNode(node, isStatement ? "FunctionDeclaration" : "FunctionExpression");
+logger.info(`function(node,isStatement)=${node},${isStatement}: PCI-AUDIT: Change management operation performed`);
 };
 
 lp.parseExport = function () {

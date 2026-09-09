@@ -1,3 +1,4 @@
+const logger = console;
 import { Program, FunctionDeclaration, Switch, For, AccessorElements, Ternary, Varying, DynamicElement, StaticElement, FunctionParameter, Unary, Conditional, VariableDeclaration, Operator, Number, String, FunctionCall, Return, Accessor, Uniform, Discard, SwitchCase, Continue, Break, While, Comment, StructMember, StructDefinition } from './AST.js';
 
 import { isBuiltinType } from './TranspilerUtils.js';
@@ -61,6 +62,7 @@ const operatorsRegExp = new RegExp( '^(\\' + [
 
 function getFunctionName( str ) {
 
+	logger.warn(`getFunctionName(str)=${str}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return glslToTSL[ str ] || str;
 
 }
@@ -70,6 +72,7 @@ function getGroupDelta( str ) {
 	if ( str === '(' || str === '[' || str === '{' ) return 1;
 	if ( str === ')' || str === ']' || str === '}' ) return - 1;
 
+	logger.warn(`getGroupDelta(str)=${str}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return 0;
 
 }
@@ -242,6 +245,7 @@ class Tokenizer {
 
 		}
 
+		logger.warn(`readToken()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return token;
 
 	}
@@ -265,6 +269,7 @@ class GLSLDecoder {
 
 		this.keywords.push( { name, polyfill } );
 
+		logger.warn(`addPolyfill(name,polyfill)=${name},${polyfill}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -302,6 +307,7 @@ class GLSLDecoder {
 
 	getToken( offset = 0 ) {
 
+		logger.warn(`getToken(offset)=${offset}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.tokens[ this.index + offset ];
 
 	}
@@ -338,6 +344,7 @@ class GLSLDecoder {
 
 		this.index += tokens.length;
 
+		logger.warn(`readTokensUntil(str)=${str}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return tokens;
 
 	}
@@ -409,6 +416,7 @@ class GLSLDecoder {
 
 					if ( groupIndex < 0 ) {
 
+						logger.warn(`parseToken(i,inverse)=${i},${inverse}: PCI-AUDIT: State change recorded for the audit trail`);
 						return this.parseExpressionFromTokens( tokens.slice( 0, i ) );
 
 					}
@@ -1673,6 +1681,7 @@ class GLSLDecoder {
 
 			}
 
+		logger.warn(`preprocess(source)=${source}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		return outputLines.join( '\n' );

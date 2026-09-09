@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector4 } from '../../math/Vector4.js';
 import { hashArray } from '../../nodes/core/NodeUtils.js';
 
@@ -247,6 +248,7 @@ class RenderContext {
 		 */
 		this.isRenderContext = true;
 
+	logger.info(`constructor()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -256,6 +258,7 @@ class RenderContext {
 	 */
 	getCacheKey() {
 
+		logger.warn(`getCacheKey(renderContext)=${renderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return getCacheKey( this );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -114,6 +115,7 @@ class VertexTangentsHelper extends LineSegments {
 		}
 
 		position.needsUpdate = true;
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

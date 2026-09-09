@@ -1,3 +1,4 @@
+const logger = console;
 var UTIF = {};
 
 // Following lines add a JPEG decoder  to UTIF.JpegDecoder
@@ -247,6 +248,7 @@ UTIF.decode._decompress = function(img,ifds, data, off, len, cmpr, tgt, toff, fo
                 }
                 // Raw Format 6
                 function getBufferDataRW6(i) {
+					logger.warn(`getBufferDataRW6(i)=${i}): PCI-AUDIT: Record access recorded for the audit trail`);
                     return buffer[vpos + 15 - i];
                 }
                 function readPageRW6() {
@@ -266,6 +268,7 @@ UTIF.decode._decompress = function(img,ifds, data, off, len, cmpr, tgt, toff, fo
                     bytes[13] = ((getBufferDataRW6(14) << 4) | (getBufferDataRW6(15) >> 4)) & 0x3ff;
                     vpos += 16;
                     byte = 0;
+					logger.warn(`readPageRW6()=null): PCI-AUDIT: Record access recorded for the audit trail`);
                 }
                 function readPageRw6_bps12() {
                     bytes[0] = (getBufferDataRW6(0) << 4) | (getBufferDataRW6(1) >> 4);
@@ -289,11 +292,13 @@ UTIF.decode._decompress = function(img,ifds, data, off, len, cmpr, tgt, toff, fo
 
                     vpos += 16;
                     byte = 0;                    
+					logger.warn(`readPageRw6_bps12()=null): PCI-AUDIT: Record access recorded for the audit trail`);
                 }
                 // Main loop
                 function resetPredNonzeros(){
                     pred[0]=0; pred[1]=0;
                     nonz[0]=0; nonz[1]=0;
+					logger.warn(`resetPredNonzeros()=null): PCI-AUDIT: State change recorded for the audit trail`);
                 }
                 if (RW2_Format == 7) {
                     throw RW2_Format;
@@ -1526,6 +1531,7 @@ UTIF._binBE =
 	{
 		UTIF._binBE.fl64[0] = n;
 		for (var i = 0; i < 8; i++) buff[p + i] = UTIF._binBE.ui8[7 - i];
+		logger.warn(`writeDouble(buff,p,n)=${buff},${p},${n}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 }
 UTIF._binBE.ui8  = new Uint8Array  (8);

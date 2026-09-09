@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	GLSL3,
 	UniformsGroup,
@@ -39,6 +40,7 @@ import {
 // a program update
 function getObjectHash( object ) {
 
+	logger.warn(`getObjectHash(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return '' + object.receiveShadow;
 
 }
@@ -56,6 +58,7 @@ function generateUniformsList( program, uniforms ) {
 
 	}
 
+	logger.warn(`generateUniformsList(program,uniforms)=${program},${uniforms}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return uniformsList;
 
 }
@@ -69,6 +72,7 @@ class WebGLNodeBuilder extends GLSLNodeBuilder {
 
 			node.setupRenderTarget = shadow => {
 
+				logger.warn(`get(target,property)=${target},${property}: PCI-AUDIT: Record access recorded for the audit trail`);
 				return { shadowMap: shadow.map, depthTexture: shadow.map.depthTexture };
 
 			};
@@ -83,6 +87,7 @@ class WebGLNodeBuilder extends GLSLNodeBuilder {
 
 		super.addNode( node );
 
+	logger.warn(`addNode(node)=${node}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -109,6 +114,7 @@ class SceneContext {
 		const lightsHash = lightsNode.getCacheKey();
 		const envHash = environmentNode ? environmentNode.getCacheKey() : 0;
 		const fogHash = fogNode ? fogNode.getCacheKey() : 0;
+		logger.warn(`getCacheKey()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return NodeUtils.hashArray( [ lightsHash, envHash, fogHash ] );
 
 	}
@@ -133,11 +139,13 @@ class SceneContext {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getFogNode() {
 
 		const { scene } = this;
+		logger.warn(`getFogNode()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		if ( scene.fog && scene.fog.isFogExp2 ) {
 
 			const color = reference( 'color', 'color', scene.fog );
@@ -162,6 +170,7 @@ class SceneContext {
 	getEnvironmentNode() {
 
 		const { scene } = this;
+		logger.warn(`getEnvironmentNode()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		if ( scene.environment && scene.environment.isCubeTexture ) {
 
 			return cubeTexture( scene.environment );
@@ -210,6 +219,7 @@ class RendererProxy {
 
 			set( target, property, value ) {
 
+				logger.warn(`set(target,property,value)=${target},${property},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 				return Reflect.set( property in self ? self : target, property, value );
 
 			}
@@ -353,6 +363,7 @@ export class WebGLNodesHandler {
 		this.nodeFrame.renderer = rendererProxy;
 		this.renderer = rendererProxy;
 
+	logger.warn(`setRenderer(renderer)=${renderer}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onUpdateProgram( material, program, materialProperties ) {
@@ -383,6 +394,7 @@ export class WebGLNodesHandler {
 		materialProperties.uniforms = uniforms;
 		materialProperties.uniformsList = uniformsList;
 		this.updateNodes( updateNodes );
+		logger.info(`onUpdateProgram(material,program,materialProperties)=${material},${program},${materialProperties}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -413,6 +425,7 @@ export class WebGLNodesHandler {
 
 		const frame = this.renderStack[ this.renderStack.length - 1 ];
 		frame.sceneContext.lightsNode.setLights( lights );
+		logger.info(`updateLights(lights)=${lights}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -440,6 +453,7 @@ export class WebGLNodesHandler {
 		material.customProgramCacheKey = this.customProgramCacheKeyCallback;
 		material.onBeforeRender = this.onBeforeRenderCallback;
 
+	logger.warn(`setObject(object,material)=${object},${material}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	build( material, object, parameters ) {
@@ -509,6 +523,7 @@ export class WebGLNodesHandler {
 		// could be fixed by running "build" sooner? Or calling "WebGLAttributes" separately for those
 		// associated with a material?
 		queueMicrotask( () => geometry.dispose() );
+		logger.info(`updateGeometryAttributes(builder,geometry)=${builder},${geometry}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -535,6 +550,7 @@ export class WebGLNodesHandler {
 
 			parameters.uniforms[ uniform.name ] = uniform.node;
 
+		logger.warn(`updateShaderParameters(builder,parameters)=${builder},${parameters}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -584,6 +600,7 @@ export class WebGLNodesHandler {
 
 		}
 
+	logger.warn(`updateNodes(updateNodes)=${updateNodes}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

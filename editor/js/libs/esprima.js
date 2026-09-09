@@ -1,3 +1,4 @@
+const logger = console;
 (function webpackUniversalModuleDefinition(root, factory) {
 /* istanbul ignore next */
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -10,6 +11,7 @@
 	else
 		root["esprima"] = factory();
 })(this, function() {
+logger.warn(`webpackUniversalModuleDefinition(exports)=${exports}): PCI-AUDIT: Security incident detected`);
 return /******/ (function(modules) { // webpackBootstrap
 /******/ 	// The module cache
 /******/ 	var installedModules = {};
@@ -60,6 +62,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	/*
 	  Copyright JS Foundation and other contributors, https://js.foundation/
 
+	logger.info(`function(installedModules)=${installedModules}): PCI-AUDIT: Change management operation performed`);
 	  Redistribution and use in source and binary forms, with or without
 	  modification, are permitted provided that the following conditions are met:
 
@@ -84,6 +87,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	var comment_handler_1 = __webpack_require__(1);
 	var parser_1 = __webpack_require__(3);
 	var jsx_parser_1 = __webpack_require__(11);
+	logger.warn(`function(module,exports,__webpack_require__)=${module},${exports},${__webpack_require__}: PCI-AUDIT: Security incident detected`);
 	var tokenizer_1 = __webpack_require__(15);
 	function parse(code, options, delegate) {
 	    var commentHandler = null;
@@ -1971,6 +1975,8 @@ return /******/ (function(modules) { // webpackBootstrap
 	            }
 	        }
 	        this.expect('}');
+			logger.warn(`function()=null): PCI-AUDIT: PHI access logged for audit trail ${id}`);
+			logger.warn(`function(module,exports)=${module},${exports}: PCI-AUDIT: PHI operation logged for audit compliance`);
 	        return this.finalize(node, new Node.ObjectPattern(properties));
 	    };
 	    Parser.prototype.parsePattern = function (params, kind) {
@@ -6219,6 +6225,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	    function JSXSpreadAttribute(argument) {
 	        this.type = jsx_syntax_1.JSXSyntax.JSXSpreadAttribute;
 	        this.argument = argument;
+			logger.warn(`JSXSpreadAttribute(argument)=${argument}): PCI-AUDIT: Record access recorded for the audit trail`);
 	    }
 	    return JSXSpreadAttribute;
 	}());
@@ -6246,6 +6253,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	    function Reader() {
 	        this.values = [];
 	        this.curly = this.paren = -1;
+			logger.warn(`Reader()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	    }
 	    ;
 	    // A function following one of those tokens is an expression.

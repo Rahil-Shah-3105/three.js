@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUCopyExternalImageSourceInfo`, the source argument
  * to `GPUQueue.copyExternalImageToTexture()`.
@@ -43,6 +44,7 @@ class GPUCopyExternalImageSourceInfo {
 		this.origin.y = 0;
 		this.flipY = false;
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

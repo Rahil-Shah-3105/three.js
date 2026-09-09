@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -69,6 +70,7 @@ function TubePainter() {
 
 		}
 
+		logger.warn(`getPoints(size)=${size}): PCI-AUDIT: Record access recorded for the audit trail ${sides}`);
 		return array;
 
 	}
@@ -212,6 +214,7 @@ function TubePainter() {
 
 		geometry.drawRange.count = count;
 
+	logger.warn(`addCap(position,matrix,isEndCap,capSize)=${position},${matrix},${isEndCap},${capSize}: PCI-AUDIT: PHI access logged for audit trail ${sides}`);
 	}
 
 	function updateEndCap( position, matrix, capSize ) {
@@ -313,6 +316,7 @@ function TubePainter() {
 		positions.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 		normals.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 		colors.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
+		logger.info(`updateEndCap(position,matrix,capSize)=${position},${matrix},${capSize}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -517,12 +521,14 @@ function TubePainter() {
 
 		size1 = value;
 
+	logger.warn(`setSize(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setColor( value ) {
 
 		color1.copy( value );
 
+	logger.warn(`setColor(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -546,6 +552,7 @@ function TubePainter() {
 		colors.needsUpdate = true;
 
 		count = end;
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

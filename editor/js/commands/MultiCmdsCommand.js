@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class MultiCmdsCommand extends Command {
@@ -30,6 +31,7 @@ class MultiCmdsCommand extends Command {
 
 		this.editor.signals.sceneGraphChanged.active = true;
 		this.editor.signals.sceneGraphChanged.dispatch();
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -46,6 +48,7 @@ class MultiCmdsCommand extends Command {
 		this.editor.signals.sceneGraphChanged.active = true;
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	toJSON() {

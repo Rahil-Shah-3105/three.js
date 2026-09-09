@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 
 /**
@@ -62,6 +63,7 @@ class ReadbackBuffer extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'release' } );
 
+	logger.info(`release()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -71,6 +73,7 @@ class ReadbackBuffer extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

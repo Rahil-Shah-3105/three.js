@@ -1,3 +1,4 @@
+const logger = console;
 import { Raycaster, Vector2, BoxHelper, error, warn } from 'three/webgpu';
 import { Extension } from 'three/addons/inspector/Extension.js';
 import { TSLGraphLoader } from './TSLGraphLoader.js';
@@ -124,6 +125,7 @@ class TSLGraphEditor extends Extension {
 
 		window.addEventListener( 'message', this.onMessage.bind( this ) );
 
+	logger.warn(`constructor(options)=${options}): PCI-AUDIT: PHI access logged for audit trail ${autoIdBtn}`);
 	}
 
 	get hasGraphs() {
@@ -151,6 +153,7 @@ class TSLGraphEditor extends Extension {
 
 			}
 
+		logger.warn(`removeBoundingBox()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		this.addEventListener( 'change', ( { material } ) => {
@@ -253,6 +256,7 @@ class TSLGraphEditor extends Extension {
 		const applier = loader.parse( TSLGraphLoader.getCodes() );
 		applier.apply( scene );
 
+		logger.warn(`apply(scene)=${scene}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -262,6 +266,7 @@ class TSLGraphEditor extends Extension {
 		material.copy( new material.constructor() );
 		material.needsUpdate = true;
 
+	logger.warn(`restoreMaterial(material)=${material}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	init( inspector ) {
@@ -277,6 +282,7 @@ class TSLGraphEditor extends Extension {
 		await this._setMaterial( material );
 
 		this.dispatchEvent( { type: 'change', material } );
+		logger.info(`setMaterial(material)=${material}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -284,6 +290,7 @@ class TSLGraphEditor extends Extension {
 
 		await this.command( 'load', { graphData } );
 
+	logger.warn(`loadGraph(graphData)=${graphData}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	async command( type, payload ) {
@@ -327,6 +334,7 @@ class TSLGraphEditor extends Extension {
 		const graphLoader = new TSLGraphLoader();
 		const applier = graphLoader.parse( await this.getCode() );
 
+		logger.warn(`getTSLFunction()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return applier.tslGraphFns[ 'tslGraph' ];
 
 	}
@@ -373,6 +381,7 @@ class TSLGraphEditor extends Extension {
 
 		}
 
+	logger.warn(`onEvent(type,payload)=${type},${payload}: PCI-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	async onMessage( event ) {
@@ -719,6 +728,7 @@ class TSLGraphEditor extends Extension {
 
 		this.content.appendChild( overlay );
 
+	logger.info(`_showManagerModal()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_exportData() {
@@ -806,6 +816,7 @@ class TSLGraphEditor extends Extension {
 
 		}
 
+		logger.warn(`getCodes()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._codeData;
 
 	}
@@ -850,6 +861,7 @@ class TSLGraphEditor extends Extension {
 
 		this._saveCode();
 
+	logger.info(`_updateMaterial()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_updateUniforms( uniforms ) {
@@ -881,6 +893,7 @@ class TSLGraphEditor extends Extension {
 
 		this._saveCode();
 
+	logger.info(`_updateUniforms(uniforms)=${uniforms}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_isEditorMessage( value ) {

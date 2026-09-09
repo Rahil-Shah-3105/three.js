@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3, Vector3 } from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
@@ -49,6 +50,7 @@ function MenubarEdit( editor ) {
 
 	} );
 	options.add( redo );
+	logger.warn(`MenubarEdit(editor)=${editor}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	function onHistoryChanged() {
 
@@ -69,6 +71,7 @@ function MenubarEdit( editor ) {
 
 		}
 
+	logger.warn(`onHistoryChanged()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	editor.signals.historyChanged.add( onHistoryChanged );

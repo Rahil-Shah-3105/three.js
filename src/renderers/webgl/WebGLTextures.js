@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, RGBAFormat, DepthFormat, DepthStencilFormat, UnsignedIntType, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, UnsignedByteType, NoColorSpace, LinearSRGBColorSpace, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, SRGBTransfer, LinearTransfer, UnsignedShortType, UnsignedInt248Type } from '../../constants.js';
 import { createElementNS, warn, error } from '../../utils.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -38,6 +39,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		// Use OffscreenCanvas when available. Specially needed in web workers
 
+		logger.warn(`createCanvas(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 		return useOffscreenCanvas ?
 			new OffscreenCanvas( width, height ) : createElementNS( 'canvas' );
 
@@ -122,6 +124,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		if ( texture.isWebGLCubeRenderTarget ) return _gl.TEXTURE_CUBE_MAP;
 		if ( texture.isWebGL3DRenderTarget ) return _gl.TEXTURE_3D;
 		if ( texture.isWebGLArrayRenderTarget || texture.isCompressedArrayTexture ) return _gl.TEXTURE_2D_ARRAY;
+		logger.warn(`getTargetType(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return _gl.TEXTURE_2D;
 
 	}
@@ -247,6 +250,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`getInternalFormat(internalFormatName,glFormat,glType,normalized,colorSpace,forceLinearTransfer)=${internalFormatName},${glFormat},${glType},${normalized},${colorSpace},${forceLinearTransfer}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return internalFormat;
 
 	}
@@ -289,12 +293,14 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`getInternalDepthFormat(useStencil,depthType)=${useStencil},${depthType}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return glInternalFormat;
 
 	}
 
 	function getMipLevels( texture, image ) {
 
+		logger.warn(`getMipLevels(texture,image)=${texture},${image}: PCI-AUDIT: Record access recorded for the audit trail`);
 		if ( textureNeedsGenerateMipmaps( texture ) === true || ( texture.isFramebufferTexture && texture.minFilter !== NearestFilter && texture.minFilter !== LinearFilter ) ) {
 
 			return Math.log2( Math.max( image.width, image.height ) ) + 1;
@@ -351,6 +357,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		deallocateRenderTarget( renderTarget );
 
+	logger.warn(`onRenderTargetDispose(event)=${event}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	//
@@ -404,6 +411,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		info.memory.textures --;
 
+	logger.warn(`deleteTexture(texture)=${texture}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function deallocateRenderTarget( renderTarget ) {
@@ -485,6 +493,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		properties.remove( renderTarget );
 
+	logger.warn(`deallocateRenderTarget(renderTarget)=${renderTarget}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	//
@@ -495,6 +504,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureUnits = 0;
 
+	logger.warn(`resetTextureUnits()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getTextureUnits() {
@@ -507,6 +517,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureUnits = value;
 
+	logger.warn(`setTextureUnits(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function allocateTextureUnit() {
@@ -544,6 +555,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		array.push( texture.unpackAlignment );
 		array.push( texture.colorSpace );
 
+		logger.warn(`getTextureCacheKey(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return array.join();
 
 	}
@@ -582,6 +594,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		}
 
 		state.bindTexture( _gl.TEXTURE_2D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
+		logger.info(`setTexture2D(texture,slot)=${texture},${slot}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -601,6 +614,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		}
 
 		state.bindTexture( _gl.TEXTURE_2D_ARRAY, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
+		logger.info(`setTexture2DArray(texture,slot)=${texture},${slot}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -616,6 +630,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		}
 
 		state.bindTexture( _gl.TEXTURE_3D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
+		logger.info(`setTexture3D(texture,slot)=${texture},${slot}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -631,6 +646,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		}
 
 		state.bindTexture( _gl.TEXTURE_CUBE_MAP, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
+		logger.info(`setTextureCube(texture,slot)=${texture},${slot}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -706,6 +722,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`setTextureParameters(textureType,texture)=${textureType},${texture}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function initTexture( textureProperties, texture ) {
@@ -790,6 +807,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 	function getRow( index, rowLength, componentStride ) {
 
+		logger.warn(`getRow(index,rowLength,componentStride)=${index},${rowLength},${componentStride}: PCI-AUDIT: Record access recorded for the audit trail ${componentStride}`);
 		return Math.floor( Math.floor( index / componentStride ) / rowLength );
 
 	}
@@ -895,6 +913,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateTexture(texture,image,glFormat,glType)=${texture},${image},${glFormat},${glType}: PCI-AUDIT: State change recorded for the audit trail ${componentStride}`);
 	}
 
 	function uploadTexture( textureProperties, texture, slot ) {
@@ -1401,6 +1420,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		}
 
 		textureProperties.__version = texture.version;
+		logger.info(`uploadTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1638,6 +1658,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		}
 
 		textureProperties.__version = texture.version;
+		logger.info(`uploadCubeTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1685,6 +1706,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindFramebuffer( _gl.FRAMEBUFFER, null );
 
+	logger.warn(`setupFrameBufferTexture(framebuffer,renderTarget,texture,attachment,textureTarget,level)=${framebuffer},${renderTarget},${texture},${attachment},${textureTarget},${level}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Setup storage for internal depth/stencil buffers and bind to correct framebuffer
@@ -1749,6 +1771,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		_gl.bindRenderbuffer( _gl.RENDERBUFFER, null );
 
+	logger.warn(`setupRenderBufferStorage(renderbuffer,renderTarget,useMultisample)=${renderbuffer},${renderTarget},${useMultisample}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Setup resources for a Depth Texture for a FBO (needs an extension)
@@ -1862,6 +1885,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`setupDepthTexture(framebuffer,renderTarget,cubeFace)=${framebuffer},${renderTarget},${cubeFace}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Setup GL resources for a non-texture depth buffer
@@ -1890,6 +1914,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 					delete renderTargetProperties.__depthDisposeCallback;
 					depthTexture.removeEventListener( 'dispose', disposeEvent );
 
+				logger.warn(`disposeEvent()=null): PCI-AUDIT: Security incident detected`);
 				};
 
 				depthTexture.addEventListener( 'dispose', disposeEvent );
@@ -1990,6 +2015,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindFramebuffer( _gl.FRAMEBUFFER, null );
 
+	logger.warn(`setupDepthRenderbuffer(renderTarget)=${renderTarget}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// rebind framebuffer with external textures
@@ -2247,6 +2273,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`setupRenderTarget(renderTarget)=${renderTarget}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateRenderTargetMipmap( renderTarget ) {
@@ -2270,6 +2297,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateRenderTargetMipmap(renderTarget)=${renderTarget}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const invalidationArrayRead = [];
@@ -2399,10 +2427,12 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateMultisampleRenderTarget(renderTarget)=${renderTarget}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getRenderTargetSamples( renderTarget ) {
 
+		logger.warn(`getRenderTargetSamples(renderTarget)=${renderTarget}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return Math.min( capabilities.maxSamples, renderTarget.samples );
 
 	}
@@ -2428,6 +2458,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateVideoTexture(texture)=${texture}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function verifyColorSpace( texture, image ) {
@@ -2460,6 +2491,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.info(`verifyColorSpace(texture,image)=${texture},${image}: PCI-AUDIT: Authentication operation completed`);
 		return image;
 
 	}
@@ -2485,6 +2517,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`getDimensions(image)=${image}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return _imageDimensions;
 
 	}

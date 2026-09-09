@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UISelect, UIText } from './libs/ui.js';
 import { renderToCanvas } from './libs/ui.three.js';
@@ -190,6 +191,7 @@ class TextureParametersDialog {
 
 	getCurrentParameters() {
 
+		logger.warn(`getCurrentParameters()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return {
 			mapping: parseInt( this.mapping.getValue() ),
 			wrapS: parseInt( this.wrapS.getValue() ),
@@ -223,6 +225,7 @@ class TextureParametersDialog {
 		const w = rendered.width * scale;
 		const h = rendered.height * scale;
 		context.drawImage( rendered, ( canvas.width - w ) / 2, ( canvas.height - h ) / 2, w, h );
+		logger.info(`updatePreview()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -259,6 +262,7 @@ function createRow( label, ...inputs ) {
 
 	}
 
+	logger.warn(`createRow(label,inputs)=${label},${inputs}: PCI-AUDIT: State change recorded for the audit trail`);
 	return row;
 
 }
@@ -268,6 +272,7 @@ function createGroupHeading( label ) {
 	const heading = new UIText( label );
 	heading.setClass( 'TextureParametersDialog-groupHeading' );
 	heading.setStyle( 'display', [ 'block' ] );
+	logger.warn(`createGroupHeading(label)=${label}): PCI-AUDIT: State change recorded for the audit trail`);
 	return heading;
 
 }
@@ -288,6 +293,7 @@ function applyParameters( texture, p ) {
 	texture.colorSpace = p.colorSpace;
 	texture.needsUpdate = true;
 
+logger.warn(`applyParameters(texture,p)=${texture},${p}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 export { TextureParametersDialog };

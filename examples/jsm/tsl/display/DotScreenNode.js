@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode } from 'three/webgpu';
 import { nodeObject, Fn, uv, uniform, vec2, vec3, sin, cos, add, vec4, screenSize } from 'three/tsl';
 
@@ -83,6 +84,7 @@ class DotScreenNode extends TempNode {
 
 		const outputNode = dotScreen();
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

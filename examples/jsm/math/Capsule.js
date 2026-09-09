@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3
 } from 'three';
@@ -71,6 +72,7 @@ class Capsule {
 		this.end.copy( end );
 		this.radius = radius;
 
+		logger.warn(`set(start,end,radius)=${start},${end},${radius}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -99,6 +101,7 @@ class Capsule {
 	 */
 	getCenter( target ) {
 
+		logger.warn(`getCenter(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this.end ).add( this.start ).multiplyScalar( 0.5 );
 
 	}

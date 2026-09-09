@@ -1,4 +1,5 @@
 import ContextNode from '../core/ContextNode.js';
+const logger = console;
 import { nodeProxy, float, vec3 } from '../tsl/TSLBase.js';
 
 /**
@@ -103,6 +104,7 @@ class LightingContextNode extends ContextNode {
 			backdropAlpha: backdropAlphaNode
 		};
 
+		logger.warn(`getContext()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return context;
 
 	}
@@ -112,6 +114,7 @@ class LightingContextNode extends ContextNode {
 		this.value = this._value || ( this._value = this.getContext() );
 		this.value.lightingModel = this.lightingModel || builder.context.lightingModel;
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}

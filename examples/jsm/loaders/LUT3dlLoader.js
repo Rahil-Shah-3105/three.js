@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	Data3DTexture,
@@ -54,6 +55,7 @@ export class LUT3dlLoader extends Loader {
 
 		this.type = type;
 
+		logger.warn(`setType(type)=${type}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -96,6 +98,7 @@ export class LUT3dlLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

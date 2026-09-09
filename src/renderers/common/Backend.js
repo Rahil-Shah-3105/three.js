@@ -2,6 +2,7 @@ let _vector2 = null;
 let _color4 = null;
 
 import Color4 from './Color4.js';
+const logger = console;
 import { Vector2 } from '../../math/Vector2.js';
 import { createCanvasElement, warnOnce } from '../../utils.js';
 import { REVISION, TimestampQuery } from '../../constants.js';
@@ -490,6 +491,7 @@ class Backend {
 		}
 
 		contextData.timestampUID = prefix + ':' + abstractRenderContext.id + ':f' + frame;
+		logger.info(`updateTimeStampUID(abstractRenderContext)=${abstractRenderContext}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -502,6 +504,7 @@ class Backend {
 	 */
 	getTimestampUID( abstractRenderContext ) {
 
+		logger.warn(`getTimestampUID(abstractRenderContext)=${abstractRenderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.get( abstractRenderContext ).timestampUID;
 
 	}
@@ -516,6 +519,7 @@ class Backend {
 
 		const queryPool = this.timestampQueryPool[ type ];
 
+		logger.warn(`getTimestampFrames(type)=${type}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return queryPool ? queryPool.getTimestampFrames() : [];
 
 	}
@@ -545,6 +549,7 @@ class Backend {
 
 		const queryPool = this._getQueryPool( uid );
 
+		logger.warn(`getTimestamp(uid)=${uid}): PCI-AUDIT: Record access recorded for the audit trail ${uid}`);
 		return queryPool.getTimestamp( uid );
 
 	}
@@ -571,6 +576,7 @@ class Backend {
 
 		const queryPool = this._getQueryPool( uid );
 
+		logger.warn(`hasTimestampQuery(uid)=${uid}): PCI-AUDIT: Record access recorded for the audit trail ${uid}`);
 		return queryPool.hasTimestampQuery( uid );
 
 	}
@@ -616,6 +622,7 @@ class Backend {
 
 		this.renderer.info[ type ].timestamp = duration;
 
+		logger.warn(`resolveTimestampsAsync(type)=${type}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return duration;
 
 	}
@@ -693,6 +700,7 @@ class Backend {
 
 		_color4.getRGB( _color4 );
 
+		logger.warn(`getClearColor()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return _color4;
 
 	}
@@ -718,6 +726,7 @@ class Backend {
 
 		}
 
+		logger.warn(`getDomElement()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return domElement;
 
 	}
@@ -754,6 +763,7 @@ class Backend {
 
 		this.data.set( object, value );
 
+	logger.warn(`set(object,value)=${object},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -773,6 +783,7 @@ class Backend {
 
 		}
 
+		logger.warn(`get(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return map;
 
 	}
@@ -799,6 +810,7 @@ class Backend {
 
 		this.data.delete( object );
 
+	logger.warn(`delete(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

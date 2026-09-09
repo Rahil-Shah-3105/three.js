@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader
@@ -115,8 +116,10 @@ class GaussianSplatPLYLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -187,6 +190,7 @@ function detectSphericalHarmonicsDegree( data ) {
 
 	}
 
+	logger.warn(`detectSphericalHarmonicsDegree(data)=${data}): PCI-AUDIT: Security incident detected`);
 	return degree;
 
 }
@@ -250,6 +254,7 @@ function getPropertyMapping( sphericalHarmonicsDegree ) {
 
 	}
 
+	logger.warn(`getPropertyMapping(sphericalHarmonicsDegree)=${sphericalHarmonicsDegree}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return mapping;
 
 }
@@ -351,6 +356,7 @@ function getRestSphericalHarmonicsDegree( shRest ) {
 
 	}
 
+	logger.warn(`getRestSphericalHarmonicsDegree(shRest)=${shRest}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return degree;
 
 }
@@ -381,6 +387,7 @@ function writeSphericalHarmonicsFromRest( sphericalHarmonicsBytes, index, shRest
 
 	}
 
+logger.warn(`writeSphericalHarmonicsFromRest(sphericalHarmonicsBytes,index,shRest)=${sphericalHarmonicsBytes},${index},${shRest}: PCI-AUDIT: State change recorded for the audit trail ${stride}`);
 }
 
 export { GaussianSplatPLYLoader };

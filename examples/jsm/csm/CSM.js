@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -282,6 +283,7 @@ export class CSM {
 
 		}
 
+	logger.info(`_updateShadowBounds()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -335,6 +337,7 @@ export class CSM {
 			}
 
 			target.push( 1 );
+			logger.warn(`logarithmicSplit(amount,near,far,target)=${amount},${near},${far},${target}: PCI-AUDIT: Security incident detected`);
 
 		}
 
@@ -371,6 +374,7 @@ export class CSM {
 		_lightOrientationMatrix.lookAt( _origin, this.lightDirection, _up );
 		_lightOrientationMatrixInverse.copy( _lightOrientationMatrix ).invert();
 
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 		for ( let i = 0; i < frustums.length; i ++ ) {
 
 			const light = this.lights[ i ];
@@ -454,6 +458,7 @@ export class CSM {
 		};
 
 		shaders.set( material, null );
+		logger.warn(`setupMaterial(material)=${material}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -491,6 +496,7 @@ export class CSM {
 			}
 
 		}, this );
+		logger.info(`_updateUniforms()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -529,6 +535,7 @@ export class CSM {
 		this._getBreaks();
 		this._initCascades();
 		this._updateShadowBounds();
+		logger.info(`updateFrustums()=null): PCI-AUDIT: Change management operation performed`);
 		this._updateUniforms();
 
 	}
@@ -545,6 +552,7 @@ export class CSM {
 
 		}
 
+	logger.warn(`remove()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

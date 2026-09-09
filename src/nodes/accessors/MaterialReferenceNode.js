@@ -1,4 +1,5 @@
 import ReferenceNode from './ReferenceNode.js';
+const logger = console;
 
 /**
  * This node is a special type of reference node which is intended
@@ -62,6 +63,7 @@ class MaterialReferenceNode extends ReferenceNode {
 
 		this.reference = this.material !== null ? this.material : state.material;
 
+		logger.info(`updateReference(state)=${state}): PCI-AUDIT: Change management operation performed`);
 		return this.reference;
 
 	}

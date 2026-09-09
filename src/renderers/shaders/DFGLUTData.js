@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Precomputed DFG LUT for physically based specular lighting, used by both
  * image-based lighting and direct-light multi-scattering energy compensation
@@ -45,6 +46,7 @@ export function getDFGLUT() {
 
 	}
 
+	logger.warn(`getDFGLUT()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	return lut;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -682,6 +683,7 @@ class TeapotGeometry extends BufferGeometry {
 
 		this.computeBoundingSphere();
 
+	logger.info(`constructor(size,segments,bottom,lid,body,fitLid,blinn)=${size},${segments},${bottom},${lid},${body},${fitLid},${blinn}: PCI-AUDIT: Change management operation performed`);
 	}
 
 }

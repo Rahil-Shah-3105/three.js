@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node } from 'three/webgpu';
 import { NodeUpdateType, renderGroup, uniform } from 'three/tsl';
 
@@ -30,6 +31,7 @@ class AmbientLightDataNode extends Node {
 
 		this._lights = lights;
 
+		logger.warn(`setLights(lights)=${lights}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -48,12 +50,14 @@ class AmbientLightDataNode extends Node {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
 
 		builder.context.irradiance.addAssign( this.colorNode );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

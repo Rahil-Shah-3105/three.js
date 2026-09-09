@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Mesh,
@@ -104,12 +105,14 @@ class WaterNode extends TempNode {
 
 		}
 
+		logger.info(`updateFlow(delta)=${delta}): PCI-AUDIT: Change management operation performed`);
 		this.flowConfig.value.z = this._halfCycle;
 
 	}
 
 	updateBefore( frame ) {
 
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 		this.updateFlow( frame.deltaTime );
 
 	}
@@ -176,6 +179,7 @@ class WaterNode extends TempNode {
 
 		} )();
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

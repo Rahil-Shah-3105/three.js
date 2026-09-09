@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIText } from './libs/ui.js';
 
 function ViewportInfo( editor ) {
@@ -43,6 +44,7 @@ function ViewportInfo( editor ) {
 
 	//
 
+	logger.warn(`ViewportInfo(editor)=${editor}): PCI-AUDIT: Record access recorded for the audit trail`);
 	function update() {
 
 		const scene = editor.scene;
@@ -104,12 +106,14 @@ function ViewportInfo( editor ) {
 
 		const trianglesStringKey = ( pluralRules.select( triangles ) === 'one' ) ? 'viewport/info/triangle' : 'viewport/info/triangles';
 		trianglesUnitText.setValue( strings.getKey( trianglesStringKey ) );
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
 	function updateFrametime( frametime ) {
 
 		frametimeText.setValue( Number( frametime ).toFixed( 2 ) );
+		logger.info(`updateFrametime(frametime)=${frametime}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -124,6 +128,7 @@ function ViewportInfo( editor ) {
 		const samplesStringKey = ( pluralRules.select( samples ) === 'one' ) ? 'viewport/info/sample' : 'viewport/info/samples';
 		samplesUnitText.setValue( strings.getKey( samplesStringKey ) );
 
+	logger.warn(`add(samples)=${samples}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	editor.signals.viewportShadingChanged.add( function () {
@@ -135,6 +140,7 @@ function ViewportInfo( editor ) {
 
 		container.setBottom( isRealisticShading ? '62px' : '50px' );
 
+	logger.warn(`add(isRealisticShading)=${isRealisticShading}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	return container;

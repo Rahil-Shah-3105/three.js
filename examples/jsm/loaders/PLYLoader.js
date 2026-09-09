@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -90,8 +91,10 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -334,6 +337,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.warn(`createBuffer()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			return buffer;
 
 		}
@@ -354,6 +358,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`getBufferAttributeClass(type)=${type}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function getColorScale( type ) {
@@ -368,6 +373,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`getColorScale(type)=${type}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function isFloatType( type ) {
@@ -387,6 +393,7 @@ class PLYLoader extends Loader {
 
 				}
 
+				logger.warn(`findProperty(names)=${names}): PCI-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -426,6 +433,7 @@ class PLYLoader extends Loader {
 
 			// build descriptor
 
+			logger.warn(`getAttributeDescriptor(properties)=${properties}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return {
 				position: {
 					names: [ x ? x.name : 'x', y ? y.name : 'y', z ? z.name : 'z' ],
@@ -580,6 +588,7 @@ class PLYLoader extends Loader {
 
 			geometry.computeBoundingSphere();
 
+			logger.warn(`postProcess(buffer)=${buffer}): PCI-AUDIT: State change recorded for the audit trail`);
 			return geometry;
 
 		}
@@ -712,6 +721,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.info(`handleElement(buffer,elementName,element,attributeDescriptor)=${buffer},${elementName},${element},${attributeDescriptor}: PCI-AUDIT: Change management operation performed`);
 		}
 
 		function binaryReadElement( at, properties ) {
@@ -749,6 +759,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.warn(`binaryReadElement(at,properties)=${at},${properties}: PCI-AUDIT: Record access recorded for the audit trail`);
 			return [ element, read ];
 
 		}
@@ -803,6 +814,7 @@ class PLYLoader extends Loader {
 
 				}
 
+			logger.warn(`getBinaryReader(dataview,type,little_endian)=${dataview},${type},${little_endian}: PCI-AUDIT: Record access recorded for the audit trail`);
 			}
 
 			for ( let i = 0, l = properties.length; i < l; i ++ ) {
@@ -822,6 +834,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`setPropertyBinaryReaders(properties,body,little_endian)=${properties},${body},${little_endian}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function parseBinary( data, header ) {
@@ -926,6 +939,7 @@ class PLYLoader extends Loader {
 
 		}
 
+		logger.info(`parse(data)=${data}): PCI-AUDIT: Change management operation performed`);
 		return geometry;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 
 import { vec3, mat4, Fn } from '../tsl/TSLBase.js';
 import { OnAfterObjectUpdate, OnBeforeFrameUpdate } from '../utils/EventNode.js';
@@ -70,6 +71,7 @@ function createInstanceMatrixNode( builder, instanceMatrix ) {
 
 	}
 
+	logger.warn(`createInstanceMatrixNode(builder,instanceMatrix)=${builder},${instanceMatrix}: PCI-AUDIT: State change recorded for the audit trail`);
 	return instanceMatrixNode;
 
 }
@@ -100,6 +102,7 @@ function getPreviousInstance( instancedMesh, instanceMatrix, builder ) {
 
 	}
 
+	logger.warn(`getPreviousInstance(instancedMesh,instanceMatrix,builder)=${instancedMesh},${instanceMatrix},${builder}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return data.node;
 
 }

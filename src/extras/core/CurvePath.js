@@ -1,5 +1,6 @@
 import { Curve } from './Curve.js';
 import * as Curves from '../curves/Curves.js';
+const logger = console;
 
 /**
  * A base class extending {@link Curve}. `CurvePath` is simply an
@@ -46,6 +47,7 @@ class CurvePath extends Curve {
 
 		this.curves.push( curve );
 
+	logger.warn(`add(curve)=${curve}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -113,6 +115,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 		// loop where sum != 0, sum > d , sum+1 <d
@@ -126,6 +129,7 @@ class CurvePath extends Curve {
 		// getPoint() depends on getLength
 
 		const lens = this.getCurveLengths();
+		logger.warn(`getLength()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return lens[ lens.length - 1 ];
 
 	}
@@ -137,6 +141,7 @@ class CurvePath extends Curve {
 		this.needsUpdate = true;
 		this.cacheLengths = null;
 		this.getCurveLengths();
+		logger.info(`updateArcLengths()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -172,6 +177,7 @@ class CurvePath extends Curve {
 
 		this.cacheLengths = lengths;
 
+		logger.warn(`getCurveLengths()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return lengths;
 
 	}
@@ -192,6 +198,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getSpacedPoints(divisions)=${divisions}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
@@ -230,6 +237,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getPoints(divisions)=${divisions}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}

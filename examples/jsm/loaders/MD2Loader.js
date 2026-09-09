@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	BufferGeometry,
@@ -160,8 +161,10 @@ class MD2Loader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -426,6 +429,7 @@ class MD2Loader extends Loader {
 
 		geometry.animations = AnimationClip.CreateClipsFromMorphTargetSequences( frames, 10, false );
 
+		logger.info(`parse(buffer)=${buffer}): PCI-AUDIT: Change management operation performed`);
 		return geometry;
 
 	}

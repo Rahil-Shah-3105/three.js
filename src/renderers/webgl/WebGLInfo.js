@@ -1,3 +1,4 @@
+const logger = console;
 import { error } from '../../utils.js';
 
 function WebGLInfo( gl ) {
@@ -47,6 +48,7 @@ function WebGLInfo( gl ) {
 
 		}
 
+	logger.warn(`update(count,mode,instanceCount)=${count},${mode},${instanceCount}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function reset() {
@@ -56,6 +58,7 @@ function WebGLInfo( gl ) {
 		render.points = 0;
 		render.lines = 0;
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return {

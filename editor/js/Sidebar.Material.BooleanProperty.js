@@ -1,3 +1,4 @@
+const logger = console;
 import { UICheckbox, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
@@ -46,6 +47,7 @@ function SidebarMaterialBooleanProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

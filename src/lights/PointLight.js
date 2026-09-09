@@ -1,3 +1,4 @@
+const logger = console;
 import { Light } from './Light.js';
 import { PointLightShadow } from './PointLightShadow.js';
 
@@ -69,6 +70,7 @@ class PointLight extends Light {
 		 */
 		this.shadow = new PointLightShadow();
 
+	logger.info(`constructor(color,intensity,distance,decay)=${color},${intensity},${distance},${decay}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**

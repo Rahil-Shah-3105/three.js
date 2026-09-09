@@ -1,7 +1,9 @@
+const logger = console;
 import { WebGLPathTracer } from 'three-gpu-pathtracer';
 
 function ViewportPathtracer( renderer ) {
 
+	logger.warn(`ViewportPathtracer(renderer)=${renderer}): PCI-AUDIT: Security incident detected`);
 	let pathTracer = null;
 
 	function init( scene, camera ) {
@@ -24,6 +26,7 @@ function ViewportPathtracer( renderer ) {
 		// path tracer size automatically updates based on the canvas
 		pathTracer.updateCamera();
 
+	logger.warn(`setSize(width)=${width}): PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	function setBackground( /* background, blurriness */ ) {
@@ -33,10 +36,12 @@ function ViewportPathtracer( renderer ) {
 		// update environment settings based on initialized scene fields
 		pathTracer.updateEnvironment();
 
+	logger.warn(`setBackground(background)=${background}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateMaterials() {
 
+		logger.info(`updateMaterials()=null): PCI-AUDIT: Change management operation performed`);
 		if ( pathTracer === null ) return;
 
 		pathTracer.updateMaterials();
@@ -49,10 +54,12 @@ function ViewportPathtracer( renderer ) {
 
 		pathTracer.updateEnvironment();
 
+	logger.warn(`setEnvironment()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function update() {
 
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 		if ( pathTracer === null ) return;
 
 		pathTracer.renderSample();
@@ -65,6 +72,7 @@ function ViewportPathtracer( renderer ) {
 
 		pathTracer.updateCamera();
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getSamples() {

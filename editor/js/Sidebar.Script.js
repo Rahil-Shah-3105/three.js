@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIButton, UIRow, UIInput } from './libs/ui.js';
 
 import { AddScriptCommand } from './commands/AddScriptCommand.js';
@@ -74,6 +75,7 @@ function SidebarScript( editor ) {
 
 						signals.editScript.dispatch( object, script );
 
+					logger.info(`onClick()=null): PCI-AUDIT: Change management operation performed`);
 					} );
 					scriptsContainer.add( edit );
 
@@ -92,12 +94,14 @@ function SidebarScript( editor ) {
 
 					scriptsContainer.add( new UIBreak() );
 
+				logger.info(`function()=null): PCI-AUDIT: Change management operation performed`);
 				} )( object, scripts[ i ] );
 
 			}
 
 		}
 
+	logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	// signals
@@ -116,6 +120,7 @@ function SidebarScript( editor ) {
 
 		}
 
+	logger.warn(`add()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.scriptAdded.add( update );

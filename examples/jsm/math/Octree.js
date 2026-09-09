@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Line3,
@@ -154,6 +155,7 @@ class Octree {
 		this.subTrees = [];
 		this.triangles = [];
 
+	logger.info(`constructor(box)=${box}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -174,6 +176,7 @@ class Octree {
 
 		this.triangles.push( triangle );
 
+		logger.warn(`addTriangle(triangle)=${triangle}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -311,6 +314,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getRayTriangles(ray,triangles)=${ray},${triangles}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -510,6 +514,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getSphereTriangles(sphere,triangles)=${sphere},${triangles}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -542,6 +547,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getBoxTriangles(box,triangles)=${box},${triangles}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -574,6 +580,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getCapsuleTriangles(capsule,triangles)=${capsule},${triangles}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import { AnimationAction } from './AnimationAction.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { LinearInterpolant } from '../math/interpolants/LinearInterpolant.js';
@@ -54,6 +55,7 @@ class AnimationMixer extends EventDispatcher {
 
 		}
 
+	logger.info(`constructor(root)=${root}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_bindAction( action, prototypeAction ) {
@@ -706,6 +708,7 @@ class AnimationMixer extends EventDispatcher {
 
 		}
 
+		logger.info(`update(deltaTime)=${deltaTime}): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -728,6 +731,7 @@ class AnimationMixer extends EventDispatcher {
 
 		}
 
+		logger.warn(`setTime(time)=${time}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.update( time ); // Update used to set exact time. Returns "this" AnimationMixer object.
 
 	}

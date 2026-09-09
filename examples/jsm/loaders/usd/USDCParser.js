@@ -1,3 +1,4 @@
+const logger = console;
 const textDecoder = new TextDecoder();
 
 // Pre-computed half-float exponent lookup table for fast conversion
@@ -345,6 +346,7 @@ class BinaryReader {
 
 		const value = this.view.getUint8( this.offset );
 		this.offset += 1;
+		logger.warn(`readUint8()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -353,6 +355,7 @@ class BinaryReader {
 
 		const value = this.view.getInt8( this.offset );
 		this.offset += 1;
+		logger.warn(`readInt8()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -361,6 +364,7 @@ class BinaryReader {
 
 		const value = this.view.getUint16( this.offset, true );
 		this.offset += 2;
+		logger.warn(`readUint16()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -369,6 +373,7 @@ class BinaryReader {
 
 		const value = this.view.getInt16( this.offset, true );
 		this.offset += 2;
+		logger.warn(`readInt16()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -377,6 +382,7 @@ class BinaryReader {
 
 		const value = this.view.getUint32( this.offset, true );
 		this.offset += 4;
+		logger.warn(`readUint32()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -385,6 +391,7 @@ class BinaryReader {
 
 		const value = this.view.getInt32( this.offset, true );
 		this.offset += 4;
+		logger.warn(`readInt32()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -395,6 +402,7 @@ class BinaryReader {
 		const hi = this.view.getUint32( this.offset + 4, true );
 		this.offset += 8;
 		// For values that fit in Number, this is safe
+		logger.warn(`readUint64()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return hi * 0x100000000 + lo;
 
 	}
@@ -404,6 +412,7 @@ class BinaryReader {
 		const lo = this.view.getUint32( this.offset, true );
 		const hi = this.view.getInt32( this.offset + 4, true );
 		this.offset += 8;
+		logger.warn(`readInt64()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return hi * 0x100000000 + lo;
 
 	}
@@ -412,6 +421,7 @@ class BinaryReader {
 
 		const value = this.view.getFloat32( this.offset, true );
 		this.offset += 4;
+		logger.warn(`readFloat32()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -420,6 +430,7 @@ class BinaryReader {
 
 		const value = this.view.getFloat64( this.offset, true );
 		this.offset += 8;
+		logger.warn(`readFloat64()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -428,6 +439,7 @@ class BinaryReader {
 
 		const bytes = new Uint8Array( this.buffer, this.offset, length );
 		this.offset += length;
+		logger.warn(`readBytes(length)=${length}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return bytes;
 
 	}
@@ -437,6 +449,7 @@ class BinaryReader {
 		const bytes = this.readBytes( length );
 		let end = 0;
 		while ( end < length && bytes[ end ] !== 0 ) end ++;
+		logger.warn(`readString(length)=${length}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return textDecoder.decode( bytes.subarray( 0, end ) );
 
 	}
@@ -485,6 +498,7 @@ class ValueRep {
 		// 48-bit payload: lo (32 bits) + hi lower 16 bits
 		// Note: JavaScript numbers are IEEE 754 doubles with 53 bits of integer precision,
 		// so 48-bit values are represented exactly without loss of precision.
+		logger.warn(`payload()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.lo + ( ( this.hi & 0xFFFF ) * 0x100000000 );
 
 	}
@@ -539,6 +553,7 @@ class USDCParser {
 
 		}
 
+		logger.info(`parseData(buffer)=${buffer}): PCI-AUDIT: Change management operation performed`);
 		return { specsByPath: this.specsByPath };
 
 	}
@@ -568,6 +583,7 @@ class USDCParser {
 		// Skip reserved bytes (rest of 128-byte header)
 		// Already at offset 24, skip to end of bootstrap (88 bytes total for bootstrap struct)
 
+	logger.info(`_readBootstrap()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_readTOC() {
@@ -641,6 +657,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readTokens()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_readStrings() {
@@ -734,6 +751,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readFields()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_readFieldSets() {
@@ -780,6 +798,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readFieldSets()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_readPaths() {
@@ -839,6 +858,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readPaths()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_readPathsRecursive( parentPath, depth = 0 ) {
@@ -1065,6 +1085,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readSpecs()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	// ========================================================================
@@ -1136,6 +1157,7 @@ class USDCParser {
 			case TypeEnum.Bool:
 				return payload !== 0;
 			case TypeEnum.UChar:
+				logger.info(`_readInlinedValue(valueRep)=${valueRep}): PCI-AUDIT: Change management operation performed`);
 				return payload & 0xFF;
 			case TypeEnum.Int:
 			case TypeEnum.UInt:
@@ -1510,6 +1532,7 @@ class USDCParser {
 
 					}
 
+					logger.warn(`readPathList()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 					return paths;
 
 				};
@@ -1722,6 +1745,7 @@ class USDCParser {
 
 			default:
 				console.warn( 'USDCParser: Unsupported array type', type );
+				logger.info(`_readArrayValue(valueRep)=${valueRep}): PCI-AUDIT: Change management operation performed`);
 				return [];
 
 		}

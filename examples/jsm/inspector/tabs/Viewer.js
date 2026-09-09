@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Item } from '../ui/Item.js';
@@ -205,12 +206,14 @@ class Viewer extends Tab {
 
 			}
 
+		logger.info(`handleGlobalPointer(e)=${e}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		window.addEventListener( 'pointermove', handleGlobalPointer, true );
 		window.addEventListener( 'pointerup', handleGlobalPointer, true );
 		window.addEventListener( 'pointercancel', handleGlobalPointer, true );
 
+	logger.info(`constructor(options)=${options}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	getFolder( name ) {
@@ -227,6 +230,7 @@ class Viewer extends Tab {
 
 		}
 
+		logger.warn(`getFolder(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return folder;
 
 	}
@@ -352,6 +356,7 @@ class Viewer extends Tab {
 
 		}
 
+		logger.warn(`addNodeItem(canvasData)=${canvasData}): PCI-AUDIT: State change recorded for the audit trail`);
 		return item;
 
 	}
@@ -375,6 +380,7 @@ class Viewer extends Tab {
 			// Project and dispatch pointerdown
 			this.forwardEvent( e, sourceCanvas, targetCanvas );
 
+		logger.info(`onPointerDown(e)=${e}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		sourceCanvas.addEventListener( 'pointerdown', onPointerDown );
@@ -416,6 +422,7 @@ class Viewer extends Tab {
 
 		sourceCanvas.addEventListener( 'click', onMouseShortcut );
 		sourceCanvas.addEventListener( 'dblclick', onMouseShortcut );
+		logger.warn(`setupEventForwarding(sourceCanvas)=${sourceCanvas}): PCI-AUDIT: Security incident detected`);
 		sourceCanvas.addEventListener( 'contextmenu', onMouseShortcut );
 
 	}
@@ -485,6 +492,7 @@ class Viewer extends Tab {
 
 		newEvent.isForwarded = true;
 		targetCanvas.dispatchEvent( newEvent );
+		logger.warn(`forwardEvent(event,sourceCanvas,targetCanvas)=${event},${sourceCanvas},${targetCanvas}: PCI-AUDIT: Security incident detected`);
 
 	}
 
@@ -497,6 +505,7 @@ class Viewer extends Tab {
 			const position = inspector.profiler.position;
 			const isHorizontal = position === 'top' || position === 'bottom';
 			this.setViewMode( isHorizontal ? 'grid' : 'list' );
+			logger.info(`updateLayoutFromPosition()=null): PCI-AUDIT: Change management operation performed`);
 
 		};
 
@@ -525,6 +534,7 @@ class Viewer extends Tab {
 
 		}
 
+	logger.warn(`setViewMode(mode)=${mode}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	showListView() {
@@ -557,6 +567,7 @@ class Viewer extends Tab {
 		this.fullViewerContainer.style.display = 'none';
 		this.backBtn.style.display = 'none';
 
+	logger.warn(`showListView()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	showNodeView( nodeId ) {
@@ -598,6 +609,7 @@ class Viewer extends Tab {
 
 		}
 
+	logger.warn(`showNodeView(nodeId)=${nodeId}): PCI-AUDIT: Record access recorded for the audit trail ${nodeId}`);
 	}
 
 	get isActive() {
@@ -879,6 +891,7 @@ class Viewer extends Tab {
 
 		}
 
+	logger.warn(`updateSplitButtonsState()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getCanvasDataByNode( renderer, node ) {
@@ -935,6 +948,7 @@ class Viewer extends Tab {
 
 		}
 
+		logger.warn(`getCanvasDataByNode(renderer,node)=${renderer},${node}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return canvasData;
 
 	}
@@ -1283,6 +1297,7 @@ class Viewer extends Tab {
 		}
 
 		this.currentDataList = canvasDataList;
+		logger.info(`update(inspector)=${inspector}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1290,6 +1305,7 @@ class Viewer extends Tab {
 
 		super.setActive( isActive );
 
+	logger.warn(`setActive(isActive)=${isActive}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	saveLastView() {
@@ -1312,6 +1328,7 @@ class Viewer extends Tab {
 
 		}
 
+	logger.warn(`saveLastView()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

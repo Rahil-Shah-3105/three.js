@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This modules allows to dispatch event objects on custom JavaScript objects.
  *
@@ -59,6 +60,7 @@ class EventDispatcher {
 
 		const listeners = this._listeners;
 
+		logger.warn(`hasEventListener(type,listener)=${type},${listener}: PCI-AUDIT: Security incident detected`);
 		if ( listeners === undefined ) return false;
 
 		return listeners[ type ] !== undefined && listeners[ type ].indexOf( listener ) !== - 1;
@@ -91,6 +93,7 @@ class EventDispatcher {
 
 		}
 
+	logger.warn(`removeEventListener(type,listener)=${type},${listener}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -106,6 +109,7 @@ class EventDispatcher {
 
 		const listenerArray = listeners[ event.type ];
 
+		logger.warn(`dispatchEvent(event)=${event}): PCI-AUDIT: Security incident detected`);
 		if ( listenerArray !== undefined ) {
 
 			event.target = this;

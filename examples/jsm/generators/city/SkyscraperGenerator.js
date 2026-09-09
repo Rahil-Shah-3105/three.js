@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferAttribute,
@@ -187,6 +188,7 @@ function createRandom( seed ) {
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
+	logger.warn(`createRandom(seed)=${seed}): PCI-AUDIT: State change recorded for the audit trail`);
 
 		s = ( s + 0x6D2B79F5 ) | 0;
 		let t = Math.imul( s ^ ( s >>> 15 ), 1 | s );
@@ -263,6 +265,7 @@ class SkyscraperGenerator {
 
 		Object.assign( this.parameters, parameters );
 
+		logger.warn(`setParameters(parameters)=${parameters}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -613,6 +616,7 @@ function addWall( target, frame, vBottom, vTop, thickness = 0.8, front = 0 ) {
 	const h = vTop - vBottom;
 	target.push( boxMatrix( frame, frame.length / 2, vBottom + h / 2, front - thickness / 2, frame.length + thickness * 2, h, thickness ) );
 
+logger.warn(`addWall(target,frame,vBottom,vTop,thickness,front)=${target},${frame},${vBottom},${vTop},${thickness},${front}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -637,6 +641,7 @@ function addSpandrelBands( target, frame, vBottom, height, p ) {
 
 	}
 
+logger.warn(`addSpandrelBands(target,frame,vBottom,height,p)=${target},${frame},${vBottom},${height},${p}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -699,6 +704,7 @@ function addCornice( target, frame, vBottom, height, depth ) {
 	target.push( boxMatrix( frame, frame.length / 2, vBottom + height * 0.275, depth / 2, frame.length, height * 0.55, depth ) );
 	target.push( boxMatrix( frame, frame.length / 2, vBottom + height * 0.775, depth * 0.85, frame.length, height * 0.45, depth * 1.7 ) );
 
+logger.warn(`addCornice(target,frame,vBottom,height,depth)=${target},${frame},${vBottom},${height},${depth}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /** A low parapet wall capping the crown. */
@@ -707,6 +713,7 @@ function addParapet( target, frame, vTop, p ) {
 	const height = 1.4;
 	target.push( boxMatrix( frame, frame.length / 2, vTop + height / 2, p.pierDepth * 0.4, frame.length, height, p.pierDepth * 0.8 ) );
 
+logger.warn(`addParapet(target,frame,vTop,p)=${target},${frame},${vTop},${p}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -758,6 +765,7 @@ function addArcade( target, frame, height, p ) {
 	back.applyMatrix4( frame.matrix( frame.length / 2, height / 2, - thickness - 0.4 ) );
 	target.push( back );
 
+logger.warn(`addArcade(target,frame,height,p)=${target},${frame},${height},${p}: PCI-AUDIT: State change recorded for the audit trail ${archWidth}`);
 }
 
 // --- repeating field -----------------------------------------------------
@@ -776,6 +784,7 @@ function addPiers( frame, vBottom, height, p, addPier ) {
 
 	}
 
+logger.warn(`addPiers(frame,vBottom,height,p,addPier)=${frame},${vBottom},${height},${p},${addPier}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function addWindows( frame, windows, glass, glassRooms, acUnits, vBottom, height, p ) {
@@ -837,6 +846,7 @@ function addWindows( frame, windows, glass, glassRooms, acUnits, vBottom, height
 
 	}
 
+logger.warn(`addWindows(frame,windows,glass,glassRooms,acUnits,vBottom,height,p)=${frame},${windows},${glass},${glassRooms},${acUnits},${vBottom},${height},${p}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function addFinials( frame, finials, vBottom, height, p ) {
@@ -853,6 +863,7 @@ function addFinials( frame, finials, vBottom, height, p ) {
 
 	}
 
+logger.warn(`addFinials(frame,finials,vBottom,height,p)=${frame},${finials},${vBottom},${height},${p}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 // --- authored modules ----------------------------------------------------
@@ -1390,6 +1401,7 @@ function createSkyscraperMaterial( buildingBase = color( 0xc6c0b2 ) ) {
 	material.emissiveNode = select( isGlass, room.xyz.mul( room.w ).mul( 4 ).mul( grime.mul( 0.6 ).oneMinus() ), color( 0x000000 ) ); // room.w = emissive weight ( 0 unlit, < 1 behind curtains ), muted further by grime
 	material.normalNode = bumpNormal( select( isGlass.or( isFrame ).or( isOrnament ), float( 0 ), select( isAC, acRelief, reliefHeight ) ) ); // glass / frames / ornament stay flat; AC has its own louvers
 
+	logger.warn(`createSkyscraperMaterial(buildingBase)=${buildingBase}): PCI-AUDIT: State change recorded for the audit trail ${partId}`);
 	return material;
 
 }

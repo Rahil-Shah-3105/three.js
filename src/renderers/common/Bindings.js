@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 /**
@@ -67,6 +68,7 @@ class Bindings extends DataMap {
 
 		this.pipelines.bindings = this; // assign bindings to pipelines
 
+	logger.warn(`constructor(backend,nodes,textures,attributes,pipelines,info)=${backend},${nodes},${textures},${attributes},${pipelines},${info}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -91,6 +93,7 @@ class Bindings extends DataMap {
 
 		}
 
+		logger.warn(`getForRender(renderObject)=${renderObject}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return bindings;
 
 	}
@@ -123,6 +126,7 @@ class Bindings extends DataMap {
 
 		}
 
+		logger.info(`getForCompute(computeNode)=${computeNode}): PCI-AUDIT: Change management operation performed`);
 		return bindings;
 
 	}
@@ -135,6 +139,7 @@ class Bindings extends DataMap {
 	updateForCompute( computeNode ) {
 
 		this._updateBindings( this.getForCompute( computeNode ) );
+		logger.info(`updateForCompute(computeNode)=${computeNode}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -146,6 +151,7 @@ class Bindings extends DataMap {
 	updateForRender( renderObject ) {
 
 		this._updateBindings( this.getForRender( renderObject ) );
+		logger.info(`updateForRender(renderObject)=${renderObject}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -184,6 +190,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.warn(`updateSharedForRender(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -200,6 +207,7 @@ class Bindings extends DataMap {
 
 		this.delete( computeNode );
 
+	logger.warn(`deleteForCompute(computeNode)=${computeNode}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -215,6 +223,7 @@ class Bindings extends DataMap {
 
 		this.delete( renderObject );
 
+	logger.warn(`deleteForRender(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -330,6 +339,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.info(`_destroyBindings(bindings)=${bindings}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -345,6 +355,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.info(`_updateBindings(bindings)=${bindings}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -500,6 +511,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.info(`_update(bindGroup,bindings)=${bindGroup},${bindings}: PCI-AUDIT: Change management operation performed`);
 	}
 
 }

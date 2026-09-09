@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node, Vector3 } from 'three/webgpu';
 import { Loop, NodeUpdateType, renderGroup, uniform, uniformArray, vec3 } from 'three/tsl';
 
@@ -56,6 +57,7 @@ class DirectionalLightDataNode extends Node {
 
 		this._lights = lights;
 
+		logger.warn(`setLights(lights)=${lights}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -79,6 +81,7 @@ class DirectionalLightDataNode extends Node {
 
 		}
 
+	logger.warn(`update(camera)=${camera}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -104,6 +107,7 @@ class DirectionalLightDataNode extends Node {
 		reflectedLight.directDiffuse.addAssign( dynDiffuse );
 		reflectedLight.directSpecular.addAssign( dynSpecular );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

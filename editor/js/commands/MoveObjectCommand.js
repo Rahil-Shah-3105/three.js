@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class MoveObjectCommand extends Command {
@@ -54,6 +55,7 @@ class MoveObjectCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.newParent );
 		this.editor.signals.objectChanged.dispatch( this.oldParent );
 		this.editor.signals.sceneGraphChanged.dispatch();
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -71,6 +73,7 @@ class MoveObjectCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.oldParent );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	toJSON() {

@@ -2,6 +2,7 @@ import Renderer from '../common/Renderer.js';
 import WebGLBackend from '../webgl-fallback/WebGLBackend.js';
 import WebGPUBackend from './WebGPUBackend.js';
 import StandardNodeLibrary from './nodes/StandardNodeLibrary.js';
+const logger = console;
 import { warn } from '../../utils.js';
 /*
 const debugHandler = {
@@ -12,6 +13,7 @@ const debugHandler = {
 		if ( /^(create|destroy)/.test( name ) ) log( 'WebGPUBackend.' + name );
 
 		return target[ name ];
+		logger.warn(`get(target,name)=${target},${name}: PCI-AUDIT: Record access recorded for the audit trail`);
 
 	}
 
@@ -100,6 +102,7 @@ class WebGPURenderer extends Renderer {
 
 		}
 
+	logger.info(`constructor(parameters)=${parameters}): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

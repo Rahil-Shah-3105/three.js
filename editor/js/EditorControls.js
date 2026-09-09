@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 class EditorControls extends THREE.EventDispatcher {
 
@@ -80,6 +81,7 @@ class EditorControls extends THREE.EventDispatcher {
 			}
 
 			scope.dispatchEvent( changeEvent );
+			logger.info(`function(target)=${target}): PCI-AUDIT: Change management operation performed`);
 
 		};
 
@@ -96,6 +98,7 @@ class EditorControls extends THREE.EventDispatcher {
 			center.add( delta );
 
 			scope.dispatchEvent( changeEvent );
+			logger.info(`function(delta)=${delta}): PCI-AUDIT: Change management operation performed`);
 
 		};
 
@@ -145,6 +148,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 		};
 
+		logger.info(`constructor(object)=${object}): PCI-AUDIT: Change management operation performed`);
 		//
 
 		function onPointerDown( event ) {
@@ -223,6 +227,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			}
 
+		logger.info(`onPointerUp(event)=${event}): PCI-AUDIT: Change management operation performed`);
 		}
 
 		// mouse
@@ -370,6 +375,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 				}
 
+				logger.warn(`getClosest(touch,touches)=${touch},${touches}: PCI-AUDIT: Record access recorded for the audit trail`);
 				return closest;
 
 			}
@@ -414,6 +420,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			pointers.push( event.pointerId );
 
+		logger.warn(`addPointer(event)=${event}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function removePointer( event ) {
@@ -425,6 +432,7 @@ class EditorControls extends THREE.EventDispatcher {
 				if ( pointers[ i ] == event.pointerId ) {
 
 					pointers.splice( i, 1 );
+					logger.warn(`removePointer(event)=${event}): PCI-AUDIT: State change recorded for the audit trail`);
 					return;
 
 				}
@@ -464,6 +472,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			var pointerId = ( event.pointerId === pointers[ 0 ] ) ? pointers[ 1 ] : pointers[ 0 ];
 
+			logger.warn(`getSecondPointerPosition(event)=${event}): PCI-AUDIT: Record access recorded for the audit trail ${pointerId}`);
 			return pointerPositions[ pointerId ];
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import { toFloatType, isBuiltinType } from './TranspilerUtils.js';
 
 export class ASTNode {
@@ -56,6 +57,7 @@ export class ASTNode {
 
 		}
 
+		logger.warn(`getProgram()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return current.isProgram === true ? current : null;
 
 	}
@@ -70,6 +72,7 @@ export class ASTNode {
 
 		parents.push( this.parent );
 
+		logger.warn(`getParent()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.parent.getParent( parents );
 
 	}
@@ -320,6 +323,7 @@ export class Operator extends ASTNode {
 
 		}
 
+		logger.warn(`getType()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}

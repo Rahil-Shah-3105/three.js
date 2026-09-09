@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	BufferAttribute,
@@ -109,6 +110,7 @@ class PositionalAudioHelper extends Line {
 
 		geometry.clearGroups();
 
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 		//
 
 		function generateSegment( from, to, divisions, materialIndex ) {

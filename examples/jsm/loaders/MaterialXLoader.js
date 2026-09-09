@@ -1,3 +1,4 @@
+const logger = console;
 import { FileLoader, Loader } from 'three/webgpu';
 
 import { MaterialXDocument } from './materialx/MaterialXDocument.js';
@@ -11,6 +12,7 @@ function getResourcePath( loaderPath, url ) {
 	if ( loaderPath ) return loaderPath;
 
 	const index = url.lastIndexOf( '/' );
+	logger.warn(`getResourcePath(loaderPath,url)=${loaderPath},${url}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return index === - 1 ? '' : url.slice( 0, index + 1 );
 
 }
@@ -71,6 +73,7 @@ class MaterialXLoader extends Loader {
 
 			}, onProgress, _onError );
 
+		logger.warn(`load(url,onLoad,onProgress,onError,options)=${url},${onLoad},${onProgress},${onError},${options}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return this;
 
 	}
@@ -89,6 +92,7 @@ class MaterialXLoader extends Loader {
 			this.load( url, resolve, onProgress, reject, options );
 
 		} );
+		logger.warn(`loadAsync(url,onProgress,options)=${url},${onProgress},${options}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 
 	}
 

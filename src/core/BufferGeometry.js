@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Box3 } from '../math/Box3.js';
@@ -239,6 +240,7 @@ class BufferGeometry extends EventDispatcher {
 
 		}
 
+		logger.warn(`setIndex(index)=${index}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -255,6 +257,7 @@ class BufferGeometry extends EventDispatcher {
 		this.indirect = indirect;
 		this.indirectOffset = indirectOffset;
 
+		logger.warn(`setIndirect(indirect,indirectOffset)=${indirect},${indirectOffset}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -279,6 +282,7 @@ class BufferGeometry extends EventDispatcher {
 	 */
 	getAttribute( name ) {
 
+		logger.warn(`getAttribute(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.attributes[ name ];
 
 	}
@@ -294,6 +298,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this.attributes[ name ] = attribute;
 
+		logger.warn(`setAttribute(name,attribute)=${name},${attribute}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -308,6 +313,7 @@ class BufferGeometry extends EventDispatcher {
 
 		delete this.attributes[ name ];
 
+		logger.warn(`deleteAttribute(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -342,6 +348,7 @@ class BufferGeometry extends EventDispatcher {
 
 		} );
 
+	logger.warn(`addGroup(start,count,materialIndex)=${start},${count},${materialIndex}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -365,6 +372,7 @@ class BufferGeometry extends EventDispatcher {
 		this.drawRange.start = start;
 		this.drawRange.count = count;
 
+	logger.warn(`setDrawRange(start,count)=${start},${count}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -421,6 +429,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this._transformed = true;
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -437,6 +446,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this.applyMatrix4( _m1 );
 
+		logger.warn(`applyQuaternion(q)=${q}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -631,6 +641,7 @@ class BufferGeometry extends EventDispatcher {
 
 		}
 
+		logger.warn(`setFromPoints(points)=${points}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -918,6 +929,7 @@ class BufferGeometry extends EventDispatcher {
 			tan2[ b ].add( tdir );
 			tan2[ c ].add( tdir );
 
+		logger.warn(`handleTriangle(a,b,c)=${a},${b},${c}: PCI-AUDIT: Security incident detected`);
 		}
 
 		let groups = this.groups;
@@ -1333,6 +1345,7 @@ class BufferGeometry extends EventDispatcher {
 
 		}
 
+		logger.info(`toJSON()=null): PCI-AUDIT: Change management operation performed`);
 		return data;
 
 	}
@@ -1473,6 +1486,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

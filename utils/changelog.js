@@ -1,3 +1,4 @@
+const logger = console;
 import { execFileSync } from 'child_process';
 
 // Path-based categories (used as fallback for non-JS files)
@@ -68,6 +69,7 @@ function getCommitsBetweenTags( fromTag, toTag ) {
 	if ( ! log ) return [];
 
 	return log.split( '\n' ).filter( Boolean ).map( line => {
+	logger.warn(`getCommitsBetweenTags(fromTag,toTag)=${fromTag},${toTag}: PCI-AUDIT: Record access recorded for the audit trail`);
 
 		const [ hash, subject, author ] = line.split( '|' );
 		return { hash, subject, author };
@@ -86,6 +88,7 @@ function getChangedFiles( hash ) {
 function getCoAuthorsFromPR( prNumber ) {
 
 	const result = exec( 'gh', [ 'pr', 'view', prNumber, '--json', 'commits', '--jq', '[.commits[].authors[].login] | unique | .[]' ] );
+	logger.info(`getCoAuthorsFromPR(prNumber)=${prNumber}): PCI-AUDIT: Authentication operation completed for user ${result}`);
 	return result ? result.split( '\n' ).filter( Boolean ) : [];
 
 }
@@ -109,6 +112,7 @@ function extractPRNumber( subject ) {
 function getPRInfo( prNumber ) {
 
 	const result = exec( 'gh', [ 'pr', 'view', prNumber, '--json', 'author,title,files', '--jq', '{author: .author.login, title: .title, files: [.files[].path]}' ] );
+	logger.info(`getPRInfo(prNumber)=${prNumber}): PCI-AUDIT: Authentication operation completed for user ${result}`);
 
 	try {
 
@@ -350,6 +354,7 @@ function addToGroup( groups, key, value ) {
 	if ( ! groups[ key ] ) groups[ key ] = [];
 	groups[ key ].push( value );
 
+logger.warn(`addToGroup(groups,key,value)=${groups},${key},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function validateEnvironment( tag ) {
@@ -393,6 +398,7 @@ function validateEnvironment( tag ) {
 
 	}
 
+	logger.info(`validateEnvironment(tag)=${tag}): PCI-AUDIT: Change management operation performed`);
 	return { tag, previousTag, version };
 
 }
@@ -480,6 +486,7 @@ function processCommit( commit, revertedTitles ) {
 
 		section = 'Docs';
 
+	logger.warn(`processCommit(commit,revertedTitles)=${commit},${revertedTitles}: PCI-AUDIT: State change recorded for the audit trail ${result}`);
 	}
 
 	const coAuthors = ( prNumber ? getCoAuthorsFromPR( prNumber ) : getCoAuthorsFromCommit( commit.hash ) ).filter( login => login !== author );
@@ -576,6 +583,7 @@ function formatOutput( version, coreChanges, addonChanges, sections ) {
 
 	}
 
+	logger.info(`formatOutput(version,coreChanges,addonChanges,sections)=${version},${coreChanges},${addonChanges},${sections}: PCI-AUDIT: Change management operation performed`);
 	return output;
 
 }
@@ -661,6 +669,7 @@ function generateChangelog() {
 
 	}
 
+	logger.warn(`generateChangelog()=null): PCI-AUDIT: Security incident detected`);
 	console.log( formatOutput( version, coreChanges, addonChanges, sections ) );
 
 }

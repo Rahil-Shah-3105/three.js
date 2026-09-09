@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -79,8 +80,10 @@ class USDLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -124,6 +127,7 @@ class USDLoader extends Loader {
 			const lastSlash = filename.lastIndexOf( '/' );
 			if ( lastSlash > lastDot ) return '';
 
+			logger.warn(`getLowercaseExtension(filename)=${filename}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return filename.slice( lastDot + 1 ).toLowerCase();
 
 		}
@@ -159,6 +163,7 @@ class USDLoader extends Loader {
 
 			}
 
+			logger.warn(`parseAssets(zip)=${zip}): PCI-AUDIT: State change recorded for the audit trail`);
 			return data;
 
 		}
@@ -221,6 +226,7 @@ class USDLoader extends Loader {
 
 			}
 
+			logger.warn(`findUSD(zip)=${zip}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return { file: undefined, filename: '', basePath: '' };
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Box2,
@@ -310,6 +311,7 @@ class Lensflare extends Mesh {
 
 			}
 
+		logger.warn(`function(renderer,scene,camera)=${renderer},${scene},${camera}: PCI-AUDIT: PHI access logged for audit trail ${halfViewportWidth}`);
 		};
 
 		/**

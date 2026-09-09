@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -30,6 +31,7 @@ class SetMaterialCommand extends Command {
 		this.editor.setObjectMaterial( this.object, this.materialSlot, this.newMaterial );
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -39,6 +41,7 @@ class SetMaterialCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	toJSON() {

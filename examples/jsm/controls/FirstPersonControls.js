@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -184,6 +185,7 @@ class FirstPersonControls extends Controls {
 
 		this._setOrientation();
 
+	logger.info(`constructor(object,domElement)=${object},${domElement}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	connect( element ) {
@@ -351,6 +353,7 @@ class FirstPersonControls extends Controls {
 		_targetPosition.setFromSphericalCoords( 1, phi, theta ).add( position );
 
 		this.object.lookAt( _targetPosition );
+		logger.info(`update(delta)=${delta}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -444,6 +447,7 @@ function onPointerUp( event ) {
 
 	if ( this._pointerCount === 0 ) this.mouseDragOn = false;
 
+logger.info(`onPointerUp(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onPointerMove( event ) {

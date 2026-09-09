@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLIndexedBufferRenderer( gl, extensions, info ) {
 
 	let mode;
@@ -6,6 +7,7 @@ function WebGLIndexedBufferRenderer( gl, extensions, info ) {
 
 		mode = value;
 
+	logger.warn(`setMode(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	let type, bytesPerElement;
@@ -15,6 +17,7 @@ function WebGLIndexedBufferRenderer( gl, extensions, info ) {
 		type = value.type;
 		bytesPerElement = value.bytesPerElement;
 
+	logger.warn(`setIndex(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function render( start, count ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { ImageUtils } from '../extras/ImageUtils.js';
 import { generateUUID } from '../math/MathUtils.js';
 import { warn, warnOnce } from '../utils.js';
@@ -72,6 +73,7 @@ class TextureSource {
 		 */
 		this.version = 0;
 
+	logger.info(`constructor(data)=${data}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -102,6 +104,7 @@ class TextureSource {
 
 		}
 
+		logger.warn(`getSize(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -117,6 +120,7 @@ class TextureSource {
 	 */
 	set needsUpdate( value ) {
 
+		logger.info(`needsUpdate(value)=${value}): PCI-AUDIT: Change management operation performed`);
 		if ( value === true ) this.version ++;
 
 	}

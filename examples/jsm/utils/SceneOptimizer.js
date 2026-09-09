@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 /**
  * This class can be used to optimized scenes by converting
@@ -343,6 +344,7 @@ class SceneOptimizer {
 
 		}
 
+	logger.warn(`removeEmptyNodes(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -389,6 +391,7 @@ class SceneOptimizer {
 		console.log( `Reduction Ratio: ${stats.reductionRatio}% fewer draw calls` );
 		console.groupEnd();
 
+	logger.warn(`_logDebugInfo(stats)=${stats}): PCI-AUDIT: Security incident detected`);
 	}
 
 	/**

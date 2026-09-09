@@ -3,6 +3,7 @@ import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { nodeObject } from '../tsl/TSLCore.js';
 import ReferenceElementNode from './ReferenceElementNode.js';
+const logger = console;
 
 // TODO: Avoid duplicated code and use only ReferenceBaseNode or ReferenceNode
 
@@ -117,6 +118,7 @@ class ReferenceBaseNode extends Node {
 
 		this.group = group;
 
+		logger.warn(`setGroup(group)=${group}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -152,6 +154,7 @@ class ReferenceBaseNode extends Node {
 
 		this.node = node;
 
+	logger.warn(`setNodeType(uniformType)=${uniformType}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -192,6 +195,7 @@ class ReferenceBaseNode extends Node {
 
 		}
 
+		logger.warn(`getValueFromReference(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -207,6 +211,7 @@ class ReferenceBaseNode extends Node {
 
 		this.reference = this.object !== null ? this.object : state.object;
 
+		logger.info(`updateReference(state)=${state}): PCI-AUDIT: Change management operation performed`);
 		return this.reference;
 
 	}
@@ -220,6 +225,7 @@ class ReferenceBaseNode extends Node {
 
 		this.updateValue();
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.node;
 
 	}
@@ -232,6 +238,7 @@ class ReferenceBaseNode extends Node {
 	update( /*frame*/ ) {
 
 		this.updateValue();
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIElement } from './libs/ui.js';
 
 function AnimationResizer( editor ) {
@@ -45,6 +46,7 @@ function AnimationResizer( editor ) {
 
 		signals.animationPanelResized.dispatch( panelHeight );
 
+	logger.info(`onPointerMove(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	dom.addEventListener( 'pointerdown', onPointerDown );
@@ -64,6 +66,7 @@ function AnimationResizer( editor ) {
 
 		}
 
+	logger.warn(`add(height)=${height}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	return new UIElement( dom );

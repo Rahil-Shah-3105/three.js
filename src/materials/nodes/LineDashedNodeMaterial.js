@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { attribute } from '../../nodes/core/AttributeNode.js';
 import { materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale } from '../../nodes/accessors/MaterialNode.js';
 import { dashSize, gapSize } from '../../nodes/core/PropertyNode.js';
@@ -125,6 +126,7 @@ class LineDashedNodeMaterial extends NodeMaterial {
 
 		vLineDistanceOffset.mod( dashSize.add( gapSize ) ).greaterThan( dashSize ).discard();
 
+	logger.warn(`setupVariants()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

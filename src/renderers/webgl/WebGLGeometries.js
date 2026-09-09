@@ -1,3 +1,4 @@
+const logger = console;
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
 
 function WebGLGeometries( gl, attributes, info, bindingStates ) {
@@ -46,6 +47,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		info.memory.geometries --;
 
+	logger.info(`onGeometryDispose(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	function get( object, geometry ) {
@@ -58,6 +60,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		info.memory.geometries ++;
 
+		logger.warn(`get(object,geometry)=${object},${geometry}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return geometry;
 
 	}
@@ -74,6 +77,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		}
 
+	logger.warn(`update(geometry)=${geometry}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateWireframeAttribute( geometry ) {
@@ -133,6 +137,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		const previousAttribute = wireframeAttributes.get( geometry );
 
+		logger.info(`updateWireframeAttribute(geometry)=${geometry}): PCI-AUDIT: Change management operation performed`);
 		if ( previousAttribute ) attributes.remove( previousAttribute );
 
 		//
@@ -167,6 +172,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		}
 
+		logger.info(`getWireframeAttribute(geometry)=${geometry}): PCI-AUDIT: Change management operation performed`);
 		return wireframeAttributes.get( geometry );
 
 	}

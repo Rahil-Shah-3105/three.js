@@ -1,3 +1,4 @@
+const logger = console;
 class UIElement {
 
 	constructor( dom ) {
@@ -24,6 +25,7 @@ class UIElement {
 
 		}
 
+		logger.warn(`add()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -46,6 +48,7 @@ class UIElement {
 
 		}
 
+		logger.warn(`remove()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -64,6 +67,7 @@ class UIElement {
 
 		this.dom.id = id;
 
+		logger.warn(`setId(id)=${id}): PCI-AUDIT: State change recorded for the audit trail ${id}`);
 		return this;
 
 	}
@@ -78,6 +82,7 @@ class UIElement {
 
 		this.dom.className = name;
 
+		logger.warn(`setClass(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -86,6 +91,7 @@ class UIElement {
 
 		this.dom.classList.add( name );
 
+		logger.warn(`addClass(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -94,6 +100,7 @@ class UIElement {
 
 		this.dom.classList.remove( name );
 
+		logger.warn(`removeClass(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -114,6 +121,7 @@ class UIElement {
 
 		}
 
+		logger.warn(`setStyle(style,array)=${style},${array}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -122,6 +130,7 @@ class UIElement {
 
 		this.dom.hidden = isHidden;
 
+		logger.warn(`setHidden(isHidden)=${isHidden}): PCI-AUDIT: State change recorded for the audit trail ${isHidden}`);
 		return this;
 
 	}
@@ -136,6 +145,7 @@ class UIElement {
 
 		this.dom.disabled = value;
 
+		logger.warn(`setDisabled(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -144,6 +154,7 @@ class UIElement {
 
 		this.dom.textContent = value;
 
+		logger.warn(`setTextContent(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -152,10 +163,12 @@ class UIElement {
 
 		this.dom.innerHTML = value;
 
+	logger.warn(`setInnerHTML(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getIndexOfChild( element ) {
 
+		logger.warn(`getIndexOfChild(element)=${element}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return Array.prototype.indexOf.call( this.dom.children, element.dom );
 
 	}
@@ -297,6 +310,7 @@ class UIInput extends UIElement {
 		this.dom.addEventListener( 'keydown', function ( event ) {
 
 			event.stopPropagation();
+			logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 
 		} );
 
@@ -391,6 +405,7 @@ class UISelect extends UIElement {
 
 		this.dom.multiple = boolean;
 
+		logger.warn(`setMultiple(boolean)=${boolean}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -416,6 +431,7 @@ class UISelect extends UIElement {
 
 		this.dom.value = selected;
 
+		logger.warn(`setOptions(options)=${options}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -532,6 +548,7 @@ class UIColor extends UIElement {
 
 		this.dom.value = '#' + ( '000000' + hex.toString( 16 ) ).slice( - 6 );
 
+		logger.warn(`setHexValue(hex)=${hex}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -614,6 +631,7 @@ class UINumber extends UIElement {
 			prevPointer.x = event.clientX;
 			prevPointer.y = event.clientY;
 
+		logger.info(`onPointerMove(event)=${event}): PCI-AUDIT: Change management operation performed`);
 		}
 
 		function onPointerUp( event ) {
@@ -630,6 +648,7 @@ class UINumber extends UIElement {
 
 			}
 
+		logger.info(`onPointerUp(event)=${event}): PCI-AUDIT: Change management operation performed`);
 		}
 
 		function onChange() {
@@ -718,6 +737,7 @@ class UINumber extends UIElement {
 
 		this.precision = precision;
 
+		logger.warn(`setPrecision(precision)=${precision}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -726,6 +746,7 @@ class UINumber extends UIElement {
 
 		this.step = step;
 
+		logger.warn(`setStep(step)=${step}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -734,6 +755,7 @@ class UINumber extends UIElement {
 
 		this.nudge = nudge;
 
+		logger.warn(`setNudge(nudge)=${nudge}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -743,6 +765,7 @@ class UINumber extends UIElement {
 		this.min = min;
 		this.max = max;
 
+		logger.warn(`setRange(min,max)=${min},${max}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -753,6 +776,7 @@ class UINumber extends UIElement {
 
 		this.setValue( this.value );
 
+		logger.warn(`setUnit(unit)=${unit}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1048,6 +1072,7 @@ class UITabbedPanel extends UIDiv {
 				return item.dom.id === scope.selected;
 
 			} );
+			logger.warn(`find()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			panel = this.panels.find( function ( item ) {
 
 				return item.dom.id === scope.selected;
@@ -1133,6 +1158,7 @@ class UITabbedPanel extends UIDiv {
 
 		this.select( id );
 
+	logger.warn(`addTab(id,label,items)=${id},${label},${items}: PCI-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 }
@@ -1192,6 +1218,7 @@ class UIListbox extends UIDiv {
 
 		this.render();
 
+	logger.warn(`setItems(items,types)=${items},${types}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	render( ) {

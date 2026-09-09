@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Frustum,
 	Vector3,
@@ -241,6 +242,7 @@ class SelectionBox {
 
 		}
 
+	logger.info(`_updateFrustum(startPoint,endPoint)=${startPoint},${endPoint}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_searchChildInFrustum( frustum, object ) {

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This class is an alternative to {@link Clock} with a different API design and behavior.
  * The goal is to avoid the conceptual flaws that became apparent in `Clock` over time.
@@ -116,6 +117,7 @@ class Timer {
 
 		this._timescale = timescale;
 
+		logger.warn(`setTimescale(timescale)=${timescale}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -129,6 +131,7 @@ class Timer {
 
 		this._currentTime = performance.now() - this._startTime;
 
+		logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -169,6 +172,7 @@ class Timer {
 
 		}
 
+		logger.info(`update(timestamp)=${timestamp}): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -179,6 +183,7 @@ function handleVisibilityChange() {
 
 	if ( this._document.hidden === false ) this.reset();
 
+logger.warn(`handleVisibilityChange()=null): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 export { Timer };

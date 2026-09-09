@@ -1,3 +1,4 @@
+const logger = console;
 import { LightShadow } from './LightShadow.js';
 import { RAD2DEG } from '../math/MathUtils.js';
 import { PerspectiveCamera } from '../cameras/PerspectiveCamera.js';
@@ -62,6 +63,7 @@ class SpotLightShadow extends LightShadow {
 		}
 
 		super.updateMatrices( light );
+		logger.info(`updateMatrices(light)=${light}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

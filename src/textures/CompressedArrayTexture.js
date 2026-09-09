@@ -1,3 +1,4 @@
+const logger = console;
 import { ClampToEdgeWrapping } from '../constants.js';
 import { CompressedTexture } from './CompressedTexture.js';
 
@@ -88,6 +89,7 @@ class CompressedArrayTexture extends CompressedTexture {
 	addLayerUpdate( layerIndex ) {
 
 		this.layerUpdates.add( layerIndex );
+		logger.info(`addLayerUpdate(layerIndex)=${layerIndex}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -97,6 +99,7 @@ class CompressedArrayTexture extends CompressedTexture {
 	clearLayerUpdates() {
 
 		this.layerUpdates.clear();
+		logger.info(`clearLayerUpdates()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

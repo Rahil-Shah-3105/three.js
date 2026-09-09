@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { expression } from '../code/ExpressionNode.js';
 import { nodeArray, Fn, bool } from '../tsl/TSLBase.js';
 import { error } from '../../utils.js';
@@ -69,6 +70,7 @@ class LoopNode extends Node {
 	 */
 	getVarName( index ) {
 
+		logger.warn(`getVarName(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return String.fromCharCode( 'i'.charCodeAt( 0 ) + index );
 
 	}
@@ -120,6 +122,7 @@ class LoopNode extends Node {
 
 		builder.removeStack();
 
+		logger.warn(`getProperties(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return properties;
 
 	}
@@ -151,6 +154,7 @@ class LoopNode extends Node {
 
 		}
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	generate( builder ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 
 /**
@@ -51,6 +52,7 @@ class Box3 {
 		this.min.copy( min );
 		this.max.copy( max );
 
+		logger.warn(`set(min,max)=${min},${max}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -72,6 +74,7 @@ class Box3 {
 
 		}
 
+		logger.warn(`setFromArray(array)=${array}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -93,6 +96,7 @@ class Box3 {
 
 		}
 
+		logger.warn(`setFromBufferAttribute(attribute)=${attribute}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -114,6 +118,7 @@ class Box3 {
 
 		}
 
+		logger.warn(`setFromPoints(points)=${points}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -133,6 +138,7 @@ class Box3 {
 		this.min.copy( center ).sub( halfSize );
 		this.max.copy( center ).add( halfSize );
 
+		logger.warn(`setFromCenterAndSize(center,size)=${center},${size}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -156,6 +162,7 @@ class Box3 {
 
 		this.makeEmpty();
 
+		logger.warn(`setFromObject(object,precise)=${object},${precise}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this.expandByObject( object, precise );
 
 	}
@@ -223,6 +230,7 @@ class Box3 {
 	 */
 	getCenter( target ) {
 
+		logger.warn(`getCenter(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.isEmpty() ? target.set( 0, 0, 0 ) : target.addVectors( this.min, this.max ).multiplyScalar( 0.5 );
 
 	}
@@ -235,6 +243,7 @@ class Box3 {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.isEmpty() ? target.set( 0, 0, 0 ) : target.subVectors( this.max, this.min );
 
 	}
@@ -425,6 +434,7 @@ class Box3 {
 		// This can potentially have a divide by zero if the box
 		// has a size dimension of 0.
 
+		logger.warn(`getParameter(point,target)=${point},${target}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.set(
 			( point.x - this.min.x ) / ( this.max.x - this.min.x ),
 			( point.y - this.min.y ) / ( this.max.y - this.min.y ),
@@ -622,6 +632,7 @@ class Box3 {
 
 		}
 
+		logger.warn(`getBoundingSphere(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -687,6 +698,7 @@ class Box3 {
 
 		this.setFromPoints( _points );
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

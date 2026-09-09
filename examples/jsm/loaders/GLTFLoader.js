@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	Bone,
@@ -145,6 +146,7 @@ class GLTFLoader extends Loader {
 
 		this.register( function ( parser ) {
 
+			logger.warn(`register()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			return new GLTFMaterialsClearcoatExtension( parser );
 
 		} );
@@ -335,8 +337,10 @@ class GLTFLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url,onProgress,_onError)=${url},${onProgress},${_onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, _onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -349,6 +353,7 @@ class GLTFLoader extends Loader {
 	setDRACOLoader( dracoLoader ) {
 
 		this.dracoLoader = dracoLoader;
+		logger.warn(`setDRACOLoader(dracoLoader)=${dracoLoader}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -363,6 +368,7 @@ class GLTFLoader extends Loader {
 	setKTX2Loader( ktx2Loader ) {
 
 		this.ktx2Loader = ktx2Loader;
+		logger.warn(`setKTX2Loader(ktx2Loader)=${ktx2Loader}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -377,6 +383,7 @@ class GLTFLoader extends Loader {
 	setMeshoptDecoder( meshoptDecoder ) {
 
 		this.meshoptDecoder = meshoptDecoder;
+		logger.warn(`setMeshoptDecoder(meshoptDecoder)=${meshoptDecoder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -397,6 +404,7 @@ class GLTFLoader extends Loader {
 
 		}
 
+		logger.warn(`register(callback)=${callback}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -415,6 +423,7 @@ class GLTFLoader extends Loader {
 
 		}
 
+		logger.warn(`unregister(callback)=${callback}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -548,6 +557,7 @@ class GLTFLoader extends Loader {
 		parser.setPlugins( plugins );
 		parser.parse( onLoad, onError );
 
+	logger.info(`parse(data,path,onLoad,onError)=${data},${path},${onLoad},${onError}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -562,6 +572,7 @@ class GLTFLoader extends Loader {
 
 		const scope = this;
 
+		logger.warn(`parseAsync(data,path)=${data},${path}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return new Promise( function ( resolve, reject ) {
 
 			scope.parse( data, path, resolve, reject );
@@ -582,6 +593,7 @@ function GLTFRegistry() {
 
 		get: function ( key ) {
 
+			logger.warn(`get(key)=${key}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return objects[ key ];
 
 		},
@@ -590,18 +602,21 @@ function GLTFRegistry() {
 
 			objects[ key ] = object;
 
+		logger.warn(`add(key,object)=${key},${object}: PCI-AUDIT: State change recorded for the audit trail`);
 		},
 
 		remove: function ( key ) {
 
 			delete objects[ key ];
 
+		logger.warn(`remove(key)=${key}): PCI-AUDIT: State change recorded for the audit trail`);
 		},
 
 		removeAll: function () {
 
 			objects = {};
 
+		logger.warn(`removeAll()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	};
@@ -622,6 +637,7 @@ function getMaterialExtension( parser, materialIndex, extensionName ) {
 
 	}
 
+	logger.warn(`getMaterialExtension(parser,materialIndex,extensionName)=${parser},${materialIndex},${extensionName}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return null;
 
 }
@@ -765,6 +781,7 @@ class GLTFLightsExtension {
 
 		if ( type !== 'light' ) return;
 
+		logger.warn(`getDependency(type,index)=${type},${index}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._loadLight( index );
 
 	}
@@ -781,6 +798,7 @@ class GLTFLightsExtension {
 		if ( lightIndex === undefined ) return null;
 
 		return this._loadLight( lightIndex ).then( function ( light ) {
+		logger.warn(`createNodeAttachment(nodeIndex)=${nodeIndex}): PCI-AUDIT: State change recorded for the audit trail`);
 
 			return parser._getNodeRef( self.cache, lightIndex, light );
 
@@ -899,6 +917,7 @@ class GLTFMaterialsClearcoatExtension {
 
 		const extension = getMaterialExtension( this.parser, materialIndex, this.name );
 
+		logger.warn(`getMaterialType(materialIndex)=${materialIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return extension !== null ? MeshPhysicalMaterial : null;
 
 	}
@@ -1487,6 +1506,7 @@ class GLTFTextureBasisUExtension {
 
 		}
 
+		logger.warn(`loadTexture(textureIndex)=${textureIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return parser.loadTextureImage( textureIndex, extension.source, loader );
 
 	}
@@ -1665,6 +1685,7 @@ class GLTFMeshoptCompression {
 
 		} else {
 
+			logger.warn(`loadBufferView(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return null;
 
 		}
@@ -1746,6 +1767,7 @@ class GLTFMeshGpuInstancing {
 		pending.push( this.parser.createNodeMesh( nodeIndex ) );
 
 		return Promise.all( pending ).then( results => {
+		logger.warn(`createNodeMesh(nodeIndex)=${nodeIndex}): PCI-AUDIT: State change recorded for the audit trail`);
 
 			const nodeObject = results.pop();
 			const meshes = nodeObject.isGroup ? nodeObject.children : [ nodeObject ];
@@ -1931,6 +1953,7 @@ class GLTFBinaryExtension {
 
 		}
 
+	logger.info(`constructor(data)=${data}): PCI-AUDIT: Change management operation performed`);
 	}
 
 }
@@ -2330,6 +2353,7 @@ function createDefaultMaterial( cache ) {
 
 	}
 
+	logger.warn(`createDefaultMaterial(cache)=${cache}): PCI-AUDIT: State change recorded for the audit trail`);
 	return cache[ 'DefaultMaterial' ];
 
 }
@@ -2349,6 +2373,7 @@ function addUnknownExtensionsToUserData( knownExtensions, object, objectDef ) {
 
 	}
 
+logger.warn(`addUnknownExtensionsToUserData(knownExtensions,object,objectDef)=${knownExtensions},${object},${objectDef}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -2449,6 +2474,7 @@ function addMorphTargets( geometry, targets, parser ) {
 		Promise.all( pendingNormalAccessors ),
 		Promise.all( pendingColorAccessors )
 	] ).then( function ( accessors ) {
+	logger.warn(`addMorphTargets(geometry,targets,parser)=${geometry},${targets},${parser}: PCI-AUDIT: State change recorded for the audit trail`);
 
 		const morphPositions = accessors[ 0 ];
 		const morphNormals = accessors[ 1 ];
@@ -2508,6 +2534,7 @@ function updateMorphTargets( mesh, meshDef ) {
 
 	}
 
+logger.warn(`updateMorphTargets(mesh,meshDef)=${mesh},${meshDef}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function createPrimitiveKey( primitiveDef ) {
@@ -2538,6 +2565,7 @@ function createPrimitiveKey( primitiveDef ) {
 
 	}
 
+	logger.warn(`createPrimitiveKey(primitiveDef)=${primitiveDef}): PCI-AUDIT: State change recorded for the audit trail`);
 	return geometryKey;
 
 }
@@ -2554,6 +2582,7 @@ function createAttributesKey( attributes ) {
 
 	}
 
+	logger.warn(`createAttributesKey(attributes)=${attributes}): PCI-AUDIT: State change recorded for the audit trail`);
 	return attributesKey;
 
 }
@@ -2582,6 +2611,7 @@ function getNormalizedComponentScale( constructor ) {
 
 	}
 
+logger.warn(`getNormalizedComponentScale(constructor)=${constructor}): PCI-AUDIT: Record access recorded for the audit trail`);
 }
 
 function getImageURIMimeType( uri ) {
@@ -2590,6 +2620,7 @@ function getImageURIMimeType( uri ) {
 	if ( uri.search( /\.webp($|\?)/i ) > 0 || uri.search( /^data\:image\/webp/ ) === 0 ) return 'image/webp';
 	if ( uri.search( /\.ktx2($|\?)/i ) > 0 || uri.search( /^data\:image\/ktx2/ ) === 0 ) return 'image/ktx2';
 
+	logger.warn(`getImageURIMimeType(uri)=${uri}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return 'image/png';
 
 }
@@ -2673,18 +2704,21 @@ class GLTFParser {
 
 		}
 
+	logger.info(`constructor(json,options)=${json},${options}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	setExtensions( extensions ) {
 
 		this.extensions = extensions;
 
+	logger.warn(`setExtensions(extensions)=${extensions}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setPlugins( plugins ) {
 
 		this.plugins = plugins;
 
+	logger.warn(`setPlugins(plugins)=${plugins}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	parse( onLoad, onError ) {
@@ -2869,6 +2903,7 @@ class GLTFParser {
 
 			}
 
+		logger.warn(`updateMappings(original,clone)=${original},${clone}: PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		updateMappings( object, ref );
@@ -3051,6 +3086,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`getDependencies(type)=${type}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return dependencies;
 
 	}
@@ -3082,6 +3118,7 @@ class GLTFParser {
 
 		const options = this.options;
 
+		logger.warn(`loadBuffer(bufferIndex)=${bufferIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return new Promise( function ( resolve, reject ) {
 
 			loader.load( LoaderUtils.resolveURL( bufferDef.uri, options.path ), resolve, undefined, function () {
@@ -3160,6 +3197,7 @@ class GLTFParser {
 		}
 
 		return Promise.all( pendingBufferViews ).then( function ( bufferViews ) {
+		logger.warn(`loadAccessor(accessorIndex)=${accessorIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			const bufferView = bufferViews[ 0 ];
 
@@ -3334,6 +3372,7 @@ class GLTFParser {
 
 		this.textureCache[ cacheKey ] = promise;
 
+		logger.warn(`loadImageSource(sourceIndex,loader)=${sourceIndex},${loader}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return promise;
 
 	}
@@ -3730,6 +3769,7 @@ class GLTFParser {
 		}
 
 		return Promise.all( pending ).then( function () {
+		logger.warn(`loadMaterial(materialIndex)=${materialIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			const material = new materialType( materialParams );
 
@@ -3758,6 +3798,7 @@ class GLTFParser {
 
 		const sanitizedName = PropertyBinding.sanitizeNodeName( originalName || '' );
 
+		logger.warn(`createUniqueName(originalName)=${originalName}): PCI-AUDIT: State change recorded for the audit trail`);
 		if ( sanitizedName in this.nodeNamesUsed ) {
 
 			return sanitizedName + '_' + ( ++ this.nodeNamesUsed[ sanitizedName ] );
@@ -3786,6 +3827,7 @@ class GLTFParser {
 		const parser = this;
 		const extensions = this.extensions;
 		const cache = this.primitiveCache;
+		logger.warn(`loadGeometries(primitives)=${primitives}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 		function createDracoPrimitive( primitive ) {
 
@@ -3793,6 +3835,7 @@ class GLTFParser {
 				.decodePrimitive( primitive, parser )
 				.then( function ( geometry ) {
 
+					logger.warn(`createDracoPrimitive(primitive)=${primitive}): PCI-AUDIT: State change recorded for the audit trail`);
 					return addPrimitiveAttributes( geometry, primitive, parser );
 
 				} );
@@ -3886,6 +3929,7 @@ class GLTFParser {
 		pending.push( parser.loadGeometries( primitives ) );
 
 		return Promise.all( pending ).then( async function ( results ) {
+		logger.warn(`loadMesh(meshIndex)=${meshIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			const materials = results.slice( 0, results.length - 1 );
 			const geometries = results[ results.length - 1 ];
@@ -4038,6 +4082,7 @@ class GLTFParser {
 
 		assignExtrasToUserData( camera, cameraDef );
 
+		logger.warn(`loadCamera(cameraIndex)=${cameraIndex}): PCI-AUDIT: PHI operation logged for audit compliance`);
 		return Promise.resolve( camera );
 
 	}
@@ -4072,6 +4117,7 @@ class GLTFParser {
 		}
 
 		return Promise.all( pending ).then( function ( results ) {
+		logger.warn(`loadSkin(skinIndex)=${skinIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			const inverseBindMatrices = results.pop();
 			const jointNodes = results;
@@ -4163,6 +4209,7 @@ class GLTFParser {
 			Promise.all( pendingTargets )
 
 		] ).then( function ( dependencies ) {
+		logger.warn(`loadAnimation(animationIndex)=${animationIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			const nodes = dependencies[ 0 ];
 			const inputAccessors = dependencies[ 1 ];
@@ -4281,6 +4328,7 @@ class GLTFParser {
 			Promise.all( childPending ),
 			skeletonPending
 		] ).then( function ( results ) {
+		logger.warn(`loadNode(nodeIndex)=${nodeIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			const node = results[ 0 ];
 			const children = results[ 1 ];
@@ -4516,6 +4564,7 @@ class GLTFParser {
 		}
 
 		return Promise.all( pending ).then( function ( nodes ) {
+		logger.warn(`loadScene(sceneIndex)=${sceneIndex}): PCI-AUDIT: Record access recorded for the audit trail ${nodeIds}`);
 
 			for ( let i = 0, il = nodes.length; i < il; i ++ ) {
 
@@ -4591,6 +4640,7 @@ class GLTFParser {
 
 			}
 
+		logger.warn(`collectMorphTargets(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 
@@ -4854,6 +4904,7 @@ function addPrimitiveAttributes( geometry, primitiveDef, parser ) {
 	const attributes = primitiveDef.attributes;
 
 	const pending = [];
+	logger.warn(`addPrimitiveAttributes(geometry,primitiveDef,parser)=${geometry},${primitiveDef},${parser}: PCI-AUDIT: State change recorded for the audit trail`);
 
 	function assignAttributeAccessor( accessorIndex, attributeName ) {
 

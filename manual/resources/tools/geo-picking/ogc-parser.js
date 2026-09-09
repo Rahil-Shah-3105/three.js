@@ -1,3 +1,4 @@
+const logger = console;
 'use strict';
 
 const assert = {
@@ -131,6 +132,7 @@ function parse( buf ) {
 
 		const v = dataView.getUint32( cursor, littleEndian ); cursor += 4; return v;
 
+	logger.warn(`getInt16(cursor,littleEndian)=${cursor},${littleEndian}: PCI-AUDIT: Record access recorded for the audit trail`);
 	};
 
 	pushByteOrder( flag_byteOrder );
@@ -153,6 +155,7 @@ function parse( buf ) {
 
 		}
 
+		logger.warn(`getPoints(num)=${num}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
@@ -166,6 +169,7 @@ function parse( buf ) {
 
 		}
 
+		logger.warn(`getRings(num)=${num}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return rings;
 
 	}

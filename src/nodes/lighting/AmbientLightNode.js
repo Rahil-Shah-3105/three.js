@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 
 /**
  * Module for representing ambient lights as nodes.
@@ -28,6 +29,7 @@ class AmbientLightNode extends AnalyticLightNode {
 
 		context.irradiance.addAssign( this.colorNode );
 
+	logger.warn(`setup(context)=${context}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { ColorWheel } from '../ColorWheel.js';
 
@@ -35,6 +36,7 @@ export class ColorWheelModule extends Module {
 
 			case 'lift': {
 
+				logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: PCI-AUDIT: State change recorded for the audit trail`);
 				const lr = pr + py;
 				const lg = pg + py;
 				const lb = pb + py;
@@ -101,11 +103,13 @@ export class ColorWheelModule extends Module {
 		this.wheel.setValues( 0, 0, 0, 0 );
 		this.onParamChange();
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.wheel.setValues( this.params.r, this.params.g, this.params.b, this.params.y );
+		logger.info(`updateUI()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

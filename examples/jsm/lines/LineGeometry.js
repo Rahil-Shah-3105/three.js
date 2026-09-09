@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegmentsGeometry } from './LineSegmentsGeometry.js';
 
 /**
@@ -68,6 +69,7 @@ class LineGeometry extends LineSegmentsGeometry {
 
 		super.setPositions( points );
 
+		logger.warn(`setPositions(array)=${array}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -99,6 +101,7 @@ class LineGeometry extends LineSegmentsGeometry {
 
 		super.setColors( colors );
 
+		logger.warn(`setColors(array)=${array}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -130,6 +133,7 @@ class LineGeometry extends LineSegmentsGeometry {
 
 		super.setPositions( positions );
 
+		logger.warn(`setFromPoints(points)=${points}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

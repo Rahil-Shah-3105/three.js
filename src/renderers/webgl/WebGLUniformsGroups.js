@@ -1,3 +1,4 @@
+const logger = console;
 import { error, warn } from '../../utils.js';
 
 function WebGLUniformsGroups( gl, info, capabilities, state ) {
@@ -47,6 +48,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+	logger.warn(`update(uniformsGroup,program)=${uniformsGroup},${program}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function createBuffer( uniformsGroup ) {
@@ -65,6 +67,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 		gl.bindBuffer( gl.UNIFORM_BUFFER, null );
 		gl.bindBufferBase( gl.UNIFORM_BUFFER, bindingPointIndex, buffer );
 
+		logger.warn(`createBuffer(uniformsGroup)=${uniformsGroup}): PCI-AUDIT: State change recorded for the audit trail`);
 		return buffer;
 
 	}
@@ -117,6 +120,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 		}
 
 		gl.bindBuffer( gl.UNIFORM_BUFFER, null );
+		logger.info(`updateBufferData(uniformsGroup)=${uniformsGroup}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -157,6 +161,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+	logger.warn(`updateUniform(uniform,index,indexArray,cache)=${uniform},${index},${indexArray},${cache}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function writeUniformValue( value, data, offset ) {
@@ -194,6 +199,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+	logger.warn(`writeUniformValue(value,data,offset)=${value},${data},${offset}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function hasUniformChanged( uniform, index, indexArray, cache ) {
@@ -254,6 +260,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+		logger.warn(`hasUniformChanged(uniform,index,indexArray,cache)=${uniform},${index},${indexArray},${cache}: PCI-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -392,6 +399,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+		logger.warn(`getUniformSize(value)=${value}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return info;
 
 	}

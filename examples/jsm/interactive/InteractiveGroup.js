@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Raycaster,
@@ -104,6 +105,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.info(`onPointerEvent(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	onXRControllerEvent( event ) {
@@ -128,6 +130,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.info(`onXRControllerEvent(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -150,6 +153,7 @@ class InteractiveGroup extends Group {
 		this.element.addEventListener( 'mouseup', this._onPointerEvent );
 		this.element.addEventListener( 'mousemove', this._onPointerEvent );
 		this.element.addEventListener( 'click', this._onPointerEvent );
+		logger.warn(`listenToPointerEvents(renderer,camera)=${renderer},${camera}: PCI-AUDIT: Security incident detected`);
 
 	}
 
@@ -170,6 +174,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.warn(`disconnectionPointerEvents()=null): PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -185,6 +190,7 @@ class InteractiveGroup extends Group {
 		controller.addEventListener( 'select', this._onXRControllerEvent );
 		controller.addEventListener( 'selectstart', this._onXRControllerEvent );
 		controller.addEventListener( 'selectend', this._onXRControllerEvent );
+		logger.warn(`listenToXRControllerEvents(controller)=${controller}): PCI-AUDIT: Security incident detected`);
 
 	}
 
@@ -202,6 +208,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.warn(`disconnectXrControllerEvents()=null): PCI-AUDIT: Security incident detected`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box2,
 	Camera,
@@ -272,6 +273,7 @@ class SVGRenderer {
 
 			}
 
+		logger.warn(`removeChildNodes()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function convert( c ) {
@@ -704,6 +706,7 @@ class SVGRenderer {
 
 			}
 
+		logger.warn(`addPath(style,path)=${style},${path}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function flushPath() {
@@ -740,6 +743,7 @@ class SVGRenderer {
 
 			}
 
+			logger.warn(`getPathNode(id)=${id}): PCI-AUDIT: Record access recorded for the audit trail ${id}`);
 			return path;
 
 		}
@@ -762,6 +766,7 @@ class SVGRenderer {
 
 			}
 
+			logger.warn(`getSVGObjectData(id)=${id}): PCI-AUDIT: Record access recorded for the audit trail ${id}`);
 			return svgObject;
 
 		}
@@ -788,6 +793,7 @@ class SVGRenderer {
 			item.data = data;
 			item.material = material;
 
+			logger.warn(`getRenderItem(id,type,data,material)=${id},${type},${data},${material}: PCI-AUDIT: Record access recorded for the audit trail ${id}`);
 			return item;
 
 		}

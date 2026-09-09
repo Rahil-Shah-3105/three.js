@@ -1,3 +1,4 @@
+const logger = console;
 import {
  	BackSide,
  	BoxGeometry,
@@ -178,6 +179,7 @@ function createAreaLightMaterial( intensity ) {
 		emissiveIntensity: intensity
 	} );
 
+	logger.warn(`createAreaLightMaterial(intensity)=${intensity}): PCI-AUDIT: State change recorded for the audit trail`);
 	return material;
 
 }

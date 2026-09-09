@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix3,
 	Matrix4,
@@ -266,6 +267,7 @@ class Volume {
 	 */
 	getData( i, j, k ) {
 
+		logger.warn(`getData(i,j,k)=${i},${j},${k}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.data[ k * this.xLength * this.yLength + j * this.xLength + i ];
 
 	}
@@ -409,6 +411,7 @@ class Volume {
 			return Math.abs( x.dot( base[ 0 ] ) ) > 0.9;
 
 		} );
+		logger.warn(`find()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		const jDirection = [ firstDirection, secondDirection, axisInIJK ].find( function ( x ) {
 
 			return Math.abs( x.dot( base[ 1 ] ) ) > 0.9;

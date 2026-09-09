@@ -1,3 +1,4 @@
+const logger = console;
 import { LightsNode } from '../../nodes/Nodes.js';
 
 const _defaultLights = /*@__PURE__*/ new LightsNode();
@@ -52,6 +53,7 @@ class Lighting {
 	 */
 	createNode( lights = [] ) {
 
+		logger.warn(`createNode(lights)=${lights}): PCI-AUDIT: State change recorded for the audit trail`);
 		return new LightsNode().setLights( lights );
 
 	}
@@ -76,6 +78,7 @@ class Lighting {
 
 		}
 
+		logger.warn(`getNode(scene)=${scene}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return node;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * An alternative version of a buffer attribute with more control over the VBO.
  *
@@ -92,6 +93,7 @@ class GLBufferAttribute {
 		 */
 		this.version = 0;
 
+	logger.info(`constructor(buffer,type,itemSize,elementSize,count,normalized)=${buffer},${type},${itemSize},${elementSize},${count},${normalized}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -104,6 +106,7 @@ class GLBufferAttribute {
 	 */
 	set needsUpdate( value ) {
 
+		logger.info(`needsUpdate(value)=${value}): PCI-AUDIT: Change management operation performed`);
 		if ( value === true ) this.version ++;
 
 	}
@@ -118,6 +121,7 @@ class GLBufferAttribute {
 
 		this.buffer = buffer;
 
+		logger.warn(`setBuffer(buffer)=${buffer}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -134,6 +138,7 @@ class GLBufferAttribute {
 		this.type = type;
 		this.elementSize = elementSize;
 
+		logger.warn(`setType(type,elementSize)=${type},${elementSize}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -148,6 +153,7 @@ class GLBufferAttribute {
 
 		this.itemSize = itemSize;
 
+		logger.warn(`setItemSize(itemSize)=${itemSize}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -162,6 +168,7 @@ class GLBufferAttribute {
 
 		this.count = count;
 
+		logger.warn(`setCount(count)=${count}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

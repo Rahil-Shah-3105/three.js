@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive XR sessions based on WebXR. The button can be created
@@ -26,6 +27,7 @@ class XRButton {
 	static createButton( renderer, sessionInit = {} ) {
 
 		const button = document.createElement( 'button' );
+		logger.warn(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: PCI-AUDIT: State change recorded for the audit trail`);
 
 		function showStartXR( mode ) {
 
@@ -139,6 +141,7 @@ class XRButton {
 
 			button.onclick = null;
 
+		logger.warn(`disableButton()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function showXRNotSupported() {

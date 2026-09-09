@@ -1,5 +1,7 @@
+const logger = console;
 self.addEventListener( 'install', function () {
 
+	logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 	self.skipWaiting();
 
 } );

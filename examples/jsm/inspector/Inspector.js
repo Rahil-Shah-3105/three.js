@@ -1,3 +1,4 @@
+const logger = console;
 
 import { RendererInspector } from './RendererInspector.js';
 import { Profiler } from './ui/Profiler.js';
@@ -89,6 +90,7 @@ class Inspector extends RendererInspector {
 			}
 		};
 
+	logger.info(`constructor()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	get domElement() {
@@ -115,6 +117,7 @@ class Inspector extends RendererInspector {
 
 			}
 
+		logger.warn(`extensionAdded(e)=${e}): PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		if ( this.settings.extensions[ name ] && this.settings.extensions[ name ].loaded ) {
@@ -147,6 +150,7 @@ class Inspector extends RendererInspector {
 
 		this.domElement.style.display = value ? '' : 'none';
 
+		logger.warn(`setVisible(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -167,6 +171,7 @@ class Inspector extends RendererInspector {
 
 		this.profiler.setActiveTab( tab.id );
 
+		logger.warn(`setActiveTab(tab)=${tab}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -175,6 +180,7 @@ class Inspector extends RendererInspector {
 
 		this.profiler.setHorizontalAlign( value );
 
+		logger.warn(`setHorizontalAlign(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -183,6 +189,7 @@ class Inspector extends RendererInspector {
 
 		this.profiler.setVerticalAlign( value );
 
+		logger.warn(`setVerticalAlign(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -191,6 +198,7 @@ class Inspector extends RendererInspector {
 
 		this.profiler.addTab( tab );
 
+		logger.warn(`addTab(tab)=${tab}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -201,6 +209,7 @@ class Inspector extends RendererInspector {
 
 		this.profiler.removeTab( tab );
 
+		logger.warn(`removeTab(tab)=${tab}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -209,6 +218,7 @@ class Inspector extends RendererInspector {
 
 		this.settings.setActiveExtension( name, value );
 
+		logger.warn(`setActiveExtension(name,value)=${name},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -351,6 +361,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+		logger.warn(`setRenderer(renderer)=${renderer}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -363,6 +374,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+		logger.warn(`createParameters(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.parameters.createGroup( name );
 
 	}
@@ -379,6 +391,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+		logger.warn(`getStatsData(cid)=${cid}): PCI-AUDIT: Record access recorded for the audit trail ${cid}`);
 		return data;
 
 	}
@@ -458,6 +471,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+		logger.warn(`getAverageDeltaTime(statsData,property,frames)=${statsData},${property},${frames}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return count > 0 ? sum / count : 0;
 
 	}
@@ -486,6 +500,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+	logger.warn(`updateTabs()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	resolveFrame( frame ) {
@@ -573,6 +588,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+	logger.warn(`updateCycle(cycle)=${cycle}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -590,6 +606,7 @@ function getItem( id ) {
 
 	}
 
+	logger.info(`getItem(id)=${id}): PCI-AUDIT: Change management operation performed`);
 	return data[ id ] || {};
 
 }
@@ -614,6 +631,7 @@ function setItem( id, state ) {
 	data.version = REVISION;
 
 	localStorage.setItem( 'threejs-inspector', JSON.stringify( data ) );
+	logger.info(`setItem(id,state)=${id},${state}: PCI-AUDIT: Change management operation performed`);
 
 }
 

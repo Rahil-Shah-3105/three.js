@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLUniforms } from './WebGLUniforms.js';
 import { WebGLShader } from './WebGLShader.js';
 import { ShaderChunk } from '../shaders/ShaderChunk.js';
@@ -49,6 +50,7 @@ function getEncodingComponents( colorSpace ) {
 
 		default:
 			warn( 'WebGLProgram: Unsupported color space: ', colorSpace );
+			logger.warn(`getEncodingComponents(colorSpace)=${colorSpace}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return [ encodingMatrix, 'LinearTransferOETF' ];
 
 	}
@@ -65,6 +67,7 @@ function getShaderErrors( gl, shader, type ) {
 	if ( status && errors === '' ) return '';
 
 	const errorMatches = /ERROR: 0:(\d+)/.exec( errors );
+	logger.warn(`getShaderErrors(gl,shader,type)=${gl},${shader},${type}: PCI-AUDIT: Record access recorded for the audit trail`);
 	if ( errorMatches ) {
 
 		// --enable-privileged-webgl-extension
@@ -85,6 +88,7 @@ function getTexelEncodingFunction( functionName, colorSpace ) {
 
 	const components = getEncodingComponents( colorSpace );
 
+	logger.warn(`getTexelEncodingFunction(functionName,colorSpace)=${functionName},${colorSpace}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return [
 
 		`vec4 ${functionName}( vec4 value ) {`,
@@ -132,6 +136,7 @@ function getLuminanceFunction() {
 	const g = _v0.y.toFixed( 4 );
 	const b = _v0.z.toFixed( 4 );
 
+	logger.warn(`getLuminanceFunction()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	return [
 
 		'float luminance( const in vec3 rgb ) {',
@@ -201,6 +206,7 @@ function fetchAttributeLocations( gl, program ) {
 
 	}
 
+	logger.warn(`fetchAttributeLocations(gl,program)=${gl},${program}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return attributes;
 
 }
@@ -858,6 +864,7 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 
 	}
 
+	logger.info(`WebGLProgram(renderer,cacheKey,parameters,bindingStates)=${renderer},${cacheKey},${parameters},${bindingStates}: PCI-AUDIT: Change management operation performed`);
 	gl.linkProgram( program );
 
 	function onFirstUse( self ) {

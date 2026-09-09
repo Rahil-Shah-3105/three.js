@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	BufferGeometry,
@@ -97,6 +98,7 @@ class RectAreaLightHelper extends Line {
 		this.matrixWorld.extractRotation( this.light.matrixWorld ).scale( this.scale ).copyPosition( this.light.matrixWorld );
 
 		this.children[ 0 ].matrixWorld.copy( this.matrixWorld );
+		logger.info(`updateMatrixWorld()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

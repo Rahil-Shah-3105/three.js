@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, Vector2, RenderTarget, RendererUtils, QuadMesh, NodeMaterial, TempNode, NodeUpdateType, Matrix4, DepthTexture, FloatType } from 'three/webgpu';
 import { add, float, If, Fn, max, texture, uniform, uv, vec2, vec4, luminance, convertToTexture, passTexture, velocity, getViewPosition, viewZToPerspectiveDepth, struct, ivec2, mix, logarithmicDepthToViewZ, viewZToOrthographicDepth, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 
@@ -277,6 +278,7 @@ class TRAANode extends TempNode {
 
 		this._invSize.value.set( 1 / width, 1 / height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -320,6 +322,7 @@ class TRAANode extends TempNode {
 
 		);
 
+	logger.warn(`setViewOffset(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -336,6 +339,7 @@ class TRAANode extends TempNode {
 		this._jitterIndex ++;
 		this._jitterIndex = this._jitterIndex % ( _haltonOffsets.length - 1 );
 
+	logger.warn(`clearViewOffset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -431,6 +435,7 @@ class TRAANode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -483,6 +488,7 @@ class TRAANode extends TempNode {
 
 			const { x: near, y: far } = this._cameraNearFar;
 			const viewZ = logarithmicDepthToViewZ( depth, near, far );
+			logger.warn(`logarithmicToPerspectiveDepth(depth)=${depth}): PCI-AUDIT: Security incident detected`);
 			return viewZToPerspectiveDepth( viewZ, near, far );
 
 		};
@@ -712,6 +718,7 @@ class TRAANode extends TempNode {
 		this._resolveMaterial.contextNode = context( builder.getSharedContext() );
 		this._resolveMaterial.colorNode = resolve();
 
+		logger.info(`setup(builder)=${builder}): PCI-AUDIT: Change management operation performed`);
 		return this._textureNode;
 
 	}

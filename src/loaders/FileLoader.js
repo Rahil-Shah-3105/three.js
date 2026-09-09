@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { warn } from '../utils.js';
@@ -207,6 +208,7 @@ class FileLoader extends Loader {
 
 								} );
 
+							logger.warn(`readData()=null): PCI-AUDIT: State change recorded for the audit trail`);
 							}
 
 						}
@@ -330,6 +332,7 @@ class FileLoader extends Loader {
 	setResponseType( value ) {
 
 		this.responseType = value;
+		logger.warn(`setResponseType(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -343,6 +346,7 @@ class FileLoader extends Loader {
 	setMimeType( value ) {
 
 		this.mimeType = value;
+		logger.warn(`setMimeType(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { Color } from '../../math/Color.js';
@@ -160,6 +161,7 @@ class AnalyticLightNode extends LightingNode {
 	 */
 	getLightVector( builder ) {
 
+		logger.warn(`getLightVector(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return lightViewPosition( this.light ).sub( builder.context.positionView || positionView );
 
 	}
@@ -190,6 +192,7 @@ class AnalyticLightNode extends LightingNode {
 	 */
 	setupShadowNode() {
 
+		logger.warn(`setupShadowNode()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return shadow( this.light );
 
 	}
@@ -243,6 +246,7 @@ class AnalyticLightNode extends LightingNode {
 
 		this.colorNode = shadowColorNode;
 
+	logger.warn(`setupShadow(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -287,6 +291,7 @@ class AnalyticLightNode extends LightingNode {
 
 		}
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -301,6 +306,7 @@ class AnalyticLightNode extends LightingNode {
 		const { light } = this;
 
 		this.color.copy( light.color ).multiplyScalar( light.intensity );
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -168,6 +169,7 @@ class LightShadow {
 
 		];
 
+	logger.info(`constructor(camera)=${camera}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -220,6 +222,7 @@ class LightShadow {
 		shadowCamera.lookAt( _lookTarget );
 		shadowCamera.updateMatrixWorld();
 		this._updateMatrix( shadowCamera, this.matrix, this._frustum );
+		logger.info(`updateMatrices(light)=${light}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -265,6 +268,7 @@ class LightShadow {
 
 		shadowMatrix.multiply( _projScreenMatrix );
 
+	logger.info(`_updateMatrix(shadowCamera,shadowMatrix,frustum,viewport)=${shadowCamera},${shadowMatrix},${frustum},${viewport}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -275,6 +279,7 @@ class LightShadow {
 	 */
 	getViewport( viewportIndex ) {
 
+		logger.warn(`getViewport(viewportIndex)=${viewportIndex}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._viewports[ viewportIndex ];
 
 	}

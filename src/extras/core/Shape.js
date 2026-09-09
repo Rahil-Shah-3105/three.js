@@ -1,3 +1,4 @@
+const logger = console;
 import { Path } from './Path.js';
 import { generateUUID } from '../../math/MathUtils.js';
 
@@ -81,6 +82,7 @@ class Shape extends Path {
 
 		}
 
+		logger.warn(`getPointsHoles(divisions)=${divisions}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return holesPts;
 
 	}

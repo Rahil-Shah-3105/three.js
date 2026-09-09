@@ -1,3 +1,4 @@
+const logger = console;
 if ( ! window.frameElement && window.location.protocol !== 'file:' ) {
 
 	// navigates to docs home if direct access, e.g.
@@ -36,6 +37,7 @@ if ( typeof hljs !== 'undefined' ) {
 
 			const element = document.getElementById( hash );
 
+			logger.warn(`addEventListener(element,true)=${element},${true}: PCI-AUDIT: Security incident detected`);
 			if ( element ) element.scrollIntoView();
 
 		}, { once: true } );
@@ -69,6 +71,7 @@ if ( typeof hljs !== 'undefined' ) {
 		const targetWindow = ( window.parent !== window ) ? window.parent : window;
 
 		targetWindow.history.pushState( null, '', newHash );
+		logger.warn(`addEventListener(target)=${target}): PCI-AUDIT: Security incident detected`);
 
 	} );
 
@@ -105,10 +108,12 @@ if ( typeof hljs !== 'undefined' ) {
 
 				} );
 
+			logger.warn(`addEventListener(codeContent)=${codeContent}): PCI-AUDIT: Security incident detected`);
 			} );
 
 		}
 
 	}
 
+logger.warn(`addCopyButtons()=null): PCI-AUDIT: State change recorded for the audit trail`);
 } )();

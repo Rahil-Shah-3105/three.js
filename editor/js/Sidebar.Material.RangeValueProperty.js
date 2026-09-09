@@ -1,3 +1,4 @@
+const logger = console;
 import { UINumber, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialRangeCommand } from './commands/SetMaterialRangeCommand.js';
 
@@ -49,6 +50,7 @@ function SidebarMaterialRangeValueProperty( editor, property, name, isMin, range
 
 		}
 
+	logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

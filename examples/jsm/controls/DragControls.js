@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Matrix4,
@@ -169,6 +170,7 @@ class DragControls extends Controls {
 		_pointer.x = ( event.clientX - rect.left ) / rect.width * 2 - 1;
 		_pointer.y = - ( event.clientY - rect.top ) / rect.height * 2 + 1;
 
+	logger.info(`_updatePointer(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_updateState( event ) {
@@ -232,6 +234,7 @@ class DragControls extends Controls {
 
 		}
 
+	logger.info(`_updateState(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 }
@@ -324,6 +327,7 @@ function onPointerMove( event ) {
 
 	_previousPointer.copy( _pointer );
 
+logger.info(`onPointerMove(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onPointerDown( event ) {
@@ -383,6 +387,7 @@ function onPointerDown( event ) {
 
 	_previousPointer.copy( _pointer );
 
+logger.info(`onPointerDown(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onPointerCancel() {
@@ -401,6 +406,7 @@ function onPointerCancel() {
 
 	this.state = STATE.NONE;
 
+logger.info(`onPointerCancel()=null): PCI-AUDIT: Change management operation performed`);
 }
 
 function onContextMenu( event ) {
@@ -417,6 +423,7 @@ function findGroup( obj, group = null ) {
 
 	if ( obj.parent === null ) return group;
 
+	logger.warn(`findGroup(obj,group)=${obj},${group}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return findGroup( obj.parent, group );
 
 }
