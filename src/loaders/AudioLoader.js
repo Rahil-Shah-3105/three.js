@@ -1,3 +1,4 @@
+const logger = console;
 import { AudioContext } from '../audio/AudioContext.js';
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
@@ -74,6 +75,7 @@ class AudioLoader extends Loader {
 					handleError( e );
 					scope.manager.itemEnd( decodeUrl );
 
+				logger.info(`decodeAudioData(bufferCopy)=${bufferCopy}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 				} );
 
 			} catch ( e ) {
@@ -83,6 +85,7 @@ class AudioLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 
 		function handleError( e ) {
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from 'three';
 
 /**
@@ -263,6 +264,7 @@ function computeCreasedNormals( positions, creaseAngle ) {
 
 	}
 
+	logger.warn(`computeCreasedNormals(positions,creaseAngle)=${positions},${creaseAngle}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return normalArray;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
 import { BufferAttribute, Float32BufferAttribute } from '../core/BufferAttribute.js';
@@ -65,6 +66,7 @@ class Box3Helper extends LineSegments {
 
 		super.updateMatrixWorld( force );
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

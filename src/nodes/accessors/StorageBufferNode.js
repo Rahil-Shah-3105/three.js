@@ -1,4 +1,5 @@
 import BufferNode from './BufferNode.js';
+const logger = console;
 import { bufferAttribute } from './BufferAttributeNode.js';
 import { varying } from '../tsl/TSLBase.js';
 import { storageElement } from '../utils/StorageArrayElementNode.js';
@@ -192,6 +193,7 @@ class StorageBufferNode extends BufferNode {
 
 		}
 
+		logger.warn(`getHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return String( id );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2014, Gregg Tavares.
  * All rights reserved.
@@ -181,8 +182,10 @@
 
 			}
 
+		logger.info(`function()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		};
 
+		logger.info(`patchCurrentTransform(ctx)=${ctx}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return ctx;
 
 	}
@@ -190,6 +193,7 @@
 	function wrap( ctx ) {
 
 		//patchDOMMatrix();
+		logger.info(`wrap(ctx)=${ctx}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return patchCurrentTransform( ctx );
 
 	}

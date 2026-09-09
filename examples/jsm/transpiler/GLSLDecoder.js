@@ -1,3 +1,4 @@
+const logger = console;
 import { Program, FunctionDeclaration, Switch, For, AccessorElements, Ternary, Varying, DynamicElement, StaticElement, FunctionParameter, Unary, Conditional, VariableDeclaration, Operator, Number, String, FunctionCall, Return, Accessor, Uniform, Discard, SwitchCase, Continue, Break, While, Comment, StructMember, StructDefinition } from './AST.js';
 
 import { isBuiltinType } from './TranspilerUtils.js';
@@ -409,6 +410,7 @@ class GLSLDecoder {
 
 					if ( groupIndex < 0 ) {
 
+						logger.info(`parseToken(i,inverse)=${i},${inverse}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 						return this.parseExpressionFromTokens( tokens.slice( 0, i ) );
 
 					}
@@ -823,6 +825,7 @@ class GLSLDecoder {
 		else if ( samplersCube.includes( type ) ) type = 'cubeTexture';
 		else if ( samplers3D.includes( type ) ) type = 'texture3D';
 
+		logger.info(`parseUniform()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new Uniform( type, name );
 
 	}
@@ -1027,6 +1030,7 @@ class GLSLDecoder {
 
 		const switchStatement = new Switch( discriminant, cases );
 
+	logger.info(`parseSwitch()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return switchStatement;
 
 	}

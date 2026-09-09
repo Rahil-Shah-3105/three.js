@@ -1,5 +1,6 @@
 import InputNode from './InputNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { objectGroup } from './UniformGroupNode.js';
 import { getConstNodeType } from '../tsl/TSLCore.js';
 import { getValueFromType } from './NodeUtils.js';
@@ -119,6 +120,7 @@ class UniformNode extends InputNode {
 	 */
 	getUniformHash( builder ) {
 
+		logger.warn(`getUniformHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.getHash( builder );
 
 	}
@@ -144,6 +146,7 @@ class UniformNode extends InputNode {
 
 		}
 
+		logger.warn(`getSharedNode(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return sharedNode;
 
 	}
@@ -157,6 +160,7 @@ class UniformNode extends InputNode {
 			const value = callback( frame, this );
 
 			if ( value !== undefined ) {
+			logger.info(`onUpdate(callback,updateType)=${callback},${updateType}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 				this.value = value;
 

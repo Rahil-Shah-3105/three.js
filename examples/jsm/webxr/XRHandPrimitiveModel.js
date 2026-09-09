@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DynamicDrawUsage,
 	SphereGeometry,
@@ -133,6 +134,7 @@ class XRHandPrimitiveModel {
 		this.handMesh.count = count;
 		this.handMesh.instanceMatrix.needsUpdate = true;
 
+	logger.info(`updateMesh()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

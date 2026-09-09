@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -71,6 +72,7 @@ export class SaturationModule extends Module {
 
 		this.saturationControl._setValue( this.params.saturation );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

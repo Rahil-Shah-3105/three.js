@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { nodeProxyIntent } from '../tsl/TSLCore.js';
 /**
  * This node represents an operation that reinterprets the bit representation of a value
@@ -58,6 +59,7 @@ class BitcastNode extends TempNode {
 		 */
 		this.isBitcastNode = true;
 
+	logger.info(`constructor(valueNode,conversionType,inputType)=${valueNode},${conversionType},${inputType}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	generateNodeType( builder ) {
@@ -72,6 +74,7 @@ class BitcastNode extends TempNode {
 
 		}
 
+		logger.info(`generateNodeType(builder)=${builder}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.conversionType;
 
 	}

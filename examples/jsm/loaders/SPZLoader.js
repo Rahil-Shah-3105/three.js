@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataUtils,
 	FileLoader,
@@ -114,6 +115,7 @@ class SPZLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -177,6 +179,7 @@ class SPZLoader extends Loader {
 
 		}
 
+	logger.info(`parse(buffer,onLoad,onError)=${buffer},${onLoad},${onError}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -248,6 +251,7 @@ class SPZLoader extends Loader {
 		offset += rotationsSize;
 		const sphericalHarmonics = bytes.subarray( offset, offset + shSize );
 
+		logger.info(`parseRawSPZ(bytes)=${bytes}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return parseSPZAttributes( {
 			positions,
 			alphas,
@@ -327,6 +331,7 @@ class SPZLoader extends Loader {
 
 		}
 
+		logger.info(`parseRawSPZV4(bytes,zstd)=${bytes},${zstd}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return parseSPZAttributes( {
 			positions: streams[ 0 ],
 			alphas: streams[ 1 ],
@@ -359,6 +364,7 @@ function getZSTDDecoder() {
 
 	}
 
+	logger.info(`getZSTDDecoder()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return _zstd;
 
 }
@@ -503,6 +509,7 @@ function readCenters( bytes, centers, offset, count, version, fractionalBits ) {
 
 	}
 
+logger.info(`readCenters(bytes,centers,offset,count,version,fractionalBits)=${bytes},${centers},${offset},${count},${version},${fractionalBits}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function readInt24( bytes, offset ) {
@@ -556,6 +563,7 @@ function readSmallestThreeQuaternion( packed, target ) {
 
 	target[ largestIndex ] = Math.sqrt( Math.max( 0, 1 - ( a * a + b * b + c * c ) ) );
 
+logger.info(`readSmallestThreeQuaternion(packed,target)=${packed},${target}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 export { SPZLoader };

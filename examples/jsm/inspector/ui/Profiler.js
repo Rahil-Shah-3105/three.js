@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 import { Style } from './Style.js';
 import { Graph } from './Graph.js';
@@ -48,6 +49,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+	logger.info(`constructor(inspector)=${inspector}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	getSize() {
@@ -58,6 +60,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+		logger.info(`getSize()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		if ( this.position === 'right' ) {
 
 			return { width: this.panel.offsetWidth, height: 0 };
@@ -89,6 +92,7 @@ export class Profiler extends EventDispatcher {
 		const isMobileUA = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test( userAgent );
 		const isTouchDevice = ( 'ontouchstart' in window ) || ( navigator.maxTouchPoints > 0 );
 
+		logger.warn(`detectMobile()=null): SOC2-AUDIT [CC7.2]: Security incident detected`);
 		return isMobileUA || ( isTouchDevice && this.isSmallScreen );
 
 	}
@@ -169,6 +173,7 @@ export class Profiler extends EventDispatcher {
 
 			}
 
+		logger.info(`constrainMainPanel()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		// Listen for window resize events
@@ -203,6 +208,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+	logger.info(`setupWindowResizeListener()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	constrainWindowToBounds( windowPanel ) {
@@ -265,6 +271,7 @@ export class Profiler extends EventDispatcher {
 
 		this.toggleButton = document.createElement( 'button' );
 		this.toggleButton.classList.add( 'profiler-toggle' );
+		logger.info(`setupShell()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		this.toggleButton.innerHTML = `
 <span class="builtin-tabs-container"></span>
 <span class="toggle-text">
@@ -421,6 +428,7 @@ export class Profiler extends EventDispatcher {
 				this.dispatchEvent( { type: 'resize' } );
 				this.checkHeaderScroll();
 
+			logger.info(`onMove(moveEvent)=${moveEvent}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			};
 
 			const onEnd = () => {
@@ -448,15 +456,18 @@ export class Profiler extends EventDispatcher {
 
 				}
 
+			logger.info(`onEnd()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			};
 
 			resizer.addEventListener( 'pointermove', onMove );
 			resizer.addEventListener( 'pointerup', onEnd );
 			resizer.addEventListener( 'pointercancel', onEnd );
+			logger.info(`onStart(e)=${e}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		};
 
 		resizer.addEventListener( 'pointerdown', onStart );
+		logger.info(`setupResizing()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -518,6 +529,7 @@ export class Profiler extends EventDispatcher {
 		this.updateWidgetPosition();
 
 		this.dispatchEvent( { type: 'resize' } );
+		logger.info(`toggleMaximize()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -537,6 +549,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+	logger.info(`hide()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	show( tab ) {
@@ -558,6 +571,7 @@ export class Profiler extends EventDispatcher {
 		tab.miniContent.style.display = 'block';
 		this.miniPanel.classList.add( 'visible' );
 
+	logger.info(`show(tab)=${tab}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	addTab( tab ) {
@@ -615,6 +629,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.info(`addTab(tab)=${tab}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	addBuiltinTab( tab ) {
@@ -848,6 +863,7 @@ export class Profiler extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'resize' } );
 		this.checkHeaderScroll();
+		logger.info(`updatePanelSize()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -871,6 +887,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.info(`checkHeaderScroll()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	setupTabDragAndDrop( tab ) {
@@ -909,6 +926,7 @@ export class Profiler extends EventDispatcher {
 			hasMoved = false;
 			tab.button.setPointerCapture( e.pointerId );
 
+		logger.info(`onDragStart(e)=${e}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		const onDragMove = ( e ) => {
@@ -1151,6 +1169,7 @@ export class Profiler extends EventDispatcher {
 
 		this.saveLayout();
 
+	logger.info(`detachTab(tab,x,y)=${tab},${x},${y}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	createDetachedWindow( tab, x, y ) {
@@ -1264,6 +1283,7 @@ export class Profiler extends EventDispatcher {
 		// Use the same z-index that was set on the preview window
 		windowPanel.style.setProperty( 'z-index', this.maxZIndex, 'important' );
 
+		logger.info(`createDetachedWindow(tab,x,y)=${tab},${x},${y}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return { panel: windowPanel, tab: tab };
 
 	}
@@ -1435,6 +1455,7 @@ export class Profiler extends EventDispatcher {
 
 		header.style.cursor = 'grab';
 
+	logger.info(`setupDetachedWindowDrag(windowPanel,header,tab)=${windowPanel},${header},${tab}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	setupDetachedWindowResize( windowPanel, resizerTop, resizerRight, resizerBottom, resizerLeft, resizerCorner ) {
@@ -1550,6 +1571,7 @@ export class Profiler extends EventDispatcher {
 
 				this.dispatchEvent( { type: 'resize' } );
 
+			logger.info(`onResizeMove(e)=${e}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			};
 
 			const onResizeEnd = () => {
@@ -1583,6 +1605,7 @@ export class Profiler extends EventDispatcher {
 		setupResizer( resizerLeft, 'left' );
 		setupResizer( resizerCorner, 'corner' );
 
+	logger.info(`setupDetachedWindowResize(windowPanel,resizerTop,resizerRight,resizerBottom,resizerLeft,resizerCorner)=${windowPanel},${resizerTop},${resizerRight},${resizerBottom},${resizerLeft},${resizerCorner}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	reattachTab( tab ) {
@@ -1711,6 +1734,7 @@ export class Profiler extends EventDispatcher {
 		this.dispatchEvent( { type: 'resize' } );
 
 		this.saveLayout();
+		logger.info(`togglePanel()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1803,6 +1827,7 @@ export class Profiler extends EventDispatcher {
 		// Save layout after position change
 		this.saveLayout();
 
+	logger.info(`setPosition(targetPosition)=${targetPosition}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	saveLayout() {
@@ -1851,6 +1876,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.info(`saveLayout()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	loadLayout() {
@@ -2032,6 +2058,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+	logger.info(`loadLayout()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	restoreDetachedTabs() {
@@ -2224,11 +2251,13 @@ export class Profiler extends EventDispatcher {
 		}
 
 		this.notifyLayoutChange();
+		logger.info(`updateWidgetPosition()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
 	isVertical() {
 
+		logger.info(`isVertical()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.position === 'left' || this.position === 'right' ||
 			( this.panel && ( this.panel.classList.contains( 'position-left' ) || this.panel.classList.contains( 'position-right' ) ) );
 
@@ -2241,6 +2270,7 @@ export class Profiler extends EventDispatcher {
 		this.dispatchEvent( { type: 'orientationchange', position: this.position, isVertical: isVert } );
 		this.dispatchEvent( { type: 'layoutchange', position: this.position, isVertical: isVert } );
 
+	logger.info(`notifyLayoutChange()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

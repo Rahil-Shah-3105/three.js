@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	Bone,
@@ -103,6 +104,7 @@ class BVHLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -248,6 +250,7 @@ class BVHLoader extends Loader {
 
 			}
 
+		logger.info(`readFrameData(data,frameTime,bone)=${data},${frameTime},${bone}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		/*

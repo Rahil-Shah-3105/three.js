@@ -1,3 +1,4 @@
+const logger = console;
 {
 
 	class Waiter {
@@ -117,6 +118,7 @@
 
 				}, 500 );
 
+			logger.info(`init(elem)=${elem}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			},
 		},
 	};

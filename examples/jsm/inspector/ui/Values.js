@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 
 class Value extends EventDispatcher {
@@ -47,6 +48,7 @@ class Value extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'change', value: this.getValue() } );
 
+	logger.info(`dispatchChange()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	onChange( callback ) {
@@ -69,6 +71,7 @@ class Value extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'show' } );
 
+		logger.info(`show()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -77,6 +80,7 @@ class Value extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'hide' } );
 
+		logger.info(`hide()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -123,6 +127,7 @@ class ValueNumber extends Value {
 
 		this.dispatchChange();
 
+	logger.info(`_onChangeValue()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	addDragHandler() {
@@ -185,6 +190,7 @@ class ValueNumber extends Value {
 
 		} );
 
+	logger.info(`addDragHandler()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setValue( val ) {
@@ -230,6 +236,7 @@ class ValueCheckbox extends Value {
 
 		} );
 
+	logger.info(`constructor(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setValue( val ) {
@@ -285,6 +292,7 @@ class ValueSlider extends Value {
 
 		} );
 
+	logger.info(`constructor(value,min,max,step)=${value},${min},${max},${step}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setValue( val ) {
@@ -359,6 +367,7 @@ class ValueSelect extends Value {
 		this.options = options;
 		this.select = select;
 
+	logger.info(`constructor(options,value)=${options},${value}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setValue( val ) {

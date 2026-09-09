@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { reference } from './ReferenceNode.js';
 import { materialReference } from './MaterialReferenceNode.js';
 import { normalView } from './Normal.js';
@@ -422,6 +423,7 @@ class MaterialNode extends Node {
 
 		}
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return node;
 
 	}

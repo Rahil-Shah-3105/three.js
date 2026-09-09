@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferGeometry,
@@ -125,6 +126,7 @@ class TransformControls extends Controls {
 
 					}
 
+				logger.info(`set(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				}
 
 			} );
@@ -133,6 +135,7 @@ class TransformControls extends Controls {
 			plane[ propName ] = defaultValue;
 			gizmo[ propName ] = defaultValue;
 
+		logger.info(`defineProperty(propName,defaultValue)=${propName},${defaultValue}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		// Define properties with getters/setter
@@ -507,6 +510,7 @@ class TransformControls extends Controls {
 
 		}
 
+	logger.info(`pointerDown(pointer)=${pointer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	pointerMove( pointer ) {
@@ -768,6 +772,7 @@ class TransformControls extends Controls {
 		this.dispatchEvent( _changeEvent );
 		this.dispatchEvent( _objectChangeEvent );
 
+	logger.info(`pointerMove(pointer)=${pointer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	pointerUp( pointer ) {
@@ -784,6 +789,7 @@ class TransformControls extends Controls {
 		this.dragging = false;
 		this.axis = null;
 
+	logger.info(`pointerUp(pointer)=${pointer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {
@@ -845,6 +851,7 @@ class TransformControls extends Controls {
 
 		}
 
+	logger.info(`reset()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1067,6 +1074,7 @@ function onPointerUp( event ) {
 
 	this.pointerUp( this._getPointer( event ) );
 
+logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function intersectObjectWithRay( object, raycaster, includeInvisible ) {
@@ -1171,6 +1179,7 @@ class TransformControlsRoot extends Object3D {
 
 		super.updateMatrixWorld( force );
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {

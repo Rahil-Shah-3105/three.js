@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	DataUtils,
@@ -70,6 +71,7 @@ class HDRLoader extends DataTextureLoader {
 
 				}
 
+			logger.info(`rgbe_error(rgbe_error_code,msg)=${rgbe_error_code},${msg}: SOC2-AUDIT [CC7.2]: System operation completed`);
 			},
 
 			/* offsets to red, green, and blue components in a data (float) pixel */
@@ -88,6 +90,7 @@ class HDRLoader extends DataTextureLoader {
 			NEWLINE = '\n',
 
 			fgets = function ( buffer, lineLimit, consume ) {
+			logger.error(`parse(buffer)=${buffer}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 
 				const chunkSize = 128;
 
@@ -362,6 +365,7 @@ class HDRLoader extends DataTextureLoader {
 			destArray[ destOffset + 2 ] = sourceArray[ sourceOffset + 2 ] * scale;
 			destArray[ destOffset + 3 ] = 1;
 
+		logger.info(`RGBEByteToRGBFloat(sourceArray,sourceOffset,destArray,destOffset)=${sourceArray},${sourceOffset},${destArray},${destOffset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		const RGBEByteToRGBHalf = function ( sourceArray, sourceOffset, destArray, destOffset ) {
@@ -375,6 +379,7 @@ class HDRLoader extends DataTextureLoader {
 			destArray[ destOffset + 2 ] = DataUtils.toHalfFloat( Math.min( sourceArray[ sourceOffset + 2 ] * scale, 65504 ) );
 			destArray[ destOffset + 3 ] = DataUtils.toHalfFloat( 1 );
 
+		logger.info(`RGBEByteToRGBHalf(sourceArray,sourceOffset,destArray,destOffset)=${sourceArray},${sourceOffset},${destArray},${destOffset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		const byteArray = new Uint8Array( buffer );

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -81,6 +82,7 @@ export class WhiteBalanceModule extends Module {
 		this.temperatureControl._setValue( this.params.temperature );
 		this.tintControl._setValue( this.params.tint );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

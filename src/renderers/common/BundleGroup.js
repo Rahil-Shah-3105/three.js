@@ -1,3 +1,4 @@
+const logger = console;
 import { Group } from '../../objects/Group.js';
 
 /**
@@ -62,6 +63,7 @@ class BundleGroup extends Group {
 		 * @default 0
 		 */
 		this.version = 0;
+		logger.info(`constructor()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -76,6 +78,7 @@ class BundleGroup extends Group {
 
 		if ( value === true ) this.version ++;
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

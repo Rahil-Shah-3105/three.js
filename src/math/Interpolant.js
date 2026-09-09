@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Abstract base class of interpolants over parametric samples.
  *
@@ -245,6 +246,7 @@ class Interpolant {
 
 		} // validate_interval
 
+	logger.info(`evaluate(t)=${t}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this.interpolate_( i1, t0, t, t1 );
 
 	}

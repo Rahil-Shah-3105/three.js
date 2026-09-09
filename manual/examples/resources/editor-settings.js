@@ -1,3 +1,4 @@
+const logger = console;
 
 ( function () {
 
@@ -173,6 +174,7 @@
 		// convert https://threejs.org/examples/jsm/.?? -> https://cdn.jsdelivr.net/npm/three@<version>/examples/jsm/.??
 
 		if ( ! version ) {
+		logger.info(`fixJSForCodeSite(js)=${js}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 			try {
 
@@ -205,6 +207,7 @@
 
 			}
 
+			logger.info(`addVersion(href)=${href}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return href;
 
 		}

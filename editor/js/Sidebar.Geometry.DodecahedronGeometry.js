@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -64,6 +65,7 @@ function GeometryParametersPanel( editor, object ) {
 			detail.getValue()
 		) ) );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return container;

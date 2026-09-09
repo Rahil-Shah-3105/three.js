@@ -1,3 +1,4 @@
+const logger = console;
 import { CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping } from '../../constants.js';
 import { PMREMGenerator } from '../../extras/PMREMGenerator.js';
 import { WebGLCubeRenderTarget } from '../WebGLCubeRenderTarget.js';
@@ -64,6 +65,7 @@ function WebGLEnvironments( renderer ) {
 
 		}
 
+		logger.info(`getCube(texture)=${texture}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return texture;
 
 	}
@@ -135,6 +137,7 @@ function WebGLEnvironments( renderer ) {
 
 		}
 
+		logger.info(`getPMREM(texture)=${texture}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return texture;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -74,6 +75,7 @@ class Memory extends Tab {
 		this.memoryStats.add( this.uniformBuffers );
 
 		this.graph = graph;
+		logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -85,6 +87,7 @@ class Memory extends Tab {
 
 		this.graph.addPoint( 'total', memory.total );
 
+		logger.info(`updateGraph(inspector)=${inspector}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( this.graph.limit === 0 ) this.graph.limit = 1;
 
 		this.graph.update();
@@ -126,6 +129,7 @@ class Memory extends Tab {
 
 		setText( this.uniformBuffers.data[ 1 ], memory.uniformBuffers.toString() );
 		setText( this.uniformBuffers.data[ 2 ], formatBytes( memory.uniformBuffersSize ) );
+		logger.info(`updateText(inspector)=${inspector}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

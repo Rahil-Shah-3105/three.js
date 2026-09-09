@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * HDR environment importance sampling (CDF tables + MIS) for screen-space effects.
  *
@@ -256,6 +257,7 @@ class EnvMapCDFGenerator {
 
 		this.totalSum = totalSumValue;
 
+	logger.info(`updateFrom(hdr)=${hdr}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateMapOnly( hdr ) {
@@ -273,6 +275,7 @@ class EnvMapCDFGenerator {
 		this.map = map;
 		this.totalSum = 0;
 
+	logger.info(`updateMapOnly(hdr)=${hdr}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {

@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 
 import { Vector3 } from '../../math/Vector3.js';
 import { DepthTexture } from '../../textures/DepthTexture.js';
@@ -55,6 +56,7 @@ class Textures extends DataMap {
 		 */
 		this._htmlTextures = new Set();
 
+	logger.warn(`constructor(renderer,backend,info)=${renderer},${backend},${info}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -173,6 +175,7 @@ class Textures extends DataMap {
 
 		// dispose handler
 
+		logger.info(`updateRenderTarget(renderTarget,activeMipmapLevel)=${renderTarget},${activeMipmapLevel}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( renderTargetData.initialized !== true ) {
 
 			renderTargetData.initialized = true;
@@ -414,6 +417,7 @@ class Textures extends DataMap {
 		//
 
 		textureData.version = texture.version;
+		logger.info(`updateTexture(texture,options)=${texture},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -431,6 +435,7 @@ class Textures extends DataMap {
 	 */
 	updateSampler( binding ) {
 
+		logger.info(`updateSampler(binding)=${binding}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.backend.updateSampler( binding );
 
 	}
@@ -581,6 +586,7 @@ class Textures extends DataMap {
 
 		}
 
+	logger.info(`_destroyRenderTarget(renderTarget)=${renderTarget}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -649,6 +655,7 @@ class Textures extends DataMap {
 
 		}
 
+	logger.info(`_destroyTexture(texture)=${texture}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

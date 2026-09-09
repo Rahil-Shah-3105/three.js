@@ -1,3 +1,4 @@
+const logger = console;
 import { evaluateSpline } from './LUTMath.js';
 
 export class CurveEditor {
@@ -425,6 +426,7 @@ export class CurveEditor {
 		window.addEventListener( 'keydown', onKeyDown );
 		this.canvas.addEventListener( 'dblclick', onDblClick );
 
+	logger.warn(`_initEvents()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	notifyChange() {

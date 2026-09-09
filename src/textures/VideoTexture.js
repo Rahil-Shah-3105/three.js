@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter } from '../constants.js';
 import { Texture } from './Texture.js';
 
@@ -73,6 +74,7 @@ class VideoTexture extends Texture {
 			scope.needsUpdate = true;
 			scope._requestVideoFrameCallbackId = video.requestVideoFrameCallback( updateVideo );
 
+		logger.info(`updateVideo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		if ( 'requestVideoFrameCallback' in video ) {
@@ -106,6 +108,7 @@ class VideoTexture extends Texture {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {

@@ -1,4 +1,5 @@
-﻿import { IntType } from '../../constants.js';
+﻿const logger = console;
+import { IntType } from '../../constants.js';
 
 function WebGLBindingStates( gl, attributes ) {
 
@@ -187,6 +188,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		if ( currentState.index !== index ) return true;
 
+		logger.info(`needsUpdate(object,geometry,program,index)=${object},${geometry},${program},${index}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return false;
 
 	}
@@ -549,6 +551,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		delete bindingStates[ geometry.id ];
 
+	logger.info(`releaseStatesOfGeometry(geometry)=${geometry}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function releaseStatesOfProgram( program ) {
@@ -579,6 +582,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.info(`releaseStatesOfProgram(program)=${program}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function releaseStatesOfObject( object ) {
@@ -619,6 +623,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.info(`releaseStatesOfObject(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 

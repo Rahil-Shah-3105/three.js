@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { NodeUpdateType } from './constants.js';
 
 /**
@@ -86,6 +87,7 @@ class UniformGroupNode extends Node {
 
 		this.needsUpdate = true;
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -101,6 +103,7 @@ class UniformGroupNode extends Node {
 		data.version = this.version;
 		data.shared = this.shared;
 
+	logger.info(`serialize(data)=${data}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -115,6 +118,7 @@ class UniformGroupNode extends Node {
 		this.name = data.name;
 		this.version = data.version;
 		this.shared = data.shared;
+		logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

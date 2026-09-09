@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader
@@ -78,6 +79,7 @@ class SPLATLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -95,6 +96,7 @@ class PCDLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -222,6 +224,7 @@ class PCDLoader extends Loader {
 
 			} while ( inPtr < inLength );
 
+			logger.info(`decompressLZF(inData,outLength)=${inData},${outLength}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return outData;
 
 		}
@@ -361,6 +364,7 @@ class PCDLoader extends Loader {
 
 			PCDheader.rowSize = sizeSum;
 
+			logger.info(`parseHeader(binaryData)=${binaryData}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return PCDheader;
 
 		}

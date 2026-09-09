@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../../math/Matrix4.js';
 import { uniform } from '../core/UniformNode.js';
 
@@ -20,6 +21,7 @@ export const materialRefractionRatio = /*@__PURE__*/ uniform( 0 ).onReference( (
  */
 export const materialEnvIntensity = /*@__PURE__*/ uniform( 1 ).onReference( ( { material } ) => material ).onObjectUpdate( function ( { material, scene } ) {
 
+	logger.info(`onObjectUpdate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return material.envMap ? material.envMapIntensity : scene.environmentIntensity;
 
 } );

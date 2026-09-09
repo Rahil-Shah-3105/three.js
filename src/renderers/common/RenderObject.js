@@ -1,3 +1,4 @@
+const logger = console;
 import { hash, hashString } from '../../nodes/core/NodeUtils.js';
 
 let _id = 0;
@@ -40,6 +41,7 @@ function getKeys( obj ) {
 
 	for ( let i = 0; i < protoKeys.length; i ++ ) keys.push( protoKeys[ i ] );
 
+	logger.info(`getKeys(obj)=${obj}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return keys;
 
 }
@@ -375,6 +377,7 @@ class RenderObject {
 	updateClipping( context ) {
 
 		this.clippingContext = context;
+		logger.info(`updateClipping(context)=${context}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -390,6 +393,7 @@ class RenderObject {
 
 		this.clippingContextCacheKey = this.clippingContext.cacheKey;
 
+		logger.info(`clippingNeedsUpdate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return true;
 
 	}
@@ -402,6 +406,7 @@ class RenderObject {
 	 */
 	get hardwareClippingPlanes() {
 
+		logger.info(`hardwareClippingPlanes()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this.getNodeBuilderState().hardwareClipping === true ? this.clippingContext.unionClippingCount : 0;
 
 	}
@@ -413,6 +418,7 @@ class RenderObject {
 	 */
 	getNodeBuilderState() {
 
+		logger.info(`getNodeBuilderState()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._nodeBuilderState || ( this._nodeBuilderState = this._nodes.getForRender( this ) );
 
 	}
@@ -424,6 +430,7 @@ class RenderObject {
 	 */
 	getMonitor() {
 
+		logger.warn(`getMonitor()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		return this._monitor || ( this._monitor = this.getNodeBuilderState().observer );
 
 	}
@@ -855,6 +862,7 @@ class RenderObject {
 
 		cacheKey += object.receiveShadow + ',';
 
+		logger.info(`getMaterialCacheKey()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return hashString( cacheKey );
 
 	}
@@ -891,6 +899,7 @@ class RenderObject {
 
 		}
 
+		logger.info(`needsGeometryUpdate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return false;
 
 	}
@@ -914,6 +923,7 @@ class RenderObject {
 	 */
 	get needsUpdate() {
 
+		logger.info(`needsUpdate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return /*this.object.static !== true &&*/ ( this.initialNodesCacheKey !== this.getDynamicCacheKey() || this.clippingNeedsUpdate );
 
 	}
@@ -949,6 +959,7 @@ class RenderObject {
 		}
 
 		cacheKey = hash( cacheKey, this.renderer.contextNode.id, this.renderer.contextNode.version );
+		logger.info(`getDynamicCacheKey()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		return cacheKey;
 

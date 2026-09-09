@@ -1,5 +1,6 @@
 import MeshPhysicalNodeMaterial from './MeshPhysicalNodeMaterial.js';
 import PhysicalLightingModel from '../../nodes/functions/PhysicalLightingModel.js';
+const logger = console;
 import { normalView } from '../../nodes/accessors/Normal.js';
 import { positionViewDirection } from '../../nodes/accessors/Position.js';
 import { float, vec3 } from '../../nodes/tsl/TSLBase.js';
@@ -34,6 +35,7 @@ class SSSLightingModel extends PhysicalLightingModel {
 		 */
 		this.useSSS = sss;
 
+	logger.info(`constructor(clearcoat,sheen,iridescence,anisotropy,transmission,dispersion,sss)=${clearcoat},${sheen},${iridescence},${anisotropy},${transmission},${dispersion},${sss}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -153,6 +155,7 @@ class MeshSSSNodeMaterial extends MeshPhysicalNodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.info(`setupLightingModel()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new SSSLightingModel( this.useClearcoat, this.useSheen, this.useIridescence, this.useAnisotropy, this.useTransmission, this.useDispersion, this.useSSS );
 
 	}

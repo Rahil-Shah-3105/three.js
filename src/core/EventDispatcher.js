@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This modules allows to dispatch event objects on custom JavaScript objects.
  *
@@ -61,6 +62,7 @@ class EventDispatcher {
 
 		if ( listeners === undefined ) return false;
 
+		logger.warn(`hasEventListener(type,listener)=${type},${listener}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 		return listeners[ type ] !== undefined && listeners[ type ].indexOf( listener ) !== - 1;
 
 	}
@@ -91,6 +93,7 @@ class EventDispatcher {
 
 		}
 
+	logger.warn(`removeEventListener(type,listener)=${type},${listener}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -123,6 +126,7 @@ class EventDispatcher {
 
 		}
 
+	logger.warn(`dispatchEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 }

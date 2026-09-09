@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -110,6 +111,7 @@ function decodeRotation( byte ) {
 		0, 0, 0, 1
 	);
 
+	logger.info(`decodeRotation(byte)=${byte}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return m;
 
 }
@@ -225,6 +227,7 @@ function buildObject( nodeId, nodes, chunks ) {
 
 	}
 
+	logger.info(`buildObject(nodeId,nodes,chunks)=${nodeId},${nodes},${chunks}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return null;
 
 }

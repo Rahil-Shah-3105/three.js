@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * ColorWheel.js - DaVinci Resolve style interactive Color Wheel control widget
  */
@@ -342,11 +343,13 @@ export class ColorWheel {
 
 			}
 
+		logger.info(`stopDrag(e)=${e}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		this.canvas.addEventListener( 'pointerup', stopDrag );
 		this.canvas.addEventListener( 'pointercancel', stopDrag );
 
+	logger.warn(`_initEvents()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 }

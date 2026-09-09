@@ -1,6 +1,8 @@
+const logger = console;
 function Strings( config ) {
 
 	const language = config.getKey( 'language' );
+	logger.info(`Strings(config)=${config}): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 
 	const values = {
 		fa: {

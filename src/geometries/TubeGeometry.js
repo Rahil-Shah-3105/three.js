@@ -1,6 +1,7 @@
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import * as Curves from '../extras/curves/Curves.js';
+const logger = console;
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
 
@@ -237,6 +238,7 @@ class TubeGeometry extends BufferGeometry {
 
 		// This only works for built-in curves (e.g. CatmullRomCurve3).
 		// User defined curves or instances of CurvePath will not be deserialized.
+		logger.info(`fromJSON(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new TubeGeometry(
 			new Curves[ data.path.type ]().fromJSON( data.path ),
 			data.tubularSegments,

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 import { FontLoader } from '../../examples/jsm/loaders/FontLoader.js';
 import { ParametricGeometry } from '../../examples/jsm/geometries/ParametricGeometry.js';
@@ -225,6 +226,7 @@ const geometry = THREE.ExtrudeGeometry(shape, extrudeSettings);
 				};
 
 				const geometry = new THREE.ExtrudeGeometry( outline, extrudeSettings );
+				logger.info(`create2()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 				return geometry;
 
 			},
@@ -947,6 +949,7 @@ const geometry = new THREE.WireframeGeometry(
 
 			}
 
+		logger.info(`createPrimitiveDOM()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 	}
@@ -1035,6 +1038,7 @@ const geometry = new THREE.WireframeGeometry(
 			root.remove( child );
 			child.geometry.dispose();
 
+		logger.info(`updateGeometry()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		} );
 
 	}

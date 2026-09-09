@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UICheckbox, UIButton, UINumber } from './libs/ui.js';
 
@@ -129,6 +130,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.info(`updateBevelRow(enabled)=${enabled}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function refreshUI() {
@@ -178,6 +180,7 @@ function GeometryParametersPanel( editor, object ) {
 			}
 		) ) );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function toShape() {

@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide, FrontSide, CubeUVReflectionMapping, SRGBTransfer } from '../../constants.js';
 import { BoxGeometry } from '../../geometries/BoxGeometry.js';
 import { PlaneGeometry } from '../../geometries/PlaneGeometry.js';
@@ -27,6 +28,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 	let currentBackground = null;
 	let currentBackgroundVersion = 0;
 	let currentTonemapping = null;
+	logger.info(`WebGLBackground(renderer,environments,state,objects,alpha,premultipliedAlpha)=${renderer},${environments},${state},${objects},${alpha},${premultipliedAlpha}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	function getBackground( scene ) {
 
@@ -234,6 +236,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 
 		}
 
+	logger.info(`addToRenderList(renderList,scene)=${renderList},${scene}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function setClear( color, alpha ) {

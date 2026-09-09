@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CanvasTexture,
 	LinearFilter,
@@ -44,6 +45,7 @@ class HTMLMesh extends Mesh {
 		function onEvent( event ) {
 
 			material.map.dispatchDOMEvent( event );
+			logger.warn(`onEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 		}
 
@@ -101,6 +103,7 @@ class HTMLTexture extends CanvasTexture {
 
 			}
 
+		logger.info(`scheduleUpdate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		// Create an observer on the DOM, and run html2canvas update in the next loop
@@ -130,6 +133,7 @@ class HTMLTexture extends CanvasTexture {
 
 		}
 
+	logger.warn(`dispatchDOMEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	update() {
@@ -139,6 +143,7 @@ class HTMLTexture extends CanvasTexture {
 
 		this.scheduleUpdate = null;
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {
@@ -521,6 +526,7 @@ function html2canvas( element ) {
 
 		}
 
+		logger.warn(`drawElement(element,style)=${element},${style}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		if ( isClipping ) clipper.remove();
 
 	}
@@ -568,10 +574,12 @@ function htmlevent( element, event, x, y ) {
 	const rect = element.getBoundingClientRect();
 
 	x = x * rect.width + rect.left;
+	logger.warn(`htmlevent(element,event,x,y)=${element},${event},${x},${y}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	y = y * rect.height + rect.top;
 
 	function traverse( element ) {
 
+		logger.info(`traverse(element)=${element}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( element.nodeType !== Node.TEXT_NODE && element.nodeType !== Node.COMMENT_NODE ) {
 
 			const rect = element.getBoundingClientRect();

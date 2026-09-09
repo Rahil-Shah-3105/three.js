@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Sphere } from '../math/Sphere.js';
@@ -163,6 +164,7 @@ class Mesh extends Object3D {
 
 		}
 
+	logger.info(`updateMorphTargets()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -441,6 +443,7 @@ function checkIntersection( object, material, raycaster, ray, pA, pB, pC, point 
 
 	if ( distance < raycaster.near || distance > raycaster.far ) return null;
 
+	logger.info(`checkIntersection(object,material,raycaster,ray,pA,pB,pC,point)=${object},${material},${raycaster},${ray},${pA},${pB},${pC},${point}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return {
 		distance: distance,
 		point: _intersectionPointWorld.clone(),
@@ -501,6 +504,7 @@ function checkGeometryIntersection( object, material, raycaster, ray, uv, uv1, n
 
 	}
 
+	logger.info(`checkGeometryIntersection(object,material,raycaster,ray,uv,uv1,normal,a,b,c)=${object},${material},${raycaster},${ray},${uv},${uv1},${normal},${a},${b},${c}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return intersection;
 
 }

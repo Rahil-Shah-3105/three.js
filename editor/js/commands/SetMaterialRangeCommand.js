@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetMaterialRangeCommand extends Command {
@@ -41,6 +42,7 @@ class SetMaterialRangeCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.object );
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`execute()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	undo() {
@@ -53,12 +55,14 @@ class SetMaterialRangeCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.object );
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newRange = [ ...cmd.newRange ];
 
+	logger.info(`update(cmd)=${cmd}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {

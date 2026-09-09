@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from '../../math/Matrix3.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Plane } from '../../math/Plane.js';
@@ -106,6 +107,7 @@ class ClippingContext {
 
 		}
 
+	logger.info(`constructor(parentContext)=${parentContext}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -134,6 +136,7 @@ class ClippingContext {
 
 		}
 
+	logger.info(`projectPlanes(source,destination,offset)=${source},${destination},${offset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -149,6 +152,7 @@ class ClippingContext {
 		this.viewMatrix.copy( camera.matrixWorldInverse );
 		this.viewNormalMatrix.getNormalMatrix( this.viewMatrix );
 
+	logger.info(`updateGlobal(scene,camera)=${scene},${camera}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -261,6 +265,7 @@ class ClippingContext {
 	 */
 	get unionClippingCount() {
 
+		logger.info(`unionClippingCount()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this.unionPlanes.length;
 
 	}

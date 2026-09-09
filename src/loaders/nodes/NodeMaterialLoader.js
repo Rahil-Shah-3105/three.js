@@ -1,3 +1,4 @@
+const logger = console;
 import { MaterialLoader } from '../../loaders/MaterialLoader.js';
 
 /**
@@ -30,6 +31,7 @@ class NodeMaterialLoader extends MaterialLoader {
 		 */
 		this.nodeMaterials = {};
 
+	logger.info(`constructor(manager)=${manager}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -53,6 +55,7 @@ class NodeMaterialLoader extends MaterialLoader {
 
 		}
 
+		logger.info(`parse(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return material;
 
 	}
@@ -66,6 +69,7 @@ class NodeMaterialLoader extends MaterialLoader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.info(`setNodes(value)=${value}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}

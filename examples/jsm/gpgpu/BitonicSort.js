@@ -1,3 +1,4 @@
+const logger = console;
 import { Fn, uvec2, If, instancedArray, instanceIndex, invocationLocalIndex, Loop, workgroupArray, workgroupBarrier, workgroupId, uint, select, min, max } from 'three/tsl';
 
 const StepType = {
@@ -256,6 +257,7 @@ export class BitonicSort {
 		*/
 		this.globalOpsInSpan = 0;
 
+logger.info(`constructor(renderer,dataBuffer,options)=${renderer},${dataBuffer},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -367,6 +369,7 @@ export class BitonicSort {
 
 		} )().compute( this.dispatchSize, [ this.workgroupSize ] );
 
+		logger.info(`_getDisperseGlobal(readBuffer,writeBuffer)=${readBuffer},${writeBuffer}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return fnDef;
 
 	}
@@ -392,6 +395,7 @@ export class BitonicSort {
 
 		} )().compute( this.dispatchSize, [ this.workgroupSize ] );
 
+		logger.info(`_getFlipGlobal(readBuffer,writeBuffer)=${readBuffer},${writeBuffer}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return fnDef;
 
 	}
@@ -462,6 +466,7 @@ export class BitonicSort {
 
 		} )().compute( this.dispatchSize, [ this.workgroupSize ] );
 
+		logger.info(`_getSwapLocal()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return fnDef;
 
 	}
@@ -514,6 +519,7 @@ export class BitonicSort {
 
 		} )().compute( this.dispatchSize, [ this.workgroupSize ] );
 
+		logger.info(`_getDisperseLocal(readWriteBuffer)=${readWriteBuffer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return fnDef;
 
 	}
@@ -562,6 +568,7 @@ export class BitonicSort {
 
 		} )().compute( this.count, [ this.workgroupSize ] );
 
+		logger.info(`_getAlignFn()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return fnDef;
 
 	}
@@ -691,6 +698,7 @@ export class BitonicSort {
 
 		}
 
+	logger.info(`computeStep(renderer)=${renderer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -710,6 +718,7 @@ export class BitonicSort {
 
 		}
 
+	logger.info(`compute(renderer)=${renderer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

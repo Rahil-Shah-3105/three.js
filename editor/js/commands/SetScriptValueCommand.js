@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetScriptValueCommand extends Command {
@@ -33,6 +34,7 @@ class SetScriptValueCommand extends Command {
 
 		this.editor.signals.scriptChanged.dispatch( this.script );
 
+	logger.info(`execute()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	undo() {
@@ -41,12 +43,14 @@ class SetScriptValueCommand extends Command {
 
 		this.editor.signals.scriptChanged.dispatch( this.script );
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newValue = cmd.newValue;
 
+	logger.info(`update(cmd)=${cmd}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {

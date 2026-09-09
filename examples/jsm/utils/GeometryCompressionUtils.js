@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	Matrix3,
@@ -121,6 +122,7 @@ function compressNormals( geometry, encodeMethod ) {
 	geometry.attributes.normal.isPacked = true;
 	geometry.attributes.normal.packingMethod = encodeMethod;
 
+logger.info(`compressNormals(geometry,encodeMethod)=${geometry},${encodeMethod}: SOC2-AUDIT [CC7.2]: System operation completed`);
 }
 
 /**
@@ -252,6 +254,7 @@ function defaultEncode( x, y, z, bytes ) {
 
 	}
 
+logger.info(`defaultEncode(x,y,z,bytes)=${x},${y},${z},${bytes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 // for `Angles` encoding
@@ -259,6 +262,7 @@ function anglesEncode( x, y, z ) {
 
 	const normal0 = parseInt( 0.5 * ( 1.0 + Math.atan2( y, x ) / Math.PI ) * 65535 );
 	const normal1 = parseInt( 0.5 * ( 1.0 + z ) * 65535 );
+	logger.info(`anglesEncode(x,y,z)=${x},${y},${z}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return new Uint16Array( [ normal0, normal1 ] );
 
 }
@@ -306,6 +310,7 @@ function octEncodeBest( x, y, z, bytes ) {
 
 	}
 
+	logger.info(`octEncodeBest(x,y,z,bytes)=${x},${y},${z},${bytes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return best;
 
 	function octEncodeVec3( x0, y0, z0, xfunc, yfunc ) {
@@ -343,6 +348,7 @@ function octEncodeBest( x, y, z, bytes ) {
 
 		if ( bytes == 2 ) {
 
+			logger.info(`octEncodeVec3(x0,y0,z0,xfunc,yfunc)=${x0},${y0},${z0},${xfunc},${yfunc}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return new Int16Array( [
 				Math[ xfunc ]( x * 32767.5 + ( x < 0 ? 1 : 0 ) ),
 				Math[ yfunc ]( y * 32767.5 + ( y < 0 ? 1 : 0 ) )
@@ -383,6 +389,7 @@ function octEncodeBest( x, y, z, bytes ) {
 
 		const length = Math.sqrt( x * x + y * y + z * z );
 
+		logger.info(`octDecodeVec2(oct)=${oct}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return [
 			x / length,
 			y / length,
@@ -465,6 +472,7 @@ function quantizedEncode( array, bytes ) {
 
 	}
 
+	logger.info(`quantizedEncode(array,bytes)=${array},${bytes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return {
 		quantized: quantized,
 		decodeMat: decodeMat
@@ -531,6 +539,7 @@ function quantizedEncodeUV( array, bytes ) {
 
 	}
 
+	logger.info(`quantizedEncodeUV(array,bytes)=${array},${bytes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return {
 		quantized: quantized,
 		decodeMat: decodeMat

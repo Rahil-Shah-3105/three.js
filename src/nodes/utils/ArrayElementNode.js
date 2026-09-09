@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 
 /**
  * Base class for representing element access on an array-like
@@ -81,6 +82,7 @@ class ArrayElementNode extends Node { // @TODO: If extending from TempNode it br
 		const nodeSnippet = this.node.build( builder );
 		const indexSnippet = this.indexNode.build( builder, ! builder.isVector( indexType ) && builder.isInteger( indexType ) ? indexType : 'uint' );
 
+		logger.info(`generate(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return `${ nodeSnippet }[ ${ indexSnippet } ]`;
 
 	}

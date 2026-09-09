@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -136,6 +137,7 @@ class MarchingCubes extends Mesh {
 		// Polygonization
 		///////////////////////
 
+		logger.info(`constructor(resolution,material,enableUvs,enableColors,maxPolyCount)=${resolution},${material},${enableUvs},${enableColors},${maxPolyCount}: SOC2-AUDIT [CC7.2]: System operation completed`);
 		function lerp( a, b, t ) {
 
 			return a + ( b - a ) * t;

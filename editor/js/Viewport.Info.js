@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIText } from './libs/ui.js';
 
 function ViewportInfo( editor ) {
@@ -105,12 +106,14 @@ function ViewportInfo( editor ) {
 		const trianglesStringKey = ( pluralRules.select( triangles ) === 'one' ) ? 'viewport/info/triangle' : 'viewport/info/triangles';
 		trianglesUnitText.setValue( strings.getKey( trianglesStringKey ) );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updateFrametime( frametime ) {
 
 		frametimeText.setValue( Number( frametime ).toFixed( 2 ) );
 
+	logger.info(`updateFrametime(frametime)=${frametime}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	//

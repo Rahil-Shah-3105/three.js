@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIText } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
@@ -44,6 +45,7 @@ function MenubarStatus( editor ) {
 	version.setOpacity( 0.5 );
 	container.add( version );
 
+	logger.info(`MenubarStatus(editor)=${editor}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return container;
 
 }

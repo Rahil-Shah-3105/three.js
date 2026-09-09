@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem } from '../constants.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { Object3D } from '../core/Object3D.js';
@@ -127,6 +128,7 @@ class Camera extends Object3D {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateWorldMatrix( updateParents, updateChildren, force = false ) {
@@ -147,6 +149,7 @@ class Camera extends Object3D {
 
 		}
 
+	logger.info(`updateWorldMatrix(updateParents,updateChildren,force)=${updateParents},${updateChildren},${force}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	clone() {

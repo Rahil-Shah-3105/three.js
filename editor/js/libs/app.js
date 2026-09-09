@@ -1,3 +1,4 @@
+const logger = console;
 const APP = {
 
 	Player: function () {
@@ -121,6 +122,7 @@ const APP = {
 			dispatch( events.init, arguments );
 
 		};
+		logger.info(`function(json)=${json}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		this.setCamera = function ( value ) {
 
@@ -166,6 +168,7 @@ const APP = {
 
 		};
 
+		logger.info(`Player()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		function setCameraAspect( camera, aspect ) {
 
 			if ( camera.isPerspectiveCamera ) {
@@ -193,6 +196,7 @@ const APP = {
 
 			}
 
+		logger.info(`dispatch(array,event)=${array},${event}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		let time, startTime, prevTime;
@@ -214,6 +218,7 @@ const APP = {
 			renderer.render( scene, camera );
 
 			prevTime = time;
+			logger.info(`animate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		}
 
@@ -230,6 +235,7 @@ const APP = {
 			dispatch( events.start, arguments );
 
 			renderer.setAnimationLoop( animate );
+			logger.info(`function()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		};
 
@@ -253,6 +259,7 @@ const APP = {
 
 			renderer.render( scene, camera );
 
+		logger.info(`function(time)=${time}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		this.dispose = function () {
@@ -286,18 +293,21 @@ const APP = {
 
 			dispatch( events.pointerdown, event );
 
+		logger.info(`onPointerDown(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function onPointerUp( event ) {
 
 			dispatch( events.pointerup, event );
 
+		logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function onPointerMove( event ) {
 
 			dispatch( events.pointermove, event );
 
+		logger.info(`onPointerMove(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 	}

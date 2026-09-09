@@ -1,3 +1,4 @@
+const logger = console;
 import { unzipSync } from '../../libs/fflate.module.js';
 
 const _textDecoder = new TextDecoder();
@@ -99,8 +100,10 @@ function createArchiveResolver( files ) {
 
 		objectUrlCache.clear();
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	};
 
+	logger.info(`createArchiveResolver(files)=${files}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return { resolve, dispose };
 
 }

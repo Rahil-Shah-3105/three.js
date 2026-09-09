@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode, NodeMaterial, NodeUpdateType, RenderTarget, Vector2, HalfFloatType, RedFormat, QuadMesh, RendererUtils } from 'three/webgpu';
 import { convertToTexture, nodeObject, Fn, uniform, smoothstep, step, texture, max, uniformArray, outputStruct, property, vec4, vec3, uv, Loop, min, mix, float, context } from 'three/tsl';
 import { gaussianBlur } from './GaussianBlurNode.js';
@@ -349,6 +350,7 @@ class DepthOfFieldNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

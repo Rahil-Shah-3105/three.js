@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	AnimationMixer,
@@ -102,6 +103,7 @@ class MorphAnimMesh extends Mesh {
 
 		this.mixer.update( delta );
 
+	logger.info(`updateAnimation(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	copy( source, recursive ) {

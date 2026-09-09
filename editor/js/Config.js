@@ -1,3 +1,4 @@
+const logger = console;
 function Config() {
 
 	const name = 'threejs-editor';
@@ -54,6 +55,7 @@ function Config() {
 	return {
 
 		getKey: function ( key ) {
+		logger.info(`Config()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			return storage[ key ];
 

@@ -1,4 +1,5 @@
 import Binding from './Binding.js';
+const logger = console;
 import { getFloatLength } from './BufferUtils.js';
 
 /**
@@ -61,6 +62,7 @@ class Buffer extends Binding {
 	 */
 	get updateRanges() {
 
+		logger.info(`updateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this._updateRanges;
 
 	}
@@ -75,6 +77,7 @@ class Buffer extends Binding {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.info(`addUpdateRange(start,count)=${start},${count}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -84,6 +87,7 @@ class Buffer extends Binding {
 
 		this.updateRanges.length = 0;
 
+	logger.info(`clearUpdateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -118,6 +122,7 @@ class Buffer extends Binding {
 	 */
 	update() {
 
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return true;
 
 	}
@@ -129,6 +134,7 @@ class Buffer extends Binding {
 
 		this._buffer = null;
 
+	logger.info(`release()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

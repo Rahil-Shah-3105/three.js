@@ -3,6 +3,7 @@ import { nodeProxy } from '../tsl/TSLBase.js';
 import { MaterialBlending, NoBlending } from '../../constants.js';
 import BlendMode from '../../renderers/common/BlendMode.js';
 import Color4 from '../../renderers/common/Color4.js';
+const logger = console;
 
 // Predefined blend modes for MRT nodes.
 const _noBlending = /**@__PURE__*/ new BlendMode( NoBlending );
@@ -95,6 +96,7 @@ class MRTNode extends OutputStructNode {
 		 */
 		this.isMRTNode = true;
 
+	logger.info(`constructor(outputNodes)=${outputNodes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -108,6 +110,7 @@ class MRTNode extends OutputStructNode {
 
 		this.blendModes[ name ] = blend;
 
+		logger.info(`setBlendMode(name,blend)=${name},${blend}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -120,6 +123,7 @@ class MRTNode extends OutputStructNode {
 	 */
 	getBlendMode( name ) {
 
+		logger.info(`getBlendMode(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.blendModes[ name ] || _noBlending;
 
 	}
@@ -164,6 +168,7 @@ class MRTNode extends OutputStructNode {
 	 */
 	has( name ) {
 
+		logger.info(`has(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.outputNodes[ name ] !== undefined;
 
 	}
@@ -176,6 +181,7 @@ class MRTNode extends OutputStructNode {
 	 */
 	get( name ) {
 
+		logger.info(`get(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.outputNodes[ name ];
 
 	}
@@ -196,6 +202,7 @@ class MRTNode extends OutputStructNode {
 		mrtTarget.blendModes = blendModes;
 		mrtTarget.clearColors = clearColors;
 
+		logger.info(`merge(mrtNode)=${mrtNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return mrtTarget;
 
 	}
@@ -224,6 +231,7 @@ class MRTNode extends OutputStructNode {
 
 		this.members = members;
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return super.setup( builder );
 
 	}

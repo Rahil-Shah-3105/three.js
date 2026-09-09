@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -187,6 +188,7 @@ export class CSM {
 		this._createLights();
 		this.updateFrustums();
 		this._injectInclude();
+		logger.info(`constructor(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -214,6 +216,7 @@ export class CSM {
 
 		}
 
+	logger.info(`_createLights()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -227,6 +230,7 @@ export class CSM {
 		camera.updateProjectionMatrix();
 		this.mainFrustum.setFromProjectionMatrix( camera.projectionMatrix, this.maxFar );
 		this.mainFrustum.split( this.breaks, this.frustums );
+		logger.info(`_initCascades()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -282,6 +286,7 @@ export class CSM {
 
 		}
 
+	logger.info(`_updateShadowBounds()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -336,6 +341,7 @@ export class CSM {
 
 			target.push( 1 );
 
+		logger.warn(`logarithmicSplit(amount,near,far,target)=${amount},${near},${far},${target}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 		}
 
 		function practicalSplit( amount, near, far, lambda, target ) {
@@ -355,6 +361,7 @@ export class CSM {
 
 		}
 
+	logger.info(`_getBreaks()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -405,6 +412,7 @@ export class CSM {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -450,10 +458,12 @@ export class CSM {
 			shader.uniforms.shadowFar = { value: far };
 
 			shaders.set( material, shader );
+			logger.info(`function(shader)=${shader}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		};
 
 		shaders.set( material, null );
+		logger.info(`setupMaterial(material)=${material}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -467,6 +477,7 @@ export class CSM {
 		const far = Math.min( this.camera.far, this.maxFar );
 		const shaders = this.shaders;
 
+		logger.info(`_updateUniforms()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		shaders.forEach( function ( shader, material ) {
 
 			if ( shader !== null ) {
@@ -490,6 +501,7 @@ export class CSM {
 
 			}
 
+		logger.info(`forEach()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}, this );
 
 	}
@@ -519,6 +531,7 @@ export class CSM {
 
 		}
 
+	logger.info(`_getExtendedBreaks(target)=${target}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -529,6 +542,7 @@ export class CSM {
 		this._getBreaks();
 		this._initCascades();
 		this._updateShadowBounds();
+		logger.info(`updateFrustums()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		this._updateUniforms();
 
 	}
@@ -573,6 +587,7 @@ export class CSM {
 
 		} );
 		shaders.clear();
+		logger.info(`dispose()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 

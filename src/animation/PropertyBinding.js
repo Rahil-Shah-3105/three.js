@@ -1,3 +1,4 @@
+const logger = console;
 import { warn, error } from '../utils.js';
 // Characters [].:/ are reserved for track binding syntax.
 const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -80,6 +81,7 @@ class Composite {
 
 		}
 
+	logger.info(`bind()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	unbind() {
@@ -92,6 +94,7 @@ class Composite {
 
 		}
 
+	logger.info(`unbind()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }
@@ -305,6 +308,7 @@ class PropertyBinding {
 
 				}
 
+				logger.info(`searchNodeSubtree(children)=${children}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 				return null;
 
 			};
@@ -319,6 +323,7 @@ class PropertyBinding {
 
 		}
 
+		logger.info(`findNode(root,nodeName)=${root},${nodeName}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return null;
 
 	}
@@ -372,6 +377,7 @@ class PropertyBinding {
 		this.targetObject[ this.propertyName ] = buffer[ offset ];
 		this.targetObject.needsUpdate = true;
 
+	logger.info(`_setValue_direct_setNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_setValue_direct_setMatrixWorldNeedsUpdate( buffer, offset ) {
@@ -379,6 +385,7 @@ class PropertyBinding {
 		this.targetObject[ this.propertyName ] = buffer[ offset ];
 		this.targetObject.matrixWorldNeedsUpdate = true;
 
+	logger.info(`_setValue_direct_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// EntireArray
@@ -393,6 +400,7 @@ class PropertyBinding {
 
 		}
 
+	logger.info(`_setValue_array(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_setValue_array_setNeedsUpdate( buffer, offset ) {
@@ -406,6 +414,7 @@ class PropertyBinding {
 		}
 
 		this.targetObject.needsUpdate = true;
+		logger.info(`_setValue_array_setNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -420,6 +429,7 @@ class PropertyBinding {
 		}
 
 		this.targetObject.matrixWorldNeedsUpdate = true;
+		logger.info(`_setValue_array_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -436,6 +446,7 @@ class PropertyBinding {
 		this.resolvedProperty[ this.propertyIndex ] = buffer[ offset ];
 		this.targetObject.needsUpdate = true;
 
+	logger.info(`_setValue_arrayElement_setNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_setValue_arrayElement_setMatrixWorldNeedsUpdate( buffer, offset ) {
@@ -443,6 +454,7 @@ class PropertyBinding {
 		this.resolvedProperty[ this.propertyIndex ] = buffer[ offset ];
 		this.targetObject.matrixWorldNeedsUpdate = true;
 
+	logger.info(`_setValue_arrayElement_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// HasToFromArray
@@ -458,6 +470,7 @@ class PropertyBinding {
 		this.resolvedProperty.fromArray( buffer, offset );
 		this.targetObject.needsUpdate = true;
 
+	logger.info(`_setValue_fromArray_setNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_setValue_fromArray_setMatrixWorldNeedsUpdate( buffer, offset ) {
@@ -465,6 +478,7 @@ class PropertyBinding {
 		this.resolvedProperty.fromArray( buffer, offset );
 		this.targetObject.matrixWorldNeedsUpdate = true;
 
+	logger.info(`_setValue_fromArray_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_getValue_unbound( targetArray, offset ) {

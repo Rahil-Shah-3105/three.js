@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
@@ -17,6 +18,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		texture.wrapS = THREE.RepeatWrapping;
 		texture.wrapT = THREE.RepeatWrapping;
 		texture.repeat.set( repeats / 2, repeats / 2 );
+		logger.info(`makeCheckerTexture(repeats)=${repeats}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return texture;
 
 	}
@@ -78,6 +80,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 					controls.update();
 
+				logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				},
 			};
 

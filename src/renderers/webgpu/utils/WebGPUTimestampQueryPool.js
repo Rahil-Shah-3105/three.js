@@ -4,6 +4,7 @@ import { submit } from './WebGPUUtils.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from '../descriptors/GPUCommandEncoderDescriptor.js';
 import GPUQuerySetDescriptor from '../descriptors/GPUQuerySetDescriptor.js';
+const logger = console;
 
 const _bufferDescriptor = new GPUBufferDescriptor();
 const _commandEncoderDescriptor = new GPUCommandEncoderDescriptor();
@@ -56,6 +57,7 @@ class WebGPUTimestampQueryPool extends TimestampQueryPool {
 
 		_bufferDescriptor.reset();
 
+	logger.info(`constructor(device,type,maxQueries)=${device},${type},${maxQueries}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -245,6 +247,7 @@ class WebGPUTimestampQueryPool extends TimestampQueryPool {
 
 			}
 
+			logger.info(`_resolveQueries()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return this.lastValue;
 
 		}
@@ -324,6 +327,7 @@ class WebGPUTimestampQueryPool extends TimestampQueryPool {
 		this.frames = [];
 		this.pendingResolve = null;
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

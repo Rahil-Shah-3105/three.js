@@ -1,3 +1,4 @@
+const logger = console;
 import { init } from './shared-orbitcontrols.js';
 import { EventDispatcher } from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
 
@@ -53,6 +54,7 @@ class ElementProxyReceiver extends EventDispatcher {
 		data.preventDefault = noop;
 		data.stopPropagation = noop;
 		this.dispatchEvent( data );
+		logger.warn(`handleEvent(data)=${data}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 	}
 	focus() {

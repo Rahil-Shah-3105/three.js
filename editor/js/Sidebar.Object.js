@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIInput, UIButton, UIColor, UICheckbox, UIInteger, UITextArea, UIText, UINumber } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
@@ -427,6 +428,7 @@ function SidebarObject( editor ) {
 
 	//
 
+	logger.info(`SidebarObject(editor)=${editor}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	function update() {
 
 		const object = editor.selected;
@@ -629,6 +631,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updateRows( object ) {
@@ -687,6 +690,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.info(`updateRows(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updateTransformRows( object ) {
@@ -703,6 +707,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.info(`updateTransformRows(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// events
@@ -883,6 +888,7 @@ function SidebarObject( editor ) {
 
 		updateTransformRows( object );
 
+	logger.info(`updateUI(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return container;

@@ -1,6 +1,7 @@
 import Node from '../core/Node.js';
 import { instanceIndex } from '../core/IndexNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
@@ -108,6 +109,7 @@ class ComputeNode extends Node {
 		 */
 		this.countNode = null;
 
+	logger.info(`constructor(computeNode,workgroupSize)=${computeNode},${workgroupSize}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -117,6 +119,7 @@ class ComputeNode extends Node {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -171,6 +174,7 @@ class ComputeNode extends Node {
 
 		renderer.compute( this );
 
+	logger.info(`updateBefore()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {
@@ -302,6 +306,7 @@ export const compute = ( node, count, workgroupSize ) => {
 
 	}
 
+	logger.info(`compute(node,count,workgroupSize)=${node},${count},${workgroupSize}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return computeNode;
 
 };

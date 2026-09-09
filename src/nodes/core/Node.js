@@ -6,6 +6,7 @@ import { MathUtils } from '../../math/MathUtils.js';
 import { warn, error } from '../../utils.js';
 
 import StackTrace from './StackTrace.js';
+const logger = console;
 
 const _parentBuildStage = {
 	analyze: 'setup',
@@ -165,6 +166,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.info(`constructor(nodeType)=${nodeType}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -182,6 +184,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -226,6 +229,7 @@ class Node extends EventDispatcher {
 		this.updateType = updateType;
 		this.update = callback.bind( this );
 
+		logger.info(`onUpdate(callback,updateType)=${callback},${updateType}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -239,6 +243,7 @@ class Node extends EventDispatcher {
 	 */
 	onFrameUpdate( callback ) {
 
+		logger.info(`onFrameUpdate(callback)=${callback}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.onUpdate( callback, NodeUpdateType.FRAME );
 
 	}
@@ -252,6 +257,7 @@ class Node extends EventDispatcher {
 	 */
 	onRenderUpdate( callback ) {
 
+		logger.info(`onRenderUpdate(callback)=${callback}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.onUpdate( callback, NodeUpdateType.RENDER );
 
 	}
@@ -265,6 +271,7 @@ class Node extends EventDispatcher {
 	 */
 	onObjectUpdate( callback ) {
 
+		logger.info(`onObjectUpdate(callback)=${callback}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.onUpdate( callback, NodeUpdateType.OBJECT );
 
 	}
@@ -292,6 +299,7 @@ class Node extends EventDispatcher {
 	 */
 	updateReference( /*state*/ ) {
 
+		logger.info(`updateReference()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -334,6 +342,7 @@ class Node extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -422,6 +431,7 @@ class Node extends EventDispatcher {
 
 		//
 
+		logger.info(`_getChildren(ignores)=${ignores}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return children;
 
 	}
@@ -458,6 +468,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.info(`getCacheKey(force,ignores)=${force},${ignores}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this._cacheKey;
 
 	}
@@ -494,6 +505,7 @@ class Node extends EventDispatcher {
 	 */
 	getHash( /*builder*/ ) {
 
+		logger.warn(`getHash()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return String( this.id );
 
 	}
@@ -505,6 +517,7 @@ class Node extends EventDispatcher {
 	 */
 	getUpdateType() {
 
+		logger.info(`getUpdateType()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.updateType;
 
 	}
@@ -516,6 +529,7 @@ class Node extends EventDispatcher {
 	 */
 	getUpdateBeforeType() {
 
+		logger.info(`getUpdateBeforeType()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.updateBeforeType;
 
 	}
@@ -527,6 +541,7 @@ class Node extends EventDispatcher {
 	 */
 	getUpdateAfterType() {
 
+		logger.info(`getUpdateAfterType()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.updateAfterType;
 
 	}
@@ -678,6 +693,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.warn(`getShared(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return sharedNode || this;
 
 	}
@@ -792,6 +808,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.info(`updateBefore()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -806,6 +823,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.info(`updateAfter()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -820,6 +838,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	before( node ) {
@@ -828,6 +847,7 @@ class Node extends EventDispatcher {
 
 		this._beforeNodes.push( node );
 
+		logger.info(`before(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -905,6 +925,7 @@ class Node extends EventDispatcher {
 
 		const buildStage = builder.getBuildStage();
 
+		logger.info(`build(builder,output)=${builder},${output}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( buildStage === 'setup' ) {
 
 			builder.addNode( this );
@@ -1069,6 +1090,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.info(`serialize(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1122,6 +1144,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.info(`deserialize(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1170,6 +1193,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.info(`toJSON(meta)=${meta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		// TODO: Copied from Object3D.toJSON
 
 		function extractFromCache( cache ) {

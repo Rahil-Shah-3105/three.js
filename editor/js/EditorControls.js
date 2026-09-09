@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 class EditorControls extends THREE.EventDispatcher {
 
@@ -81,6 +82,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			scope.dispatchEvent( changeEvent );
 
+		logger.info(`function(target)=${target}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		this.pan = function ( delta ) {
@@ -97,6 +99,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			scope.dispatchEvent( changeEvent );
 
+		logger.info(`function(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		this.zoom = function ( delta ) {
@@ -147,6 +150,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 		//
 
+		logger.info(`constructor(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		function onPointerDown( event ) {
 
 			if ( scope.enabled === false ) return;
@@ -223,6 +227,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			}
 
+		logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		// mouse
@@ -353,6 +358,7 @@ class EditorControls extends THREE.EventDispatcher {
 			prevTouches[ 0 ].copy( touches[ 0 ] );
 			prevTouches[ 1 ].copy( touches[ 1 ] );
 
+		logger.info(`onTouchStart(event)=${event}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 

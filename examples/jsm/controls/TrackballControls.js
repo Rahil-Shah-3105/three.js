@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -288,6 +289,7 @@ class TrackballControls extends Controls {
 		// force an update at start
 		this.update();
 
+	logger.info(`constructor(object,domElement)=${object},${domElement}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	connect( element ) {
@@ -416,6 +418,7 @@ class TrackballControls extends Controls {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -443,6 +446,7 @@ class TrackballControls extends Controls {
 		this._lastUp.copy( this.object.up );
 		this._lastZoom = this.object.zoom;
 
+	logger.info(`reset()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_panCamera() {
@@ -755,6 +759,7 @@ class TrackballControls extends Controls {
 
 		}
 
+	logger.info(`_checkDistances()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 }
@@ -831,6 +836,7 @@ function onPointerUp( event ) {
 
 	}
 
+logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onPointerCancel( event ) {
@@ -938,6 +944,7 @@ function onMouseDown( event ) {
 
 	this.dispatchEvent( _startEvent );
 
+logger.info(`onMouseDown(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onMouseMove( event ) {
@@ -966,6 +973,7 @@ function onMouseUp() {
 
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onMouseUp()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onMouseWheel( event ) {
@@ -998,6 +1006,7 @@ function onMouseWheel( event ) {
 	this.dispatchEvent( _startEvent );
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onMouseWheel(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onContextMenu( event ) {
@@ -1036,6 +1045,7 @@ function onTouchStart( event ) {
 
 	this.dispatchEvent( _startEvent );
 
+logger.info(`onTouchStart(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onTouchMove( event ) {
@@ -1101,6 +1111,7 @@ function onTouchEnd( event ) {
 
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onTouchEnd(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 export { TrackballControls };

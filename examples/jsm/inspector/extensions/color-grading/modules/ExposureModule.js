@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -68,6 +69,7 @@ export class ExposureModule extends Module {
 
 		this.exposureControl._setValue( this.params.exposure );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

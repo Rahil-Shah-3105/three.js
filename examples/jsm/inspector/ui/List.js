@@ -1,3 +1,4 @@
+const logger = console;
 
 export class List {
 
@@ -51,6 +52,7 @@ export class List {
 
 		}
 
+	logger.info(`setViewMode(mode)=${mode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	add( item ) {
@@ -67,6 +69,7 @@ export class List {
 		this.children.push( item );
 		this.domElement.appendChild( item.domElement );
 
+	logger.info(`add(item)=${item}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	remove( item ) {

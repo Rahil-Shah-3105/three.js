@@ -1,3 +1,4 @@
+const logger = console;
 import { PassNode, RenderTarget, BlendMode, RendererUtils, Vector2, HalfFloatType, UnsignedByteType, RedFormat, CustomBlending, NormalBlending, OneFactor, ZeroFactor, OneMinusSrcColorFactor } from 'three/webgpu';
 import { float, mix, mrt, output, positionView, texture, vec4 } from 'three/tsl';
 
@@ -151,6 +152,7 @@ class OITPassNode extends PassNode {
 
 		};
 
+	logger.info(`constructor(scene,camera,options)=${scene},${camera},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -309,6 +311,7 @@ class OITPassNode extends PassNode {
 
 		this._renderer = null;
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {

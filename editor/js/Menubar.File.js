@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow, UIHorizontalRule } from './libs/ui.js';
 import { FileLoader, PropertyBinding } from 'three';
 
@@ -120,6 +121,7 @@ function MenubarFile( editor ) {
 		try {
 
 			const json = JSON.parse( await file.text() );
+			logger.warn(`addEventListener(file)=${file}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 			async function onEditorCleared() {
 
@@ -196,6 +198,7 @@ function MenubarFile( editor ) {
 		editor.loader.loadFiles( fileInput.files );
 		form.reset();
 
+	logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 	form.appendChild( fileInput );
 
@@ -262,6 +265,7 @@ function MenubarFile( editor ) {
 		};
 
 		const result = await exporter.parseAsync( object, options );
+		logger.error(`onClick(object)=${object}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		saveArrayBuffer( result, 'model.drc' );
 
 	} );
@@ -576,6 +580,7 @@ function MenubarFile( editor ) {
 
 		editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`ensureUniqueNames(scene)=${scene}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return container;

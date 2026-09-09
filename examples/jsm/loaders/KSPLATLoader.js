@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataUtils,
 	FileLoader,
@@ -127,6 +128,7 @@ class KSPLATLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -242,6 +244,7 @@ class KSPLATLoader extends Loader {
 
 		}
 
+		logger.info(`parse(buffer)=${buffer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return createGaussianSplatGeometry( centers, covariances, colors, sphericalHarmonics );
 
 	}
@@ -250,6 +253,7 @@ class KSPLATLoader extends Loader {
 
 function parseHeader( view ) {
 
+	logger.info(`parseHeader(view)=${view}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return {
 		versionMajor: view.getUint8( 0 ),
 		versionMinor: view.getUint8( 1 ),

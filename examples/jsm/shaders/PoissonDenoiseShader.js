@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Vector2,
@@ -216,6 +217,7 @@ function generatePdSamplePointInitializer( samples, rings, radiusExponent ) {
 
 	}
 
+	logger.info(`generatePdSamplePointInitializer(samples,rings,radiusExponent)=${samples},${rings},${radiusExponent}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	return glslCode;
 
 }

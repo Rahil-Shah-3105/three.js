@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 const mouse = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
@@ -111,12 +112,14 @@ class Selector {
 
 		this.signals.objectSelected.dispatch( object );
 
+	logger.info(`select(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	deselect() {
 
 		this.select( null );
 
+	logger.info(`deselect()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

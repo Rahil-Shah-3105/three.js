@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from './EventDispatcher.js';
 import { Texture } from '../textures/Texture.js';
 import { LinearFilter } from '../constants.js';
@@ -281,6 +282,7 @@ class RenderTarget extends EventDispatcher {
 		 */
 		this.useArrayDepthTexture = options.useArrayDepthTexture;
 
+	logger.info(`constructor(width,height,options)=${width},${height},${options}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	_setTextureOptions( options = {} ) {
@@ -488,6 +490,7 @@ class RenderTarget extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

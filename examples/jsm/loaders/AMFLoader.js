@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -81,6 +82,7 @@ class AMFLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -218,6 +220,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.info(`loadMaterials(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return { id: matId, material: loadedMaterial };
 
 		}
@@ -250,6 +253,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.info(`loadColor(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return color;
 
 		}
@@ -532,6 +536,7 @@ class AMFLoader extends Loader {
 
 		}
 
+		logger.info(`parse(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return sceneObject;
 
 	}

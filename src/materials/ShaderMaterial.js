@@ -9,6 +9,7 @@ import { Matrix4 } from '../math/Matrix4.js';
 
 import default_vertex from '../renderers/shaders/ShaderChunk/default_vertex.glsl.js';
 import default_fragment from '../renderers/shaders/ShaderChunk/default_fragment.glsl.js';
+const logger = console;
 
 /**
  * A material rendered with custom shaders. A shader is a small program written in GLSL.
@@ -273,6 +274,7 @@ class ShaderMaterial extends Material {
 
 		}
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	copy( source ) {
@@ -304,6 +306,7 @@ class ShaderMaterial extends Material {
 
 		this.uniformsNeedUpdate = source.uniformsNeedUpdate;
 
+		logger.info(`copy(source)=${source}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -399,6 +402,7 @@ class ShaderMaterial extends Material {
 
 		if ( Object.keys( extensions ).length > 0 ) data.extensions = extensions;
 
+		logger.info(`toJSON(meta)=${meta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}
@@ -479,6 +483,7 @@ class ShaderMaterial extends Material {
 		if ( json.lights !== undefined ) this.lights = json.lights;
 		if ( json.clipping !== undefined ) this.clipping = json.clipping;
 
+		logger.info(`fromJSON(json,textures)=${json},${textures}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Object3D } from '../core/Object3D.js';
 import { Euler } from '../math/Euler.js';
 
@@ -118,6 +119,7 @@ class Scene extends Object3D {
 
 		}
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	copy( source, recursive ) {

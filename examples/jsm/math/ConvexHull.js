@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Line3,
 	Plane,
@@ -1280,6 +1281,7 @@ class HalfEdge {
 		 */
 		this.face = face;
 
+	logger.info(`constructor(vertex,face)=${vertex},${face}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

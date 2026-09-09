@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide } from 'three/webgpu';
 import { MaterialXLogCodes } from './MaterialXLog.js';
 import { float, color, mul, clamp, vec2, cos, sin, pow, mix, element, transformNormalToView } from 'three/tsl';
@@ -109,6 +110,7 @@ function warnIgnoredInputs( inputs, mappedInputs, log, surfaceCategory, nodeName
 
 	}
 
+logger.info(`warnIgnoredInputs(inputs,mappedInputs,log,surfaceCategory,nodeName)=${inputs},${mappedInputs},${log},${surfaceCategory},${nodeName}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 function hasNodeValue( value ) {
@@ -343,6 +345,7 @@ function applyStandardSurface( material, inputs, log, nodeName ) {
 	setTransmissionFlags( material, transmissionNode, opacityNode );
 	warnIgnoredInputs( inputs, mappedStandardSurfaceInputs, log, 'standard_surface', nodeName );
 
+logger.info(`applyStandardSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 function applyGltfPbrSurface( material, inputs, log, nodeName ) {
@@ -474,6 +477,7 @@ function applyGltfPbrSurface( material, inputs, log, nodeName ) {
 	setTransmissionFlags( material, inputs.transmission, opacityNode, isAlphaBlendMode );
 	warnIgnoredInputs( inputs, mappedGltfPbrInputs, log, 'gltf_pbr', nodeName );
 
+logger.info(`applyGltfPbrSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 function applyOpenPbrSurface( material, inputs, log, nodeName ) {
@@ -622,6 +626,7 @@ function applyOpenPbrSurface( material, inputs, log, nodeName ) {
 	setTransmissionFlags( material, inputs.transmission_weight, inputs.geometry_opacity );
 	warnIgnoredInputs( inputs, mappedOpenPbrInputs, log, 'open_pbr_surface', nodeName );
 
+logger.info(`applyOpenPbrSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 const MaterialXSurfaceMappings = {

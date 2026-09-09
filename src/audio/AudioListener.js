@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Quaternion } from '../math/Quaternion.js';
 import { Timer } from '../core/Timer.js';
@@ -73,6 +74,7 @@ class AudioListener extends Object3D {
 
 		this._timer = new Timer();
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -104,6 +106,7 @@ class AudioListener extends Object3D {
 
 		}
 
+		logger.info(`removeFilter()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -142,6 +145,7 @@ class AudioListener extends Object3D {
 		this.gain.connect( this.filter );
 		this.filter.connect( this.context.destination );
 
+		logger.info(`setFilter(value)=${value}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -211,6 +215,7 @@ class AudioListener extends Object3D {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

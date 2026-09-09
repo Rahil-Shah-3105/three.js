@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Euler,
@@ -235,6 +236,7 @@ function onMouseMove( event ) {
 
 	this.dispatchEvent( _changeEvent );
 
+logger.info(`onMouseMove(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onPointerlockChange() {
@@ -253,6 +255,7 @@ function onPointerlockChange() {
 
 	}
 
+logger.info(`onPointerlockChange()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onPointerlockError() {

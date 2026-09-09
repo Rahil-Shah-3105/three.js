@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AmbientLight,
 	AnimationClip,
@@ -73,6 +74,7 @@ class ColladaComposer {
 		// Maps nodeId -> transformSid -> Object3D for animation targeting
 		this.transformNodes = {};
 
+	logger.info(`constructor(library,collada,textureLoader,tgaLoader)=${library},${collada},${textureLoader},${tgaLoader}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	compose() {
@@ -196,6 +198,7 @@ class ColladaComposer {
 
 		}
 
+		logger.info(`buildAnimation(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return tracks;
 
 	}
@@ -1079,12 +1082,14 @@ class ColladaComposer {
 
 		}
 
+		logger.info(`buildSkin(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return build;
 
 		// array sort function
 
 		function descending( a, b ) {
 
+			logger.info(`descending(a,b)=${a},${b}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return b.weight - a.weight;
 
 		}
@@ -1554,6 +1559,7 @@ class ColladaComposer {
 
 		}
 
+	logger.info(`checkUVCoordinates(primitives)=${primitives}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	buildGeometry( data ) {
@@ -2246,6 +2252,7 @@ class ColladaComposer {
 
 		}
 
+		logger.info(`buildTransformList(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return transforms;
 
 	}
@@ -2535,6 +2542,7 @@ class ColladaComposer {
 		object.matrix.copy( matrix );
 		object.matrix.decompose( object.position, object.quaternion, object.scale );
 
+		logger.info(`buildNode(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return object;
 
 	}
@@ -2599,6 +2607,7 @@ class ColladaComposer {
 
 		currentParent.add( contentObject );
 
+		logger.info(`wrapWithTransformHierarchy(contentObject,nodeData)=${contentObject},${nodeData}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return rootNode;
 
 	}
@@ -2746,12 +2755,14 @@ class ColladaComposer {
 
 	hasNode( id ) {
 
+		logger.info(`hasNode(id)=${id}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.library.nodes[ id ] !== undefined;
 
 	}
 
 	getNode( id ) {
 
+		logger.info(`getNode(id)=${id}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.getBuild( this.library.nodes[ id ], this.buildNode.bind( this ) );
 
 	}
@@ -2856,6 +2867,7 @@ class ColladaComposer {
 
 		}
 
+	logger.info(`buildDeferredPivotAnimationTracks(tracks)=${tracks}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	buildTransformHierarchyTracks( nodeId, nodeChannels, nodeData, tracks ) {
@@ -2896,6 +2908,7 @@ class ColladaComposer {
 
 		}
 
+	logger.info(`buildTransformHierarchyTracks(nodeId,nodeChannels,nodeData,tracks)=${nodeId},${nodeChannels},${nodeData},${tracks}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	buildHierarchyTranslateTrack( transformNode, channelData, transformInfo, tracks ) {

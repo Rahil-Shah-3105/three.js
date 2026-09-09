@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Frustum,
 	Vector3,
@@ -241,6 +242,7 @@ class SelectionBox {
 
 		}
 
+	logger.info(`_updateFrustum(startPoint,endPoint)=${startPoint},${endPoint}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_searchChildInFrustum( frustum, object ) {
@@ -317,6 +319,7 @@ class SelectionBox {
 
 		}
 
+	logger.info(`_searchChildInFrustum(frustum,object)=${frustum},${object}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 }

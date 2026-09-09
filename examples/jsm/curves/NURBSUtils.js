@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3,
 	Vector4
@@ -386,6 +387,7 @@ function calcRationalCurveDerivatives( Pders ) {
 
 	}
 
+	logger.info(`calcRationalCurveDerivatives(Pders)=${Pders}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return CK;
 
 }
@@ -453,6 +455,7 @@ function calcSurfacePoint( p, q, U, V, P, u, v, target ) {
 	Sw.divideScalar( Sw.w );
 	target.set( Sw.x, Sw.y, Sw.z );
 
+logger.info(`calcSurfacePoint(p,q,U,V,P,u,v,target)=${p},${q},${U},${V},${P},${u},${v},${target}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 /**
@@ -516,6 +519,7 @@ function calcVolumePoint( p, q, r, U, V, W, P, u, v, w, target ) {
 	Sw.divideScalar( Sw.w );
 	target.set( Sw.x, Sw.y, Sw.z );
 
+logger.info(`calcVolumePoint(p,q,r,U,V,W,P,u,v,w,target)=${p},${q},${r},${U},${V},${W},${P},${u},${v},${w},${target}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 export {

@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../utils.js';
 
 /**
@@ -74,6 +75,7 @@ class Clock {
 		this.elapsedTime = 0;
 		this.running = true;
 
+	logger.info(`start()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -126,6 +128,7 @@ class Clock {
 
 		}
 
+		logger.info(`getDelta()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return diff;
 
 	}

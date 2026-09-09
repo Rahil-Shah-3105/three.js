@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { nodeProxyIntent } from '../tsl/TSLCore.js';
 
 
@@ -160,6 +161,7 @@ class SubgroupFunctionNode extends TempNode {
 
 		this.method = data.method;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

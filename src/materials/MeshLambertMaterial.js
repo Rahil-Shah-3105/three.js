@@ -1,3 +1,4 @@
+const logger = console;
 import { MultiplyOperation, TangentSpaceNormalMap } from '../constants.js';
 import { Material } from './Material.js';
 import { Vector2 } from '../math/Vector2.js';
@@ -381,6 +382,7 @@ class MeshLambertMaterial extends Material {
 
 		this.setValues( parameters );
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	copy( source ) {

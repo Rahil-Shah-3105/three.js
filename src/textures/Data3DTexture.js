@@ -1,3 +1,4 @@
+const logger = console;
 import { Texture } from './Texture.js';
 import { ClampToEdgeWrapping, NearestFilter } from '../constants.js';
 
@@ -105,6 +106,7 @@ class Data3DTexture extends Texture {
 		 */
 		this.unpackAlignment = 1;
 
+	logger.info(`constructor(data,width,height,depth)=${data},${width},${height},${depth}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**

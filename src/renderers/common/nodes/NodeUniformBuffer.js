@@ -1,4 +1,5 @@
 import UniformBuffer from '../UniformBuffer.js';
+const logger = console;
 import { getFloatLength } from '../BufferUtils.js';
 
 let _id = 0;
@@ -58,6 +59,8 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.updateRanges = value;
 
+	logger.info(`updateRanges(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
+	logger.info(`updateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -81,6 +84,7 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.addUpdateRange( start, count );
 
+	logger.info(`addUpdateRange(start,count)=${start},${count}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -90,6 +94,7 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.clearUpdateRanges();
 
+	logger.info(`clearUpdateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

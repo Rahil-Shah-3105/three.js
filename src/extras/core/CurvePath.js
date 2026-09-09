@@ -1,5 +1,6 @@
 import { Curve } from './Curve.js';
 import * as Curves from '../curves/Curves.js';
+const logger = console;
 
 /**
  * A base class extending {@link Curve}. `CurvePath` is simply an
@@ -138,6 +139,7 @@ class CurvePath extends Curve {
 		this.cacheLengths = null;
 		this.getCurveLengths();
 
+	logger.info(`updateArcLengths()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

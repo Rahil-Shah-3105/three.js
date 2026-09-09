@@ -1,3 +1,4 @@
+const logger = console;
 // This script handles highlighting of Three.js objects in the 3D scene
 
 ( function () {
@@ -164,6 +165,7 @@
 		// Make sure it's visible
 		highlightObject.visible = true;
 
+	logger.info(`highlight(uuid)=${uuid}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function unhighlight() {

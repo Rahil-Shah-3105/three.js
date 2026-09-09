@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide } from '../../constants.js';
 import { getUnlitUniformColorSpace } from '../shaders/UniformsUtils.js';
 import { Matrix3 } from '../../math/Matrix3.js';
@@ -576,6 +577,7 @@ function WebGLMaterials( renderer, properties ) {
 
 		}
 
+	logger.info(`refreshUniformsPhysical(uniforms,material,transmissionRenderTarget)=${uniforms},${material},${transmissionRenderTarget}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function refreshUniformsMatcap( uniforms, material ) {
@@ -598,6 +600,7 @@ function WebGLMaterials( renderer, properties ) {
 
 	}
 
+	logger.info(`WebGLMaterials(renderer,properties)=${renderer},${properties}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return {
 		refreshFogUniforms: refreshFogUniforms,
 		refreshMaterialUniforms: refreshMaterialUniforms

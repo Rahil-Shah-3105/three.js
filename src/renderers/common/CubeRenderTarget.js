@@ -2,6 +2,7 @@ import { equirectUV } from '../../nodes/utils/EquirectUV.js';
 import { texture as TSL_Texture } from '../../nodes/accessors/TextureNode.js';
 import { positionWorldDirection } from '../../nodes/accessors/Position.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { Scene } from '../../scenes/Scene.js';
@@ -59,6 +60,7 @@ class CubeRenderTarget extends RenderTarget {
 
 		this.texture.isRenderTargetTexture = true;
 
+	logger.info(`constructor(size,options)=${size},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

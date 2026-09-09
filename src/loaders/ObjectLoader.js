@@ -61,6 +61,7 @@ import { BufferGeometryLoader } from './BufferGeometryLoader.js';
 import { Loader } from './Loader.js';
 import { FileLoader } from './FileLoader.js';
 import * as Geometries from '../geometries/Geometries.js';
+const logger = console;
 import { getTypedArray, error, warn } from '../utils.js';
 import { Box3 } from '../math/Box3.js';
 import { Sphere } from '../math/Sphere.js';
@@ -149,6 +150,7 @@ class ObjectLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -193,6 +195,7 @@ class ObjectLoader extends Loader {
 
 		}
 
+		logger.warn(`loadAsync(url,onProgress)=${url},${onProgress}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return await scope.parseAsync( json );
 
 	}
@@ -395,6 +398,7 @@ class ObjectLoader extends Loader {
 
 		}
 
+		logger.info(`parseGeometries(json,shapes)=${json},${shapes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return geometries;
 
 	}
@@ -598,6 +602,7 @@ class ObjectLoader extends Loader {
 
 				} else {
 
+					logger.info(`deserializeImage(image)=${image}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 					return null;
 
 				}

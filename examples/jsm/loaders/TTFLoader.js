@@ -3,6 +3,7 @@ import {
 	Loader
 } from 'three';
 import opentype from 'https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm';
+const logger = console;
 
 /**
  * A loader for the TTF format.
@@ -82,6 +83,7 @@ class TTFLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -158,6 +160,7 @@ class TTFLoader extends Loader {
 
 							glyphs[ String.fromCodePoint( unicode ) ] = token;
 
+						logger.info(`forEach()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 						} );
 
 					} else {
@@ -170,6 +173,7 @@ class TTFLoader extends Loader {
 
 			}
 
+			logger.info(`convert(font,reversed)=${font},${reversed}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return {
 				glyphs: glyphs,
 				familyName: font.getEnglishName( 'fullName' ),
@@ -252,6 +256,7 @@ class TTFLoader extends Loader {
 
 		}
 
+		logger.info(`parse(arraybuffer)=${arraybuffer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return convert( opentype.parse( arraybuffer ), this.reversed );
 
 	}

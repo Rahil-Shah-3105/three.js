@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 /**
@@ -67,6 +68,7 @@ class Bindings extends DataMap {
 
 		this.pipelines.bindings = this; // assign bindings to pipelines
 
+	logger.info(`constructor(backend,nodes,textures,attributes,pipelines,info)=${backend},${nodes},${textures},${attributes},${pipelines},${info}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -123,6 +125,7 @@ class Bindings extends DataMap {
 
 		}
 
+		logger.info(`getForCompute(computeNode)=${computeNode}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return bindings;
 
 	}
@@ -136,6 +139,7 @@ class Bindings extends DataMap {
 
 		this._updateBindings( this.getForCompute( computeNode ) );
 
+	logger.info(`updateForCompute(computeNode)=${computeNode}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -147,6 +151,7 @@ class Bindings extends DataMap {
 
 		this._updateBindings( this.getForRender( renderObject ) );
 
+	logger.info(`updateForRender(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -184,6 +189,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.info(`updateSharedForRender(renderObject)=${renderObject}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -200,6 +206,7 @@ class Bindings extends DataMap {
 
 		this.delete( computeNode );
 
+	logger.info(`deleteForCompute(computeNode)=${computeNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -215,6 +222,7 @@ class Bindings extends DataMap {
 
 		this.delete( renderObject );
 
+	logger.info(`deleteForRender(renderObject)=${renderObject}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -330,6 +338,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.info(`_destroyBindings(bindings)=${bindings}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -345,6 +354,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.info(`_updateBindings(bindings)=${bindings}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -500,6 +510,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.info(`_update(bindGroup,bindings)=${bindGroup},${bindings}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

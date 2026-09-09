@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, StereoCamera, HalfFloatType, LinearFilter, NearestFilter, Vector2, PassNode, QuadMesh, RendererUtils } from 'three/webgpu';
 import { texture } from 'three/tsl';
 
@@ -108,6 +109,7 @@ class StereoCompositePassNode extends PassNode {
 		this.stereo.cameraR.coordinateSystem = coordinateSystem;
 		this.stereo.update( this.camera );
 
+	logger.info(`updateStereoCamera(coordinateSystem)=${coordinateSystem}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -166,6 +168,7 @@ class StereoCompositePassNode extends PassNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

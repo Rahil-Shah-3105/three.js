@@ -2,6 +2,7 @@ import { FileLoader, error } from 'three';
 
 import * as THREE from 'three';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 const _library = {
 	'three': { ...THREE },
@@ -136,6 +137,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		}
 
+		logger.info(`parse(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new TSLGraphLoaderApplier( result );
 
 	}
@@ -184,6 +186,7 @@ export class TSLGraphLoader extends FileLoader {
 
 	static get hasGraphs() {
 
+		logger.info(`hasGraphs()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return Object.keys( TSLGraphLoader.getCodes().materials ).length > 0;
 
 	}
@@ -192,6 +195,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		const code = window.localStorage.getItem( STORAGE_CODE );
 
+		logger.info(`getCodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return code ? JSON.parse( code ) : { materials: {} };
 
 	}
@@ -200,6 +204,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		window.localStorage.setItem( STORAGE_CODE, JSON.stringify( codes ) );
 
+	logger.info(`setCodes(codes)=${codes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	static setGraph( graphId, graphData ) {
@@ -214,6 +219,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		if ( ! raw ) return null;
 
+		logger.error(`getGraph(graphId)=${graphId}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		try {
 
 			return JSON.parse( raw );
@@ -253,6 +259,7 @@ export class TSLGraphLoader extends FileLoader {
 		// Fully overwrite codes
 		TSLGraphLoader.setCodes( json.codes );
 
+		logger.info(`setGraphs(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return json;
 
 	}

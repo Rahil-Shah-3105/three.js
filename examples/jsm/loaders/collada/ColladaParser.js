@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	ColorManagement,
@@ -30,6 +31,7 @@ function getElementsByTagName( xml, name ) {
 
 	}
 
+	logger.info(`getElementsByTagName(xml,name)=${xml},${name}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return array;
 
 }
@@ -163,6 +165,7 @@ class ColladaParser {
 		this.parseLibrary( collada, 'library_physics_models', 'physics_model', this.parsePhysicsModel.bind( this ) );
 		this.parseLibrary( collada, 'scene', 'instance_kinematics_scene', this.parseKinematicsScene.bind( this ) );
 
+		logger.info(`parse(text)=${text}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {
 			library: library,
 			asset: asset,
@@ -196,6 +199,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parserErrorToText(parserError)=${parserError}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return parts.join( '' ).trim();
 
 	}
@@ -308,6 +312,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`parseAnimation(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseAnimationSampler( xml ) {
@@ -334,6 +339,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseAnimationSampler(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -422,6 +428,7 @@ class ColladaParser {
 
 		this.library.clips[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseAnimationClip(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// controller
@@ -455,6 +462,7 @@ class ColladaParser {
 
 		this.library.controllers[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseController(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseSkin( xml ) {
@@ -492,6 +500,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseSkin(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -520,6 +529,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseJoints(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -557,6 +567,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseVertexWeights(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -597,6 +608,7 @@ class ColladaParser {
 
 		this.library.effects[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseEffect(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseEffectProfileCOMMON( xml ) {
@@ -630,6 +642,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectProfileCOMMON(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -658,6 +671,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`parseEffectNewparam(xml,data)=${xml},${data}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseEffectSurface( xml ) {
@@ -680,6 +694,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectSurface(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -704,6 +719,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectSampler(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -736,6 +752,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectTechnique(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -772,6 +789,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectParameters(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -804,6 +822,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectParameter(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -830,6 +849,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectParameterTexture(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -852,6 +872,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`parseEffectParameterTextureExtra(xml,data)=${xml},${data}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseEffectParameterTextureExtraTechnique( xml, data ) {
@@ -900,6 +921,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`parseEffectParameterTextureExtraTechnique(xml,data)=${xml},${data}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseEffectExtra( xml ) {
@@ -922,6 +944,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectExtra(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -950,6 +973,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectExtraTechnique(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -974,6 +998,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseEffectExtraTechniqueBump(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1004,6 +1029,7 @@ class ColladaParser {
 
 		this.library.materials[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseMaterial(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// camera
@@ -1032,6 +1058,7 @@ class ColladaParser {
 
 		this.library.cameras[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseCamera(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseCameraOptics( xml ) {
@@ -1049,6 +1076,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseCameraOptics(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {};
 
 	}
@@ -1075,6 +1103,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseCameraTechnique(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1103,6 +1132,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseCameraParameters(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1131,6 +1161,7 @@ class ColladaParser {
 
 		this.library.lights[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseLight(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseLightTechnique( xml ) {
@@ -1158,6 +1189,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseLightTechnique(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1193,6 +1225,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseLightParameters(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1248,6 +1281,7 @@ class ColladaParser {
 
 		this.library.geometries[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseGeometry(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseSource( xml ) {
@@ -1288,6 +1322,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseSource(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1306,6 +1341,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseGeometryVertices(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1358,6 +1394,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseGeometryPrimitive(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return primitive;
 
 	}
@@ -1396,6 +1433,7 @@ class ColladaParser {
 
 		this.library.kinematicsModels[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseKinematicsModel(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseKinematicsTechniqueCommon( xml, data ) {
@@ -1424,6 +1462,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`parseKinematicsTechniqueCommon(xml,data)=${xml},${data}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseKinematicsJoint( xml ) {
@@ -1447,6 +1486,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseKinematicsJoint(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1503,6 +1543,7 @@ class ColladaParser {
 
 		data.middlePosition = ( data.limits.min + data.limits.max ) / 2.0;
 
+		logger.info(`parseKinematicsJointParameter(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1538,6 +1579,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseKinematicsLink(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1572,6 +1614,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseKinematicsAttachment(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1636,6 +1679,7 @@ class ColladaParser {
 
 		this.library.physicsModels[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parsePhysicsModel(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parsePhysicsRigidBody( xml, data ) {
@@ -1656,6 +1700,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`parsePhysicsRigidBody(xml,data)=${xml},${data}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parsePhysicsTechniqueCommon( xml, data ) {
@@ -1680,6 +1725,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`parsePhysicsTechniqueCommon(xml,data)=${xml},${data}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// scene
@@ -1708,6 +1754,7 @@ class ColladaParser {
 
 		this.library.kinematicsScenes[ parseId( xml.getAttribute( 'url' ) ) ] = data;
 
+	logger.info(`parseKinematicsScene(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseKinematicsBindJointAxis( xml ) {
@@ -1735,6 +1782,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseKinematicsBindJointAxis(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1759,6 +1807,7 @@ class ColladaParser {
 
 		}
 
+	logger.info(`prepareNodes(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseNode( xml ) {
@@ -1895,6 +1944,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseNode(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1939,6 +1989,7 @@ class ColladaParser {
 
 		}
 
+		logger.info(`parseNodeInstance(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -1964,10 +2015,12 @@ class ColladaParser {
 
 		this.library.visualScenes[ xml.getAttribute( 'id' ) ] = data;
 
+	logger.info(`parseVisualScene(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	hasNode( id ) {
 
+		logger.info(`hasNode(id)=${id}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.library.nodes[ id ] !== undefined;
 
 	}

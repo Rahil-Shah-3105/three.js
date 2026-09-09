@@ -1,3 +1,4 @@
+const logger = console;
 import { Mesh } from '../objects/Mesh.js';
 import { MeshBasicMaterial } from '../materials/MeshBasicMaterial.js';
 import { SphereGeometry } from '../geometries/SphereGeometry.js';
@@ -107,6 +108,7 @@ class PointLightHelper extends Mesh {
 		}
 		*/
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

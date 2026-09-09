@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import {
 	NoToneMapping,
@@ -178,6 +179,7 @@ export class RendererModule extends Module {
 
 		this.domElement = card;
 
+	logger.info(`constructor(params,onChange,onRendererChange)=${params},${onChange},${onRendererChange}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	applyPixel( r, g, b, target = _tempRgb ) {
@@ -205,6 +207,7 @@ export class RendererModule extends Module {
 		this.exposureNumInput.value = this.params.exposure.toFixed( 2 );
 		this.exposureSlider.value = String( this.params.exposure );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	fromJSON( json ) {

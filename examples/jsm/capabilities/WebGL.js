@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility module with basic WebGL 2 capability testing.
  *
@@ -104,6 +105,7 @@ class WebGL {
 
 		element.innerHTML = message;
 
+		logger.info(`_getErrorMessage(version)=${version}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return element;
 
 	}

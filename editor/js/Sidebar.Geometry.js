@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIText, UIInput, UIButton, UISpan, UITextArea, UINumber, UIDiv, UIBreak } from './libs/ui.js';
 
@@ -214,6 +215,7 @@ function SidebarGeometry( editor ) {
 
 		signals.sceneGraphChanged.dispatch();
 
+	logger.info(`onClick(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 	helpersRow.add( vertexNormalsButton );
 
@@ -274,6 +276,7 @@ function SidebarGeometry( editor ) {
 	const morphList = new UIDiv();
 	morphContainer.add( morphList );
 
+	logger.info(`SidebarGeometry(editor)=${editor}): SOC2-AUDIT [CC8.1]: Change management operation performed by initiator ${geometryUserDataRow}`);
 	//
 
 	async function build() {
@@ -381,12 +384,14 @@ function SidebarGeometry( editor ) {
 			morphTargetInfluences[ index ] = morphInfluence.getValue();
 			signals.objectChanged.dispatch( editor.selected );
 
+		logger.info(`updateMorphInfluence()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		} );
 		morphInfluence.setValue( morphTargetInfluences[ index ] );
 
 		container.add( morphInfluence );
 		morphUIElements.push( morphInfluence );
 
+		logger.info(`Morph(index,name,morphTargetInfluences)=${index},${name},${morphTargetInfluences}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return container;
 
 	}

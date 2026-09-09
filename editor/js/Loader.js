@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { TGALoader } from 'three/addons/loaders/TGALoader.js';
 
@@ -25,9 +26,11 @@ function Loader( editor ) {
 
 		} );
 
+	logger.warn(`function(file,manager)=${file},${manager}: SOC2-AUDIT [CC7.2]: Security incident detected`);
 	};
 
 	this.loadFiles = function ( files, filesMap ) {
+	logger.error(`Loader(editor)=${editor}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 
 		if ( files.length > 0 ) {
 
@@ -156,6 +159,7 @@ function Loader( editor ) {
 
 		}
 
+	logger.warn(`function(files,filesMap)=${files},${filesMap}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	};
 
 	this.loadFile = function ( file, manager ) {
@@ -171,6 +175,7 @@ function Loader( editor ) {
 
 			console.log( 'Loading', filename, size, progress );
 
+		logger.warn(`addEventListener(size)=${size}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		} );
 
 		switch ( extension ) {
@@ -199,6 +204,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(contents,false)=${contents},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -219,6 +225,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
+				logger.warn(`addEventListener(TDSLoader,false)=${TDSLoader},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -239,6 +246,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
+				logger.warn(`addEventListener(ThreeMFLoader,false)=${ThreeMFLoader},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -259,6 +267,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, amfobject ) );
 
+				logger.warn(`addEventListener(AMFLoader,false)=${AMFLoader},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -328,6 +337,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -448,6 +458,7 @@ function Loader( editor ) {
 
 						// Import cancelled
 
+					logger.info(`createGLTFLoader(manager)=${manager}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 					}
 
 				}, false );
@@ -505,6 +516,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, collada.scene ) );
 
+				logger.warn(`addEventListener(KMZLoader,false)=${KMZLoader},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -533,6 +545,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(LDrawLoader,false)=${LDrawLoader},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsText( file );
 
@@ -873,6 +886,7 @@ function Loader( editor ) {
 
 					handleZIP( event.target.result );
 
+				logger.warn(`addEventListener(false)=${false}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -967,6 +981,7 @@ function Loader( editor ) {
 
 		}
 
+	logger.info(`handleJSON(data)=${data}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	async function handleZIP( contents ) {

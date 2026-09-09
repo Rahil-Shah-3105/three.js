@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -31,6 +32,7 @@ class SetMaterialCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`execute()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	undo() {
@@ -39,6 +41,7 @@ class SetMaterialCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {

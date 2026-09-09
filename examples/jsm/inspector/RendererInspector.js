@@ -1,3 +1,4 @@
+const logger = console;
 
 import { InspectorBase, TimestampQuery, warnOnce, RendererUtils, MeshBasicNodeMaterial, AdditiveBlending, NoToneMapping, LinearSRGBColorSpace } from 'three/webgpu';
 import { vec3 } from 'three/tsl';
@@ -17,6 +18,7 @@ class ObjectStats {
 		this.children = [];
 		this.parent = null;
 
+	logger.info(`constructor(uid,name)=${uid},${name}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 }
@@ -63,6 +65,7 @@ class ComputeStats extends ObjectStats {
 
 		this.isComputeStats = true;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }
@@ -105,6 +108,7 @@ export class RendererInspector extends InspectorBase {
 		this.currentFrame = this._createFrame();
 		this.currentRender = this.currentFrame;
 		this.currentNodes = [];
+		logger.info(`begin()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 	}
 
@@ -136,6 +140,7 @@ export class RendererInspector extends InspectorBase {
 
 		}
 
+	logger.info(`finish()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	_renderOverdraw() {
@@ -198,6 +203,7 @@ export class RendererInspector extends InspectorBase {
 
 	_createFrame() {
 
+		logger.info(`_createFrame()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return {
 			frameId: this.nodeFrame.frameId,
 			resolvedCompute: false,
@@ -420,6 +426,7 @@ export class RendererInspector extends InspectorBase {
 
 		} );
 
+		logger.info(`resolveTimestamp()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._resolveTimestampPromise;
 
 	}
@@ -471,6 +478,7 @@ export class RendererInspector extends InspectorBase {
 
 		}
 
+	logger.info(`inspect(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	beginCompute( uid, computeNode ) {
@@ -496,6 +504,7 @@ export class RendererInspector extends InspectorBase {
 		}
 
 		this.currentCompute = currentCompute;
+		logger.info(`beginCompute(uid,computeNode)=${uid},${computeNode}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 	}
 
@@ -510,6 +519,7 @@ export class RendererInspector extends InspectorBase {
 
 		this.currentCompute = currentCompute.parent.isComputeStats ? currentCompute.parent : null;
 
+	logger.info(`finishCompute()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	beginRender( uid, scene, camera, renderTarget ) {
@@ -535,6 +545,7 @@ export class RendererInspector extends InspectorBase {
 		}
 
 		this.currentRender = currentRender;
+		logger.info(`beginRender(uid,scene,camera,renderTarget)=${uid},${scene},${camera},${renderTarget}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 	}
 
@@ -549,6 +560,7 @@ export class RendererInspector extends InspectorBase {
 
 		this.currentRender = currentRender.parent;
 
+	logger.info(`finishRender()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 }

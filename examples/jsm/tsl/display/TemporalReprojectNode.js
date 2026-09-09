@@ -1,3 +1,4 @@
+const logger = console;
 import { EPSILON, Fn, If, abs, convertToTexture, dFdx, dFdy, dot, exp, float, floor, fwidth, getViewPosition, ivec2, luminance, max, min, mix, nodeObject, normalize, passTexture, screenCoordinate, select, smoothstep, sqrt, struct, texture, textureLoad, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, velocity, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 import { DepthTexture, HalfFloatType, Matrix4, NodeMaterial, NodeUpdateType, QuadMesh, RenderTarget, RendererUtils, TempNode, Vector2, Vector3 } from 'three/webgpu';
 import { ENV_RAY_LENGTH, ENV_RAY_LENGTH_THRESHOLD } from '../utils/SpecularHelpers.js';
@@ -459,6 +460,7 @@ function bindTemporalCameraUniforms( camera ) {
 		projectionMatrix.value.copy( cam.projectionMatrix );
 		projectionMatrixInverse.value.copy( cam.projectionMatrixInverse );
 		worldPosition.value.copy( cam.position );
+		logger.info(`updateFromCamera(cam)=${cam}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -722,6 +724,7 @@ class TemporalReprojectNode extends TempNode {
 		}
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -948,6 +951,7 @@ class TemporalReprojectNode extends TempNode {
 
 		} );
 
+		logger.info(`_buildResolve()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return resolve();
 
 	}

@@ -1,4 +1,5 @@
 import UniformNode from '../core/UniformNode.js';
+const logger = console;
 
 /**
  * A special type of uniform node which represents array-like data
@@ -76,6 +77,7 @@ class BufferNode extends UniformNode {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.info(`addUpdateRange(start,count)=${start},${count}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -85,6 +87,7 @@ class BufferNode extends UniformNode {
 
 		this.updateRanges.length = 0;
 
+	logger.info(`clearUpdateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

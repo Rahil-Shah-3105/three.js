@@ -2,6 +2,7 @@ import DataMap from './DataMap.js';
 import RenderObjectPipeline from './RenderObjectPipeline.js';
 import ComputePipeline from './ComputePipeline.js';
 import ProgrammableStage from './ProgrammableStage.js';
+const logger = console;
 
 /**
  * This renderer module manages the pipelines of the renderer.
@@ -74,6 +75,7 @@ class Pipelines extends DataMap {
 			compute: new Map()
 		};
 
+	logger.warn(`constructor(backend,nodes,info)=${backend},${nodes},${info}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -147,6 +149,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.info(`getForCompute(computeNode,bindings,promises)=${computeNode},${bindings},${promises}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data.pipeline;
 
 	}
@@ -242,6 +245,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.info(`getForRender(renderObject,promises)=${renderObject},${promises}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data.pipeline;
 
 	}
@@ -304,6 +308,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.info(`delete(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return super.delete( object );
 
 	}
@@ -333,6 +338,7 @@ class Pipelines extends DataMap {
 
 		this.getForRender( renderObject );
 
+	logger.info(`updateForRender(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -446,6 +452,7 @@ class Pipelines extends DataMap {
 
 		this.caches.delete( pipeline.cacheKey );
 
+	logger.info(`_releasePipeline(pipeline)=${pipeline}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -462,6 +469,7 @@ class Pipelines extends DataMap {
 		this.programs[ stage ].delete( code );
 
 		this.info.destroyProgram( program );
+		logger.info(`_releaseProgram(program)=${program}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -476,6 +484,7 @@ class Pipelines extends DataMap {
 
 		const data = this.get( computeNode );
 
+		logger.info(`_needsComputeUpdate(computeNode)=${computeNode}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data.pipeline === undefined || data.version !== computeNode.version;
 
 	}
@@ -491,6 +500,7 @@ class Pipelines extends DataMap {
 
 		const data = this.get( renderObject );
 
+		logger.info(`_needsRenderUpdate(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data.pipeline === undefined || this.backend.needsRenderUpdate( renderObject );
 
 	}

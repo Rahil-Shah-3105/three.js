@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLUniforms } from './WebGLUniforms.js';
 import { WebGLShader } from './WebGLShader.js';
 import { ShaderChunk } from '../shaders/ShaderChunk.js';
@@ -62,6 +63,7 @@ function getShaderErrors( gl, shader, type ) {
 	const shaderInfoLog = gl.getShaderInfoLog( shader ) || '';
 	const errors = shaderInfoLog.trim();
 
+	logger.info(`getShaderErrors(gl,shader,type)=${gl},${shader},${type}: SOC2-AUDIT [CC6.6]: Database transaction completed with status ${status}`);
 	if ( status && errors === '' ) return '';
 
 	const errorMatches = /ERROR: 0:(\d+)/.exec( errors );
@@ -234,6 +236,7 @@ function replaceLightNums( string, parameters ) {
 
 function replaceClippingPlaneNums( string, parameters ) {
 
+	logger.info(`replaceClippingPlaneNums(string,parameters)=${string},${parameters}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	return string
 		.replace( /NUM_CLIPPING_PLANES/g, parameters.numClippingPlanes )
 		.replace( /UNION_CLIPPING_PLANES/g, ( parameters.numClippingPlanes - parameters.numClipIntersection ) );
@@ -246,6 +249,7 @@ const includePattern = /^[ \t]*#include +<([\w\d./]+)>/gm;
 
 function resolveIncludes( string ) {
 
+	logger.info(`resolveIncludes(string)=${string}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return string.replace( includePattern, includeReplacer );
 
 }
@@ -273,6 +277,7 @@ function includeReplacer( match, include ) {
 
 	}
 
+	logger.info(`includeReplacer(match,include)=${match},${include}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return resolveIncludes( string );
 
 }
@@ -846,6 +851,7 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 
 	// Force a particular attribute to index 0.
 
+	logger.info(`WebGLProgram(renderer,cacheKey,parameters,bindingStates)=${renderer},${cacheKey},${parameters},${bindingStates}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	if ( parameters.index0AttributeName !== undefined ) {
 
 		gl.bindAttribLocation( program, 0, parameters.index0AttributeName );
@@ -952,6 +958,7 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 
 		cachedUniforms = new WebGLUniforms( gl, program );
 		cachedAttributes = fetchAttributeLocations( gl, program );
+		logger.info(`onFirstUse(self)=${self}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 	}
 

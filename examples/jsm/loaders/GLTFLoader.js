@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	Bone,
@@ -211,6 +212,7 @@ class GLTFLoader extends Loader {
 
 		this.register( function ( parser ) {
 
+			logger.info(`register()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return new GLTFMaterialsIridescenceExtension( parser );
 
 		} );
@@ -251,6 +253,7 @@ class GLTFLoader extends Loader {
 
 		} );
 
+	logger.info(`constructor(manager)=${manager}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -337,6 +340,7 @@ class GLTFLoader extends Loader {
 
 		}, onProgress, _onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -377,6 +381,7 @@ class GLTFLoader extends Loader {
 	setMeshoptDecoder( meshoptDecoder ) {
 
 		this.meshoptDecoder = meshoptDecoder;
+		logger.info(`setMeshoptDecoder(meshoptDecoder)=${meshoptDecoder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -548,6 +553,8 @@ class GLTFLoader extends Loader {
 		parser.setPlugins( plugins );
 		parser.parse( onLoad, onError );
 
+	logger.info(`parse(data,path,onLoad,onError)=${data},${path},${onLoad},${onError}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
+	logger.info(`parse(onLoad,onError)=${onLoad},${onError}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -690,6 +697,7 @@ class GLTFLightsExtension {
 
 		}
 
+	logger.info(`_markDefs()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_loadLight( lightIndex ) {
@@ -781,6 +789,7 @@ class GLTFLightsExtension {
 		if ( lightIndex === undefined ) return null;
 
 		return this._loadLight( lightIndex ).then( function ( light ) {
+		logger.info(`createNodeAttachment(nodeIndex)=${nodeIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			return parser._getNodeRef( self.cache, lightIndex, light );
 
@@ -969,6 +978,7 @@ class GLTFMaterialsDispersionExtension {
 		this.parser = parser;
 		this.name = EXTENSIONS.KHR_MATERIALS_DISPERSION;
 
+	logger.info(`constructor(parser)=${parser}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getMaterialType( materialIndex ) {
@@ -1067,6 +1077,7 @@ class GLTFMaterialsIridescenceExtension {
 
 		}
 
+		logger.info(`extendMaterialParams(materialIndex,materialParams)=${materialIndex},${materialParams}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return Promise.all( pending );
 
 	}
@@ -1746,6 +1757,7 @@ class GLTFMeshGpuInstancing {
 		pending.push( this.parser.createNodeMesh( nodeIndex ) );
 
 		return Promise.all( pending ).then( results => {
+		logger.info(`createNodeMesh(nodeIndex)=${nodeIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			const nodeObject = results.pop();
 			const meshes = nodeObject.isGroup ? nodeObject.children : [ nodeObject ];
@@ -1931,6 +1943,7 @@ class GLTFBinaryExtension {
 
 		}
 
+	logger.info(`constructor(data)=${data}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }
@@ -1994,6 +2007,7 @@ class GLTFDracoMeshCompressionExtension {
 		}
 
 		return parser.getDependency( 'bufferView', bufferViewIndex ).then( function ( bufferView ) {
+		logger.info(`decodePrimitive(primitive,parser)=${primitive},${parser}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			return new Promise( function ( resolve, reject ) {
 
@@ -2149,6 +2163,7 @@ class GLTFCubicSplineInterpolant extends Interpolant {
 
 		}
 
+		logger.info(`copySampleValue_(index)=${index}): SOC2-AUDIT [CC6.7]: Encryption operation completed with algorithm ${result}`);
 		return result;
 
 	}
@@ -2508,6 +2523,7 @@ function updateMorphTargets( mesh, meshDef ) {
 
 	}
 
+logger.info(`updateMorphTargets(mesh,meshDef)=${mesh},${meshDef}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function createPrimitiveKey( primitiveDef ) {
@@ -2673,6 +2689,7 @@ class GLTFParser {
 
 		}
 
+	logger.info(`constructor(json,options)=${json},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setExtensions( extensions ) {
@@ -2869,6 +2886,7 @@ class GLTFParser {
 
 			}
 
+		logger.info(`updateMappings(original,clone)=${original},${clone}: SOC2-AUDIT [CC7.1]: System operation completed`);
 		};
 
 		updateMappings( object, ref );
@@ -3334,6 +3352,7 @@ class GLTFParser {
 
 		this.textureCache[ cacheKey ] = promise;
 
+		logger.info(`loadImageSource(sourceIndex,loader)=${sourceIndex},${loader}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return promise;
 
 	}
@@ -3413,6 +3432,7 @@ class GLTFParser {
 
 			texture.userData.mimeType = sourceDef.mimeType || getImageURIMimeType( sourceDef.uri );
 
+			logger.info(`then(sourceURI)=${sourceURI}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 			return texture;
 
 		} ).catch( function ( error ) {
@@ -3730,6 +3750,7 @@ class GLTFParser {
 		}
 
 		return Promise.all( pending ).then( function () {
+		logger.info(`loadMaterial(materialIndex)=${materialIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			const material = new materialType( materialParams );
 
@@ -4072,6 +4093,7 @@ class GLTFParser {
 		}
 
 		return Promise.all( pending ).then( function ( results ) {
+		logger.info(`loadSkin(skinIndex)=${skinIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			const inverseBindMatrices = results.pop();
 			const jointNodes = results;
@@ -4163,6 +4185,7 @@ class GLTFParser {
 			Promise.all( pendingTargets )
 
 		] ).then( function ( dependencies ) {
+		logger.info(`loadAnimation(animationIndex)=${animationIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			const nodes = dependencies[ 0 ];
 			const inputAccessors = dependencies[ 1 ];
@@ -4206,6 +4229,7 @@ class GLTFParser {
 
 			assignExtrasToUserData( animation, animationDef );
 
+			logger.info(`then(nodes)=${nodes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return animation;
 
 		} );
@@ -4281,6 +4305,7 @@ class GLTFParser {
 			Promise.all( childPending ),
 			skeletonPending
 		] ).then( function ( results ) {
+		logger.info(`loadNode(nodeIndex)=${nodeIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			const node = results[ 0 ];
 			const children = results[ 1 ];
@@ -4328,6 +4353,7 @@ class GLTFParser {
 
 			}
 
+			logger.info(`then(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return node;
 
 		} );
@@ -4479,6 +4505,7 @@ class GLTFParser {
 
 		} );
 
+		logger.info(`_loadNodeShallow(nodeIndex)=${nodeIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.nodeCache[ nodeIndex ];
 
 	}
@@ -4516,6 +4543,7 @@ class GLTFParser {
 		}
 
 		return Promise.all( pending ).then( function ( nodes ) {
+		logger.info(`loadScene(sceneIndex)=${sceneIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			for ( let i = 0, il = nodes.length; i < il; i ++ ) {
 

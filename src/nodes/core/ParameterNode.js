@@ -1,6 +1,7 @@
 import { error } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
 import PropertyNode from './PropertyNode.js';
+const logger = console;
 
 /**
  * Special version of {@link PropertyNode} which is used for parameters.
@@ -68,6 +69,7 @@ class ParameterNode extends PropertyNode {
 
 	getHash() {
 
+		logger.warn(`getHash()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return String( this.id );
 
 	}

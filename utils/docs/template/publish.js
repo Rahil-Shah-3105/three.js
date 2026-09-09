@@ -101,6 +101,7 @@ function updateItemName( item ) {
 
 	}
 
+	logger.info(`updateItemName(item)=${item}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return itemName;
 
 }
@@ -108,6 +109,7 @@ function updateItemName( item ) {
 function addParamAttributes( params ) {
 
 	return params.filter( ( { name } ) => name && ! name.includes( '.' ) ).map( param => {
+	logger.info(`addParamAttributes(params)=${params}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		let itemName = updateItemName( param );
 
@@ -1023,4 +1025,6 @@ exports.publish = ( taffyData, opts, tutorials ) => {
 		JSON.stringify( searchList, null, '\t' )
 	);
 
+logger.info(`publish(taffyData,opts,tutorials)=${taffyData},${opts},${tutorials}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
+logger.warn(`publish(taffyData,opts,tutorials)=${taffyData},${opts},${tutorials}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 };

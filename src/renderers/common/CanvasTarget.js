@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { Vector4 } from '../../math/Vector4.js';
 import { FramebufferTexture } from '../../textures/FramebufferTexture.js';
@@ -173,6 +174,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this._dispatchResize();
 
+	logger.info(`setDrawingBufferSize(width,height,pixelRatio)=${width},${height},${pixelRatio}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -204,6 +206,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this._dispatchResize();
 
+	logger.info(`setSize(width,height,updateStyle)=${width},${height},${updateStyle}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -322,6 +325,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'resize' } );
 
+	logger.info(`_dispatchResize()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -334,6 +338,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

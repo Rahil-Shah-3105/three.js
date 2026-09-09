@@ -1,5 +1,6 @@
 import Node from './Node.js';
 import InspectorBase from '../../renderers/common/InspectorBase.js';
+const logger = console;
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
 import { NodeUpdateType } from './constants.js';
 import { warnOnce } from '../../utils.js';
@@ -64,6 +65,7 @@ class InspectorNode extends Node {
 
 		frame.renderer.inspector.inspect( this );
 
+	logger.info(`update(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

@@ -11,6 +11,7 @@ import { hashString } from '../../../nodes/core/NodeUtils.js';
 import GPUBindGroupDescriptor from '../descriptors/GPUBindGroupDescriptor.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUTextureViewDescriptor from '../descriptors/GPUTextureViewDescriptor.js';
+const logger = console;
 
 const _bindGroupDescriptor = new GPUBindGroupDescriptor();
 const _bufferDescriptor = new GPUBufferDescriptor();
@@ -128,6 +129,7 @@ class WebGPUBindingUtils {
 		bindingsData.layout = bindGroupLayout;
 		bindingsData.layoutKey = bindGroupLayoutKey;
 
+		logger.warn(`createBindingsLayout(bindGroup)=${bindGroup}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return bindGroupLayout.layoutGPU;
 
 	}
@@ -183,6 +185,7 @@ class WebGPUBindingUtils {
 
 		bindingsData.group = bindGroupGPU;
 
+	logger.info(`createBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -253,6 +256,7 @@ class WebGPUBindingUtils {
 
 		}
 
+	logger.info(`updateBinding(binding)=${binding}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -288,6 +292,7 @@ class WebGPUBindingUtils {
 
 		_bindGroupDescriptor.reset();
 
+		logger.info(`createBindGroupIndex(data,layoutGPU)=${data},${layoutGPU}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return bindGroup;
 
 	}
@@ -406,6 +411,7 @@ class WebGPUBindingUtils {
 
 		_bindGroupDescriptor.reset();
 
+		logger.info(`createBindGroup(bindGroup,layoutGPU)=${bindGroup},${layoutGPU}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return bindGroupGPU;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIRow, UISelect, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
@@ -48,6 +49,7 @@ function SidebarMaterialConstantProperty( editor, property, name, options ) {
 
 		}
 
+	logger.info(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	//

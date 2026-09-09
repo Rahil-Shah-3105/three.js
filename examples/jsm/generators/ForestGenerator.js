@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	Group,
@@ -141,6 +142,7 @@ class ForestGenerator {
 		this.mesh = mesh;
 		this.group = group;
 
+		logger.info(`build(terrain)=${terrain}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return group;
 
 	}

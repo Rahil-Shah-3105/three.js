@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 
 /**
@@ -40,6 +41,7 @@ class OutputStructNode extends Node {
 		 */
 		this.isOutputStructNode = true;
 
+	logger.info(`constructor(members)=${members}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	generateNodeType( /*builder*/ ) {

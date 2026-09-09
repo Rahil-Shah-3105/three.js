@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIRow, UIInput } from './libs/ui.js';
 
 import { MultiCmdsCommand } from './commands/MultiCmdsCommand.js';
@@ -51,6 +52,7 @@ function SidebarSettingsShortcuts( editor ) {
 
 			shortcutInput.dom.select();
 
+		logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		} );
 
 		// If the value of the input field is invalid, revert the input field

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -73,6 +74,7 @@ export class HueModule extends Module {
 
 		this.hueShiftControl._setValue( this.params.hueShift );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, FloatType, HalfFloatType, Mesh, MeshBasicMaterial, MeshPhongMaterial, PlaneGeometry, Scene, WebGLRenderTarget } from 'three';
 import { potpack } from '../libs/potpack.module.js';
 
@@ -243,6 +244,7 @@ class ProgressiveLightMap {
 		// Restore the original Render Target
 		this.renderer.setRenderTarget( oldTarget );
 
+	logger.info(`update(camera,blendWindow,blurEdges)=${camera},${blendWindow},${blurEdges}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

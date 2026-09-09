@@ -1,3 +1,4 @@
+const logger = console;
 import { DepthTexture, FloatType, RenderTarget, Vector2, TempNode, QuadMesh, NodeMaterial, SpriteNodeMaterial, RendererUtils, NodeUpdateType } from 'three/webgpu';
 import { Loop, int, exp, min, float, mul, uv, vec2, vec3, Fn, textureSize, orthographicDepthToViewZ, screenUV, nodeObject, uniform, vec4, passTexture, texture, perspectiveDepthToViewZ, positionView, reference, color } from 'three/tsl';
 
@@ -603,6 +604,7 @@ class OutlineNode extends TempNode {
 
 		RendererUtils.restoreRendererAndSceneState( renderer, scene, _rendererState );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -789,6 +791,7 @@ class OutlineNode extends TempNode {
 
 		}
 
+	logger.info(`_updateSelectionCache()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -2,6 +2,7 @@ import { GLSLNodeParser, NodeBuilder, TextureNode, vectorComponents, CodeNode } 
 
 import NodeUniformBuffer from '../../common/nodes/NodeUniformBuffer.js';
 import NodeUniformsGroup from '../../common/nodes/NodeUniformsGroup.js';
+const logger = console;
 
 import { NodeSampledTexture, NodeSampledCubeTexture, NodeSampledTexture3D } from '../../common/nodes/NodeSampledTexture.js';
 
@@ -440,6 +441,7 @@ ${ flowData.code }
 
 		}
 
+	logger.info(`setupPBO(storageBufferNode)=${storageBufferNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1223,6 +1225,7 @@ ${ flowData.code }
 
 		}
 
+		logger.info(`getVaryings(shaderStage)=${shaderStage}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return snippet;
 
 	}
@@ -1489,6 +1492,7 @@ ${ flowData.code }
 
 		this.builtins[ 'vertex' ].push( `out float gl_ClipDistance[ ${ planeCount } ]` );
 
+	logger.info(`enableHardwareClipping(planeCount)=${planeCount}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	/**
@@ -1566,6 +1570,7 @@ ${vars}
 	 */
 	_getGLSLVertexCode( shaderData ) {
 
+		logger.info(`_getGLSLVertexCode(shaderData)=${shaderData}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return `#version 300 es
 
 ${ this.getSignature() }
@@ -1618,6 +1623,7 @@ void main() {
 	 */
 	_getGLSLFragmentCode( shaderData ) {
 
+		logger.info(`_getGLSLFragmentCode(shaderData)=${shaderData}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return `#version 300 es
 
 ${ this.getSignature() }
@@ -1748,6 +1754,7 @@ void main() {
 
 		}
 
+	logger.info(`buildCode()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1856,6 +1863,7 @@ void main() {
 
 		}
 
+		logger.info(`getUniformFromNode(node,type,shaderStage,name)=${node},${type},${shaderStage},${name}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return uniformNode;
 
 	}

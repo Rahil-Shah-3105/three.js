@@ -1,3 +1,4 @@
+const logger = console;
 import { error } from '../../utils.js';
 
 function WebGLInfo( gl ) {
@@ -15,6 +16,7 @@ function WebGLInfo( gl ) {
 		lines: 0
 	};
 
+	logger.info(`WebGLInfo(gl)=${gl}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	function update( count, mode, instanceCount ) {
 
 		render.calls ++;
@@ -47,6 +49,7 @@ function WebGLInfo( gl ) {
 
 		}
 
+	logger.info(`update(count,mode,instanceCount)=${count},${mode},${instanceCount}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function reset() {

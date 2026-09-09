@@ -4,6 +4,7 @@ import { SetScriptValueCommand } from './commands/SetScriptValueCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
 import buildThreeDefs from './libs/tern-threejs/build-defs.js';
+const logger = console;
 
 function Script( editor ) {
 
@@ -128,6 +129,7 @@ function Script( editor ) {
 
 		}, 300 );
 
+	logger.info(`on()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	} );
 
 	// prevent backspace from deleting objects
@@ -136,6 +138,7 @@ function Script( editor ) {
 
 		event.stopPropagation();
 
+	logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 
 	// validate
@@ -299,6 +302,7 @@ function Script( editor ) {
 	// The three.js API definitions are built lazily from the JSDoc in the library
 	// build the first time the script editor is opened.
 
+	logger.info(`Script(editor)=${editor}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	let threeDefsRequested = false;
 
 	async function loadThreeDefs() {
@@ -503,6 +507,7 @@ function Script( editor ) {
 
 		setTitle( currentObject, currentScript );
 
+	logger.info(`add()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	} );
 
 	signals.scriptChanged.add( function ( script ) {

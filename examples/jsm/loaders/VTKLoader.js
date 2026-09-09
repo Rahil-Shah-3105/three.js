@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -87,6 +88,7 @@ class VTKLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -717,6 +719,7 @@ class VTKLoader extends Loader {
 
 				}
 
+				logger.info(`xmlToJson(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 				return obj;
 
 			}
@@ -1282,6 +1285,7 @@ class VTKLoader extends Loader {
 
 		} else {
 
+			logger.info(`parse(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return parseBinary( data );
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { sample3DLUT } from '../LUTMath.js';
 
@@ -84,6 +85,7 @@ export class ImportedCubeModule extends Module {
 
 		this.weightControl._setValue( this.params.weight );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from './Camera.js';
 import { RAD2DEG, DEG2RAD } from '../math/MathUtils.js';
 import { Vector2 } from '../math/Vector2.js';
@@ -378,6 +379,7 @@ class PerspectiveCamera extends Camera {
 
 		this.projectionMatrixInverse.copy( this.projectionMatrix ).invert();
 
+	logger.info(`updateProjectionMatrix()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON( meta ) {

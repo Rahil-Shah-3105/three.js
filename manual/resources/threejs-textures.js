@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -79,6 +80,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				renderer.render( scene, camera );
 				renderer.setRenderTarget( null );
 
+			logger.info(`update(time,renderInfo)=${time},${renderInfo}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			},
 			render( renderInfo ) {
 

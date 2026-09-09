@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Euler } from 'three';
 
@@ -41,6 +42,7 @@ class SetRotationCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`execute()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	undo() {
@@ -49,12 +51,14 @@ class SetRotationCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	update( command ) {
 
 		this.newRotation.copy( command.newRotation );
 
+	logger.info(`update(command)=${command}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {

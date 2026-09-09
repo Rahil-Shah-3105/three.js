@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../../math/Vector3.js';
 import { Group } from '../../objects/Group.js';
 
@@ -144,6 +145,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`dispatchEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		return this;
 
 	}
@@ -175,6 +177,7 @@ class WebXRController {
 
 		this.dispatchEvent( { type: 'connected', data: inputSource } );
 
+		logger.info(`connect(inputSource)=${inputSource}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -207,6 +210,7 @@ class WebXRController {
 
 		}
 
+		logger.info(`disconnect(inputSource)=${inputSource}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -405,6 +409,7 @@ class WebXRController {
 
 		}
 
+		logger.info(`update(inputSource,frame,referenceSpace)=${inputSource},${frame},${referenceSpace}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}

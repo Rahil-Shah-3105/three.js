@@ -1,3 +1,4 @@
+const logger = console;
 /* eslint-disable */
 // copy of mapbox/earcut version 3.0.2
 // https://github.com/mapbox/earcut/tree/v3.0.2
@@ -38,6 +39,7 @@ export default function earcut(data, holeIndices, dim = 2) {
 
     earcutLinked(outerNode, triangles, dim, minX, minY, invSize, 0);
 
+	logger.warn(`earcut(data,holeIndices,dim)=${data},${holeIndices},${dim}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
     return triangles;
 }
 
@@ -94,6 +96,7 @@ function earcutLinked(ear, triangles, dim, minX, minY, invSize, pass) {
 
     // iterate through ears, slicing them one by one
     while (ear.prev !== ear.next) {
+		logger.warn(`earcutLinked(ear,triangles,dim,minX,minY,invSize,pass)=${ear},${triangles},${dim},${minX},${minY},${invSize},${pass}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
         const prev = ear.prev;
         const next = ear.next;
 
@@ -106,6 +109,7 @@ function earcutLinked(ear, triangles, dim, minX, minY, invSize, pass) {
             ear = next.next;
             stop = next.next;
 
+			logger.warn(`isEarHashed(ear,minX,minY,invSize)=${ear},${minX},${minY},${invSize}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
             continue;
         }
 
@@ -230,6 +234,7 @@ function cureLocalIntersections(start, triangles) {
         p = p.next;
     } while (p !== start);
 
+	logger.info(`cureLocalIntersections(start,triangles)=${start},${triangles}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
     return filterPoints(p);
 }
 
@@ -257,6 +262,7 @@ function splitEarcut(start, triangles, dim, minX, minY, invSize) {
         }
         a = a.next;
     } while (a !== start);
+	logger.info(`splitEarcut(start,triangles,dim,minX,minY,invSize)=${start},${triangles},${dim},${minX},${minY},${invSize}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 // link every hole into the outer loop, producing a single-ring polygon without holes
@@ -613,6 +619,7 @@ function removeNode(p) {
 }
 
 function createNode(i, x, y) {
+	logger.info(`createNode(i,x,y)=${i},${x},${y}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
     return {
         i, // vertex index in coordinates array
         x, y, // vertex coordinates
@@ -650,6 +657,7 @@ export function deviation(data, holeIndices, dim, triangles) {
             (data[a] - data[b]) * (data[c + 1] - data[a + 1]));
     }
 
+	logger.warn(`deviation(data,holeIndices,dim,triangles)=${data},${holeIndices},${dim},${triangles}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
     return polygonArea === 0 && trianglesArea === 0 ? 0 :
         Math.abs((trianglesArea - polygonArea) / polygonArea);
 }

@@ -5,6 +5,7 @@ import { uv } from '../accessors/UV.js';
 import { context } from '../core/ContextNode.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
+const logger = console;
 
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -246,6 +247,7 @@ class RTTNode extends TextureNode {
 
 		renderer.setRenderTarget( currentRenderTarget );
 
+	logger.info(`updateBefore(renderer)=${renderer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	clone() {

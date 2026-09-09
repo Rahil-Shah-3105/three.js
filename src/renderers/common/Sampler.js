@@ -1,4 +1,5 @@
 import Binding from './Binding.js';
+const logger = console;
 
 /**
  * Represents a sampler binding type.
@@ -59,6 +60,7 @@ class Sampler extends Binding {
 		 */
 		this.isSampler = true;
 
+	logger.info(`constructor(name,texture)=${name},${texture}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -104,6 +106,7 @@ class Sampler extends Binding {
 
 		}
 
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return false;
 
 	}
@@ -117,6 +120,7 @@ class Sampler extends Binding {
 		this.generation = null;
 		this.version = - 1;
 
+	logger.info(`reset()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -126,6 +130,7 @@ class Sampler extends Binding {
 
 		this._texture = null;
 
+	logger.info(`release()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

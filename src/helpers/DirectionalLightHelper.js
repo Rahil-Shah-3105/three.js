@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Object3D } from '../core/Object3D.js';
 import { Line } from '../objects/Line.js';
@@ -144,6 +145,7 @@ class DirectionalLightHelper extends Object3D {
 		this.targetLine.lookAt( _v2 );
 		this.targetLine.scale.z = _v3.length();
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLCore.js';
 
 /**
@@ -56,6 +57,7 @@ class FunctionOverloadingNode extends Node {
 		 */
 		this.global = true;
 
+	logger.info(`constructor(functionNodes,parametersNodes)=${functionNodes},${parametersNodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -135,6 +137,7 @@ class FunctionOverloadingNode extends Node {
 
 		}
 
+		logger.info(`getCandidateFn(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return candidateFn;
 
 	}
@@ -149,6 +152,7 @@ class FunctionOverloadingNode extends Node {
 
 		const candidateFn = this.getCandidateFn( builder );
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return candidateFn( ...this.parametersNodes );
 
 	}

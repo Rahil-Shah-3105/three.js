@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLProperties() {
 
 	let properties = new WeakMap();
@@ -33,6 +34,7 @@ function WebGLProperties() {
 
 		properties.get( object )[ key ] = value;
 
+	logger.info(`update(object,key,value)=${object},${key},${value}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function dispose() {

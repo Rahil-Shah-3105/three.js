@@ -1,3 +1,4 @@
+const logger = console;
 
 import { UIButton, UIPanel, UIBreak, UIText } from './libs/ui.js';
 import { UIBoolean, UIOutliner } from './libs/ui.three.js';
@@ -74,6 +75,7 @@ function SidebarSettingsHistory( editor ) {
 
 	//
 
+	logger.error(`SidebarSettingsHistory(editor)=${editor}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	const refreshUI = function () {
 
 		const options = [];

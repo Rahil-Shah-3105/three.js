@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { WebGPURenderer } from 'three/webgpu';
 
 import { UINumber, UIPanel, UIRow, UISelect, UIText } from './libs/ui.js';
@@ -88,6 +89,7 @@ function SidebarProjectRenderer( editor ) {
 
 		signals.rendererUpdated.dispatch();
 
+	logger.info(`updateShadows()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// Tonemapping
@@ -123,6 +125,7 @@ function SidebarProjectRenderer( editor ) {
 		currentRenderer.toneMapping = parseFloat( toneMappingSelect.getValue() );
 		currentRenderer.toneMappingExposure = toneMappingExposure.getValue();
 		signals.rendererUpdated.dispatch();
+		logger.info(`updateToneMapping()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -152,6 +155,7 @@ function SidebarProjectRenderer( editor ) {
 		signals.rendererCreated.dispatch( currentRenderer );
 		signals.rendererUpdated.dispatch();
 
+	logger.info(`createRenderer()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	createRenderer();
@@ -183,6 +187,7 @@ function SidebarProjectRenderer( editor ) {
 
 		signals.rendererUpdated.dispatch();
 
+	logger.info(`add()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 
 	signals.rendererUpdated.add( function () {

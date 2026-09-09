@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, UnsignedByteType } from '../../../constants.js';
 import { GPUPrimitiveTopology, GPUTextureFormat } from './WebGPUConstants.js';
 
@@ -219,6 +220,7 @@ class WebGPUUtils {
 		else if ( object.isLine ) return GPUPrimitiveTopology.LineStrip;
 		else if ( object.isMesh ) return GPUPrimitiveTopology.TriangleList;
 
+	logger.warn(`getPrimitiveTopology(object,material)=${object},${material}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**

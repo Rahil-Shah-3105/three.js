@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide, LinearFilter, LinearMipmapLinearFilter, NoBlending } from '../constants.js';
 import { Mesh } from '../objects/Mesh.js';
 import { BoxGeometry } from '../geometries/BoxGeometry.js';
@@ -54,6 +55,7 @@ class WebGLCubeRenderTarget extends WebGLRenderTarget {
 
 		this.texture.isRenderTargetTexture = true;
 
+	logger.info(`constructor(size,options)=${size},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

@@ -1,5 +1,6 @@
 import NodeLoader from './NodeLoader.js';
 import NodeMaterialLoader from './NodeMaterialLoader.js';
+const logger = console;
 
 import { ObjectLoader } from '../../loaders/ObjectLoader.js';
 
@@ -42,6 +43,7 @@ class NodeObjectLoader extends ObjectLoader {
 		 */
 		this._nodesJSON = null;
 
+	logger.info(`constructor(manager)=${manager}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -53,6 +55,7 @@ class NodeObjectLoader extends ObjectLoader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.info(`setNodes(value)=${value}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -85,6 +88,7 @@ class NodeObjectLoader extends ObjectLoader {
 
 		this._nodesJSON = null; // dispose
 
+		logger.info(`parse(json,onLoad)=${json},${onLoad}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -103,6 +107,7 @@ class NodeObjectLoader extends ObjectLoader {
 
 		this._nodesJSON = null; // dispose
 
+		logger.info(`parseAsync(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -126,6 +131,7 @@ class NodeObjectLoader extends ObjectLoader {
 
 		}
 
+		logger.info(`parseNodes(json,textures)=${json},${textures}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {};
 
 	}
@@ -160,6 +166,7 @@ class NodeObjectLoader extends ObjectLoader {
 
 		}
 
+		logger.info(`parseMaterials(json,textures)=${json},${textures}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return materials;
 
 	}

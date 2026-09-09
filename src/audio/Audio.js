@@ -1,3 +1,4 @@
+const logger = console;
 import { Object3D } from '../core/Object3D.js';
 import { warn } from '../utils.js';
 
@@ -214,6 +215,7 @@ class Audio extends Object3D {
 		 */
 		this.filters = [];
 
+	logger.info(`constructor(listener)=${listener}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -242,6 +244,7 @@ class Audio extends Object3D {
 		this.source = audioNode;
 		this.connect();
 
+		logger.info(`setNodeSource(audioNode)=${audioNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}

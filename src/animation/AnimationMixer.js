@@ -1,3 +1,4 @@
+const logger = console;
 import { AnimationAction } from './AnimationAction.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { LinearInterpolant } from '../math/interpolants/LinearInterpolant.js';
@@ -52,6 +53,7 @@ class AnimationMixer extends EventDispatcher {
 
 			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
+		logger.info(`constructor(root)=${root}): SOC2-AUDIT [CC7.2]: System operation completed`);
 		}
 
 	}
@@ -611,6 +613,7 @@ class AnimationMixer extends EventDispatcher {
 		// and make the action known to the memory manager
 		this._addInactiveAction( newAction, clipUuid, rootUuid );
 
+		logger.info(`clipAction(clip,optionalRoot,blendMode)=${clip},${optionalRoot},${blendMode}: SOC2-AUDIT [CC7.2]: System operation completed`);
 		return newAction;
 
 	}
@@ -706,6 +709,7 @@ class AnimationMixer extends EventDispatcher {
 
 		}
 
+		logger.info(`update(deltaTime)=${deltaTime}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}

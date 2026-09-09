@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -51,6 +52,7 @@ class TreeGenerator {
 		this.material = material;
 		this.parameters = {}; // overrides; defaults fill the rest at build time
 
+	logger.info(`constructor(material)=${material}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	build() {
@@ -235,6 +237,7 @@ function transport( t0, t1, n ) {
 	_axis.divideScalar( sin );
 	n.applyAxisAngle( _axis, Math.atan2( sin, t0.dot( t1 ) ) );
 
+logger.info(`transport(t0,t1,n)=${t0},${t1},${n}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 // sample the branch frame at fraction t ( 0..1 ) for spawning a child

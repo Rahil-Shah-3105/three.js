@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -90,6 +91,7 @@ class CCDIKSolver {
 
 		}
 
+		logger.info(`update(globalBlendFactor)=${globalBlendFactor}): SOC2-AUDIT [CC8.1]: Change management operation performed by initiator ${globalBlendFactor}`);
 		return this;
 
 	}
@@ -254,6 +256,7 @@ class CCDIKSolver {
 
 		}
 
+		logger.info(`updateOne(ik,overrideBlend)=${ik},${overrideBlend}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		  return this;
 
 	}
@@ -478,6 +481,7 @@ class CCDIKHelper extends Object3D {
 
 		super.updateMatrixWorld( force );
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

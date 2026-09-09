@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Object3D } from '../core/Object3D.js';
 import { PerspectiveCamera } from './PerspectiveCamera.js';
@@ -166,6 +167,7 @@ class CubeCamera extends Object3D {
 
 		}
 
+	logger.info(`updateCoordinateSystem()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -251,6 +253,7 @@ class CubeCamera extends Object3D {
 		renderer.xr.enabled = currentXrEnabled;
 
 		renderTarget.texture.needsPMREMUpdate = true;
+		logger.info(`update(renderer,scene)=${renderer},${scene}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

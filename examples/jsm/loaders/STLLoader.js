@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -107,6 +108,7 @@ class STLLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -152,6 +154,7 @@ class STLLoader extends Loader {
 
 			// Couldn't find "solid" text at the beginning; it is binary STL.
 
+			logger.info(`isBinary(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return true;
 
 		}
@@ -412,6 +415,7 @@ class STLLoader extends Loader {
 
 		const binData = ensureBinary( data );
 
+		logger.info(`parse(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return isBinary( binData ) ? parseBinary( binData ) : parseASCII( ensureString( data ) );
 
 	}

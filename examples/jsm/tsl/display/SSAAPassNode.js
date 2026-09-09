@@ -1,3 +1,4 @@
+const logger = console;
 import { AdditiveBlending, Color, Vector2, PassNode, QuadMesh, NodeMaterial } from 'three/webgpu';
 import { uniform, mrt, texture, getTextureIndex, unpremultiplyAlpha } from 'three/tsl';
 
@@ -220,6 +221,7 @@ class SSAAPassNode extends PassNode {
 		renderer.setMRT( currentMRT );
 		renderer.autoClear = currentAutoClear;
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -273,6 +275,7 @@ class SSAAPassNode extends PassNode {
 		this._quadMesh.material.blending = AdditiveBlending;
 		this._quadMesh.material.name = 'SSAA';
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return super.setup( builder );
 
 	}

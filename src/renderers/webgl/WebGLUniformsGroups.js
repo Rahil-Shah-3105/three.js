@@ -1,3 +1,4 @@
+const logger = console;
 import { error, warn } from '../../utils.js';
 
 function WebGLUniformsGroups( gl, info, capabilities, state ) {
@@ -47,6 +48,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+	logger.info(`update(uniformsGroup,program)=${uniformsGroup},${program}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function createBuffer( uniformsGroup ) {
@@ -118,6 +120,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		gl.bindBuffer( gl.UNIFORM_BUFFER, null );
 
+	logger.info(`updateBufferData(uniformsGroup)=${uniformsGroup}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updateUniform( uniform, index, indexArray, cache ) {
@@ -157,6 +160,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+	logger.info(`updateUniform(uniform,index,indexArray,cache)=${uniform},${index},${indexArray},${cache}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function writeUniformValue( value, data, offset ) {

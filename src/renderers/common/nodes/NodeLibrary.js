@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../../../utils.js';
 
 /**
@@ -37,6 +38,7 @@ class NodeLibrary {
 		 */
 		this.toneMappingNodes = new Map();
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -105,6 +107,7 @@ class NodeLibrary {
 	 */
 	getMaterialNodeClass( materialType ) {
 
+		logger.info(`getMaterialNodeClass(materialType)=${materialType}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.materialNodes.get( materialType ) || null;
 
 	}
@@ -119,6 +122,7 @@ class NodeLibrary {
 
 		this.addType( materialNodeClass, materialClassType, this.materialNodes );
 
+	logger.info(`addMaterial(materialNodeClass,materialClassType)=${materialNodeClass},${materialClassType}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -129,6 +133,7 @@ class NodeLibrary {
 	 */
 	getLightNodeClass( light ) {
 
+		logger.info(`getLightNodeClass(light)=${light}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.lightNodes.get( light ) || null;
 
 	}
@@ -143,6 +148,7 @@ class NodeLibrary {
 
 		this.addClass( lightNodeClass, lightClass, this.lightNodes );
 
+	logger.info(`addLight(lightNodeClass,lightClass)=${lightNodeClass},${lightClass}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

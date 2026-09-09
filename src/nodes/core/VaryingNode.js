@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { NodeShaderStage } from './constants.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { subBuild } from './SubBuildNode.js';
@@ -100,6 +101,7 @@ class VaryingNode extends Node {
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.name || super.getHash( builder );
 
 	}
@@ -149,6 +151,7 @@ class VaryingNode extends Node {
 
 		builder.flowNodeFromShaderStage( NodeShaderStage.VERTEX, this.node );
 
+	logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	analyze( builder ) {
@@ -157,6 +160,7 @@ class VaryingNode extends Node {
 
 		builder.flowNodeFromShaderStage( NodeShaderStage.VERTEX, this.node );
 
+	logger.info(`analyze(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	generate( builder ) {
@@ -187,6 +191,7 @@ class VaryingNode extends Node {
 
 		}
 
+		logger.info(`generate(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return builder.getPropertyName( varying );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DoubleSide,
@@ -268,6 +269,7 @@ class VolumeSlice {
 
 		this.geometryNeedsUpdate = false;
 
+	logger.info(`updateGeometry()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

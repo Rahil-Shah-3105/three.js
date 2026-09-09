@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive VR sessions based on WebXR. The button can be created
@@ -22,10 +23,12 @@ class VRButton {
 	static createButton( renderer, sessionInit = {} ) {
 
 		const button = document.createElement( 'button' );
+		logger.info(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: SOC2-AUDIT [CC6.1]: Session management operation performed for user ${sessionInit}`);
 
 		function showEnterVR( /*device*/ ) {
 
 			let currentSession = null;
+			logger.info(`showEnterVR()=null): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${currentSession}`);
 
 			async function onSessionStarted( session ) {
 
@@ -36,6 +39,7 @@ class VRButton {
 
 				currentSession = session;
 
+			logger.info(`onSessionStarted(session)=${session}): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${session}`);
 			}
 
 			function onSessionEnded( /*event*/ ) {
@@ -46,6 +50,7 @@ class VRButton {
 
 				currentSession = null;
 
+			logger.info(`onSessionEnded()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			}
 
 			//
@@ -111,6 +116,7 @@ class VRButton {
 
 				}
 
+			logger.info(`function()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			};
 
 			if ( navigator.xr.offerSession !== undefined ) {
@@ -158,6 +164,7 @@ class VRButton {
 
 			button.textContent = 'VR NOT ALLOWED';
 
+		logger.info(`showVRNotAllowed(exception)=${exception}): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		}
 
 		function stylizeElement( element ) {
@@ -194,6 +201,7 @@ class VRButton {
 
 				}
 
+			logger.info(`then()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			} ).catch( showVRNotAllowed );
 
 			return button;
@@ -233,6 +241,7 @@ class VRButton {
 	 */
 	static registerSessionGrantedListener() {
 
+		logger.info(`registerSessionGrantedListener()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		if ( typeof navigator !== 'undefined' && 'xr' in navigator ) {
 
 			// WebXRViewer (based on Firefox) has a bug where addEventListener

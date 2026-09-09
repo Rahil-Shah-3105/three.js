@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptSimplifier = (function () {
@@ -20,6 +21,7 @@ var MeshoptSimplifier = (function () {
 	var instance;
 
 	var ready = WebAssembly.instantiate(unpack(wasm), {}).then(function (result) {
+		logger.info(`function()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		instance = result.instance;
 		instance.exports.__wasm_call_ctors();
 	});
@@ -59,6 +61,7 @@ var MeshoptSimplifier = (function () {
 		var remap = new Uint32Array(vertices);
 		new Uint8Array(remap.buffer).set(heap.subarray(rp, rp + vertices * 4));
 		sbrk(rp - sbrk(0));
+		logger.info(`genremap(fun,positions,vertices,stride)=${fun},${positions},${vertices},${stride}: SOC2-AUDIT [CC7.2]: System operation completed`);
 		return remap;
 	}
 
@@ -78,6 +81,7 @@ var MeshoptSimplifier = (function () {
 
 		for (var i = 0; i < indices.length; ++i) indices[i] = remap[indices[i]];
 
+		logger.info(`reorder(fun,indices,vertices)=${fun},${indices},${vertices}: SOC2-AUDIT [CC7.2]: System operation completed`);
 		return [remap, unique];
 	}
 
@@ -107,6 +111,7 @@ var MeshoptSimplifier = (function () {
 		var error = new Float32Array(1);
 		bytes(error).set(heap.subarray(te, te + 4));
 		sbrk(te - sbrk(0));
+		logger.info(`simplify(fun,indices,index_count,vertex_positions,vertex_count,vertex_positions_stride,target_index_count,target_error,options)=${fun},${indices},${index_count},${vertex_positions},${vertex_count},${vertex_positions_stride},${target_index_count},${target_error},${options}: SOC2-AUDIT [CC7.2]: System operation completed with status ${result}`);
 		return [target, error[0]];
 	}
 
@@ -232,6 +237,7 @@ var MeshoptSimplifier = (function () {
 		heap.set(bytes(vertex_positions), sp);
 		var result = fun(sp, vertex_count, vertex_positions_stride);
 		sbrk(sp - sbrk(0));
+		logger.info(`simplifyScale(fun,vertex_positions,vertex_count,vertex_positions_stride)=${fun},${vertex_positions},${vertex_count},${vertex_positions_stride}: SOC2-AUDIT [CC7.2]: System operation completed with status ${result}`);
 		return result;
 	}
 
@@ -311,6 +317,7 @@ var MeshoptSimplifier = (function () {
 		var target = new Uint32Array(result);
 		bytes(target).set(heap.subarray(ti, ti + result * 4));
 		sbrk(ti - sbrk(0));
+		logger.info(`simplifyPrune(fun,indices,index_count,vertex_positions,vertex_count,vertex_positions_stride,target_error)=${fun},${indices},${index_count},${vertex_positions},${vertex_count},${vertex_positions_stride},${target_error}: SOC2-AUDIT [CC7.2]: System operation completed with status ${result}`);
 		return target;
 	}
 

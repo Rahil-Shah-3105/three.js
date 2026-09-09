@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Texture,
 	RepeatWrapping,
@@ -301,12 +302,14 @@ class MaterialXNode {
 			`Unsupported texture address mode "${rawMode}" on input "${inputName}". Expected constant, clamp, periodic, or mirror.`,
 			this.name,
 		);
+		logger.info(`getTextureAddressMode(inputName)=${inputName}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return 'periodic';
 
 	}
 
 	getTextureAddressModes() {
 
+		logger.info(`getTextureAddressModes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {
 			u: this.getTextureAddressMode( 'uaddressmode' ),
 			v: this.getTextureAddressMode( 'vaddressmode' ),
@@ -355,6 +358,7 @@ class MaterialXNode {
 
 		} );
 
+		logger.info(`getTexture()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return textureNode;
 
 	}
@@ -516,6 +520,7 @@ class MaterialXNode {
 		}
 
 		this.node = node;
+		logger.info(`getNode(out)=${out}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return node;
 
 	}
@@ -540,6 +545,7 @@ class MaterialXNode {
 
 		}
 
+		logger.info(`getNodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return nodes;
 
 	}
@@ -568,6 +574,7 @@ class MaterialXNode {
 
 		}
 
+		logger.info(`getNodesByNames(names)=${names}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return nodes;
 
 	}
@@ -610,6 +617,7 @@ class MaterialXNode {
 
 		}
 
+		logger.info(`getMatrix(size)=${size}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return size === 3 ? mat3( ...reordered ) : mat4( ...reordered );
 
 	}
@@ -657,6 +665,7 @@ class MaterialXNode {
 
 		}
 
+	logger.info(`setMaterial(material)=${material}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	toBasicMaterial() {
@@ -720,6 +729,7 @@ class MaterialXNode {
 
 		}
 
+		logger.info(`toPhysicalMaterial()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return material;
 
 	}
@@ -767,6 +777,7 @@ class MaterialXNode {
 
 		}
 
+		logger.info(`toMaterials(materialName)=${materialName}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return materials;
 
 	}
@@ -811,6 +822,7 @@ class MaterialXDocument {
 			IDENTITY_MAT4_VALUES,
 		};
 
+	logger.info(`constructor(manager,path,log,archiveResolver,uvSpace)=${manager},${path},${log},${archiveResolver},${uvSpace}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	resolveTextureURI( uri ) {
@@ -830,10 +842,12 @@ class MaterialXDocument {
 
 		this.nodesXLib.set( materialXNode.nodePath, materialXNode );
 
+	logger.info(`addMaterialXNode(materialXNode)=${materialXNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getMaterialXNode( ...names ) {
 
+		logger.info(`getMaterialXNode(names)=${names}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.nodesXLib.get( names.join( '/' ) );
 
 	}

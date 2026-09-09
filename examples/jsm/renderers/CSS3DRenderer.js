@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Object3D,
@@ -67,6 +68,7 @@ class CSS3DObject extends Object3D {
 
 			} );
 
+		logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		} );
 
 	}

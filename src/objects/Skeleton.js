@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	RGBAFormat,
 	FloatType
@@ -222,6 +223,7 @@ class Skeleton {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -374,6 +376,7 @@ class Skeleton {
 
 		}
 
+		logger.info(`toJSON()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}

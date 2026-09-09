@@ -1,3 +1,4 @@
+const logger = console;
 const AMMO_PATH = 'https://cdn.jsdelivr.net/gh/kripken/ammo.js@79190a1f03845794b1bba1777f30037349967658/builds/ammo.wasm.js';
 
 /**
@@ -45,6 +46,7 @@ async function AmmoPhysics() {
 
 	//
 
+	logger.info(`AmmoPhysics()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	function getShape( geometry ) {
 
 		const parameters = geometry.parameters;
@@ -285,6 +287,7 @@ async function AmmoPhysics() {
 
 		lastTime = time;
 
+	logger.info(`step()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	// animate

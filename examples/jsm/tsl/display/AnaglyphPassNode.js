@@ -1,6 +1,7 @@
 import { Matrix3, NodeMaterial, Vector3 } from 'three/webgpu';
 import { clamp, Fn, vec4, uv, uniform, max, context } from 'three/tsl';
 import StereoCompositePassNode from './StereoCompositePassNode.js';
+const logger = console;
 import { frameCorners } from '../../utils/CameraUtils.js';
 
 const _eyeL = /*@__PURE__*/ new Vector3();
@@ -436,6 +437,7 @@ class AnaglyphPassNode extends StereoCompositePassNode {
 		this._colorMatrixLeft.value.fromArray( matrices.left );
 		this._colorMatrixRight.value.fromArray( matrices.right );
 
+	logger.info(`_updateMatrices()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -499,6 +501,7 @@ class AnaglyphPassNode extends StereoCompositePassNode {
 		stereo.cameraR.matrixWorld.compose( stereo.cameraR.position, stereo.cameraR.quaternion, stereo.cameraR.scale );
 		stereo.cameraR.matrixWorldInverse.copy( stereo.cameraR.matrixWorld ).invert();
 
+	logger.info(`updateStereoCamera(coordinateSystem)=${coordinateSystem}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

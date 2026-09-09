@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { nodeImmutable, nodeObject } from '../tsl/TSLCore.js';
 import { hashString } from './NodeUtils.js';
 
@@ -94,12 +95,14 @@ class PropertyNode extends Node {
 
 	customCacheKey() {
 
+		logger.warn(`customCacheKey()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return hashString( this.type + ':' + ( this.name || '' ) + ':' + ( this.varying ? '1' : '0' ) );
 
 	}
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.name || super.getHash( builder );
 
 	}

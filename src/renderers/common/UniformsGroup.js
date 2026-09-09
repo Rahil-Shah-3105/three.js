@@ -1,4 +1,5 @@
 import UniformBuffer from './UniformBuffer.js';
+const logger = console;
 import { GPU_CHUNK_BYTES } from './Constants.js';
 import { error } from '../../utils.js';
 
@@ -92,6 +93,7 @@ class UniformsGroup extends UniformBuffer {
 		this._addedIndices.add( index );
 		this.updateRanges.push( range );
 
+	logger.info(`addUniformUpdateRange(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -103,6 +105,7 @@ class UniformsGroup extends UniformBuffer {
 
 		super.clearUpdateRanges();
 
+	logger.info(`clearUpdateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -245,6 +248,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}
@@ -258,6 +262,7 @@ class UniformsGroup extends UniformBuffer {
 
 		this._values = null;
 
+	logger.info(`release()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -279,6 +284,7 @@ class UniformsGroup extends UniformBuffer {
 
 		error( 'WebGPUUniformsGroup: Unsupported uniform type.', uniform );
 
+	logger.info(`updateByType(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -307,6 +313,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateNumber(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}
@@ -339,6 +346,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateVector2(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}
@@ -372,6 +380,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateVector3(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}
@@ -406,6 +415,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateVector4(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}
@@ -438,6 +448,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateColor(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}
@@ -478,6 +489,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateMatrix3(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}
@@ -507,6 +519,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.info(`updateMatrix4(uniform)=${uniform}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updated;
 
 	}

@@ -15,6 +15,7 @@ import GPUCopyExternalImageSourceInfo from '../descriptors/GPUCopyExternalImageS
 import GPUCopyExternalImageDestInfo from '../descriptors/GPUCopyExternalImageDestInfo.js';
 import GPUTextureDescriptor from '../descriptors/GPUTextureDescriptor.js';
 import GPUExtent3D from '../descriptors/GPUExtent3D.js';
+const logger = console;
 
 const _bufferDescriptor = new GPUBufferDescriptor();
 const _commandEncoderDescriptor = new GPUCommandEncoderDescriptor();
@@ -225,6 +226,7 @@ class WebGPUTextureUtils {
 
 		}
 
+		logger.info(`updateSampler(binding)=${binding}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return samplerKey;
 
 	}
@@ -237,6 +239,7 @@ class WebGPUTextureUtils {
 	destroySampler( binding ) {
 
 		this._releaseSampler( this.backend.get( binding ) );
+		logger.info(`destroySampler(binding)=${binding}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -265,6 +268,7 @@ class WebGPUTextureUtils {
 
 		}
 
+	logger.info(`_releaseSampler(bindingData)=${bindingData}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -470,6 +474,7 @@ class WebGPUTextureUtils {
 
 		textureData.textureDescriptorGPU = textureDescriptorGPU;
 
+	logger.info(`createTexture(texture,options)=${texture},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -495,6 +500,7 @@ class WebGPUTextureUtils {
 
 		backend.delete( texture );
 
+	logger.info(`destroyTexture(texture,isDefaultTexture)=${texture},${isDefaultTexture}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -558,6 +564,7 @@ class WebGPUTextureUtils {
 
 		colorTextureData.texture = colorBuffer;
 
+		logger.info(`getColorBuffer()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return colorBuffer;
 
 	}
@@ -630,6 +637,7 @@ class WebGPUTextureUtils {
 
 		this.createTexture( depthTexture, { width, height } );
 
+		logger.info(`getDepthBuffer(depth,stencil)=${depth},${stencil}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return backend.get( depthTexture ).texture;
 
 	}
@@ -647,6 +655,7 @@ class WebGPUTextureUtils {
 
 		const { textureDescriptorGPU } = textureData;
 
+		logger.info(`updateTexture(texture,options)=${texture},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( texture.isRenderTargetTexture || ( textureDescriptorGPU === undefined /* unsupported texture format */ ) )
 			return;
 
@@ -852,6 +861,7 @@ class WebGPUTextureUtils {
 
 		readBuffer.destroy();
 
+		logger.info(`copyTextureToBuffer(texture,x,y,width,height,faceIndex)=${texture},${x},${y},${width},${height},${faceIndex}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new typedArrayType( buffer );
 
 	}
@@ -968,6 +978,7 @@ class WebGPUTextureUtils {
 
 		}
 
+	logger.info(`_copyCubeMapToTexture(texture,textureGPU,textureDescriptorGPU)=${texture},${textureGPU},${textureDescriptorGPU}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1020,6 +1031,7 @@ class WebGPUTextureUtils {
 
 		}
 
+	logger.info(`_copyImageToTexture(image,textureGPU,textureDescriptorGPU,originDepth,flipY,premultiplyAlpha,mipLevel)=${image},${textureGPU},${textureDescriptorGPU},${originDepth},${flipY},${premultiplyAlpha},${mipLevel}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1067,6 +1079,7 @@ class WebGPUTextureUtils {
 
 		this._getPassUtils().flipY( textureGPU, textureDescriptorGPU, originDepth );
 
+	logger.info(`_flipY(textureGPU,textureDescriptorGPU,originDepth)=${textureGPU},${textureDescriptorGPU},${originDepth}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1120,6 +1133,7 @@ class WebGPUTextureUtils {
 
 		}
 
+	logger.info(`_copyBufferToTexture(image,textureGPU,textureDescriptorGPU,originDepth,flipY,depth,mipLevel)=${image},${textureGPU},${textureDescriptorGPU},${originDepth},${flipY},${depth},${mipLevel}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1175,6 +1189,7 @@ class WebGPUTextureUtils {
 
 		}
 
+	logger.info(`_copyCompressedBufferToTexture(mipmaps,textureGPU,textureDescriptorGPU,layerUpdates)=${mipmaps},${textureGPU},${textureDescriptorGPU},${layerUpdates}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

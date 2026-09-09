@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -283,6 +284,7 @@ class PolyhedronGeometry extends BufferGeometry {
 
 			}
 
+		logger.info(`correctUVs()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function correctUV( uv, stride, vector, azimuth ) {

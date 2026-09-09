@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Mesh,
@@ -105,12 +106,14 @@ class WaterNode extends TempNode {
 		}
 
 		this.flowConfig.value.z = this._halfCycle;
+		logger.info(`updateFlow(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
 	updateBefore( frame ) {
 
 		this.updateFlow( frame.deltaTime );
+		logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

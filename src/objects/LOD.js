@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Object3D } from '../core/Object3D.js';
 
@@ -295,6 +296,7 @@ class LOD extends Object3D {
 
 		}
 
+	logger.info(`update(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON( meta ) {

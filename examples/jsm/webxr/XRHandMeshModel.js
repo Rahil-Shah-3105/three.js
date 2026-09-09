@@ -1,3 +1,4 @@
+const logger = console;
 import { GLTFLoader } from '../loaders/GLTFLoader.js';
 import { clone } from '../utils/SkeletonUtils.js';
 
@@ -170,6 +171,7 @@ class XRHandMeshModel {
 
 		}
 
+	logger.info(`updateMesh()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

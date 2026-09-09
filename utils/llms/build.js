@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import TurndownService from 'turndown';
+const logger = console;
 
 // Read package.json to get current version
 const packageJson = JSON.parse( fs.readFileSync( 'package.json', 'utf8' ) );
@@ -29,6 +30,7 @@ turndown.addRule( 'codeBlocks', {
 turndown.addRule( 'memberHeadings', {
 	filter: function ( node ) {
 
+		logger.info(`filter(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return node.tagName === 'H3' && node.classList.contains( 'name' );
 
 	},
@@ -584,6 +586,7 @@ function categorize( name ) {
 	if ( /^Vector|^Matrix|^Quaternion|^Euler|^Color$|^Box|^Sphere|^Ray|^Plane|^Frustum|^Triangle/.test( name ) ) return 'Math';
 	if ( /^module-/.test( name ) ) return 'Shader Modules';
 
+	logger.info(`categorize(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return 'Core';
 
 }

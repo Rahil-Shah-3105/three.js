@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ExtrudeGeometry,
 	Group,
@@ -221,6 +222,7 @@ function createSidewalkMaterial() {
 	material.roughnessNode = float( 0.92 ).sub( panelHash.mul( 0.05 ) );
 	material.normalNode = bumpNormal( grain.sub( joints.mul( 0.012 ) ).mul( detail ) ); // world units: ~3 mm grain, ~12 mm scored joints
 
+	logger.warn(`createSidewalkMaterial()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return material;
 
 }

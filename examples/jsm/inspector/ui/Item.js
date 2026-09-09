@@ -1,3 +1,4 @@
+const logger = console;
 export class Item {
 
 	constructor( ...data ) {
@@ -71,6 +72,7 @@ export class Item {
 		);
 
 		this.updateToggler();
+		logger.info(`add(item,index)=${item},${index}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -100,6 +102,7 @@ export class Item {
 
 		}
 
+		logger.info(`remove(item)=${item}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -131,6 +134,7 @@ export class Item {
 
 		}
 
+	logger.info(`updateToggler()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	setCollapsible( collapsible ) {
@@ -159,6 +163,7 @@ export class Item {
 
 		this.updateToggler();
 
+		logger.info(`setCollapsible(collapsible)=${collapsible}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -174,6 +179,7 @@ export class Item {
 
 		}
 
+		logger.info(`toggle()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}

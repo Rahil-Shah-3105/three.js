@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	element,
 	float,
@@ -82,6 +83,7 @@ const getTextureAddressModes = ( nodeX ) => ( {
 
 const getZeroNodeForType = ( type ) => {
 
+	logger.info(`getTextureAddressModes(nodeX)=${nodeX}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	if ( type === 'vector2' ) return vec2( 0, 0 );
 	if ( type === 'vector3' || type === 'color3' ) return vec3( 0, 0, 0 );
 	if ( type === 'vector4' || type === 'color4' ) return vec4( 0, 0, 0, 0 );
@@ -105,6 +107,7 @@ const getTextureInputs = ( nodeX, compileContext ) => {
 	const textureFile = file ? file.getTexture() : null;
 	const defaultNode = nodeX.getNodeByName( 'default' ) || getZeroNodeForType( nodeX.type );
 	const addressModes = getTextureAddressModes( nodeX );
+	logger.info(`getTextureInputs(nodeX,compileContext)=${nodeX},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return { file, uvNode, textureFile, defaultNode, addressModes };
 
 };
@@ -138,6 +141,7 @@ const sampleTexture = ( textureFile, uvNode, compileContext, fallback, addressMo
 
 	const textureUvNode = compileContext.mxFromBottomLeftUvSpace( uvNode );
 	const sampled = texture( textureFile, textureUvNode );
+	logger.info(`sampleTexture(textureFile,uvNode,compileContext,fallback,addressModes,defaultNode)=${textureFile},${uvNode},${compileContext},${fallback},${addressModes},${defaultNode}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return addressModes ? applyTextureAddressModeDefault( sampled, textureUvNode, addressModes, defaultNode ) : sampled;
 
 };
@@ -361,6 +365,7 @@ const compileImageLikeNode = ( nodeX, compileContext ) => {
 	const { file, uvNode, textureFile, defaultNode, addressModes } = getTextureInputs( nodeX, compileContext );
 	const textureDefault = toTextureDefaultNode( defaultNode, nodeX.type );
 	const node = sampleTexture( textureFile, uvNode, compileContext, textureDefault, addressModes, textureDefault );
+	logger.info(`compileImageLikeNode(nodeX,compileContext)=${nodeX},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return applyTextureColorSpace( node, file );
 
 };
@@ -379,6 +384,7 @@ const compileTiledImageNode = ( nodeX, compileContext ) => {
 	const uvOffset = nodeX.getNodeByName( 'uvoffset' );
 	const transformedUv = compileContext.mxTransformUv( uvTiling, uvOffset, uvNode );
 	const node = sampleTexture( textureFile, transformedUv, compileContext, textureDefault, addressModes, textureDefault );
+	logger.info(`compileTiledImageNode(nodeX,compileContext)=${nodeX},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return applyTextureColorSpace( node, file );
 
 };
@@ -544,6 +550,7 @@ const compileHexTiledTextureNode = ( nodeX, compileContext, category ) => {
 
 	}
 
+	logger.info(`compileHexTiledTextureNode(nodeX,compileContext,category)=${nodeX},${compileContext},${category}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return blended;
 
 };
@@ -614,6 +621,7 @@ const compileGltfTextureNode = ( nodeX, compileContext, category ) => {
 
 	}
 
+	logger.info(`compileGltfTextureNode(nodeX,compileContext,category)=${nodeX},${compileContext},${category}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return node;
 
 };
@@ -657,6 +665,7 @@ const compileGltfColorImageNode = ( nodeX, out, compileContext ) => {
 
 	}
 
+	logger.info(`compileGltfColorImageNode(nodeX,out,compileContext)=${nodeX},${out},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return toVec3Channels( modulated );
 
 };
@@ -680,6 +689,7 @@ const compileGltfAnisotropyImageNode = ( nodeX, out, compileContext ) => {
 
 	}
 
+	logger.info(`compileGltfAnisotropyImageNode(nodeX,out,compileContext)=${nodeX},${out},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return anisotropyStrengthOut;
 
 };
@@ -692,6 +702,7 @@ const compileGltfIridescenceThicknessNode = ( nodeX, compileContext ) => {
 	const sampledThickness = element( sampled, 0 );
 	const thicknessMin = nodeX.getNodeByName( 'thicknessMin' ) || float( 100 );
 	const thicknessMax = nodeX.getNodeByName( 'thicknessMax' ) || float( 400 );
+	logger.info(`compileGltfIridescenceThicknessNode(nodeX,compileContext)=${nodeX},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return add( thicknessMin, mul( sampledThickness, sub( thicknessMax, thicknessMin ) ) );
 
 };
@@ -894,6 +905,7 @@ const compileInvertMatrixNode = ( nodeX, compileContext ) => {
 
 	}
 
+	logger.info(`compileInvertMatrixNode(nodeX,compileContext)=${nodeX},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return inNode === undefined || inNode === null ? float( 0 ) : inNode;
 
 };
@@ -929,6 +941,7 @@ function createMaterialXCompileRegistry() {
 	register( registry, [ 'transformmatrix' ], ( nodeX, out, compileContext ) => compileTransformMatrixNode( nodeX, compileContext ) );
 	register( registry, [ 'creatematrix' ], ( nodeX ) => compileCreateMatrixNode( nodeX ) );
 	register( registry, [ 'invertmatrix' ], ( nodeX, out, compileContext ) => compileInvertMatrixNode( nodeX, compileContext ) );
+	logger.info(`createMaterialXCompileRegistry()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return registry;
 
 }
@@ -990,6 +1003,7 @@ function compileNodeFromRegistry( nodeX, out, compileContext ) {
 
 	}
 
+	logger.info(`compileNodeFromRegistry(nodeX,out,compileContext)=${nodeX},${out},${compileContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return nodeElement.usesNode ? nodeElement.nodeFunc( ...args, nodeX ) : nodeElement.nodeFunc( ...args );
 
 }

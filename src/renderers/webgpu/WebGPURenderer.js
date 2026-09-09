@@ -2,6 +2,7 @@ import Renderer from '../common/Renderer.js';
 import WebGLBackend from '../webgl-fallback/WebGLBackend.js';
 import WebGPUBackend from './WebGPUBackend.js';
 import StandardNodeLibrary from './nodes/StandardNodeLibrary.js';
+const logger = console;
 import { warn } from '../../utils.js';
 /*
 const debugHandler = {
@@ -11,6 +12,7 @@ const debugHandler = {
 		// Add |update
 		if ( /^(create|destroy)/.test( name ) ) log( 'WebGPUBackend.' + name );
 
+		logger.info(`get(target,name)=${target},${name}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return target[ name ];
 
 	}
@@ -100,6 +102,7 @@ class WebGPURenderer extends Renderer {
 
 		}
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

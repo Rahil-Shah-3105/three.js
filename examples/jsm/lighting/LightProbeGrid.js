@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	CubeCamera,
@@ -379,6 +380,7 @@ class LightProbeGrid extends Light {
 
 		this.updateBoundingBox();
 
+	logger.info(`constructor(width,height,depth,widthProbes,heightProbes,depthProbes)=${width},${height},${depth},${widthProbes},${heightProbes},${depthProbes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -414,6 +416,7 @@ class LightProbeGrid extends Light {
 		_size.set( this.width, this.height, this.depth );
 		this.boundingBox.setFromCenterAndSize( this.position, _size );
 
+	logger.info(`updateBoundingBox()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

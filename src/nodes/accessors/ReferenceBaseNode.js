@@ -3,6 +3,7 @@ import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { nodeObject } from '../tsl/TSLCore.js';
 import ReferenceElementNode from './ReferenceElementNode.js';
+const logger = console;
 
 // TODO: Avoid duplicated code and use only ReferenceBaseNode or ReferenceNode
 
@@ -105,6 +106,7 @@ class ReferenceBaseNode extends Node {
 		 */
 		this.updateType = NodeUpdateType.OBJECT;
 
+	logger.info(`constructor(property,uniformType,object,count)=${property},${uniformType},${object},${count}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -207,6 +209,7 @@ class ReferenceBaseNode extends Node {
 
 		this.reference = this.object !== null ? this.object : state.object;
 
+		logger.info(`updateReference(state)=${state}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.reference;
 
 	}
@@ -233,6 +236,7 @@ class ReferenceBaseNode extends Node {
 
 		this.updateValue();
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

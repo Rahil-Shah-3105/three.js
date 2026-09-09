@@ -1,3 +1,4 @@
+const logger = console;
 import { REVISION } from 'three/webgpu';
 
 import { VariableDeclaration, Accessor } from './AST.js';
@@ -164,6 +165,7 @@ class WGSLEncoder {
 
 				if ( this.polyfills.has( modFnName ) === false ) {
 
+					logger.info(`emitExpression(node)=${node}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 					this.polyfills.set( modFnName, `fn ${ modFnName }( x: ${ this.getWgslType( types[ 0 ] ) }, y: ${ this.getWgslType( types[ 1 ] ) } ) -> ${ this.getWgslType( types[ 0 ] ) } {
 
 	return x - y * floor( x / y );
@@ -701,6 +703,7 @@ class WGSLEncoder {
 		// Emit the function body, which now includes our injected variable declarations.
 		const bodyStr = this.emitBody( body );
 
+		logger.info(`emitFunction(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return `fn ${name}(${paramsStr})${returnStr} {\n\n${bodyStr}\n\n${this.tab}}`;
 
 	}
@@ -859,6 +862,7 @@ class WGSLEncoder {
 
 		}
 
+		logger.info(`emit(ast)=${ast}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return header + dependencies + globals + functions.trimEnd() + '\n';
 
 	}

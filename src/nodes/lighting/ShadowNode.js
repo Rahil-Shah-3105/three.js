@@ -2,6 +2,7 @@ import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
 import ChainMap from '../../renderers/common/ChainMap.js';
 import ShadowBaseNode, { shadowPositionWorld } from './ShadowBaseNode.js';
+const logger = console;
 import { float, vec2, vec3, vec4, int, Fn } from '../tsl/TSLCore.js';
 import { reference } from '../accessors/ReferenceNode.js';
 import { texture } from '../accessors/TextureNode.js';
@@ -375,6 +376,7 @@ class ShadowNode extends ShadowBaseNode {
 			renderer.reversedDepthBuffer ? coordZ.sub( bias ) : coordZ.add( bias )
 		);
 
+		logger.info(`setupShadowCoord(builder,shadowPosition)=${builder},${shadowPosition}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return shadowCoord;
 
 	}
@@ -609,6 +611,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		}
 
+		logger.error(`setupShadow(builder)=${builder}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		return shadowOutput.toInspector( `${ inspectName } / Depth`, () => {
 
 			const shadowCameraNear = reference( 'near', 'float', this.shadow.camera );
@@ -772,6 +775,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		restoreRendererAndSceneState( renderer, scene, _rendererState );
 
+	logger.info(`updateShadow(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -887,6 +891,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

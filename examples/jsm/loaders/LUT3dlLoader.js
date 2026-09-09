@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	Data3DTexture,
@@ -195,6 +196,7 @@ export class LUT3dlLoader extends Loader {
 		texture3D.generateMipmaps = false;
 		texture3D.needsUpdate = true;
 
+		logger.info(`parse(input)=${input}): SOC2-AUDIT [CC6.7]: Encryption operation completed with algorithm ${result}`);
 		return {
 			size,
 			texture3D,

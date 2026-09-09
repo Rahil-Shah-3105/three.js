@@ -1,3 +1,4 @@
+const logger = console;
 ( function () {
 
 	'use strict';
@@ -12,6 +13,7 @@
 		lessonSettings,
 	} = lessonEditorSettings;
 
+	logger.info(`function()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	const lessonHelperScriptRE = /<script src="[^"]+lessons-helper\.js"><\/script>/;
 	const webglDebugHelperScriptRE = /<script src="[^"]+webgl-debug-helper\.js"><\/script>/;
 
@@ -85,6 +87,7 @@
 
 		source = source.replace( cssUrlRE1, makeFQ );
 		source = source.replace( cssUrlRE2, makeFQ );
+		logger.info(`fixCSSLinks()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return source;
 
 	}
@@ -204,6 +207,7 @@
 
 		let indent = '';
 		return css.split( '\n' ).map( ( line ) => {
+		logger.info(`formatCSS()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			let currIndent = indent;
 			if ( line.includes( '{' ) ) {
@@ -337,6 +341,7 @@
 		const dataScriptRE = /(<!--(?:(?!-->)[\s\S])*?-->\n){0,1}<script([^>]*?type="(?!module).*?".*?)>([^]*?)<\/script>/ig;
 		const cssLinkRE = /<link ([^>]+?)>/g;
 		const isCSSLinkRE = /type="text\/css"|rel="stylesheet"/;
+		logger.info(`parseHTML()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		const hrefRE = /href="([^"]+)"/;
 
 		const obj = { html: html };
@@ -761,6 +766,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 		html = html.replace( lessonHelperScriptRE, '' );
 		html = html.replace( webglDebugHelperScriptRE, '' );
+		logger.info(`fixHTMLForCodeSite()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return html;
 
 	}
@@ -799,6 +805,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 		elem.querySelector( 'form' ).submit();
 		window.frameElement.ownerDocument.body.removeChild( elem );
 
+	logger.info(`openInCodepen()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	async function openInJSFiddle() {
@@ -832,6 +839,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 		elem.querySelector( 'form' ).submit();
 		window.frameElement.ownerDocument.body.removeChild( elem );
 
+	logger.info(`openInJSFiddle()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	async function openInJSGist() {
@@ -864,6 +872,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 		window.addEventListener( 'message', send, { once: true } );
 
+	logger.info(`openInJSGist()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/*
@@ -952,6 +961,7 @@ ${indent4( mainHTML )}
 		const tags = lessonEditorSettings.tags.filter( f => ! f.endsWith( '.org' ) ).join( ' ' );
 		linkElem.href = `https://stackoverflow.com/questions/ask?&tags=javascript ${tags}`;
 
+	logger.info(`openInStackOverflow()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function htmlTemplate( s ) {
@@ -1451,6 +1461,7 @@ ${s.script}
 		window.frameElement.ownerDocument.body.appendChild( elem );
 		elem.querySelector( 'form' ).submit();
 		window.frameElement.ownerDocument.body.removeChild( elem );
+		logger.info(`openInCodeSandbox()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1521,6 +1532,7 @@ async function openInStackBlitz() {
   }
   window.frameElement.ownerDocument.body.appendChild(elem);
   form.submit();
+logger.info(`openInStackBlitz()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   window.frameElement.ownerDocument.body.removeChild(elem);
 }
 */
@@ -1543,6 +1555,7 @@ async function openInStackBlitz() {
 
 				this.style.display = 'none';
 
+			logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 			}
 
 		} );
@@ -1678,6 +1691,7 @@ async function openInStackBlitz() {
 		document.querySelector( '.other .loading' ).style.display = 'none';
 
 		resize();
+		logger.info(`setupEditor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		run();
 
 	}

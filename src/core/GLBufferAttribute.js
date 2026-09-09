@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * An alternative version of a buffer attribute with more control over the VBO.
  *
@@ -92,6 +93,7 @@ class GLBufferAttribute {
 		 */
 		this.version = 0;
 
+	logger.info(`constructor(buffer,type,itemSize,elementSize,count,normalized)=${buffer},${type},${itemSize},${elementSize},${count},${normalized}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -106,6 +108,7 @@ class GLBufferAttribute {
 
 		if ( value === true ) this.version ++;
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

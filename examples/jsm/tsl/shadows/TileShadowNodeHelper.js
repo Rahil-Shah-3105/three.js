@@ -1,3 +1,4 @@
+const logger = console;
 import { Group, NodeMaterial, Mesh, PlaneGeometry, DoubleSide, CameraHelper } from 'three/webgpu';
 import { Fn, vec4, vec3, texture, uv, positionLocal, vec2, float, int, screenSize } from 'three/tsl';
 
@@ -148,6 +149,7 @@ class TileShadowNodeHelper extends Group {
 
 		this.initialized = true;
 
+	logger.info(`init()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -173,6 +175,7 @@ class TileShadowNodeHelper extends Group {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

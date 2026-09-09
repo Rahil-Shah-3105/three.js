@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -681,6 +682,7 @@ class TeapotGeometry extends BufferGeometry {
 		this.setAttribute( 'uv', new BufferAttribute( uvs, 2 ) );
 
 		this.computeBoundingSphere();
+		logger.info(`constructor(size,segments,bottom,lid,body,fitLid,blinn)=${size},${segments},${bottom},${lid},${body},${fitLid},${blinn}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

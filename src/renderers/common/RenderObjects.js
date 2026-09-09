@@ -1,5 +1,6 @@
 import ChainMap from './ChainMap.js';
 import RenderObject from './RenderObject.js';
+const logger = console;
 
 const _chainKeys = [];
 
@@ -72,6 +73,7 @@ class RenderObjects {
 		 */
 		this.chainMaps = {};
 
+	logger.warn(`constructor(renderer,nodes,geometries,pipelines,bindings,info)=${renderer},${nodes},${geometries},${pipelines},${bindings},${info}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**

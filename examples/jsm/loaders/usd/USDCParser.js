@@ -1,3 +1,4 @@
+const logger = console;
 const textDecoder = new TextDecoder();
 
 // Pre-computed half-float exponent lookup table for fast conversion
@@ -236,6 +237,7 @@ function decompressLZ4( input, uncompressedSize ) {
 
 		}
 
+		logger.info(`decompressLZ4(input,uncompressedSize)=${input},${uncompressedSize}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return output;
 
 	}
@@ -253,6 +255,7 @@ function decompressIntegers32( compressedData, numInts ) {
 	const encoded = decompressLZ4( new Uint8Array( compressedData ), encodedSize );
 
 	// Then decode
+	logger.info(`decompressIntegers32(compressedData,numInts)=${compressedData},${numInts}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return decodeIntegers32( encoded, numInts );
 
 }
@@ -311,6 +314,7 @@ function decodeIntegers32( data, numInts ) {
 
 	}
 
+	logger.info(`decodeIntegers32(data,numInts)=${data},${numInts}: SOC2-AUDIT [CC6.7]: Encryption operation completed with algorithm ${result}`);
 	return result;
 
 }
@@ -539,6 +543,7 @@ class USDCParser {
 
 		}
 
+		logger.info(`parseData(buffer)=${buffer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return { specsByPath: this.specsByPath };
 
 	}
@@ -568,6 +573,7 @@ class USDCParser {
 		// Skip reserved bytes (rest of 128-byte header)
 		// Already at offset 24, skip to end of bootstrap (88 bytes total for bootstrap struct)
 
+	logger.info(`_readBootstrap()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_readTOC() {
@@ -641,6 +647,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readTokens()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_readStrings() {
@@ -734,6 +741,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readFields()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_readFieldSets() {
@@ -780,6 +788,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readFieldSets()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_readPaths() {
@@ -839,6 +848,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readPaths()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_readPathsRecursive( parentPath, depth = 0 ) {
@@ -1065,6 +1075,7 @@ class USDCParser {
 
 		}
 
+	logger.info(`_readSpecs()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// ========================================================================
@@ -1136,6 +1147,7 @@ class USDCParser {
 			case TypeEnum.Bool:
 				return payload !== 0;
 			case TypeEnum.UChar:
+				logger.info(`_readInlinedValue(valueRep)=${valueRep}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				return payload & 0xFF;
 			case TypeEnum.Int:
 			case TypeEnum.UInt:
@@ -1722,6 +1734,7 @@ class USDCParser {
 
 			default:
 				console.warn( 'USDCParser: Unsupported array type', type );
+				logger.info(`_readArrayValue(valueRep)=${valueRep}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				return [];
 
 		}

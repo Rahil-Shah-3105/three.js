@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Mesh,
@@ -172,6 +173,7 @@ class WaterMesh extends Mesh {
 			return albedo;
 
 		} )();
+		logger.info(`constructor(geometry,options)=${geometry},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 

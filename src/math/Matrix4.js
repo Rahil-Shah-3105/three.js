@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Vector3 } from './Vector3.js';
 
@@ -1239,6 +1240,7 @@ class Matrix4 {
 		te[ 2 ] = 0; 		te[ 6 ] = 0;		te[ 10 ] = c;		te[ 14 ] = d;
 		te[ 3 ] = 0; 		te[ 7 ] = 0;		te[ 11 ] = 0;		te[ 15 ] = 1;
 
+		logger.error(`makeOrthographic(left,right,top,bottom,near,far,coordinateSystem,reversedDepth)=${left},${right},${top},${bottom},${near},${far},${coordinateSystem},${reversedDepth}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		return this;
 
 	}

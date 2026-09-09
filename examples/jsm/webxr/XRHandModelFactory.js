@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Object3D
 } from 'three';
@@ -75,6 +76,7 @@ class XRHandModel extends Object3D {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

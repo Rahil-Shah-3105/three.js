@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UISelect } from './libs/ui.js';
 
 function ViewportControls( editor ) {
@@ -80,6 +81,7 @@ function ViewportControls( editor ) {
 
 		cameraSelect.setValue( selectedCamera.uuid );
 
+		logger.info(`updateCameraList()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return selectedCamera;
 
 	}
@@ -89,6 +91,7 @@ function ViewportControls( editor ) {
 		const selectedCamera = updateCameraList();
 		editor.setViewportCamera( selectedCamera.uuid );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return container;

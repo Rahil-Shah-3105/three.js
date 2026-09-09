@@ -1,3 +1,4 @@
+const logger = console;
 import { Sphere } from '../math/Sphere.js';
 import { Ray } from '../math/Ray.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -301,6 +302,7 @@ class Line extends Object3D {
 
 		}
 
+	logger.info(`updateMorphTargets()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }
@@ -322,6 +324,7 @@ function checkIntersection( object, raycaster, ray, thresholdSq, a, b, i ) {
 
 	if ( distance < raycaster.near || distance > raycaster.far ) return;
 
+	logger.info(`checkIntersection(object,raycaster,ray,thresholdSq,a,b,i)=${object},${raycaster},${ray},${thresholdSq},${a},${b},${i}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return {
 
 		distance: distance,

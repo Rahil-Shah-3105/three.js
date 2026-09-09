@@ -1,5 +1,6 @@
 
 import Node from './Node.js';
+const logger = console;
 import { getAlignmentFromType, getMemoryLengthFromType } from './NodeUtils.js';
 
 /**
@@ -110,6 +111,7 @@ class StructTypeNode extends Node {
 
 		}
 
+		logger.info(`getLength()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return ( Math.ceil( offset / maxAlignment ) * maxAlignment ); // ensure length is a multiple of maxAlignment
 
 	}

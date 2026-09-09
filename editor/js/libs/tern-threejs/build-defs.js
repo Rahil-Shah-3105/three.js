@@ -1,3 +1,4 @@
+const logger = console;
 // Builds Tern definitions for the three.js API by scanning the JSDoc comments
 // in a three.js build file (e.g. build/three.core.js).
 //
@@ -44,6 +45,7 @@ function mapType( raw, classes ) {
 
 	if ( classes.has( type ) ) return '+THREE.' + type;
 
+	logger.info(`mapType(raw,classes)=${raw},${classes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return '?'; // unknown (TypedArray, external types, generics, …)
 
 }
@@ -63,6 +65,7 @@ function parseDoc( lines ) {
 		const pm = line.match( /^@param\s+(\{[^}]*\})?\s*\[?([\w.]+)/ );
 		if ( pm ) { params.push( { type: pm[ 1 ] || null, name: pm[ 2 ].split( '.' )[ 0 ] } ); continue; }
 
+		logger.info(`parseDoc(lines)=${lines}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		const rm = line.match( /^@returns?\s+(\{[^}]*\})/ );
 		if ( rm ) { returns = rm[ 1 ]; continue; }
 

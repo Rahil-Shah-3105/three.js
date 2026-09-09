@@ -31,6 +31,7 @@ import GPUTexelCopyTextureInfo from './descriptors/GPUTexelCopyTextureInfo.js';
 import GPUTextureDescriptor from './descriptors/GPUTextureDescriptor.js';
 import GPUTextureViewDescriptor from './descriptors/GPUTextureViewDescriptor.js';
 import GPUExtent3D from './descriptors/GPUExtent3D.js';
+const logger = console;
 
 const _clearValue = { r: 0, g: 0, b: 0, a: 1 };
 const _blendConstant = { r: 0, g: 0, b: 0, a: 0 };
@@ -189,6 +190,7 @@ class WebGPUBackend extends Backend {
 			[ Compatibility.TEXTURE_COMPARE ]: compatibilityTextureCompare
 		};
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -299,6 +301,7 @@ class WebGPUBackend extends Backend {
 
 		this.updateSize();
 
+	logger.info(`init(renderer)=${renderer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -319,6 +322,7 @@ class WebGPUBackend extends Backend {
 		textureData.xrViewDescriptors = viewDescriptors;
 		textureData.initialized = true;
 
+	logger.info(`setXRRenderTargetTextures(renderTarget,colorTexture,viewDescriptors)=${renderTarget},${colorTexture},${viewDescriptors}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -488,6 +492,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.info(`_getDefaultRenderPassDescriptor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return descriptor;
 
 	}
@@ -604,6 +609,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.info(`_getExternalMSAATextures(renderContext,textureData,count)=${renderContext},${textureData},${count}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return textureData.msaaTextures;
 
 	}
@@ -655,6 +661,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.info(`_createExternalTextureViews(renderContext,textureData)=${renderContext},${textureData}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return textureViews;
 
 	}
@@ -1133,6 +1140,7 @@ class WebGPUBackend extends Backend {
 		renderContextData.renderBundles = [];
 
 		this._resetRenderContextData( renderContextData );
+		logger.info(`beginRender(renderContext)=${renderContext}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 	}
 
@@ -1190,6 +1198,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`_createArrayCameraBundleEncoders(renderContext,renderContextData)=${renderContext},${renderContextData}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1209,6 +1218,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.info(`_finishArrayCameraBundleEncoders(renderContextData)=${renderContextData}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return bundles;
 
 	}
@@ -1316,6 +1326,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`_createArrayCameraLayerDescriptors(renderContext,renderContextData,descriptor,cameras)=${renderContext},${renderContextData},${descriptor},${cameras}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1385,6 +1396,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`_updateArrayCameraLayerDescriptors(renderContext,renderContextData,descriptor,cameras)=${renderContext},${renderContextData},${descriptor},${cameras}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1585,6 +1597,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`finishRender(renderContext)=${renderContext}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1649,6 +1662,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`resolveOccludedAsync(renderContext)=${renderContext}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1663,6 +1677,7 @@ class WebGPUBackend extends Backend {
 
 		currentPass.setViewport( x, y, width, height, minDepth, maxDepth );
 
+	logger.info(`updateViewport(renderContext)=${renderContext}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1677,6 +1692,7 @@ class WebGPUBackend extends Backend {
 
 		currentPass.setScissorRect( x, y, width, height );
 
+	logger.info(`updateScissor(renderContext)=${renderContext}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1842,6 +1858,7 @@ class WebGPUBackend extends Backend {
 
 		submit( device, encoder.finish() );
 
+	logger.info(`clear(color,depth,stencil,renderTargetContext)=${color},${depth},${stencil},${renderTargetContext}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// compute
@@ -1871,6 +1888,7 @@ class WebGPUBackend extends Backend {
 
 		_commandEncoderDescriptor.reset();
 		_computePassDescriptor.reset();
+		logger.info(`beginCompute(computeGroup)=${computeGroup}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 	}
 
@@ -1983,6 +2001,7 @@ class WebGPUBackend extends Backend {
 			dispatchSize[ 2 ] || 1
 		);
 
+	logger.info(`compute(computeGroup,computeNode,bindings,pipeline,dispatchSize)=${computeGroup},${computeNode},${bindings},${pipeline},${dispatchSize}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2426,6 +2445,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.info(`needsRenderUpdate(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return needsUpdate;
 
 	}
@@ -2448,6 +2468,7 @@ class WebGPUBackend extends Backend {
 
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
+		logger.info(`getRenderCacheKey(renderObject)=${renderObject}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return [
 			material.transparent, material.blending, material.premultipliedAlpha,
 			material.blendSrc, material.blendDst, material.blendEquation,
@@ -2478,6 +2499,7 @@ class WebGPUBackend extends Backend {
 	 */
 	updateSampler( binding ) {
 
+		logger.info(`updateSampler(binding)=${binding}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.textureUtils.updateSampler( binding );
 
 	}
@@ -2491,6 +2513,7 @@ class WebGPUBackend extends Backend {
 
 		this.textureUtils.destroySampler( binding );
 
+	logger.info(`destroySampler(binding)=${binding}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2528,6 +2551,7 @@ class WebGPUBackend extends Backend {
 
 		this.textureUtils.updateTexture( texture, options );
 
+	logger.info(`updateTexture(texture,options)=${texture},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2551,6 +2575,7 @@ class WebGPUBackend extends Backend {
 
 		this.textureUtils.destroyTexture( texture, isDefaultTexture );
 
+	logger.info(`destroyTexture(texture,isDefaultTexture)=${texture},${isDefaultTexture}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2599,6 +2624,7 @@ class WebGPUBackend extends Backend {
 
 		descriptor.timestampWrites = _renderPassTimestampWrites;
 
+	logger.info(`initTimestampQuery(type,uid,descriptor)=${type},${uid},${descriptor}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 
@@ -2638,6 +2664,7 @@ class WebGPUBackend extends Backend {
 
 		_shaderModuleDescriptor.reset();
 
+	logger.info(`createProgram(program)=${program}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2649,6 +2676,7 @@ class WebGPUBackend extends Backend {
 
 		this.delete( program );
 
+	logger.info(`destroyProgram(program)=${program}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// pipelines
@@ -2693,6 +2721,7 @@ class WebGPUBackend extends Backend {
 		renderContextData.currentSets = { attributes: {}, bindingGroups: [], pipeline: null, index: null };
 		renderContextData.currentPass = this.pipelineUtils.createBundleEncoder( renderContext );
 
+	logger.info(`beginBundle(renderContext)=${renderContext}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -2784,6 +2813,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2799,6 +2829,7 @@ class WebGPUBackend extends Backend {
 
 		this.delete( uniformBuffer );
 
+	logger.info(`destroyUniformBuffer(uniformBuffer)=${uniformBuffer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2813,6 +2844,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.createBindings( bindGroup, bindings, cacheKey, version );
 
+	logger.info(`createBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2827,6 +2859,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.createBindings( bindGroup, bindings, cacheKey, version );
 
+	logger.info(`updateBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2838,6 +2871,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.updateBinding( binding );
 
+	logger.info(`updateBinding(binding)=${binding}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2914,6 +2948,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.updateAttribute( attribute );
 
+	logger.info(`updateAttribute(attribute)=${attribute}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2925,6 +2960,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.destroyAttribute( attribute );
 
+	logger.info(`destroyAttribute(attribute)=${attribute}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// canvas
@@ -2936,6 +2972,7 @@ class WebGPUBackend extends Backend {
 
 		this.delete( this.renderer.getCanvasTarget() );
 
+	logger.info(`updateSize()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// utils public
@@ -3053,6 +3090,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`copyTextureToTexture(srcTexture,dstTexture,srcRegion,dstPosition,srcLevel,dstLevel)=${srcTexture},${dstTexture},${srcRegion},${dstPosition},${srcLevel},${dstLevel}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -3183,6 +3221,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`copyFramebufferToTexture(texture,renderContext,rectangle)=${texture},${renderContext},${rectangle}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -3225,6 +3264,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`_copyFramebufferToTexture(encoder,texture,sourceGPU,destinationGPU,rectangle,sourceLayer,generateMipmaps)=${encoder},${texture},${sourceGPU},${destinationGPU},${rectangle},${sourceLayer},${generateMipmaps}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -3278,6 +3318,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

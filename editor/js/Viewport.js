@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { PMREMGenerator } from 'three/webgpu';
 
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
@@ -81,6 +82,7 @@ function Viewport( editor ) {
 
 		if ( editor.viewportShading !== 'realistic' ) render();
 
+	logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 	transformControls.addEventListener( 'objectChange', function () {
 
@@ -97,6 +99,7 @@ function Viewport( editor ) {
 
 		controls.enabled = false;
 
+	logger.warn(`addEventListener(object)=${object}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 	transformControls.addEventListener( 'mouseUp', function () {
 
@@ -152,6 +155,7 @@ function Viewport( editor ) {
 
 	// events
 
+	logger.info(`Viewport(editor)=${editor}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	function updateAspectRatio() {
 
 		for ( const uuid in editor.cameras ) {
@@ -180,6 +184,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`updateAspectRatio()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	const onDownPosition = new THREE.Vector2();
@@ -204,6 +209,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`handleClick()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function onMouseDown( event ) {
@@ -269,6 +275,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`onDoubleClick(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	container.dom.addEventListener( 'mousedown', onMouseDown );
@@ -300,6 +307,7 @@ function Viewport( editor ) {
 
 		signals.sceneEnvironmentChanged.dispatch( editor.environmentType );
 
+	logger.info(`add()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 
 	signals.transformModeChanged.add( function ( mode ) {
@@ -887,6 +895,7 @@ function Viewport( editor ) {
 
 		updatePT();
 
+	logger.info(`animate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function initPT() {
@@ -907,6 +916,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`updatePTBackground()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updatePTEnvironment() {
@@ -917,6 +927,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`updatePTEnvironment()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updatePTMaterials() {
@@ -927,6 +938,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`updatePTMaterials()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updatePT() {
@@ -938,6 +950,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.info(`updatePT()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	//
@@ -966,6 +979,7 @@ function Viewport( editor ) {
 
 		endTime = performance.now();
 		editor.signals.sceneRendered.dispatch( endTime - startTime );
+		logger.info(`render()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -978,6 +992,7 @@ function updateGridColors( grid1, grid2, colors ) {
 	grid1.material.color.setHex( colors[ 0 ] );
 	grid2.material.color.setHex( colors[ 1 ] );
 
+logger.info(`updateGridColors(grid1,grid2,colors)=${grid1},${grid2},${colors}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 export { Viewport };

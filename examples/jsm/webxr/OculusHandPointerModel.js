@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, MeshBasicMaterial, Object3D, Raycaster, SphereGeometry, Vector3 } from 'three';
 
 const PINCH_MAX = 0.05;
@@ -210,6 +211,7 @@ class OculusHandPointerModel extends Object3D {
 		);
 		// verticesNeedUpdate = true;
 
+	logger.info(`_updatePointerVertices(rearRadius)=${rearRadius}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -324,6 +326,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.info(`_updateRaycaster()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_updatePointer() {
@@ -387,6 +390,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.cursorObject.material.opacity = this.pointerMesh.material.opacity;
 
+	logger.info(`_updatePointer()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -405,6 +409,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -504,6 +509,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.info(`checkIntersections(objects,recursive)=${objects},${recursive}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**

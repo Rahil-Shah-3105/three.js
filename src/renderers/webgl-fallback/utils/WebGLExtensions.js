@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A WebGL 2 backend utility module for managing extensions.
  *
@@ -74,6 +75,7 @@ class WebGLExtensions {
 	 */
 	has( name ) {
 
+		logger.info(`has(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.availableExtensions.includes( name );
 
 	}

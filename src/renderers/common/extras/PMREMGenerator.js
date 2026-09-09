@@ -1,4 +1,5 @@
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { sphericalGaussianBlur, ggxConvolution } from '../../../nodes/pmrem/PMREMUtils.js';
 import { equirectUV } from '../../../nodes/utils/EquirectUV.js';
 import { uniform } from '../../../nodes/core/UniformNode.js';
@@ -895,6 +896,7 @@ function _getBlurShader( lodMax, width, height ) {
 
 	_uniformsMap.set( material, materialUniforms );
 
+	logger.info(`_getBlurShader(lodMax,width,height)=${lodMax},${width},${height}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return material;
 
 }

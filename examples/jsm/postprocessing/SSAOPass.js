@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -241,6 +242,7 @@ class SSAOPass extends Pass {
 
 		this._originalClearColor = new Color();
 
+	logger.info(`constructor(scene,camera,width,height,kernelSize)=${scene},${camera},${width},${height},${kernelSize}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

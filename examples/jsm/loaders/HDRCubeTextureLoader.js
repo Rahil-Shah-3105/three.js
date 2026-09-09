@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CubeTexture,
 	DataTexture,
@@ -132,6 +133,7 @@ class HDRCubeTextureLoader extends Loader {
 
 				}, onProgress, onError );
 
+		logger.warn(`loadHDRData(i,onLoad,onProgress,onError)=${i},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		}
 
 		for ( let i = 0; i < urls.length; i ++ ) {

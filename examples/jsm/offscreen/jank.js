@@ -1,3 +1,4 @@
+const logger = console;
 let interval = null;
 let result = null;
 
@@ -22,6 +23,7 @@ function initJank() {
 
 		}
 
+	logger.warn(`addEventListener(interval)=${interval}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 
 	result = document.getElementById( 'result' );

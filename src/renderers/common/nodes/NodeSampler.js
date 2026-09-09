@@ -1,4 +1,5 @@
 import Sampler from '../Sampler.js';
+const logger = console;
 
 /**
  * A special form of sampler binding type.
@@ -53,6 +54,7 @@ class NodeSampler extends Sampler {
 
 		}
 
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return super.update();
 
 	}

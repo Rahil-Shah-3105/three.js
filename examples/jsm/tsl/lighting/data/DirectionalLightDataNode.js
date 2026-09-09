@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node, Vector3 } from 'three/webgpu';
 import { Loop, NodeUpdateType, renderGroup, uniform, uniformArray, vec3 } from 'three/tsl';
 
@@ -79,6 +80,7 @@ class DirectionalLightDataNode extends Node {
 
 		}
 
+	logger.info(`update(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

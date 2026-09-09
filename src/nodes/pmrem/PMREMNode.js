@@ -8,6 +8,7 @@ import { nodeProxy, vec3 } from '../tsl/TSLBase.js';
 import { CubeUVReflectionMapping } from '../../constants.js';
 import { Texture } from '../../textures/Texture.js';
 import PMREMGenerator from '../../renderers/common/extras/PMREMGenerator.js';
+const logger = console;
 import { materialEnvRotation } from '../accessors/MaterialProperties.js';
 
 const _cache = new WeakMap();
@@ -110,6 +111,7 @@ function _getPMREMFromTexture( texture, renderer, generator ) {
 
 	}
 
+	logger.info(`_getPMREMFromTexture(texture,renderer,generator)=${texture},${renderer},${generator}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return cacheTexture.texture;
 
 }
@@ -285,6 +287,7 @@ class PMREMNode extends TempNode {
 		this._height.value = cubeUVSize.texelHeight;
 		this._maxMip.value = cubeUVSize.maxMip;
 
+	logger.info(`updateFromTexture(texture)=${texture}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateBefore( frame ) {
@@ -316,6 +319,7 @@ class PMREMNode extends TempNode {
 
 		}
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

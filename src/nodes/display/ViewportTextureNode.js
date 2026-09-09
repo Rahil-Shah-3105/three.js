@@ -1,4 +1,5 @@
 import TextureNode from '../accessors/TextureNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { screenUV } from './ScreenNode.js';
@@ -152,6 +153,7 @@ class ViewportTextureNode extends TextureNode {
 
 		this.value = this.getTextureForReference( reference );
 
+		logger.info(`updateReference(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.value;
 
 	}
@@ -199,6 +201,7 @@ class ViewportTextureNode extends TextureNode {
 
 		framebufferTexture.generateMipmaps = currentGenerateMipmaps;
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	clone() {

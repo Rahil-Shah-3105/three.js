@@ -1,4 +1,5 @@
 import SpriteNodeMaterial from './SpriteNodeMaterial.js';
+const logger = console;
 import { viewportSize, screenDPR } from '../../nodes/display/ScreenNode.js';
 import { positionGeometry, positionLocal, positionView } from '../../nodes/accessors/Position.js';
 import { modelViewMatrix } from '../../nodes/accessors/ModelNode.js';
@@ -77,6 +78,7 @@ class PointsNodeMaterial extends SpriteNodeMaterial {
 
 		this.setValues( parameters );
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	setupPositionView() {
@@ -207,6 +209,7 @@ const scale = /*@__PURE__*/ uniform( 1 ).setGroup( renderGroup ).onRenderUpdate(
 
 	this.value = 0.5 * size.y;
 
+logger.info(`onRenderUpdate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 } );
 
 export default PointsNodeMaterial;

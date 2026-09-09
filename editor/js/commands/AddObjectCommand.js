@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -36,6 +37,7 @@ class AddObjectCommand extends Command {
 		this.editor.removeObject( this.object );
 		this.editor.deselect();
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	toJSON() {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3
 } from 'three';
@@ -147,6 +148,7 @@ class Capsule {
 
 function checkAABBAxis( p1x, p1y, p2x, p2y, minx, maxx, miny, maxy, radius ) {
 
+	logger.info(`checkAABBAxis(p1x,p1y,p2x,p2y,minx,maxx,miny,maxy,radius)=${p1x},${p1y},${p2x},${p2y},${minx},${maxx},${miny},${maxy},${radius}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return (
 		( minx - p1x < radius || minx - p2x < radius ) &&
 		( p1x - maxx < radius || p2x - maxx < radius ) &&

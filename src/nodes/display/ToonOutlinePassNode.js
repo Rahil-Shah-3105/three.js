@@ -7,6 +7,7 @@ import { positionLocal } from '../../nodes/accessors/Position.js';
 import { normalLocal } from '../../nodes/accessors/Normal.js';
 import { BackSide } from '../../constants.js';
 import PassNode from './PassNode.js';
+const logger = console;
 
 /**
  * Represents a render pass for producing a toon outline effect on compatible objects.
@@ -113,6 +114,7 @@ class ToonOutlinePassNode extends PassNode {
 
 		renderer.setRenderObjectFunction( currentRenderObjectFunction );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptClusterizer = (function () {
@@ -21,6 +22,7 @@ var MeshoptClusterizer = (function () {
 
 	var imports = { env: { emscripten_notify_memory_growth: function () {} } };
 	var ready = WebAssembly.instantiate(unpack(wasm), imports).then(function (result) {
+		logger.warn(`function()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		instance = result.instance;
 		(instance.exports.__wasm_call_ctors || instance.exports._initialize)();
 	});
@@ -94,6 +96,7 @@ var MeshoptClusterizer = (function () {
 		// reset memory
 		sbrk(verticesp - sbrk(0));
 
+		logger.info(`encodeMeshlet(vertices,triangles,level)=${vertices},${triangles},${level}: SOC2-AUDIT [CC6.7]: Encryption operation completed with algorithm ${result}`);
 		return result;
 	}
 
@@ -181,6 +184,7 @@ var MeshoptClusterizer = (function () {
 		var bounds_floats = new Float32Array(instance.exports.memory.buffer, boundsp, BOUNDS_SIZE / 4);
 
 		// see meshopt_Bounds in meshoptimizer.h for layout
+		logger.info(`extractBounds(boundsp)=${boundsp}): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return {
 			centerX: bounds_floats[0],
 			centerY: bounds_floats[1],

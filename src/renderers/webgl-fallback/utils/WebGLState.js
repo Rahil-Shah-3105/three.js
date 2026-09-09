@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CullFaceNone, CullFaceBack, CullFaceFront, DoubleSide, BackSide,
 	NormalBlending, NoBlending, CustomBlending, AddEquation,
@@ -339,6 +340,7 @@ class WebGLState {
 
 		}
 
+	logger.info(`setMRTBlending(textures,mrt,material)=${textures},${mrt},${material}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1501,6 +1503,7 @@ class WebGLState {
 
 		}
 
+	logger.info(`reset()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Parameters } from './Parameters.js';
 import { WebGPURenderer, WebGLBackend, Node } from 'three/webgpu';
 import { getItem, setItem } from '../Inspector.js';
@@ -129,6 +130,7 @@ class Settings extends Parameters {
 
 		} ).info( 'Shows how many times each pixel is shaded.' );
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	init() {
@@ -252,6 +254,7 @@ Shares the same state across any page within the current origin.` );
 
 		}
 
+	logger.info(`_updateExtensionUI(extension)=${extension}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	async _unloadExtension( inspector, extension ) {
@@ -270,6 +273,7 @@ Shares the same state across any page within the current origin.` );
 
 		this.dispatchEvent( { type: 'extensionremoved', name: extension.name } );
 
+	logger.info(`_unloadExtension(inspector,extension)=${inspector},${extension}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	async _loadExtension( inspector, extension ) {
@@ -297,6 +301,7 @@ Shares the same state across any page within the current origin.` );
 
 		this.dispatchEvent( { type: 'extensionadded', name: extension.name, tab: extensionTab } );
 
+	logger.info(`_loadExtension(inspector,extension)=${inspector},${extension}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	async _getExtensions() {

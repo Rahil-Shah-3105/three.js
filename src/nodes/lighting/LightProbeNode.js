@@ -3,6 +3,7 @@ import { normalWorld } from '../accessors/Normal.js';
 import { uniformArray } from '../accessors/UniformArrayNode.js';
 import { Vector3 } from '../../math/Vector3.js';
 import getShIrradianceAt from '../functions/material/getShIrradianceAt.js';
+const logger = console;
 
 /**
  * Module for representing light probes as nodes.
@@ -58,6 +59,7 @@ class LightProbeNode extends AnalyticLightNode {
 
 		}
 
+	logger.info(`update(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

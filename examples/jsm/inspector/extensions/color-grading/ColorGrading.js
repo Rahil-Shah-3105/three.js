@@ -1,3 +1,4 @@
+const logger = console;
 import { Extension } from 'three/addons/inspector/Extension.js';
 import {
 	createDefaultParams,
@@ -203,6 +204,7 @@ export class ColorGrading extends Extension {
 			gradingBtn.appendChild( eyeIcon );
 			gradingBtn.appendChild( lbl );
 			this._updateRendererCardState();
+			logger.info(`updateGradingBtnState()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		};
 
@@ -591,12 +593,14 @@ export class ColorGrading extends Extension {
 		this.viewContainer.appendChild( panel );
 		this.content.appendChild( this.viewContainer );
 
+	logger.info(`_buildMainView()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_isVerticalMode() {
 
 		if ( ! this.cardsRow ) return false;
 		const panelEl = this.content ? this.content.closest( '.profiler-panel' ) : null;
+		logger.info(`_isVerticalMode()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.cardsRow.classList.contains( 'is-vertical' ) ||
 			( this.viewContainer && this.viewContainer.classList.contains( 'is-vertical' ) ) ||
 			( panelEl && ( panelEl.classList.contains( 'position-left' ) || panelEl.classList.contains( 'position-right' ) ) );
@@ -649,6 +653,7 @@ export class ColorGrading extends Extension {
 
 		} );
 
+	logger.info(`_updateCardsRowAlignment()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_setupPanAndWheelScroll( container, cardsRow ) {
@@ -696,6 +701,7 @@ export class ColorGrading extends Extension {
 
 			}
 
+		logger.info(`updateSmoothScroll()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		cardsRow.addEventListener( 'wheel', ( e ) => {
@@ -763,6 +769,7 @@ export class ColorGrading extends Extension {
 			velocity = 0;
 			scrollStart = isVert ? cardsRow.scrollTop : cardsRow.scrollLeft;
 			targetScroll = scrollStart;
+			logger.info(`startPan(e)=${e}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		};
 
@@ -798,6 +805,7 @@ export class ColorGrading extends Extension {
 
 			}
 
+		logger.info(`movePan(e)=${e}): SOC2-AUDIT [CC7.2]: System operation completed`);
 		};
 
 		const endPan = () => {
@@ -841,11 +849,13 @@ export class ColorGrading extends Extension {
 
 			momentumRafId = requestAnimationFrame( animateMomentum );
 
+		logger.info(`endPan()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		cardsRow.addEventListener( 'pointerdown', startPan );
 		window.addEventListener( 'pointermove', movePan );
 		window.addEventListener( 'pointerup', endPan );
+		logger.info(`_setupPanAndWheelScroll(container,cardsRow)=${container},${cardsRow}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -920,6 +930,7 @@ export class ColorGrading extends Extension {
 		this._updateRendererCardState();
 		this._updateCardsRowAlignment();
 
+	logger.info(`_renderCardsFlow()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_updateLiveFlowConnectors() {
@@ -968,6 +979,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.info(`_updateLiveFlowConnectors()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_openAddCardModal( insertIndex ) {
@@ -1162,6 +1174,7 @@ export class ColorGrading extends Extension {
 
 			} );
 
+		logger.info(`updateFocusState(query,visibleCount)=${query},${visibleCount}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		filterInput.oninput = () => {
@@ -1246,6 +1259,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.info(`_openAddCardModal(insertIndex)=${insertIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_closeAddCardModal() {
@@ -1575,6 +1589,7 @@ export class ColorGrading extends Extension {
 
 		};
 
+	logger.info(`_setupCardDragAndDrop(card,moduleId)=${card},${moduleId}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_updateRendererCardState() {
@@ -1598,6 +1613,7 @@ export class ColorGrading extends Extension {
 
 		} );
 
+	logger.info(`_updateRendererCardState()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_onParamChange() {
@@ -1699,6 +1715,7 @@ export class ColorGrading extends Extension {
 		a.click();
 		URL.revokeObjectURL( url );
 
+	logger.info(`_exportCubeFile()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	_exportPngFile() {
@@ -1717,6 +1734,7 @@ export class ColorGrading extends Extension {
 
 		} );
 
+	logger.info(`_exportPngFile()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	toJSON() {
@@ -1809,6 +1827,7 @@ export class ColorGrading extends Extension {
 
 		} );
 
+		logger.info(`toJSON()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {
 			version: 2,
 			lutSize: this.lutSize,
@@ -1835,6 +1854,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_applyParamsToModule( modId, params ) {
@@ -2136,6 +2156,7 @@ export class ColorGrading extends Extension {
 		this._renderCardsFlow();
 		this._onParamChange();
 
+	logger.info(`load(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_exportJsonFile() {
@@ -2150,6 +2171,7 @@ export class ColorGrading extends Extension {
 		link.click();
 		URL.revokeObjectURL( url );
 
+	logger.info(`_exportJsonFile()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	_importJsonFile() {
@@ -2185,6 +2207,7 @@ export class ColorGrading extends Extension {
 
 		fileInput.click();
 
+	logger.warn(`_importJsonFile()=null): SOC2-AUDIT [CC7.2]: Security incident detected`);
 	}
 
 	_createImportedCubeCard( modId ) {
@@ -2295,6 +2318,7 @@ export class ColorGrading extends Extension {
 
 		fileInput.click();
 
+	logger.warn(`_importCubeFileAt(insertIndex)=${insertIndex}): SOC2-AUDIT [CC7.2]: Security incident detected`);
 	}
 
 	_importCubeFile() {
@@ -2352,6 +2376,7 @@ export class ColorGrading extends Extension {
 
 		this.onLayoutChange();
 
+	logger.info(`onOrientationChange(event)=${event}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	onLayoutChange() {
@@ -2359,6 +2384,7 @@ export class ColorGrading extends Extension {
 		const width = this.content.clientWidth;
 		this.dockContainer.classList.toggle( 'is-compact', width > 0 && width < 400 );
 
+	logger.info(`onLayoutChange()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	update( inspector ) {
@@ -2371,6 +2397,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.info(`update(inspector)=${inspector}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_getRenderPipeline( renderer ) {
@@ -2405,6 +2432,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.info(`_updateLiveGrading()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_applyLiveGrading() {

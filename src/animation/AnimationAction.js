@@ -1,3 +1,4 @@
+const logger = console;
 import { WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, LoopPingPong, LoopOnce, LoopRepeat, NormalAnimationBlendMode, AdditiveAnimationBlendMode } from '../constants.js';
 
 /**
@@ -518,6 +519,7 @@ class AnimationAction {
 
 		this._restoreTimeScale = null;
 
+		logger.info(`stopWarping()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this;
 
 	}
@@ -633,6 +635,7 @@ class AnimationAction {
 
 		}
 
+	logger.info(`_update(time,deltaTime,timeDirection,accuIndex)=${time},${deltaTime},${timeDirection},${accuIndex}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_updateWeight( time ) {
@@ -668,6 +671,7 @@ class AnimationAction {
 		}
 
 		this._effectiveWeight = weight;
+		logger.info(`_updateWeight(time)=${time}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return weight;
 
 	}
@@ -717,6 +721,7 @@ class AnimationAction {
 		}
 
 		this._effectiveTimeScale = timeScale;
+		logger.info(`_updateTimeScale(time)=${time}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return timeScale;
 
 	}
@@ -875,6 +880,7 @@ class AnimationAction {
 
 		}
 
+		logger.info(`_updateTime(deltaTime)=${deltaTime}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return time;
 
 	}

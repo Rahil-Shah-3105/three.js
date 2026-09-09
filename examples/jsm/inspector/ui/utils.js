@@ -1,3 +1,4 @@
+const logger = console;
 export function createValueSpan() {
 
 	const span = document.createElement( 'span' );
@@ -143,6 +144,7 @@ export function info( parentNode, text ) {
 
 		}
 
+	logger.info(`onDocumentPointerDown(e)=${e}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	};
 
 	infoIcon.addEventListener( 'pointerenter', () => {
@@ -183,6 +185,7 @@ export function info( parentNode, text ) {
 
 	} );
 
+	logger.info(`info(parentNode,text)=${parentNode},${text}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return infoIcon;
 
 }

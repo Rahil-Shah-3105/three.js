@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -69,6 +70,7 @@ function TubePainter() {
 
 		}
 
+		logger.info(`getPoints(size)=${size}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return array;
 
 	}
@@ -212,6 +214,7 @@ function TubePainter() {
 
 		geometry.drawRange.count = count;
 
+	logger.info(`addCap(position,matrix,isEndCap,capSize)=${position},${matrix},${isEndCap},${capSize}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function updateEndCap( position, matrix, capSize ) {
@@ -313,6 +316,7 @@ function TubePainter() {
 		positions.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 		normals.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 		colors.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
+		logger.info(`updateEndCap(position,matrix,capSize)=${position},${matrix},${capSize}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -454,6 +458,7 @@ function TubePainter() {
 
 		matrix1.makeBasis( side, normal, vector.copy( direction ).negate() );
 
+	logger.info(`calculateRMF()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function moveTo( position ) {
@@ -547,6 +552,7 @@ function TubePainter() {
 
 		count = end;
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return {

@@ -1,3 +1,4 @@
+const logger = console;
 import { createElementNS, warn } from '../utils.js';
 import { SRGBToLinear } from '../math/ColorManagement.js';
 
@@ -126,6 +127,7 @@ class ImageUtils {
 		} else {
 
 			warn( 'ImageUtils.sRGBToLinear(): Unsupported image type. No color space conversion applied.' );
+			logger.info(`sRGBToLinear(image)=${image}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return image;
 
 		}

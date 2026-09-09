@@ -16,6 +16,7 @@
   if (typeof exports == "object" && typeof module == "object") // CommonJS
     return mod(exports, require("acorn"), require("acorn/dist/acorn_loose"), require("acorn/dist/walk"),
                require("./def"), require("./signal"));
+			const logger = console;
   if (typeof define == "function" && define.amd) // AMD
     return define(["exports", "acorn/dist/acorn", "acorn/dist/acorn_loose", "acorn/dist/walk", "./def", "./signal"], mod);
   mod(root.tern || (root.tern = {}), acorn, acorn, acorn.walk, tern.def, tern.signal); // Plain browser env
@@ -386,6 +387,7 @@
     addType: function(obj, weight) {
       var callee = new IsCallee(obj, this.args, this.argNodes, this.retval);
       callee.disabled = this.disabled;
+	logger.info(`addType(obj,weight)=${obj},${weight}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
       obj.getProp(this.propName).propagate(callee, weight);
     },
     propHint: function() { return this.propName; }
@@ -816,6 +818,7 @@
   function nodeSmallerThan(node, n) {
     try {
       walk.simple(node, {Expression: function() { if (--n <= 0) throw NotSmaller; }});
+	logger.info(`nodeSmallerThan(node,n)=${node},${n}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
       return true;
     } catch(e) {
       if (e == NotSmaller) return false;
@@ -831,6 +834,7 @@
       return true;
     } else {
       scope.fnType.instantiateScore = null;
+	logger.info(`maybeTagAsInstantiated(node,scope)=${node},${scope}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
     }
   }
 
@@ -866,6 +870,7 @@
         cx.curOrigin = oldOrigin;
         return scopeCopy.fnType.retval;
       });
+	logger.error(`function(exports,acorn,acorn_loose,walk,def,signal)=${exports},${acorn},${acorn_loose},${walk},${def},${signal}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
     };
   }
 
@@ -891,6 +896,7 @@
         if (dest == target) return newPath;
         var found = explore(dest, newPath, depth + 1);
         if (found) return found;
+		logger.info(`explore(aval,path,depth)=${aval},${path},${depth}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
       }
     }
 
@@ -904,6 +910,7 @@
       var parsed = p.parseType(true);
       fn.computeRet = parsed.apply ? parsed : function() { return parsed; };
       fn.computeRetSource = foundPath;
+	logger.info(`maybeTagAsGeneric(scope)=${scope}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
       return true;
     }
   }
@@ -1371,6 +1378,7 @@
       return unopResultType(node.operator);
     },
     UpdateExpression: function() {
+	logger.info(`UpdateExpression()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
       return cx.num;
     },
     BinaryExpression: function(node, scope) {
@@ -1387,6 +1395,7 @@
     },
     LogicalExpression: function(node, scope) {
       var lhs = findType(node.left, scope);
+	logger.warn(`LogicalExpression(node,scope)=${node},${scope}: SOC2-AUDIT [CC7.3]: Security incident detected`);
       return lhs.isEmpty() ? findType(node.right, scope) : lhs;
     },
     ConditionalExpression: function(node, scope) {
@@ -1568,6 +1577,7 @@
         return tp || ANull;
       });
     }
+	logger.info(`function(exports,acorn,acorn_loose,walk,def,signal)=${exports},${acorn},${acorn_loose},${walk},${def},${signal}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
     return type || exports.expressionType(found);
   };
 

@@ -1,3 +1,4 @@
+const logger = console;
 var Stats = function () {
 
 	var mode = 0;
@@ -9,6 +10,7 @@ var Stats = function () {
 		event.preventDefault();
 		showPanel( ++ mode % container.children.length );
 
+	logger.warn(`addEventListener(false)=${false}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}, false );
 
 	//
@@ -57,8 +59,10 @@ var Stats = function () {
 		showPanel: showPanel,
 
 		begin: function () {
+		logger.info(`Stats()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 
 			beginTime = ( performance || Date ).now();
+			logger.info(`begin()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 		},
 
@@ -86,6 +90,7 @@ var Stats = function () {
 
 			}
 
+			logger.info(`end()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 			return time;
 
 		},
@@ -94,6 +99,8 @@ var Stats = function () {
 
 			beginTime = this.end();
 
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
+		logger.info(`update(value,maxValue)=${value},${maxValue}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		},
 
 		// Backwards Compatibility

@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Item } from '../ui/Item.js';
@@ -136,6 +137,7 @@ class ParametersGroup {
 
 				requestAnimationFrame( update );
 
+			logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			};
 
 			requestAnimationFrame( update );
@@ -147,6 +149,7 @@ class ParametersGroup {
 
 		this._registerParameter( object, property, editor, subItem );
 
+	logger.info(`_addParameter(object,property,editor,subItem)=${object},${property},${editor},${subItem}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_registerParameter( object, property, editor, subItem ) {
@@ -182,6 +185,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.info(`addString(object,property)=${object},${property}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return editor;
 
 	}
@@ -237,6 +241,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.info(`addBoolean(object,property)=${object},${property}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return editor;
 
 	}
@@ -265,6 +270,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.info(`addSelect(object,property,options)=${object},${property},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return editor;
 
 	}
@@ -293,6 +299,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.info(`addColor(object,property)=${object},${property}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return editor;
 
 	}
@@ -321,6 +328,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.info(`addSlider(object,property,min,max,step)=${object},${property},${min},${max},${step}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return editor;
 
 	}
@@ -350,6 +358,7 @@ class ParametersGroup {
 
 		this._addParameter( object, property, editor, subItem );
 
+		logger.info(`addNumber(object,property)=${object},${property}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return editor;
 
 	}
@@ -396,6 +405,7 @@ class ParametersGroup {
 
 		this._registerParameter( object, property, editor, subItem );
 
+		logger.info(`addButton(object,property)=${object},${property}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return editor;
 
 	}
@@ -422,6 +432,7 @@ class Parameters extends Tab {
 
 		this.groups = [];
 
+	logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	createGroup( name ) {

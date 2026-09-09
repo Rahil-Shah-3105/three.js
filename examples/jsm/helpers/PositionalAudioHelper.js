@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	BufferAttribute,
@@ -111,6 +112,7 @@ class PositionalAudioHelper extends Line {
 
 		//
 
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		function generateSegment( from, to, divisions, materialIndex ) {
 
 			const step = ( to - from ) / divisions;

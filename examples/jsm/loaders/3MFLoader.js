@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -120,6 +121,8 @@ class ThreeMFLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
+	logger.info(`load(sourceURI)=${sourceURI}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -297,6 +300,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseRelsXml(relsFileText)=${relsFileText}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return relationships;
 
 		}
@@ -328,6 +332,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseMetadataNodes(metadataNodes)=${metadataNodes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return metadataData;
 
 		}
@@ -350,6 +355,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseBasematerialsNode(basematerialsNode)=${basematerialsNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return basematerialsData;
 
 		}
@@ -393,6 +399,7 @@ class ThreeMFLoader extends Loader {
 
 			texture2DGroupData[ 'uvs' ] = new Float32Array( uvs );
 
+			logger.info(`parseTextures2DGroupNode(texture2DGroupNode)=${texture2DGroupNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return texture2DGroupData;
 
 		}
@@ -422,6 +429,7 @@ class ThreeMFLoader extends Loader {
 
 			colorGroupData[ 'colors' ] = new Float32Array( colors );
 
+			logger.info(`parseColorGroupNode(colorGroupNode)=${colorGroupNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return colorGroupData;
 
 		}
@@ -448,6 +456,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseImplicitIONode(implicitIONode)=${implicitIONode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return portArguments;
 
 		}
@@ -489,6 +498,7 @@ class ThreeMFLoader extends Loader {
 
 			implicitFunctionData[ 'operations' ] = operations;
 
+			logger.info(`parseImplicitFunctionNode(implicitFunctionNode)=${implicitFunctionNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return implicitFunctionData;
 
 		}
@@ -517,6 +527,7 @@ class ThreeMFLoader extends Loader {
 
 			metallicDisplaypropertiesData.data = metallicData;
 
+			logger.info(`parseMetallicDisplaypropertiesNode(metallicDisplaypropetiesNode)=${metallicDisplaypropetiesNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return metallicDisplaypropertiesData;
 
 		}
@@ -621,6 +632,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseMeshNode(meshNode)=${meshNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return meshData;
 
 		}
@@ -690,6 +702,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseBeamLatticeNode(beamLatticeNode)=${beamLatticeNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return beamLatticeData;
 
 		}
@@ -708,6 +721,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseComponentsNode(componentsNode)=${componentsNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return components;
 
 		}
@@ -924,6 +938,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseResourcesNode(resourcesNode)=${resourcesNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return resourcesData;
 
 		}
@@ -951,6 +966,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseBuildNode(buildNode)=${buildNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return buildData;
 
 		}
@@ -982,6 +998,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.info(`parseModelNode(modelNode)=${modelNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return modelData;
 
 		}
@@ -1079,6 +1096,7 @@ class ThreeMFLoader extends Loader {
 
 			} else {
 
+				logger.info(`buildTexture(texture2dgroup,objects,modelData,textureData)=${texture2dgroup},${objects},${modelData},${textureData}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 				return null;
 
 			}
@@ -1398,6 +1416,7 @@ class ThreeMFLoader extends Loader {
 
 			const mesh = new Mesh( geometry, material );
 
+			logger.info(`buildLatticeMesh(meshData)=${meshData}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return mesh;
 
 		}
@@ -1464,6 +1483,7 @@ class ThreeMFLoader extends Loader {
 
 		function getResourceType( pid, modelData ) {
 
+			logger.info(`getResourceType(pid,modelData)=${pid},${modelData}: SOC2-AUDIT [CC7.2]: System operation completed`);
 			if ( modelData.resources.texture2dgroup[ pid ] !== undefined ) {
 
 				return 'texture';

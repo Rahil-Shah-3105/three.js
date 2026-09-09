@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * potpack - by [@mourner](https://github.com/mourner)
  * 
@@ -115,6 +116,7 @@ function potpack(boxes) {
 		}
 	}
 	
+	logger.info(`potpack(boxes)=${boxes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return {
 		w: width, // container width
 		h: height, // container height

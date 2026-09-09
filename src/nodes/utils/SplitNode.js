@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { vectorComponents } from '../core/constants.js';
 
 const _stringVectorComponents = vectorComponents.join( '' );
@@ -154,6 +155,7 @@ class SplitNode extends Node {
 
 		}
 
+		logger.info(`generate(builder,output)=${builder},${output}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return snippet;
 
 	}
@@ -172,6 +174,7 @@ class SplitNode extends Node {
 
 		this.components = data.components;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

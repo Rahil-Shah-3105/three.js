@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from '../cameras/Camera.js';
 import { Vector3 } from '../math/Vector3.js';
 import { LineSegments } from '../objects/LineSegments.js';
@@ -92,6 +93,7 @@ class CameraHelper extends LineSegments {
 
 		addLine( 'cf1', 'cf2' );
 		addLine( 'cf3', 'cf4' );
+		logger.info(`constructor(camera)=${camera}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		function addLine( a, b ) {
 
@@ -219,6 +221,7 @@ class CameraHelper extends LineSegments {
 
 		colorAttribute.needsUpdate = true;
 
+		logger.info(`setColors(frustum,cone,up,target,cross)=${frustum},${cone},${up},${target},${cross}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -306,6 +309,7 @@ class CameraHelper extends LineSegments {
 
 		geometry.getAttribute( 'position' ).needsUpdate = true;
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

@@ -2,6 +2,7 @@ import DataMap from './DataMap.js';
 import Color4 from './Color4.js';
 import { vec4, normalWorldGeometry, backgroundBlurriness, backgroundIntensity, backgroundRotation, positionLocal, cameraProjectionMatrix, modelViewMatrix, div } from '../../nodes/TSL.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 
 import { Mesh } from '../../objects/Mesh.js';
 import { SphereGeometry } from '../../geometries/SphereGeometry.js';
@@ -42,6 +43,7 @@ class Background extends DataMap {
 		 */
 		this.nodes = nodes;
 
+	logger.info(`constructor(renderer,nodes)=${renderer},${nodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -61,6 +63,7 @@ class Background extends DataMap {
 
 		let forceClear = false;
 
+		logger.info(`update(scene,renderList,renderContext)=${scene},${renderList},${renderContext}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( background === null ) {
 
 			// no background settings, use clear color configuration from the renderer

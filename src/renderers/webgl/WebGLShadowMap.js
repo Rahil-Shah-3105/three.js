@@ -15,6 +15,7 @@ import { DepthTexture } from '../../textures/DepthTexture.js';
 import { CubeDepthTexture } from '../../textures/CubeDepthTexture.js';
 
 import * as vsm from '../shaders/ShaderLib/vsm.glsl.js';
+const logger = console;
 import { warn } from '../../utils.js';
 import { Vector3 } from '../../math/Vector3.js';
 
@@ -424,6 +425,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 		renderer.clear();
 		renderer.renderBufferDirect( camera, null, geometry, shadowMaterialHorizontal, fullScreenMesh, null );
 
+	logger.info(`VSMPass(shadow,camera)=${shadow},${camera}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function getDepthMaterial( object, material, light, type ) {

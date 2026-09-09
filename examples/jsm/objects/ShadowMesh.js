@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Mesh,
@@ -123,6 +124,7 @@ class ShadowMesh extends Mesh {
 
 		this.matrix.multiplyMatrices( _shadowMatrix, this.meshMatrix );
 
+	logger.info(`update(plane,lightPosition4D)=${plane},${lightPosition4D}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

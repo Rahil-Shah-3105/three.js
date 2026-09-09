@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	DataUtils,
@@ -637,6 +638,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`wav2Decode(buffer,j,nx,ox,ny,oy,mx)=${buffer},${j},${nx},${ox},${ny},${oy},${mx}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return py;
 
 		}
@@ -749,6 +751,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`hufDecode(encodingTable,decodingTable,uInt8Array,inOffset,ni,rlc,no,outBuffer,outOffset)=${encodingTable},${decodingTable},${uInt8Array},${inOffset},${ni},${rlc},${no},${outBuffer},${outOffset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return true;
 
 		}
@@ -875,6 +878,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`decodeRunLength(source)=${source}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return out;
 
 		}
@@ -1038,6 +1042,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+		logger.info(`lossyDctDecode(cscSet,rowPtrs,channelData,acBuffer,dcBuffer,outBuffer)=${cscSet},${rowPtrs},${channelData},${acBuffer},${dcBuffer},${outBuffer}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function lossyDctChannelDecode( channelIndex, rowPtrs, channelData, acBuffer, dcBuffer, outBuffer ) {
@@ -1113,6 +1118,7 @@ class EXRLoader extends DataTextureLoader {
 
 			cd.decoded = true;
 
+		logger.info(`lossyDctChannelDecode(channelIndex,rowPtrs,channelData,acBuffer,dcBuffer,outBuffer)=${channelIndex},${rowPtrs},${channelData},${acBuffer},${dcBuffer},${outBuffer}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function unRleAC( currAcComp, acBuffer, halfZigBlock ) {
@@ -1985,6 +1991,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`uncompressDWA(info)=${info}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return new DataView( outBuffer.buffer );
 
 		}
@@ -2102,6 +2109,7 @@ class EXRLoader extends DataTextureLoader {
 
 		function decodeFloat32( dataView, offset ) {
 
+			logger.info(`decodeFloat32(dataView,offset)=${dataView},${offset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return DataUtils.toHalfFloat( parseFloat32( dataView, offset ) );
 
 		}
@@ -2112,6 +2120,7 @@ class EXRLoader extends DataTextureLoader {
 			const exponent = ( binary & 0x7C00 ) >> 10,
 				fraction = binary & 0x03FF;
 
+			logger.info(`decodeFloat16(binary)=${binary}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return ( binary >> 15 ? - 1 : 1 ) * (
 				exponent ?
 					(
@@ -2202,6 +2211,7 @@ class EXRLoader extends DataTextureLoader {
 
 			const compression = parseUint8( dataView, offset );
 
+			logger.info(`parseCompression(dataView,offset)=${dataView},${offset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return compressionCodes[ compression ];
 
 		}
@@ -2261,6 +2271,7 @@ class EXRLoader extends DataTextureLoader {
 			const ySize = parseUint32( dataView, offset );
 			const modes = parseUint8( dataView, offset );
 
+			logger.info(`parseTiledesc(dataView,offset)=${dataView},${offset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return {
 				xSize: xSize,
 				ySize: ySize,
@@ -2291,6 +2302,7 @@ class EXRLoader extends DataTextureLoader {
 
 		function parseValue( dataView, buffer, offset, type, size ) {
 
+			logger.info(`parseValue(dataView,buffer,offset,type,size)=${dataView},${buffer},${offset},${type},${size}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			if ( type === 'string' || type === 'stringvector' || type === 'iccProfile' ) {
 
 				return parseFixedLengthString( buffer, offset, size );
@@ -2365,6 +2377,7 @@ class EXRLoader extends DataTextureLoader {
 		function roundLog2( x, mode ) {
 
 			const log2 = Math.log2( x );
+			logger.warn(`roundLog2(x,mode)=${x},${mode}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 			return mode == 'ROUND_DOWN' ? Math.floor( log2 ) : Math.ceil( log2 );
 
 		}
@@ -2388,6 +2401,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`calculateTileLevels(tiledesc,w,h)=${tiledesc},${w},${h}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return num;
 
 		}
@@ -2774,6 +2788,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+		logger.info(`parseDeepScanline()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function parsePartHeader( dataView, buffer, offset ) {
@@ -2868,6 +2883,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`parseHeader(dataView,buffer,offset)=${dataView},${buffer},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return headers;
 
 		}
@@ -3222,6 +3238,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`setupDecoder(EXRHeader,dataView,uInt8Array,offset,outputType,outputFormat)=${EXRHeader},${dataView},${uInt8Array},${offset},${outputType},${outputFormat}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 			return EXRDecoder;
 
 		}

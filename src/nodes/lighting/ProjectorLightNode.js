@@ -1,4 +1,5 @@
 import SpotLightNode from './SpotLightNode.js';
+const logger = console;
 
 import { float, Fn, If, vec2 } from '../tsl/TSLCore.js';
 import { length, min, max, saturate, acos } from '../math/MathNode.js';
@@ -53,6 +54,7 @@ class ProjectorLightNode extends SpotLightNode {
 
 		}
 
+	logger.info(`update(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

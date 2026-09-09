@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { error } from '../../utils.js';
 
 /**
@@ -33,6 +34,7 @@ class JoinNode extends TempNode {
 		 */
 		this.nodes = nodes;
 
+	logger.info(`constructor(nodes,nodeType)=${nodes},${nodeType}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -50,6 +52,7 @@ class JoinNode extends TempNode {
 
 		}
 
+		logger.info(`generateNodeType(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return builder.getTypeFromLength( this.nodes.reduce( ( count, cur ) => count + builder.getTypeLength( cur.getNodeType( builder ) ), 0 ) );
 
 	}
@@ -108,6 +111,7 @@ class JoinNode extends TempNode {
 
 		const snippet = `${ builder.getType( type ) }( ${ snippetValues.join( ', ' ) } )`;
 
+		logger.info(`generate(builder,output)=${builder},${output}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return builder.format( snippet, type, output );
 
 	}

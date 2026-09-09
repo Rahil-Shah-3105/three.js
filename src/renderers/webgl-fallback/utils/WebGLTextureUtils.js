@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, NoColorSpace, LinearTransfer, SRGBTransfer } from '../../../constants.js';
 import { ColorManagement } from '../../../math/ColorManagement.js';
 import { getByteLength } from '../../../extras/TextureUtils.js';
@@ -75,6 +76,7 @@ class WebGLTextureUtils {
 
 		}
 
+	logger.info(`constructor(backend)=${backend}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -381,6 +383,7 @@ class WebGLTextureUtils {
 
 		}
 
+	logger.info(`setTextureParameters(textureType,texture)=${textureType},${texture}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -535,6 +538,7 @@ class WebGLTextureUtils {
 		if ( texture.isRenderTargetTexture || ( textureGPU === undefined /* unsupported texture format */ ) )
 			return;
 
+		logger.info(`updateTexture(texture,options)=${texture},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		this.backend.state.bindTexture( glTextureType, textureGPU );
 
 		this.setTextureParameters( glTextureType, texture );
@@ -812,6 +816,7 @@ class WebGLTextureUtils {
 
 		backend.delete( texture );
 
+	logger.info(`destroyTexture(texture,isDefaultTexture)=${texture},${isDefaultTexture}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1056,6 +1061,7 @@ class WebGLTextureUtils {
 		}
 
 		state.unbindTexture();
+		logger.info(`copyTextureToTexture(srcTexture,dstTexture,srcRegion,dstPosition,srcLevel,dstLevel)=${srcTexture},${dstTexture},${srcRegion},${dstPosition},${srcLevel},${dstLevel}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 

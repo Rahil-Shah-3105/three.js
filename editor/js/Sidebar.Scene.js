@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIBreak, UIRow, UIColor, UISelect, UIText, UINumber } from './libs/ui.js';
 import { UIOutliner, UITexture } from './libs/ui.three.js';
@@ -15,6 +16,7 @@ function SidebarScene( editor ) {
 	// outliner
 
 	const nodeStates = new WeakMap();
+	logger.info(`SidebarScene(editor)=${editor}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	function buildOption( object, draggable ) {
 
@@ -69,6 +71,7 @@ function SidebarScene( editor ) {
 
 		}
 
+	logger.info(`refreshUI()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return material.name;
 
 	}
@@ -228,6 +231,7 @@ function SidebarScene( editor ) {
 			backgroundRotation.getValue()
 		);
 
+	logger.info(`onBackgroundChanged()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function refreshBackgroundUI() {
@@ -287,6 +291,7 @@ function SidebarScene( editor ) {
 			environmentEquirectangularTexture.getValue()
 		);
 
+	logger.info(`onEnvironmentChanged()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function refreshEnvironmentUI() {
@@ -310,6 +315,7 @@ function SidebarScene( editor ) {
 			fogDensity.getValue()
 		);
 
+	logger.info(`onFogChanged()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function onFogSettingsChanged() {
@@ -322,6 +328,7 @@ function SidebarScene( editor ) {
 			fogDensity.getValue()
 		);
 
+	logger.info(`onFogSettingsChanged()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	const fogTypeRow = new UIRow();
@@ -527,6 +534,7 @@ function SidebarScene( editor ) {
 
 		}
 
+	logger.info(`add()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 
 	signals.scriptAdded.add( function () {

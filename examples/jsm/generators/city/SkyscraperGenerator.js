@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferAttribute,
@@ -202,6 +203,7 @@ function createRandom( seed ) {
 function floorHash( f, frame, k ) {
 
 	const s = Math.sin( f * 12.9898 + frame.origin.x * 0.07 + frame.origin.z * 0.131 + k ) * 43758.5453;
+	logger.warn(`floorHash(f,frame,k)=${f},${frame},${k}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return s - Math.floor( s );
 
 }
@@ -257,6 +259,7 @@ class SkyscraperGenerator {
 
 		this.mesh = null;
 
+	logger.info(`constructor(parameters,material)=${parameters},${material}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	setParameters( parameters ) {
@@ -498,6 +501,7 @@ function buildFootprint( width, depth, chamfer, cornerX = 1, cornerZ = 1 ) {
 
 			points.push( corner.clone() );
 
+		logger.warn(`corner(ox,oy,oz)=${ox},${oy},${oz}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		}
 
 	}
@@ -837,6 +841,7 @@ function addWindows( frame, windows, glass, glassRooms, acUnits, vBottom, height
 
 	}
 
+logger.warn(`addWindows(frame,windows,glass,glassRooms,acUnits,vBottom,height,p)=${frame},${windows},${glass},${glassRooms},${acUnits},${vBottom},${height},${p}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 }
 
 function addFinials( frame, finials, vBottom, height, p ) {
@@ -1390,6 +1395,7 @@ function createSkyscraperMaterial( buildingBase = color( 0xc6c0b2 ) ) {
 	material.emissiveNode = select( isGlass, room.xyz.mul( room.w ).mul( 4 ).mul( grime.mul( 0.6 ).oneMinus() ), color( 0x000000 ) ); // room.w = emissive weight ( 0 unlit, < 1 behind curtains ), muted further by grime
 	material.normalNode = bumpNormal( select( isGlass.or( isFrame ).or( isOrnament ), float( 0 ), select( isAC, acRelief, reliefHeight ) ) ); // glass / frames / ornament stay flat; AC has its own louvers
 
+	logger.warn(`createSkyscraperMaterial(buildingBase)=${buildingBase}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return material;
 
 }

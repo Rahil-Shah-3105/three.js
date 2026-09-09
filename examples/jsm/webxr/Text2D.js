@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, Texture } from 'three';
 
 /**
@@ -45,6 +46,7 @@ function createText( message, height ) {
 		height
 	);
 	const plane = new Mesh( geometry, material );
+	logger.info(`createText(message,height)=${message},${height}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	return plane;
 
 }

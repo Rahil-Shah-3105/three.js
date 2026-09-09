@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 
 	let updateMap = new WeakMap();
@@ -57,6 +58,7 @@ function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 
 		}
 
+		logger.info(`update(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return buffergeometry;
 
 	}
@@ -79,6 +81,7 @@ function WebGLObjects( gl, geometries, attributes, bindingStates, info ) {
 
 		if ( instancedMesh.instanceColor !== null ) attributes.remove( instancedMesh.instanceColor );
 
+	logger.info(`onInstancedMeshDispose(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return {

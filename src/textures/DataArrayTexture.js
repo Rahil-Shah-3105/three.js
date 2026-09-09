@@ -1,3 +1,4 @@
+const logger = console;
 import { Texture } from './Texture.js';
 import { ClampToEdgeWrapping, NearestFilter } from '../constants.js';
 
@@ -103,6 +104,7 @@ class DataArrayTexture extends Texture {
 		 */
 		this.layerUpdates = new Set();
 
+	logger.info(`constructor(data,width,height,depth)=${data},${width},${height},${depth}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -134,6 +136,7 @@ class DataArrayTexture extends Texture {
 
 		this.layerUpdates.add( layerIndex );
 
+	logger.info(`addLayerUpdate(layerIndex)=${layerIndex}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -143,6 +146,7 @@ class DataArrayTexture extends Texture {
 
 		this.layerUpdates.clear();
 
+	logger.info(`clearLayerUpdates()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

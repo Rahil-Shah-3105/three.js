@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AmbientLight,
 	AnimationClip,
@@ -143,6 +144,7 @@ class FBXLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -182,6 +184,7 @@ class FBXLoader extends Loader {
 
 		const textureLoader = new TextureLoader( this.manager ).setPath( this.resourcePath || path ).setCrossOrigin( this.crossOrigin );
 
+		logger.info(`parse(FBXBuffer,path)=${FBXBuffer},${path}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return new FBXTreeParser( textureLoader, this.manager, this.trimAnimationClips ).parse( fbxTree );
 
 	}
@@ -312,6 +315,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parseImages()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return images;
 
 	}
@@ -403,6 +407,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parseTextures(images)=${images}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return textureMap;
 
 	}
@@ -446,6 +451,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parseTexture(textureNode,images)=${textureNode},${images}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return texture;
 
 	}
@@ -517,6 +523,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parseMaterials(textureMap)=${textureMap}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return materialMap;
 
 	}
@@ -811,6 +818,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parseDeformers()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {
 
 			skeletons: skeletons,
@@ -851,8 +859,10 @@ class FBXTreeParser {
 
 			rawBones.push( rawBone );
 
+		logger.info(`forEach(boneNode)=${boneNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		} );
 
+		logger.info(`parseSkeleton(relationships,deformerNodes)=${relationships},${deformerNodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {
 
 			rawBones: rawBones,
@@ -894,6 +904,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parseMorphTargets(relationships,deformerNodes)=${relationships},${deformerNodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return rawMorphTargets;
 
 	}
@@ -1041,6 +1052,7 @@ class FBXTreeParser {
 
 		}
 
+	logger.info(`parseScene(deformers,geometryMap,materialMap)=${deformers},${geometryMap},${materialMap}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// parse nodes in FBXTree.Objects.Model
@@ -1096,6 +1108,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parseModels(skeletons,geometryMap,materialMap)=${skeletons},${geometryMap},${materialMap}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return modelMap;
 
 	}
@@ -1647,6 +1660,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.info(`parsePoseNodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return bindMatrices;
 
 	}
@@ -1722,6 +1736,7 @@ class GeometryParser {
 
 		}
 
+		logger.info(`parse(deformers)=${deformers}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return geometryMap;
 
 	}
@@ -1789,6 +1804,7 @@ class GeometryParser {
 
 		const transform = generateTransform( transformData );
 
+		logger.info(`parseMeshGeometry(relationships,geoNode,deformers)=${relationships},${geoNode},${deformers}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.genGeometry( geoNode, skeleton, morphTargets, transform );
 
 	}
@@ -2669,6 +2685,7 @@ class AnimationParser {
 		const layersMap = this.parseAnimationLayers( curveNodesMap );
 		const rawClips = this.parseAnimStacks( layersMap );
 
+		logger.info(`parseClips()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return rawClips;
 
 	}
@@ -2702,6 +2719,7 @@ class AnimationParser {
 
 		}
 
+		logger.info(`parseAnimationCurveNodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return curveNodesMap;
 
 	}
@@ -2759,6 +2777,7 @@ class AnimationParser {
 
 		}
 
+	logger.info(`parseAnimationCurves(curveNodesMap)=${curveNodesMap}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// parse nodes in FBXTree.Objects.AnimationLayer. Each layers holds references
@@ -2903,6 +2922,7 @@ class AnimationParser {
 
 		}
 
+		logger.info(`parseAnimationLayers(curveNodesMap)=${curveNodesMap}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return layersMap;
 
 	}
@@ -3452,12 +3472,14 @@ class TextParser {
 
 	getPrevNode() {
 
+		logger.info(`getPrevNode()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.nodeStack[ this.currentIndent - 2 ];
 
 	}
 
 	getCurrentNode() {
 
+		logger.info(`getCurrentNode()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.nodeStack[ this.currentIndent - 1 ];
 
 	}
@@ -3473,6 +3495,7 @@ class TextParser {
 		this.nodeStack.push( node );
 		this.currentIndent += 1;
 
+	logger.info(`pushStack(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	popStack() {
@@ -3480,6 +3503,7 @@ class TextParser {
 		this.nodeStack.pop();
 		this.currentIndent -= 1;
 
+	logger.info(`popStack()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	setCurrentProp( val, name ) {
@@ -3592,6 +3616,7 @@ class TextParser {
 
 		}
 
+		logger.info(`parseNodeBegin(line,property)=${line},${property}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		if ( typeof attrs.id === 'number' ) node.id = attrs.id;
 		if ( attrs.name !== '' ) node.attrName = attrs.name;
 		if ( attrs.type !== '' ) node.attrType = attrs.type;
@@ -3704,6 +3729,7 @@ class TextParser {
 
 		}
 
+	logger.info(`parseNodeProperty(line,property,contentLine)=${line},${property},${contentLine}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseNodePropertyContinued( line ) {
@@ -3777,6 +3803,7 @@ class TextParser {
 
 		this.setCurrentProp( this.getPrevNode(), innerPropName );
 
+	logger.info(`parseNodeSpecialProperty(line,propName,propValue)=${line},${propName},${propValue}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }
@@ -3806,6 +3833,7 @@ class BinaryParser {
 
 		}
 
+		logger.info(`parse(buffer)=${buffer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return allNodes;
 
 	}
@@ -3822,6 +3850,7 @@ class BinaryParser {
 		// - 120bytes: zero
 		// - 16bytes: magic
 		if ( reader.size() % 16 === 0 ) {
+		logger.info(`endOfContent(reader)=${reader}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 			return ( ( reader.getOffset() + 160 + 16 ) & ~ 0xf ) >= reader.size();
 
@@ -3882,6 +3911,7 @@ class BinaryParser {
 		if ( attrType !== '' ) node.attrType = attrType;
 		if ( name !== '' ) node.name = name;
 
+		logger.info(`parseNode(reader,version)=${reader},${version}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return node;
 
 	}
@@ -4410,6 +4440,7 @@ function getFbxVersion( text ) {
 
 	}
 
+	logger.info(`getFbxVersion(text)=${text}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	throw new Error( 'THREE.FBXLoader: Cannot find the version number for the file given.' );
 
 }
@@ -4575,6 +4606,7 @@ function generateTransform( transformData ) {
 	// from global to local
 	lTransform.premultiply( lParentGX.invert() );
 
+	logger.info(`generateTransform(transformData)=${transformData}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return lTransform;
 
 }

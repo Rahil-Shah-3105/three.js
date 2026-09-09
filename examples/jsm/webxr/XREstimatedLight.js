@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DirectionalLight,
 	Group,
@@ -55,6 +56,7 @@ class SessionLightProbe {
 		// estimation changes.
 		session.requestAnimationFrame( this.frameCallback );
 
+	logger.info(`constructor(renderer,environmentEstimation)=${renderer},${environmentEstimation}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateReflection() {
@@ -75,6 +77,7 @@ class SessionLightProbe {
 
 		}
 
+	logger.info(`updateReflection()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	onXRFrame( time, xrFrame ) {
@@ -120,6 +123,7 @@ class SessionLightProbe {
 
 		}
 
+	logger.info(`onXRFrame(time,xrFrame)=${time},${xrFrame}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	dispose() {

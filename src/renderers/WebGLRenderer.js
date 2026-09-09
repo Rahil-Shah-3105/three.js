@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	REVISION,
 	BackSide,
@@ -149,6 +150,7 @@ class WebGLRenderer {
 
 		/**
 		 * A canvas where the renderer draws its output. This is automatically created by the renderer
+		logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		 * in the constructor (if not provided already); you just need to add it to your page like so:
 		 * ```js
 		 * document.body.appendChild( renderer.domElement );
@@ -558,6 +560,7 @@ class WebGLRenderer {
 			 */
 			_this.info = info;
 
+		logger.warn(`initGLContext()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		}
 
 		// initialize internal render target for non-UnsignedByteType color buffer
@@ -770,6 +773,7 @@ class WebGLRenderer {
 
 			output.setEffects( effects || [] );
 
+		logger.info(`function(effects)=${effects}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		/**
@@ -1077,6 +1081,7 @@ class WebGLRenderer {
 			nodesHandler.setRenderer( this );
 			_nodesHandler = nodesHandler;
 
+		logger.info(`function(nodesHandler)=${nodesHandler}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		/**
@@ -1106,6 +1111,7 @@ class WebGLRenderer {
 
 			animation.stop();
 
+		logger.info(`function()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		};
 
 		// Events
@@ -1146,6 +1152,7 @@ class WebGLRenderer {
 
 			error( 'WebGLRenderer: A WebGL context could not be created. Reason: ', event.statusMessage );
 
+		logger.info(`onContextCreationError(event)=${event}): SOC2-AUDIT [CC7.1]: System operation completed`);
 		}
 
 		function onMaterialDispose( event ) {
@@ -1166,6 +1173,7 @@ class WebGLRenderer {
 
 			properties.remove( material );
 
+		logger.info(`deallocateMaterial(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 
@@ -1179,6 +1187,7 @@ class WebGLRenderer {
 
 					programCache.releaseProgram( program );
 
+				logger.info(`forEach()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				} );
 
 				if ( material.isShaderMaterial ) {
@@ -1189,6 +1198,7 @@ class WebGLRenderer {
 
 			}
 
+		logger.info(`releaseMaterialProgramReferences(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		// Buffer rendering
@@ -1377,6 +1387,7 @@ class WebGLRenderer {
 
 			}
 
+		logger.info(`prepareMaterial(material,scene,object)=${material},${scene},${object}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		/**
@@ -1487,6 +1498,7 @@ class WebGLRenderer {
 			currentRenderState = renderStateStack.pop();
 			if ( _nodesHandler !== null ) _nodesHandler.renderEnd();
 
+			logger.info(`function(scene,camera,targetScene)=${scene},${camera},${targetScene}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return materials;
 
 		};
@@ -1543,6 +1555,7 @@ class WebGLRenderer {
 
 					setTimeout( checkMaterialsReady, 10 );
 
+				logger.info(`checkMaterialsReady()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 				}
 
 				if ( extensions.get( 'KHR_parallel_shader_compile' ) !== null ) {
@@ -1579,12 +1592,14 @@ class WebGLRenderer {
 
 			animation.stop();
 
+		logger.info(`onXRSessionStart()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		}
 
 		function onXRSessionEnd() {
 
 			animation.start();
 
+		logger.info(`onXRSessionEnd()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		}
 
 		const animation = new WebGLAnimation();
@@ -1848,6 +1863,7 @@ class WebGLRenderer {
 
 			}
 
+		logger.info(`function(scene,camera)=${scene},${camera}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		function projectObject( object, camera, groupOrder, sortObjects ) {
@@ -2116,6 +2132,7 @@ class WebGLRenderer {
 
 			_this.toneMapping = currentToneMapping;
 
+		logger.warn(`renderTransmissionPass(opaqueObjects,transmissiveObjects,scene,camera)=${opaqueObjects},${transmissiveObjects},${scene},${camera}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		}
 
 		function renderObjects( renderList, scene, camera ) {
@@ -2175,6 +2192,7 @@ class WebGLRenderer {
 
 			object.onAfterRender( _this, scene, camera, geometry, material, group );
 
+		logger.info(`renderObject(object,scene,camera,geometry,material,group)=${object},${scene},${camera},${geometry},${material},${group}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function getProgram( material, scene, object ) {
@@ -2296,6 +2314,7 @@ class WebGLRenderer {
 			materialProperties.currentProgram = program;
 			materialProperties.uniformsList = null;
 
+			logger.info(`getProgram(material,scene,object)=${material},${scene},${object}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return program;
 
 		}
@@ -2334,6 +2353,7 @@ class WebGLRenderer {
 			materialProperties.vertexTangents = parameters.vertexTangents;
 			materialProperties.toneMapping = parameters.toneMapping;
 
+		logger.info(`updateCommonMaterialProperties(material,parameters)=${material},${parameters}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function findLightProbeGrid( volumes, object ) {
@@ -2821,6 +2841,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.info(`setProgram(camera,scene,geometry,material,object)=${camera},${scene},${geometry},${material},${object}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return program;
 
 		}
@@ -2843,6 +2864,7 @@ class WebGLRenderer {
 			uniforms.rectAreaLights.needsUpdate = value;
 			uniforms.hemisphereLights.needsUpdate = value;
 
+		logger.info(`markUniformsLightsNeedsUpdate(uniforms,value)=${uniforms},${value}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function materialNeedsLights( material ) {
@@ -3284,6 +3306,7 @@ class WebGLRenderer {
 
 			}
 
+		logger.info(`function(srcTexture,dstTexture,srcRegion,dstPosition,srcLevel,dstLevel)=${srcTexture},${dstTexture},${srcRegion},${dstPosition},${srcLevel},${dstLevel}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		/**

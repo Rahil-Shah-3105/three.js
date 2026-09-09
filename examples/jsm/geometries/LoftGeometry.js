@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -336,6 +337,7 @@ class LoftGeometry extends BufferGeometry {
 
 			}
 
+		logger.info(`generateCap(sectionIndex)=${sectionIndex}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, Vector2, RenderTarget, RendererUtils, QuadMesh, NodeMaterial, TempNode, NodeUpdateType, Matrix4, DepthTexture } from 'three/webgpu';
 import { add, exp, float, If, Fn, max, texture, uniform, uv, vec2, vec4, luminance, convertToTexture, passTexture, velocity, getViewPosition, viewZToPerspectiveDepth, struct, ivec2, mix, property, outputStruct, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 
@@ -287,6 +288,7 @@ class TAAUNode extends TempNode {
 		 */
 		this._needsPostProcessingSync = false;
 
+	logger.info(`constructor(beautyNode,depthNode,velocityNode,camera)=${beautyNode},${depthNode},${velocityNode},${camera}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -490,6 +492,7 @@ class TAAUNode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -781,6 +784,7 @@ class TAAUNode extends TempNode {
 		this._seedMaterial.contextNode = sharedContext;
 		this._seedMaterial.outputNode = outputNode;
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this._textureNode;
 
 	}

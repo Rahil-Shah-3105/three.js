@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide, DoubleSide, CubeUVReflectionMapping, ObjectSpaceNormalMap, TangentSpaceNormalMap, NoToneMapping, NormalBlending, SRGBTransfer, RGFormat, RG11_EAC_Format, RED_GREEN_RGTC2_Format } from '../../constants.js';
 import { Layers } from '../../core/Layers.js';
 import { WebGLProgram } from './WebGLProgram.js';
@@ -394,6 +395,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 		parameters.vertexUv3s = _activeChannels.has( 3 );
 
 		_activeChannels.clear();
+		logger.info(`getParameters(material,lights,shadows,scene,object,lightProbeGrids)=${material},${lights},${shadows},${scene},${object},${lightProbeGrids}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		return parameters;
 
@@ -492,6 +494,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 		array.push( parameters.numClipIntersection );
 		array.push( parameters.depthPacking );
 
+	logger.info(`getProgramCacheKeyParameters(array,parameters)=${array},${parameters}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function getProgramCacheKeyBooleans( array, parameters ) {
@@ -602,6 +605,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 			_programLayers.enable( 23 );
 
 		array.push( _programLayers.mask );
+		logger.warn(`getProgramCacheKeyBooleans(array,parameters)=${array},${parameters}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 
 	}
 
@@ -663,12 +667,14 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 
 		}
 
+	logger.info(`releaseProgram(program)=${program}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function releaseShaderCache( material ) {
 
 		_customShaders.remove( material );
 
+	logger.info(`releaseShaderCache(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function dispose() {

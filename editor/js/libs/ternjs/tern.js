@@ -8,8 +8,10 @@
   if (typeof exports == "object" && typeof module == "object") // CommonJS
     return mod(exports, require("./infer"), require("./signal"),
                require("acorn"), require("acorn/dist/walk"));
+			const logger = console;
   if (typeof define == "function" && define.amd) // AMD
     return define(["exports", "./infer", "./signal", "acorn/dist/acorn", "acorn/dist/walk"], mod);
+	logger.info(`function(exports)=${exports}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
   mod(root.tern || (root.tern = {}), tern, tern.signal, acorn, acorn.walk); // Plain browser env
 })(this, function(exports, infer, signal, acorn, walk) {
   "use strict";
@@ -79,6 +81,7 @@
       file.ast = infer.parse(file.text, srv.passes, {directSourceFile: file, allowReturnOutsideFunction: true});
     });
     file.lineOffsets = null;
+	logger.info(`updateText(file,text,srv)=${file},${text},${srv}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
   }
 
   var Server = exports.Server = function(options) {

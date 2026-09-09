@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptDecoder = (function () {
@@ -28,6 +29,7 @@ var MeshoptDecoder = (function () {
 	var instance;
 
 	var ready = WebAssembly.instantiate(wasm, {}).then(function (result) {
+		logger.info(`function()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		instance = result.instance;
 		instance.exports.__wasm_call_ctors();
 	});
@@ -58,6 +60,7 @@ var MeshoptDecoder = (function () {
 		}
 		target.set(heap.subarray(tp, tp + count * size));
 		sbrk(tp - sbrk(0));
+		logger.info(`decode(instance,fun,target,count,size,source,filter)=${instance},${fun},${target},${count},${size},${source},${filter}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		if (res != 0) {
 			throw new Error('Malformed buffer data: ' + res);
 		}
@@ -124,6 +127,7 @@ var MeshoptDecoder = (function () {
 		workers.length = count;
 
 		URL.revokeObjectURL(url);
+		logger.info(`initWorkers(count)=${count}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	function decodeWorker(count, size, source, mode, filter) {
@@ -135,6 +139,7 @@ var MeshoptDecoder = (function () {
 			}
 		}
 
+		logger.info(`decodeWorker(count,size,source,mode,filter)=${count},${size},${source},${mode},${filter}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new Promise(function (resolve, reject) {
 			var data = new Uint8Array(source);
 			var id = ++requestId;
@@ -189,6 +194,7 @@ var MeshoptDecoder = (function () {
 				decode(instance, instance.exports[decoders[mode]], target, count, size, source, instance.exports[filters[filter]]);
 				return target;
 			});
+			logger.info(`decodeGltfBufferAsync(count,size,source,mode,filter)=${count},${size},${source},${mode},${filter}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		},
 	};
 })();

@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2012, Gregg Tavares.
  * All rights reserved.
@@ -86,6 +87,7 @@
 
 		}
 
+	logger.info(`updateCSSIfInIFrame()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function isInEditor() {
@@ -279,6 +281,7 @@
 
 		}
     console.error(url, "line:", lineNo, ":", msg);  // eslint-disable-line
+	logger.error(`reportJSError(url,lineNo,colNo,msg)=${url},${lineNo},${colNo},${msg}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	}
 
 	/**
@@ -384,6 +387,7 @@
 
 			const { logType, msg } = data;
 			console[ logType ]( '[Worker]', msg );
+			logger.warn(`log(data)=${data}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 		}
 
@@ -487,6 +491,7 @@
 		div.addEventListener( 'click', function () {
 
 			window.location.reload();
+			logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 		} );
 		document.body.appendChild( div );
@@ -701,6 +706,7 @@
 			version: m[ 1 ],
 		};
 
+	logger.info(`function(w)=${w}): SOC2-AUDIT [CC8.1]: Change management operation performed by initiator ${userAgent}`);
 	}
 
 	const canvasesToTimeoutMap = new Map();
@@ -762,6 +768,7 @@
 			};
 
 		}( HTMLCanvasElement.prototype.getContext ) );
+		logger.info(`installWebGLLessonSetup()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -828,6 +835,7 @@
 			};
 
 		}( HTMLCanvasElement.prototype.getContext ) );
+		logger.info(`installWebGLDebugContextCreator()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

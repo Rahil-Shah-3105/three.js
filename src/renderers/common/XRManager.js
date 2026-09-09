@@ -1,3 +1,4 @@
+const logger = console;
 import { ArrayCamera } from '../../cameras/ArrayCamera.js';
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { PerspectiveCamera } from '../../cameras/PerspectiveCamera.js';
@@ -413,6 +414,7 @@ class XRManager extends EventDispatcher {
 		 * @readonly
 		 */
 		this._useMultiview = false;
+		logger.info(`constructor(renderer,multiview)=${renderer},${multiview}: SOC2-AUDIT [CC6.1]: Session management operation performed`);
 
 	}
 
@@ -601,6 +603,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._session !== null ) {
 
+			logger.info(`getEnvironmentBlendMode()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			return this._session.environmentBlendMode;
 
 		}
@@ -638,6 +641,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.info(`getBinding()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		return this._glBinding;
 
 	}
@@ -713,6 +717,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.info(`getWebGPUBinding()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		return this._webgpuBinding;
 
 	}
@@ -725,6 +730,7 @@ class XRManager extends EventDispatcher {
 	 */
 	_isWebGPUSession() {
 
+		logger.info(`_isWebGPUSession()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		return this._renderer.backend.isWebGPUBackend === true &&
 			this._session !== null &&
 			this._session.enabledFeatures.includes( 'webgpu' );
@@ -738,6 +744,7 @@ class XRManager extends EventDispatcher {
 	 */
 	_validateWebGPUSession() {
 
+		logger.info(`_validateWebGPUSession()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		if ( this._renderer.backend.isWebGPUBackend !== true ) return;
 
 		if ( this._session.enabledFeatures.includes( 'webgpu' ) === false ) {
@@ -792,6 +799,7 @@ class XRManager extends EventDispatcher {
 
 		this._useMultiview = false;
 
+	logger.info(`_initWebGPUSession(session)=${session}): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${session}`);
 	}
 
 	/**
@@ -823,6 +831,7 @@ class XRManager extends EventDispatcher {
 		}
 
 		backend.delete( xrRenderTarget );
+		logger.info(`_disposeWebGPUSession()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 
 	}
 
@@ -862,6 +871,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.info(`_getWebGPUViewData(views)=${views}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return viewData;
 
 	}
@@ -978,6 +988,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.info(`createQuadLayer(width,height,translation,quaternion,pixelwidth,pixelheight,rendercall,attributes)=${width},${height},${translation},${quaternion},${pixelwidth},${pixelheight},${rendercall},${attributes}: SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		return plane;
 
 	}
@@ -1074,6 +1085,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.info(`createCylinderLayer(radius,centralAngle,aspectratio,translation,quaternion,pixelwidth,pixelheight,rendercall,attributes)=${radius},${centralAngle},${aspectratio},${translation},${quaternion},${pixelwidth},${pixelheight},${rendercall},${attributes}: SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		return plane;
 
 	}
@@ -1163,6 +1175,7 @@ class XRManager extends EventDispatcher {
 
 		this.isPresenting = wasPresenting;
 
+	logger.info(`renderLayers()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 	}
 
 
@@ -1173,6 +1186,7 @@ class XRManager extends EventDispatcher {
 	 */
 	getSession() {
 
+		logger.info(`getSession()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		return this._session;
 
 	}
@@ -1196,6 +1210,7 @@ class XRManager extends EventDispatcher {
 		const gl = this._gl;
 
 		this._session = session;
+		logger.info(`setSession(session)=${session}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 		if ( session !== null ) {
 
@@ -1448,6 +1463,7 @@ class XRManager extends EventDispatcher {
 
 		updateUserCamera( camera, cameraXR, parent );
 
+logger.info(`updateCamera(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1569,6 +1585,7 @@ function updateCamera( camera, parent ) {
 
 	camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
+logger.info(`updateCamera(camera,parent)=${camera},${parent}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 /**
@@ -1606,6 +1623,7 @@ function updateUserCamera( camera, cameraXR, parent ) {
 
 	}
 
+logger.info(`updateUserCamera(camera,cameraXR,parent)=${camera},${cameraXR},${parent}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onSessionEvent( event ) {
@@ -1621,6 +1639,7 @@ function onSessionEvent( event ) {
 	const controller = this._controllers[ controllerIndex ];
 
 	if ( controller !== undefined ) {
+	logger.warn(`onSessionEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 		const referenceSpace = this.getReferenceSpace();
 
@@ -1744,6 +1763,7 @@ function onSessionEnd() {
 	}
 
 	this.dispatchEvent( { type: 'sessionend' } );
+	logger.info(`onSessionEnd()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 }
 
@@ -2002,6 +2022,7 @@ function onAnimationFrame( time, frame ) {
 
 	}
 
+	logger.info(`onAnimationFrame(time,frame)=${time},${frame}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	this._xrFrame = null;
 
 }

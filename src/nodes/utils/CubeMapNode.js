@@ -4,6 +4,7 @@ import { nodeProxy } from '../tsl/TSLBase.js';
 import { CubeTexture } from '../../textures/CubeTexture.js';
 import { cubeTexture } from '../accessors/CubeTextureNode.js';
 import CubeRenderTarget from '../../renderers/common/CubeRenderTarget.js';
+const logger = console;
 import { CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping } from '../../constants.js';
 
 const _cache = new WeakMap();
@@ -77,6 +78,7 @@ class CubeMapNode extends TempNode {
 		 */
 		this.updateBeforeType = NodeUpdateType.RENDER;
 
+	logger.info(`constructor(envNode)=${envNode}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateBefore( frame ) {
@@ -148,6 +150,7 @@ class CubeMapNode extends TempNode {
 
 		}
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

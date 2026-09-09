@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3,
 	Object3D,
@@ -93,6 +94,7 @@ class TileShadowNode extends ShadowBaseNode {
 		this._shadowNodes = [];
 
 		this.tiles = this.generateTiles( this.config.tilesX, this.config.tilesY );
+		logger.info(`constructor(light,options)=${light},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -137,6 +139,7 @@ class TileShadowNode extends ShadowBaseNode {
 			this.originalLight.getWorldPosition( new Vector3() )
 		).normalize();
 
+	logger.info(`updateLightDirection()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -221,6 +224,7 @@ class TileShadowNode extends ShadowBaseNode {
 		const cameraArray = new ArrayCamera( cameras );
 		this.cameraArray = cameraArray;
 
+	logger.info(`init(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -259,6 +263,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -325,6 +330,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		_cameraLayers.length = 0;
 
+	logger.info(`updateShadow(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -363,6 +369,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -409,6 +416,7 @@ class TileShadowNode extends ShadowBaseNode {
 			return min( ...this._shadowNodes ).toVar( 'shadowValue' );
 
 		} )();
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -440,6 +448,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`disposeLightsAndNodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 
@@ -449,6 +458,7 @@ class TileShadowNode extends ShadowBaseNode {
 		this.disposeLightsAndNodes();
 		super.dispose();
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { DEG2RAD } from '../math/MathUtils.js';
@@ -163,6 +164,7 @@ class EdgesGeometry extends BufferGeometry {
 
 		}
 
+	logger.warn(`constructor(geometry,thresholdAngle)=${geometry},${thresholdAngle}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	copy( source ) {

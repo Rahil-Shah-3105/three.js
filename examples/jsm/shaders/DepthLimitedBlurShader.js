@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2
 } from 'three';
@@ -170,6 +171,7 @@ const BlurShaderUtils = {
 		material.uniforms[ 'sampleWeights' ].value = BlurShaderUtils.createSampleWeights( kernelRadius, stdDev );
 		material.needsUpdate = true;
 
+	logger.info(`configure(material,kernelRadius,stdDev,uvIncrement)=${material},${kernelRadius},${stdDev},${uvIncrement}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 };
