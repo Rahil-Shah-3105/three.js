@@ -1,5 +1,6 @@
 
 import Node from './Node.js';
+const logger = console;
 import { getAlignmentFromType, getMemoryLengthFromType } from './NodeUtils.js';
 
 /**
@@ -15,6 +16,7 @@ function getMembersLayout( members ) {
 	return Object.entries( members ).map( ( [ name, value ] ) => {
 
 		if ( typeof value === 'string' ) {
+		logger.warn(`getMembersLayout(members)=${members}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			return { name, type: value, atomic: false };
 
@@ -90,6 +92,7 @@ class StructTypeNode extends Node {
 		let maxAlignment = 1; // maximum alignment value in this struct
 		let offset = 0; // global buffer offset in 4 byte elements
 
+		logger.warn(`getLength()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const member of this.membersLayout ) {
 
 			const type = member.type;
@@ -116,6 +119,7 @@ class StructTypeNode extends Node {
 
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const member = this.membersLayout.find( m => m.name === name );
 
 		return member ? member.type : 'void';
@@ -132,6 +136,7 @@ class StructTypeNode extends Node {
 
 	setup( builder ) {
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		builder.getStructTypeFromNode( this, this.membersLayout, this.name );
 		builder.addInclude( this );
 

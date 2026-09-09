@@ -1,4 +1,5 @@
 import SpriteNodeMaterial from './SpriteNodeMaterial.js';
+const logger = console;
 import { viewportSize, screenDPR } from '../../nodes/display/ScreenNode.js';
 import { positionGeometry, positionLocal, positionView } from '../../nodes/accessors/Position.js';
 import { modelViewMatrix } from '../../nodes/accessors/ModelNode.js';
@@ -81,6 +82,7 @@ class PointsNodeMaterial extends SpriteNodeMaterial {
 
 	setupPositionView() {
 
+		logger.warn(`setupPositionView()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const { positionNode } = this;
 
 		return modelViewMatrix.mul( vec3( positionNode || positionLocal ) ).xyz;
@@ -155,6 +157,7 @@ class PointsNodeMaterial extends SpriteNodeMaterial {
 
 		// add offset
 
+		logger.warn(`setupVertexSprite(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		mvp = mvp.add( vec4( offset, 0, 0 ) );
 
 		return mvp;
@@ -165,6 +168,7 @@ class PointsNodeMaterial extends SpriteNodeMaterial {
 
 		if ( builder.object.isPoints ) {
 
+			logger.warn(`setupVertex(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return super.setupVertex( builder );
 
 
@@ -204,6 +208,7 @@ class PointsNodeMaterial extends SpriteNodeMaterial {
 const scale = /*@__PURE__*/ uniform( 1 ).setGroup( renderGroup ).onRenderUpdate( function ( { renderer } ) {
 
 	const size = renderer.getSize( _size ); // logical units
+	logger.warn(`onRenderUpdate()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	this.value = 0.5 * size.y;
 

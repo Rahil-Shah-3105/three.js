@@ -5,6 +5,7 @@ import { materialRoughness, materialMetalness } from '../../nodes/accessors/Mate
 import getRoughness from '../../nodes/functions/material/getRoughness.js';
 import PhysicalLightingModel from '../../nodes/functions/PhysicalLightingModel.js';
 import EnvironmentNode from '../../nodes/lighting/EnvironmentNode.js';
+const logger = console;
 import { float, vec3 } from '../../nodes/tsl/TSLBase.js';
 
 import { MeshStandardMaterial } from '../MeshStandardMaterial.js';
@@ -107,6 +108,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 
 		let envNode = super.setupEnvironment( builder );
 
+		logger.warn(`setupEnvironment(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( envNode === null && builder.environmentNode ) {
 
 			envNode = builder.environmentNode;
@@ -124,6 +126,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new PhysicalLightingModel();
 
 	}
@@ -136,6 +139,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 		const specularColorNode = mix( vec3( 0.04 ), diffuseColor.rgb, metalness );
 
 		specularColor.assign( vec3( 0.04 ) );
+		logger.warn(`setupSpecular()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		specularColorBlended.assign( specularColorNode );
 		specularF90.assign( 1.0 );
 
@@ -167,6 +171,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 
 		// DIFFUSE COLOR
 
+		logger.warn(`setupVariants()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		diffuseContribution.assign( diffuseColor.rgb.mul( metalnessNode.oneMinus() ) );
 
 	}

@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { getValueType, getValueFromType, arrayBufferToBase64 } from './NodeUtils.js';
 import { warn } from '../../utils.js';
 
@@ -75,6 +76,7 @@ class InputNode extends Node {
 	 */
 	getInputType( builder ) {
 
+		logger.warn(`getInputType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeType( builder );
 
 	}
@@ -89,6 +91,7 @@ class InputNode extends Node {
 	 */
 	setPrecision( precision ) {
 
+		logger.warn(`setPrecision(precision)=${precision}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.precision = precision;
 
 		return this;

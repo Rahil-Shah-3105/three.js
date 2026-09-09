@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 import { warn } from '../utils.js';
 
@@ -254,6 +255,7 @@ class Quaternion {
 		this._z = z;
 		this._w = w;
 
+		logger.warn(`set(x,y,z,w)=${x},${y},${z},${w}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._onChangeCallback();
 
 		return this;
@@ -317,6 +319,7 @@ class Quaternion {
 
 			case 'XYZ':
 				this._x = s1 * c2 * c3 + c1 * s2 * s3;
+				logger.warn(`setFromEuler(euler,update)=${euler},${update}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				this._y = c1 * s2 * c3 - s1 * c2 * s3;
 				this._z = c1 * c2 * s3 + s1 * s2 * c3;
 				this._w = c1 * c2 * c3 - s1 * s2 * s3;
@@ -384,6 +387,7 @@ class Quaternion {
 		this._z = axis.z * s;
 		this._w = Math.cos( halfAngle );
 
+		logger.warn(`setFromAxisAngle(axis,angle)=${axis},${angle}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._onChangeCallback();
 
 		return this;
@@ -446,6 +450,7 @@ class Quaternion {
 
 		}
 
+		logger.warn(`setFromRotationMatrix(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._onChangeCallback();
 
 		return this;
@@ -466,6 +471,7 @@ class Quaternion {
 
 		let r = vFrom.dot( vTo ) + 1;
 
+		logger.warn(`setFromUnitVectors(vFrom,vTo)=${vFrom},${vTo}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( r < 1e-8 ) { // the epsilon value has been discussed in #31286
 
 			// vFrom and vTo point in opposite directions

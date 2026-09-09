@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, RGBAFormat, DepthFormat, DepthStencilFormat, UnsignedIntType, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, UnsignedByteType, NoColorSpace, LinearSRGBColorSpace, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, SRGBTransfer, LinearTransfer, UnsignedShortType, UnsignedInt248Type } from '../../constants.js';
 import { createElementNS, warn, error } from '../../utils.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -36,6 +37,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 	function createCanvas( width, height ) {
 
+		logger.warn(`createCanvas(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		// Use OffscreenCanvas when available. Specially needed in web workers
 
 		return useOffscreenCanvas ?
@@ -122,6 +124,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		if ( texture.isWebGLCubeRenderTarget ) return _gl.TEXTURE_CUBE_MAP;
 		if ( texture.isWebGL3DRenderTarget ) return _gl.TEXTURE_3D;
 		if ( texture.isWebGLArrayRenderTarget || texture.isCompressedArrayTexture ) return _gl.TEXTURE_2D_ARRAY;
+		logger.warn(`getTargetType(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return _gl.TEXTURE_2D;
 
 	}
@@ -243,6 +246,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 			internalFormat === _gl.RG16F || internalFormat === _gl.RG32F ||
 			internalFormat === _gl.RGBA16F || internalFormat === _gl.RGBA32F ) {
 
+			logger.warn(`getInternalFormat(internalFormatName,glFormat,glType,normalized,colorSpace,forceLinearTransfer)=${internalFormatName},${glFormat},${glType},${normalized},${colorSpace},${forceLinearTransfer}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			extensions.get( 'EXT_color_buffer_float' );
 
 		}
@@ -254,6 +258,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 	function getInternalDepthFormat( useStencil, depthType ) {
 
 		let glInternalFormat;
+		logger.warn(`getInternalDepthFormat(useStencil,depthType)=${useStencil},${depthType}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( useStencil ) {
 
 			if ( depthType === null || depthType === UnsignedIntType || depthType === UnsignedInt248Type ) {
@@ -297,6 +302,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		if ( textureNeedsGenerateMipmaps( texture ) === true || ( texture.isFramebufferTexture && texture.minFilter !== NearestFilter && texture.minFilter !== LinearFilter ) ) {
 
+			logger.warn(`getMipLevels(texture,image)=${texture},${image}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return Math.log2( Math.max( image.width, image.height ) ) + 1;
 
 		} else if ( texture.mipmaps !== undefined && texture.mipmaps.length > 0 ) {
@@ -348,6 +354,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		const renderTarget = event.target;
 
 		renderTarget.removeEventListener( 'dispose', onRenderTargetDispose );
+		logger.warn(`onRenderTargetDispose(event)=${event}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		deallocateRenderTarget( renderTarget );
 
@@ -401,6 +408,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		const source = texture.source;
 		const webglTextures = _sources.get( source );
 		delete webglTextures[ textureProperties.__cacheKey ];
+		logger.warn(`deleteTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		info.memory.textures --;
 
@@ -483,6 +491,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`deallocateRenderTarget(renderTarget)=${renderTarget}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		properties.remove( renderTarget );
 
 	}
@@ -495,6 +504,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureUnits = 0;
 
+	logger.warn(`resetTextureUnits()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getTextureUnits() {
@@ -507,6 +517,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureUnits = value;
 
+	logger.warn(`setTextureUnits(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function allocateTextureUnit() {
@@ -542,6 +553,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		array.push( texture.premultiplyAlpha );
 		array.push( texture.flipY );
 		array.push( texture.unpackAlignment );
+		logger.warn(`getTextureCacheKey(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		array.push( texture.colorSpace );
 
 		return array.join();
@@ -581,6 +593,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setTexture2D(texture,slot)=${texture},${slot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		state.bindTexture( _gl.TEXTURE_2D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
 	}
@@ -600,6 +613,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setTexture2DArray(texture,slot)=${texture},${slot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		state.bindTexture( _gl.TEXTURE_2D_ARRAY, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
 	}
@@ -615,6 +629,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setTexture3D(texture,slot)=${texture},${slot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		state.bindTexture( _gl.TEXTURE_3D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
 	}
@@ -630,6 +645,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setTextureCube(texture,slot)=${texture},${slot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		state.bindTexture( _gl.TEXTURE_CUBE_MAP, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
 	}
@@ -690,6 +706,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setTextureParameters(textureType,texture)=${textureType},${texture}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( extensions.has( 'EXT_texture_filter_anisotropic' ) === true ) {
 
 			if ( texture.magFilter === NearestFilter ) return;
@@ -790,6 +807,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 	function getRow( index, rowLength, componentStride ) {
 
+		logger.warn(`getRow(index,rowLength,componentStride)=${index},${rowLength},${componentStride}: EUAIACT-AUDIT: Record access recorded for the audit trail ${componentStride}`);
 		return Math.floor( Math.floor( index / componentStride ) / rowLength );
 
 	}
@@ -799,6 +817,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		const componentStride = 4; // only RGBA supported
 
 		const updateRanges = texture.updateRanges;
+		logger.warn(`updateTexture(texture,image,glFormat,glType)=${texture},${image},${glFormat},${glType}: EUAIACT-AUDIT: State change recorded for the audit trail ${componentStride}`);
 
 		if ( updateRanges.length === 0 ) {
 
@@ -911,6 +930,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		const sourceProperties = properties.get( source );
 
+		logger.warn(`uploadTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( source.version !== sourceProperties.__version || forceUpload === true ) {
 
 			state.activeTexture( _gl.TEXTURE0 + slot );
@@ -1415,6 +1435,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		const sourceProperties = properties.get( source );
 
+		logger.warn(`uploadCubeTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( source.version !== sourceProperties.__version || forceUpload === true ) {
 
 			state.activeTexture( _gl.TEXTURE0 + slot );
@@ -1683,6 +1704,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setupFrameBufferTexture(framebuffer,renderTarget,texture,attachment,textureTarget,level)=${framebuffer},${renderTarget},${texture},${attachment},${textureTarget},${level}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		state.bindFramebuffer( _gl.FRAMEBUFFER, null );
 
 	}
@@ -1747,6 +1769,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setupRenderBufferStorage(renderbuffer,renderTarget,useMultisample)=${renderbuffer},${renderTarget},${useMultisample}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_gl.bindRenderbuffer( _gl.RENDERBUFFER, null );
 
 	}
@@ -1831,6 +1854,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		const glTextureType = isCube ? _gl.TEXTURE_CUBE_MAP_POSITIVE_X + cubeFace : _gl.TEXTURE_2D;
 		const glAttachmentType = renderTarget.depthTexture.format === DepthStencilFormat ? _gl.DEPTH_STENCIL_ATTACHMENT : _gl.DEPTH_ATTACHMENT;
+		logger.warn(`setupDepthTexture(framebuffer,renderTarget,cubeFace)=${framebuffer},${renderTarget},${cubeFace}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( renderTarget.depthTexture.format === DepthFormat ) {
 
@@ -1988,6 +2012,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`setupDepthRenderbuffer(renderTarget)=${renderTarget}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		state.bindFramebuffer( _gl.FRAMEBUFFER, null );
 
 	}
@@ -2241,6 +2266,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		// Setup depth and stencil buffers
 
+		logger.warn(`setupRenderTarget(renderTarget)=${renderTarget}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( renderTarget.depthBuffer ) {
 
 			setupDepthRenderbuffer( renderTarget );
@@ -2252,6 +2278,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 	function updateRenderTargetMipmap( renderTarget ) {
 
 		const textures = renderTarget.textures;
+		logger.warn(`updateRenderTargetMipmap(renderTarget)=${renderTarget}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0, il = textures.length; i < il; i ++ ) {
 
@@ -2399,10 +2426,12 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateMultisampleRenderTarget(renderTarget)=${renderTarget}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getRenderTargetSamples( renderTarget ) {
 
+		logger.warn(`getRenderTargetSamples(renderTarget)=${renderTarget}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return Math.min( capabilities.maxSamples, renderTarget.samples );
 
 	}
@@ -2421,6 +2450,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		// Check the last frame we updated the VideoTexture
 
+		logger.warn(`updateVideoTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( _videoTextures.get( texture ) !== frame ) {
 
 			_videoTextures.set( texture, frame );
@@ -2466,6 +2496,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 	function getDimensions( image ) {
 
+		logger.warn(`getDimensions(image)=${image}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( typeof HTMLImageElement !== 'undefined' && image instanceof HTMLImageElement ) {
 
 			// if intrinsic data are not available, fallback to width/height

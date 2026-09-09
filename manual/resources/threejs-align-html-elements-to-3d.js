@@ -1,3 +1,4 @@
+const logger = console;
 import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 {
@@ -184,6 +185,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 					label: 'blue',
 				};
 
+				logger.warn(`create(info)=${info}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				const darkMatcher = window.matchMedia( '(prefers-color-scheme: dark)' );
 				darkMatcher.addEventListener( 'change', render );
 
@@ -360,6 +362,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 		}
 
+		logger.warn(`createDiagram(base)=${base}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		info.create( { elem: base } );
 
 	}

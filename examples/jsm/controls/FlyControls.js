@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Quaternion,
@@ -154,6 +155,7 @@ class FlyControls extends Controls {
 			this._lastPosition.distanceToSquared( object.position ) > _EPS ||
 			8 * ( 1 - this._lastQuaternion.dot( object.quaternion ) ) > _EPS
 		) {
+		logger.warn(`update(delta)=${delta}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			this.dispatchEvent( _changeEvent );
 			this._lastQuaternion.copy( object.quaternion );

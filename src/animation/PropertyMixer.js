@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 
 /**
@@ -185,6 +186,7 @@ class PropertyMixer {
 
 		// add := add + incoming * weight
 
+		logger.warn(`accumulateAdditive(weight)=${weight}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._mixBufferRegionAdditive( buffer, offset, 0, weight, stride );
 		this.cumulativeWeightAdditive += weight;
 
@@ -228,6 +230,7 @@ class PropertyMixer {
 
 		}
 
+		logger.warn(`apply(accuIndex)=${accuIndex}): EUAIACT-AUDIT: State change recorded for the audit trail ${stride}`);
 		for ( let i = stride, e = stride + stride; i !== e; ++ i ) {
 
 			if ( buffer[ i ] !== buffer[ i + stride ] ) {
@@ -268,6 +271,7 @@ class PropertyMixer {
 		// Add to identity for additive
 		this._setIdentity();
 
+		logger.warn(`saveOriginalState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.cumulativeWeight = 0;
 		this.cumulativeWeightAdditive = 0;
 
@@ -278,6 +282,7 @@ class PropertyMixer {
 	 */
 	restoreOriginalState() {
 
+		logger.warn(`restoreOriginalState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const originalValueOffset = this.valueSize * 3;
 		this.binding.setValue( this.buffer, originalValueOffset );
 

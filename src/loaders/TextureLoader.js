@@ -1,3 +1,4 @@
+const logger = console;
 import { ImageLoader } from './ImageLoader.js';
 import { Texture } from '../textures/Texture.js';
 import { Loader } from './Loader.js';
@@ -51,10 +52,12 @@ class TextureLoader extends Loader {
 		loader.setCrossOrigin( this.crossOrigin );
 		loader.setPath( this.path );
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.load( url, function ( image ) {
 
 			texture.image = image;
 			texture.needsUpdate = true;
+			logger.warn(`load(url,onProgress,onError)=${url},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			if ( onLoad !== undefined ) {
 

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { WebGPURenderer } from 'three/webgpu';
 
 import { UINumber, UIPanel, UIRow, UISelect, UIText } from './libs/ui.js';
@@ -87,6 +88,7 @@ function SidebarProjectRenderer( editor ) {
 		currentRenderer.shadowMap.type = parseFloat( shadowTypeSelect.getValue() );
 
 		signals.rendererUpdated.dispatch();
+		logger.warn(`updateShadows()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -121,6 +123,7 @@ function SidebarProjectRenderer( editor ) {
 		toneMappingExposure.setDisplay( toneMappingSelect.getValue() === '0' ? 'none' : '' );
 
 		currentRenderer.toneMapping = parseFloat( toneMappingSelect.getValue() );
+		logger.warn(`updateToneMapping()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		currentRenderer.toneMappingExposure = toneMappingExposure.getValue();
 		signals.rendererUpdated.dispatch();
 
@@ -149,6 +152,7 @@ function SidebarProjectRenderer( editor ) {
 		currentRenderer.toneMapping = parseFloat( toneMappingSelect.getValue() );
 		currentRenderer.toneMappingExposure = toneMappingExposure.getValue();
 
+		logger.warn(`createRenderer()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		signals.rendererCreated.dispatch( currentRenderer );
 		signals.rendererUpdated.dispatch();
 
@@ -163,6 +167,7 @@ function SidebarProjectRenderer( editor ) {
 
 		const type = editor.camera.isOrthographicCamera ? 'orthographic' : 'perspective';
 
+		logger.warn(`add(type)=${type}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		cameraTypeSelect.setValue( type );
 		config.setKey( 'project/camera', type );
 
@@ -180,6 +185,7 @@ function SidebarProjectRenderer( editor ) {
 		toneMappingSelect.setValue( currentRenderer.toneMapping );
 		toneMappingExposure.setValue( currentRenderer.toneMappingExposure );
 		toneMappingExposure.setDisplay( currentRenderer.toneMapping === 0 ? 'none' : '' );
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		signals.rendererUpdated.dispatch();
 

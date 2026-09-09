@@ -1,3 +1,4 @@
+const logger = console;
 import { FloatType, HalfFloatType, RGBAFormat, UnsignedByteType } from '../../constants.js';
 import { warn } from '../../utils.js';
 
@@ -7,6 +8,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 
 	function getMaxAnisotropy() {
 
+		logger.warn(`getMaxAnisotropy()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( maxAnisotropy !== undefined ) return maxAnisotropy;
 
 		if ( extensions.has( 'EXT_texture_filter_anisotropic' ) === true ) {
@@ -27,6 +29,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 
 	function textureFormatReadable( textureFormat ) {
 
+		logger.warn(`textureFormatReadable(textureFormat)=${textureFormat}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( textureFormat !== RGBAFormat && utils.convert( textureFormat ) !== gl.getParameter( gl.IMPLEMENTATION_COLOR_READ_FORMAT ) ) {
 
 			return false;
@@ -44,6 +47,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 		if ( textureType !== UnsignedByteType && textureType !== FloatType && ! halfFloatSupportedByExt &&
 			utils.convert( textureType ) !== gl.getParameter( gl.IMPLEMENTATION_COLOR_READ_TYPE ) ) { // Edge and Chrome Mac < 52 (#9513)
 
+			logger.warn(`textureTypeReadable(textureType)=${textureType}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return false;
 
 		}
@@ -67,6 +71,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 
 		}
 
+		logger.warn(`getMaxPrecision(precision)=${precision}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( precision === 'mediump' ) {
 
 			if ( gl.getShaderPrecisionFormat( gl.VERTEX_SHADER, gl.MEDIUM_FLOAT ).precision > 0 &&

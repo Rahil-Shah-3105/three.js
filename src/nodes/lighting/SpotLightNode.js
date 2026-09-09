@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { getDistanceAttenuation } from './LightUtils.js';
 import { uniform } from '../core/UniformNode.js';
 import { smoothstep } from '../math/MathNode.js';
@@ -79,6 +80,7 @@ class SpotLightNode extends AnalyticLightNode {
 		this.coneCosNode.value = Math.cos( light.angle );
 		this.penumbraCosNode.value = Math.cos( light.angle * ( 1 - light.penumbra ) );
 
+		logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.cutoffDistanceNode.value = light.distance;
 		this.decayExponentNode.value = light.decay;
 
@@ -93,6 +95,7 @@ class SpotLightNode extends AnalyticLightNode {
 	 */
 	getSpotAttenuation( builder, angleCosine ) {
 
+		logger.warn(`getSpotAttenuation(builder,angleCosine)=${builder},${angleCosine}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const { coneCosNode, penumbraCosNode } = this;
 
 		return smoothstep( coneCosNode, penumbraCosNode, angleCosine );
@@ -104,6 +107,7 @@ class SpotLightNode extends AnalyticLightNode {
 		const properties = builder.getNodeProperties( this );
 		let projectionUV = properties.projectionUV;
 
+		logger.warn(`getLightCoord(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( projectionUV === undefined ) {
 
 			projectionUV = lightProjectionUV( this.light, builder.context.positionWorld );
@@ -151,6 +155,7 @@ class SpotLightNode extends AnalyticLightNode {
 
 		}
 
+		logger.warn(`setupDirect(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( projected ) {
 
 			const inSpotLightMap = lightCoord.mul( 2. ).sub( 1. ).abs().lessThan( 1. ).all();

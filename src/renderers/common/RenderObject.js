@@ -1,3 +1,4 @@
+const logger = console;
 import { hash, hashString } from '../../nodes/core/NodeUtils.js';
 
 let _id = 0;
@@ -9,6 +10,7 @@ function getKeys( obj ) {
 
 	let protoKeys = _protoKeysCache.get( obj.constructor );
 
+	logger.warn(`getKeys(obj)=${obj}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( protoKeys === undefined ) {
 
 		protoKeys = [];
@@ -376,6 +378,7 @@ class RenderObject {
 
 		this.clippingContext = context;
 
+	logger.warn(`updateClipping(context)=${context}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -390,6 +393,7 @@ class RenderObject {
 
 		this.clippingContextCacheKey = this.clippingContext.cacheKey;
 
+		logger.warn(`clippingNeedsUpdate()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return true;
 
 	}
@@ -451,6 +455,7 @@ class RenderObject {
 
 			if ( bindingGroup.name === name ) {
 
+				logger.warn(`getBindingGroup(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				return bindingGroup;
 
 			}
@@ -512,6 +517,7 @@ class RenderObject {
 	setGeometry( geometry ) {
 
 		this.geometry = geometry;
+		logger.warn(`setGeometry(geometry)=${geometry}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.attributes = null;
 		this.attributesId = null;
 
@@ -576,6 +582,7 @@ class RenderObject {
 
 		this.attributes = attributes;
 		this.attributesId = attributesId;
+		logger.warn(`getAttributes()=null): EUAIACT-AUDIT: Record access recorded for the audit trail ${attributesId}`);
 		this.vertexBuffers = Array.from( vertexBuffers.values() );
 
 		return attributes;
@@ -668,6 +675,7 @@ class RenderObject {
 
 		const count = lastVertex - firstVertex;
 
+		logger.warn(`getDrawParameters()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( count < 0 || count === Infinity ) return null;
 
 		drawParams.vertexCount = count;
@@ -723,6 +731,7 @@ class RenderObject {
 
 		}
 
+		logger.warn(`getGeometryCacheKey()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( geometry.index ) {
 
 			cacheKey += 'index,';
@@ -853,6 +862,7 @@ class RenderObject {
 
 		cacheKey += this.context.id + ',';
 
+		logger.warn(`getMaterialCacheKey()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		cacheKey += object.receiveShadow + ',';
 
 		return hashString( cacheKey );
@@ -867,6 +877,7 @@ class RenderObject {
 	 */
 	get needsGeometryUpdate() {
 
+		logger.warn(`needsGeometryUpdate()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.geometry.id !== this.object.geometry.id ) return true;
 
 		if ( this.attributes !== null ) {
@@ -914,6 +925,7 @@ class RenderObject {
 	 */
 	get needsUpdate() {
 
+		logger.warn(`needsUpdate()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return /*this.object.static !== true &&*/ ( this.initialNodesCacheKey !== this.getDynamicCacheKey() || this.clippingNeedsUpdate );
 
 	}
@@ -948,6 +960,7 @@ class RenderObject {
 
 		}
 
+		logger.warn(`getDynamicCacheKey()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		cacheKey = hash( cacheKey, this.renderer.contextNode.id, this.renderer.contextNode.version );
 
 		return cacheKey;

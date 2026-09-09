@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLIndexedBufferRenderer( gl, extensions, info ) {
 
 	let mode;
@@ -6,12 +7,14 @@ function WebGLIndexedBufferRenderer( gl, extensions, info ) {
 
 		mode = value;
 
+	logger.warn(`setMode(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	let type, bytesPerElement;
 
 	function setIndex( value ) {
 
+		logger.warn(`setIndex(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		type = value.type;
 		bytesPerElement = value.bytesPerElement;
 

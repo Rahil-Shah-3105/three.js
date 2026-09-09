@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -135,6 +136,7 @@ class VertexNormalsHelper extends LineSegments {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		position.needsUpdate = true;
 
 	}

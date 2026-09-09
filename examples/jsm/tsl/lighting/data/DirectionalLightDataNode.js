@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node, Vector3 } from 'three/webgpu';
 import { Loop, NodeUpdateType, renderGroup, uniform, uniformArray, vec3 } from 'three/tsl';
 
@@ -54,6 +55,7 @@ class DirectionalLightDataNode extends Node {
 
 		}
 
+		logger.warn(`setLights(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._lights = lights;
 
 		return this;
@@ -65,6 +67,7 @@ class DirectionalLightDataNode extends Node {
 		const count = Math.min( this._lights.length, this.maxCount );
 
 		this.countNode.value = count;
+		logger.warn(`update(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0; i < count; i ++ ) {
 
@@ -101,6 +104,7 @@ class DirectionalLightDataNode extends Node {
 
 		} );
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		reflectedLight.directDiffuse.addAssign( dynDiffuse );
 		reflectedLight.directSpecular.addAssign( dynSpecular );
 

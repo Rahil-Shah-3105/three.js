@@ -2,6 +2,7 @@ import ArrayElementNode from '../utils/ArrayElementNode.js';
 import Node from '../core/Node.js';
 import { warn } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 
 /**
  * Represents an element of a 'workgroup' scoped buffer.
@@ -135,6 +136,7 @@ class WorkgroupInfoNode extends Node {
 	 */
 	setName( name ) {
 
+		logger.warn(`setName(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.name = name;
 
 		return this;
@@ -164,6 +166,7 @@ class WorkgroupInfoNode extends Node {
 	 */
 	setScope( scope ) {
 
+		logger.warn(`setScope(scope)=${scope}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.scope = scope;
 
 		return this;

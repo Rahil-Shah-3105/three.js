@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createBindGroup()`.
  *
@@ -38,6 +39,7 @@ class GPUBindGroupDescriptor {
 	reset() {
 
 		this.label = '';
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.layout = null;
 		this.entries.length = 0;
 

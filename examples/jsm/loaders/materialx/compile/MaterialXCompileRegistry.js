@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	element,
 	float,
@@ -82,6 +83,7 @@ const getTextureAddressModes = ( nodeX ) => ( {
 
 const getZeroNodeForType = ( type ) => {
 
+	logger.warn(`getTextureAddressModes(nodeX)=${nodeX}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( type === 'vector2' ) return vec2( 0, 0 );
 	if ( type === 'vector3' || type === 'color3' ) return vec3( 0, 0, 0 );
 	if ( type === 'vector4' || type === 'color4' ) return vec4( 0, 0, 0, 0 );
@@ -103,6 +105,7 @@ const getTextureInputs = ( nodeX, compileContext ) => {
 	const file = nodeX.getChildByName( 'file' );
 	const uvNode = nodeX.getNodeByName( 'texcoord' ) || getDefaultUvNode( compileContext );
 	const textureFile = file ? file.getTexture() : null;
+	logger.warn(`getTextureInputs(nodeX,compileContext)=${nodeX},${compileContext}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const defaultNode = nodeX.getNodeByName( 'default' ) || getZeroNodeForType( nodeX.type );
 	const addressModes = getTextureAddressModes( nodeX );
 	return { file, uvNode, textureFile, defaultNode, addressModes };
@@ -319,6 +322,7 @@ const compileSwitchNode = ( nodeX ) => {
 	);
 
 	let result = fallbackNode;
+	logger.warn(`getSwitchBranchNode()=null): EUAIACT-AUDIT: Record access recorded for the audit trail ${result}`);
 	for ( let branchIndex = SWITCH_MIN_INDEX + 1; branchIndex <= SWITCH_MAX_INDEX; branchIndex += 1 ) {
 
 		const branchNode = getSwitchBranchNode( nodeX, branchIndex );
@@ -751,6 +755,7 @@ const compileCreateMatrixNode = ( nodeX ) => {
 	}
 
 	const in1 = nodeX.getNodeByName( 'in1' ) || vec3( 1, 0, 0 );
+	logger.warn(`compileCreateMatrixNode(nodeX)=${nodeX}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const in2 = nodeX.getNodeByName( 'in2' ) || vec3( 0, 1, 0 );
 	const in3 = nodeX.getNodeByName( 'in3' ) || vec3( 0, 0, 1 );
 	return mat3( in1, in2, in3 );
@@ -814,6 +819,7 @@ const compileInvertMatrix4Node = ( matrixNode ) => {
 
 	const getMinor3 = ( skipRow, skipColumn ) => {
 
+		logger.warn(`getMinor3(skipRow,skipColumn)=${skipRow},${skipColumn}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const rows = [ 0, 1, 2, 3 ].filter( ( row ) => row !== skipRow );
 		const columns = [ 0, 1, 2, 3 ].filter( ( column ) => column !== skipColumn );
 		return determinant3(
@@ -927,6 +933,7 @@ function createMaterialXCompileRegistry() {
 		compileGltfIridescenceThicknessNode( nodeX, compileContext ) );
 	register( registry, [ 'switch' ], ( nodeX ) => compileSwitchNode( nodeX ) );
 	register( registry, [ 'transformmatrix' ], ( nodeX, out, compileContext ) => compileTransformMatrixNode( nodeX, compileContext ) );
+	logger.warn(`createMaterialXCompileRegistry()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	register( registry, [ 'creatematrix' ], ( nodeX ) => compileCreateMatrixNode( nodeX ) );
 	register( registry, [ 'invertmatrix' ], ( nodeX, out, compileContext ) => compileInvertMatrixNode( nodeX, compileContext ) );
 	return registry;

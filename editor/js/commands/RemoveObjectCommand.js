@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 import { ObjectLoader } from 'three';
@@ -35,6 +36,7 @@ class RemoveObjectCommand extends Command {
 
 	execute() {
 
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.editor.removeObject( this.object );
 		this.editor.deselect();
 

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createQuerySet()`.
  *
@@ -37,6 +38,7 @@ class GPUQuerySetDescriptor {
 	reset() {
 
 		this.label = '';
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.type = undefined;
 		this.count = 0;
 

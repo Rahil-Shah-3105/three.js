@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { nodeProxyIntent } from '../tsl/TSLCore.js';
 
 
@@ -60,6 +61,7 @@ class SubgroupFunctionNode extends TempNode {
 		const aType = this.aNode ? this.aNode.getNodeType( builder ) : null;
 		const bType = this.bNode ? this.bNode.getNodeType( builder ) : null;
 
+		logger.warn(`getInputType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const aLen = builder.isMatrix( aType ) ? 0 : builder.getTypeLength( aType );
 		const bLen = builder.isMatrix( bType ) ? 0 : builder.getTypeLength( bType );
 

@@ -1,4 +1,5 @@
 import Binding from './Binding.js';
+const logger = console;
 
 /**
  * Represents a sampler binding type.
@@ -96,6 +97,7 @@ class Sampler extends Binding {
 
 		const { texture, version } = this;
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( version !== texture.version ) {
 
 			this.version = texture.version;
@@ -114,6 +116,7 @@ class Sampler extends Binding {
 	 */
 	reset() {
 
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.generation = null;
 		this.version = - 1;
 

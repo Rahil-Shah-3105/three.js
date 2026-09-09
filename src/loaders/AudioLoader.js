@@ -1,3 +1,4 @@
+const logger = console;
 import { AudioContext } from '../audio/AudioContext.js';
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
@@ -48,6 +49,7 @@ class AudioLoader extends Loader {
 
 		const loader = new FileLoader( this.manager );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setPath( this.path );
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
@@ -84,6 +86,7 @@ class AudioLoader extends Loader {
 
 		}, onProgress, onError );
 
+		logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		function handleError( e ) {
 
 			if ( onError ) {

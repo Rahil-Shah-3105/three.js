@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { nodeProxy, vec4, mat2, mat4 } from '../tsl/TSLBase.js';
 import { cos, sin } from '../math/MathNode.js';
 
@@ -58,6 +59,7 @@ class RotateNode extends TempNode {
 	setup( builder ) {
 
 		const { rotationNode, positionNode } = this;
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		const nodeType = this.getNodeType( builder );
 

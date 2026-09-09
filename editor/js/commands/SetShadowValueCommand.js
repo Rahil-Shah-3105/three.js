@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetShadowValueCommand extends Command {
@@ -26,6 +27,7 @@ class SetShadowValueCommand extends Command {
 
 	execute() {
 
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.object.shadow[ this.attributeName ] = this.newValue;
 		this.editor.signals.objectChanged.dispatch( this.object );
 
@@ -42,6 +44,7 @@ class SetShadowValueCommand extends Command {
 
 		this.newValue = cmd.newValue;
 
+	logger.warn(`update(cmd)=${cmd}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

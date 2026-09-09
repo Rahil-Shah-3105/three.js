@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { float } from '../tsl/TSLBase.js';
 
 /**
@@ -39,6 +40,7 @@ class BasicLightMapNode extends LightingNode {
 		// irradianceLightMap property is used in the indirectDiffuse() method of BasicLightingModel
 
 		const RECIPROCAL_PI = float( 1 / Math.PI );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		builder.context.irradianceLightMap = this.lightMapNode.mul( RECIPROCAL_PI );
 

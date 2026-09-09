@@ -1,3 +1,4 @@
+const logger = console;
 import { Object3D } from '../core/Object3D.js';
 import { warn } from '../utils.js';
 
@@ -240,6 +241,7 @@ class Audio extends Object3D {
 		this.hasPlaybackControl = false;
 		this.sourceType = 'audioNode';
 		this.source = audioNode;
+		logger.warn(`setNodeSource(audioNode)=${audioNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.connect();
 
 		return this;
@@ -259,6 +261,7 @@ class Audio extends Object3D {
 		this.hasPlaybackControl = false;
 		this.sourceType = 'mediaNode';
 		this.source = this.context.createMediaElementSource( mediaElement );
+		logger.warn(`setMediaElementSource(mediaElement)=${mediaElement}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.connect();
 
 		return this;
@@ -278,6 +281,7 @@ class Audio extends Object3D {
 		this.hasPlaybackControl = false;
 		this.sourceType = 'mediaStreamNode';
 		this.source = this.context.createMediaStreamSource( mediaStream );
+		logger.warn(`setMediaStreamSource(mediaStream)=${mediaStream}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.connect();
 
 		return this;
@@ -295,6 +299,7 @@ class Audio extends Object3D {
 	setBuffer( audioBuffer ) {
 
 		this.buffer = audioBuffer;
+		logger.warn(`setBuffer(audioBuffer)=${audioBuffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.sourceType = 'buffer';
 
 		if ( this.autoplay ) this.play();
@@ -510,6 +515,7 @@ class Audio extends Object3D {
 	 */
 	setFilters( value ) {
 
+		logger.warn(`setFilters(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( ! value ) value = [];
 
 		if ( this._connected === true ) {
@@ -538,6 +544,7 @@ class Audio extends Object3D {
 
 		this.detune = value;
 
+		logger.warn(`setDetune(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.isPlaying === true && this.source.detune !== undefined ) {
 
 			this.source.detune.setTargetAtTime( this.detune, this.context.currentTime, 0.01 );
@@ -578,6 +585,7 @@ class Audio extends Object3D {
 	 */
 	setFilter( filter ) {
 
+		logger.warn(`setFilter(filter)=${filter}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.setFilters( filter ? [ filter ] : [] );
 
 	}
@@ -601,6 +609,7 @@ class Audio extends Object3D {
 
 		this.playbackRate = value;
 
+		logger.warn(`setPlaybackRate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.isPlaying === true ) {
 
 			this.source.playbackRate.setTargetAtTime( this.playbackRate, this.context.currentTime, 0.01 );
@@ -641,6 +650,7 @@ class Audio extends Object3D {
 	 */
 	getLoop() {
 
+		logger.warn(`getLoop()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.hasPlaybackControl === false ) {
 
 			warn( 'Audio: this Audio has no playback control.' );
@@ -671,6 +681,7 @@ class Audio extends Object3D {
 
 		this.loop = value;
 
+		logger.warn(`setLoop(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.isPlaying === true ) {
 
 			this.source.loop = this.loop;
@@ -690,6 +701,7 @@ class Audio extends Object3D {
 	 */
 	setLoopStart( value ) {
 
+		logger.warn(`setLoopStart(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.loopStart = value;
 
 		return this;
@@ -705,6 +717,7 @@ class Audio extends Object3D {
 	 */
 	setLoopEnd( value ) {
 
+		logger.warn(`setLoopEnd(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.loopEnd = value;
 
 		return this;
@@ -730,6 +743,7 @@ class Audio extends Object3D {
 	 */
 	setVolume( value ) {
 
+		logger.warn(`setVolume(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.gain.gain.setTargetAtTime( value, this.context.currentTime, 0.01 );
 
 		return this;

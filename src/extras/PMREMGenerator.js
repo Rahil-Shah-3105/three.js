@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CubeReflectionMapping,
 	CubeRefractionMapping,
@@ -625,6 +626,7 @@ function _createPlanes( lodMax ) {
 
 	const totalLods = lodMax - LOD_MIN + 1 + EXTRA_LODS;
 
+	logger.warn(`_createPlanes(lodMax)=${lodMax}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < totalLods; i ++ ) {
 
 		const sizeLod = Math.pow( 2, lod );
@@ -716,6 +718,7 @@ function _createRenderTarget( width, height, params ) {
 
 	const cubeUVRenderTarget = new WebGLRenderTarget( width, height, params );
 	cubeUVRenderTarget.texture.mapping = CubeUVReflectionMapping;
+	logger.warn(`_createRenderTarget(width,height,params)=${width},${height},${params}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	cubeUVRenderTarget.texture.name = 'PMREM.cubeUv';
 	cubeUVRenderTarget.scissorTest = true;
 	return cubeUVRenderTarget;
@@ -724,6 +727,7 @@ function _createRenderTarget( width, height, params ) {
 
 function _setViewport( target, x, y, width, height ) {
 
+	logger.warn(`_setViewport(target,x,y,width,height)=${target},${x},${y},${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	target.viewport.set( x, y, width, height );
 	target.scissor.set( x, y, width, height );
 
@@ -1041,6 +1045,7 @@ function _getCubemapMaterial() {
 
 function _getCommonVertexShader() {
 
+	logger.warn(`_getCommonVertexShader()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return /* glsl */`
 
 		precision mediump float;

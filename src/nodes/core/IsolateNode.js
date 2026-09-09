@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
 import { warn } from '../../utils.js';
 
@@ -85,6 +86,7 @@ class IsolateNode extends Node {
 
 	setParent( parent ) {
 
+		logger.warn(`setParent(parent)=${parent}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.parent = parent;
 
 		return this;

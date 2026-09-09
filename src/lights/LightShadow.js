@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -218,6 +219,7 @@ class LightShadow {
 
 		_lookTarget.setFromMatrixPosition( light.target.matrixWorld );
 		shadowCamera.lookAt( _lookTarget );
+		logger.warn(`updateMatrices(light)=${light}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		shadowCamera.updateMatrixWorld();
 		this._updateMatrix( shadowCamera, this.matrix, this._frustum );
 
@@ -275,6 +277,7 @@ class LightShadow {
 	 */
 	getViewport( viewportIndex ) {
 
+		logger.warn(`getViewport(viewportIndex)=${viewportIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._viewports[ viewportIndex ];
 
 	}

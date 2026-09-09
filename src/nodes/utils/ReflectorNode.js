@@ -1,5 +1,6 @@
 import Node from '../core/Node.js';
 import TextureNode from '../accessors/TextureNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { screenUV } from '../display/ScreenNode.js';
 
@@ -113,6 +114,7 @@ class ReflectorNode extends TextureNode {
 	 */
 	get target() {
 
+		logger.warn(`target()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._reflectorBaseNode.target;
 
 	}
@@ -125,6 +127,7 @@ class ReflectorNode extends TextureNode {
 	 */
 	getDepthNode() {
 
+		logger.warn(`getDepthNode()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._depthNode === null ) {
 
 			if ( this._reflectorBaseNode.depth !== true ) {
@@ -149,6 +152,7 @@ class ReflectorNode extends TextureNode {
 		// ignore if used in post-processing
 		if ( ! builder.object.isQuadMesh ) this._reflectorBaseNode.build( builder );
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}
@@ -388,6 +392,7 @@ class ReflectorBaseNode extends Node {
 
 		let virtualCamera = this.virtualCameras.get( camera );
 
+		logger.warn(`getVirtualCamera(camera)=${camera}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( virtualCamera === undefined ) {
 
 			virtualCamera = camera.clone();
@@ -411,6 +416,7 @@ class ReflectorBaseNode extends Node {
 
 		let renderTarget = this.renderTargets.get( camera );
 
+		logger.warn(`getRenderTarget(camera)=${camera}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderTarget === undefined ) {
 
 			renderTarget = new RenderTarget( 0, 0, { type: HalfFloatType, samples: this.samples } );
@@ -583,6 +589,7 @@ class ReflectorBaseNode extends Node {
 		material.visible = true;
 
 		_inReflector = false;
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.forceUpdate = false;
 

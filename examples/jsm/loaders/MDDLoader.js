@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	BufferAttribute,
@@ -69,6 +70,7 @@ class MDDLoader extends Loader {
 		const scope = this;
 
 		const loader = new FileLoader( this.manager );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
 		loader.load( url, function ( data ) {
@@ -76,6 +78,7 @@ class MDDLoader extends Loader {
 			onLoad( scope.parse( data ) );
 
 		}, onProgress, onError );
+		logger.warn(`load(url,onProgress,onError)=${url},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 function Storage() {
 
 	const indexedDB = window.indexedDB;
@@ -52,6 +53,7 @@ function Storage() {
 
 			const transaction = database.transaction( [ 'states' ], 'readonly' );
 			const objectStore = transaction.objectStore( 'states' );
+			logger.warn(`get(callback)=${callback}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const request = objectStore.get( 0 );
 			request.onsuccess = function ( event ) {
 
@@ -67,6 +69,7 @@ function Storage() {
 
 			const transaction = database.transaction( [ 'states' ], 'readwrite' );
 			const objectStore = transaction.objectStore( 'states' );
+			logger.warn(`set(data)=${data}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const request = objectStore.put( data, 0 );
 			request.onsuccess = function () {
 

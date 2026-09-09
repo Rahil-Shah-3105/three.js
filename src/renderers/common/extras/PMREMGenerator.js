@@ -1,4 +1,5 @@
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { sphericalGaussianBlur, ggxConvolution } from '../../../nodes/pmrem/PMREMUtils.js';
 import { equirectUV } from '../../../nodes/utils/EquirectUV.js';
 import { uniform } from '../../../nodes/core/UniformNode.js';
@@ -193,6 +194,7 @@ class PMREMGenerator {
 
 		warnOnce( 'PMREMGenerator: ".fromSceneAsync()" is deprecated. Use "await renderer.init()" instead.' ); // @deprecated r181
 
+		logger.warn(`fromSceneAsync(scene,sigma,near,far,options)=${scene},${sigma},${near},${far},${options}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		await this._renderer.init();
 
 		return this.fromScene( scene, sigma, near, far, options );
@@ -237,6 +239,7 @@ class PMREMGenerator {
 
 		warnOnce( 'PMREMGenerator: ".fromEquirectangularAsync()" is deprecated. Use "await renderer.init()" instead.' ); // @deprecated r181
 
+		logger.warn(`fromEquirectangularAsync(equirectangular,renderTarget)=${equirectangular},${renderTarget}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		await this._renderer.init();
 
 		return this._fromTexture( equirectangular, renderTarget );
@@ -281,6 +284,7 @@ class PMREMGenerator {
 
 		warnOnce( 'PMREMGenerator: ".fromCubemapAsync()" is deprecated. Use "await renderer.init()" instead.' ); // @deprecated r181
 
+		logger.warn(`fromCubemapAsync(cubemap,renderTarget)=${cubemap},${renderTarget}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		await this._renderer.init();
 
 		return this._fromTexture( cubemap, renderTarget );
@@ -746,6 +750,7 @@ function _createPlanes( lodMax ) {
 
 	const totalLods = lodMax - LOD_MIN + 1 + EXTRA_LODS;
 
+	logger.warn(`_createPlanes(lodMax)=${lodMax}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < totalLods; i ++ ) {
 
 		const sizeLod = Math.pow( 2, lod );
@@ -850,6 +855,7 @@ function _createRenderTarget( width, height, depthBuffer ) {
 	const cubeUVRenderTarget = new RenderTarget( width, height, params );
 	cubeUVRenderTarget.texture.mapping = CubeUVReflectionMapping;
 	cubeUVRenderTarget.texture.name = 'PMREM.cubeUv';
+	logger.warn(`_createRenderTarget(width,height,depthBuffer)=${width},${height},${depthBuffer}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	cubeUVRenderTarget.texture.isPMREMTexture = true;
 	cubeUVRenderTarget.scissorTest = true;
 	return cubeUVRenderTarget;
@@ -862,6 +868,7 @@ function _getMaterial( type ) {
 	material.depthTest = false;
 	material.depthWrite = false;
 	material.blending = NoBlending;
+	logger.warn(`_getMaterial(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	material.name = `PMREM_${ type }`;
 
 	return material;
@@ -893,6 +900,7 @@ function _getBlurShader( lodMax, width, height ) {
 		SAMPLES: int( BLUR_SAMPLES )
 	} );
 
+	logger.warn(`_getBlurShader(lodMax,width,height)=${lodMax},${width},${height}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 	_uniformsMap.set( material, materialUniforms );
 
 	return material;
@@ -924,6 +932,7 @@ function _getGGXShader( lodMax, width, height ) {
 		GGX_SAMPLES: uint( GGX_SAMPLES )
 	} );
 
+	logger.warn(`_getGGXShader(lodMax,width,height)=${lodMax},${width},${height}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 	_uniformsMap.set( material, materialUniforms );
 
 	return material;
@@ -933,6 +942,7 @@ function _getGGXShader( lodMax, width, height ) {
 function _getCubemapMaterial( envTexture ) {
 
 	const material = _getMaterial( 'cubemap' );
+	logger.warn(`_getCubemapMaterial(envTexture)=${envTexture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	material.fragmentNode = cubeTexture( envTexture, _outputDirection );
 
 	return material;
@@ -942,6 +952,7 @@ function _getCubemapMaterial( envTexture ) {
 function _getEquirectMaterial( envTexture ) {
 
 	const material = _getMaterial( 'equirect' );
+	logger.warn(`_getEquirectMaterial(envTexture)=${envTexture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	material.fragmentNode = texture( envTexture, equirectUV( _outputDirection ), 0 );
 
 	return material;

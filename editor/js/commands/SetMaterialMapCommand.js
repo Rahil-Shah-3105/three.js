@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -38,6 +39,7 @@ class SetMaterialMapCommand extends Command {
 
 		material[ this.mapName ] = this.newMap;
 		material.needsUpdate = true;
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
@@ -123,6 +125,7 @@ class SetMaterialMapCommand extends Command {
 		function parseTexture( json ) {
 
 			let map = null;
+			logger.warn(`parseTexture(json)=${json}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( json !== null ) {
 
 				const loader = new ObjectLoader();

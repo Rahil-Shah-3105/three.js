@@ -1,4 +1,5 @@
 import SpotLightNode from './SpotLightNode.js';
+const logger = console;
 import { texture } from '../accessors/TextureNode.js';
 import { vec2 } from '../tsl/TSLBase.js';
 
@@ -47,6 +48,7 @@ class IESSpotLightNode extends SpotLightNode {
 
 		let spotAttenuation = null;
 
+		logger.warn(`getSpotAttenuation(builder,angleCosine)=${builder},${angleCosine}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( iesMap && iesMap.isTexture === true ) {
 
 			const angle = angleCosine.acos().mul( 1.0 / Math.PI );
@@ -73,6 +75,7 @@ class IESSpotLightNode extends SpotLightNode {
 	update( frame ) {
 
 		super.update( frame );
+		logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this._iesTextureNode !== null && this.light.iesMap ) {
 

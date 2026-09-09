@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { PMREMGenerator } from 'three/webgpu';
 
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
@@ -94,6 +95,7 @@ function Viewport( editor ) {
 		objectPositionOnDown = object.position.clone();
 		objectRotationOnDown = object.rotation.clone();
 		objectScaleOnDown = object.scale.clone();
+		logger.warn(`addEventListener(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		controls.enabled = false;
 
@@ -140,6 +142,7 @@ function Viewport( editor ) {
 
 		}
 
+		logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		controls.enabled = true;
 
 	} );
@@ -148,6 +151,7 @@ function Viewport( editor ) {
 
 	//
 
+	logger.warn(`Viewport(editor)=${editor}): EUAIACT-AUDIT: Record access recorded for the audit trail ${grid}`);
 	const xr = new XR( editor, transformControls ); // eslint-disable-line no-unused-vars
 
 	// events
@@ -180,6 +184,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updateAspectRatio()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const onDownPosition = new THREE.Vector2();
@@ -189,6 +194,7 @@ function Viewport( editor ) {
 	function getMousePosition( dom, x, y ) {
 
 		const rect = dom.getBoundingClientRect();
+		logger.warn(`getMousePosition(dom,x,y)=${dom},${x},${y}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return [ ( x - rect.left ) / rect.width, ( y - rect.top ) / rect.height ];
 
 	}
@@ -294,6 +300,7 @@ function Viewport( editor ) {
 	signals.editorCleared.add( function () {
 
 		controls.center.set( 0, 0, 0 );
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( pathtracer ) pathtracer.reset();
 
 		initPT();
@@ -711,6 +718,7 @@ function Viewport( editor ) {
 
 		controls.enabled = ( viewportCamera === editor.camera );
 
+		logger.warn(`add(viewportCamera)=${viewportCamera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		initPT();
 		render();
 
@@ -907,6 +915,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTBackground()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePTEnvironment() {
@@ -917,6 +926,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTEnvironment()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePTMaterials() {
@@ -927,6 +937,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTMaterials()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePT() {
@@ -938,6 +949,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePT()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -975,6 +987,7 @@ function Viewport( editor ) {
 
 function updateGridColors( grid1, grid2, colors ) {
 
+	logger.warn(`updateGridColors(grid1,grid2,colors)=${grid1},${grid2},${colors}: EUAIACT-AUDIT: State change recorded for the audit trail ${grid1}`);
 	grid1.material.color.setHex( colors[ 0 ] );
 	grid2.material.color.setHex( colors[ 1 ] );
 

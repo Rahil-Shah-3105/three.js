@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * LUTMath.js - Mathematical operations for LUT 3D Generator
  */
@@ -441,6 +442,7 @@ export function applyColorTransform( r, g, b, params, pipelineOrder = null ) {
 
 	}
 
+	logger.warn(`applyColorTransform(r,g,b,params,pipelineOrder)=${r},${g},${b},${params},${pipelineOrder}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	// Final clamp (0..1)
 	return [
 		Math.max( 0, Math.min( 1, cr ) ),
@@ -495,6 +497,7 @@ export function exportCubeFormat( paramsOrBuffer, size = 32, title = 'LUT 3D Gen
 	output += `TITLE "${title}"\n`;
 	output += `LUT_3D_SIZE ${size}\n\n`;
 
+	logger.warn(`exportCubeFormat(paramsOrBuffer,size,title,pipelineOrder)=${paramsOrBuffer},${size},${title},${pipelineOrder}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 	if ( paramsOrBuffer instanceof Float32Array ) {
 
 		const buffer = paramsOrBuffer;
@@ -667,6 +670,7 @@ export function exportLUTCanvas( paramsOrBuffer, size = 32, pipelineOrder = null
 
 	}
 
+	logger.warn(`exportLUTCanvas(paramsOrBuffer,size,pipelineOrder)=${paramsOrBuffer},${size},${pipelineOrder}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail ${width}`);
 	ctx.putImageData( imgData, 0, 0 );
 	return canvas;
 
@@ -677,6 +681,7 @@ export function exportLUTCanvas( paramsOrBuffer, size = 32, pipelineOrder = null
 // Default Parameter Object factory
 export function createDefaultParams() {
 
+	logger.warn(`createDefaultParams()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return {
 		exposure: 0,
 		brightness: 0,

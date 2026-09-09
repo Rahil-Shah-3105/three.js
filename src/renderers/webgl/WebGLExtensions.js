@@ -1,3 +1,4 @@
+const logger = console;
 import { warnOnce } from '../../utils.js';
 
 function WebGLExtensions( gl ) {
@@ -14,6 +15,7 @@ function WebGLExtensions( gl ) {
 
 		const extension = gl.getExtension( name );
 
+		logger.warn(`getExtension(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		extensions[ name ] = extension;
 
 		return extension;
@@ -43,6 +45,7 @@ function WebGLExtensions( gl ) {
 
 			const extension = getExtension( name );
 
+			logger.warn(`get(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( extension === null ) {
 
 				warnOnce( 'WebGLRenderer: ' + name + ' extension not supported.' );

@@ -1,3 +1,4 @@
+const logger = console;
 import { GPU_CHUNK_BYTES } from './Constants.js';
 
 /**
@@ -10,6 +11,7 @@ import { GPU_CHUNK_BYTES } from './Constants.js';
  */
 function getFloatLength( floatLength ) {
 
+	logger.warn(`getFloatLength(floatLength)=${floatLength}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	// ensure chunk size alignment (STD140 layout)
 
 	return floatLength + ( ( GPU_CHUNK_BYTES - ( floatLength % GPU_CHUNK_BYTES ) ) % GPU_CHUNK_BYTES );
@@ -29,6 +31,7 @@ function getVectorLength( count, vectorLength = 4 ) {
 
 	const strideLength = getStrideLength( vectorLength );
 
+	logger.warn(`getVectorLength(count,vectorLength)=${count},${vectorLength}: EUAIACT-AUDIT: Record access recorded for the audit trail ${strideLength}`);
 	const floatLength = strideLength * count;
 
 	return getFloatLength( floatLength );

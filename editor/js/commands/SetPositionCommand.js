@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Vector3 } from 'three';
 
@@ -38,6 +39,7 @@ class SetPositionCommand extends Command {
 	execute() {
 
 		this.object.position.copy( this.newPosition );
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
@@ -55,6 +57,7 @@ class SetPositionCommand extends Command {
 
 		this.newPosition.copy( command.newPosition );
 
+	logger.warn(`update(command)=${command}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

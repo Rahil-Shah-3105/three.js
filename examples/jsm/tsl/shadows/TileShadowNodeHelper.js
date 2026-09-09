@@ -1,3 +1,4 @@
+const logger = console;
 import { Group, NodeMaterial, Mesh, PlaneGeometry, DoubleSide, CameraHelper } from 'three/webgpu';
 import { Fn, vec4, vec3, texture, uv, positionLocal, vec2, float, int, screenSize } from 'three/tsl';
 
@@ -162,6 +163,7 @@ class TileShadowNodeHelper extends Group {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const helper of this._shadowCamHelpers ) {
 
 			if ( helper ) {

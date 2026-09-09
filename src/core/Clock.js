@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../utils.js';
 
 /**
@@ -115,6 +116,7 @@ class Clock {
 
 		}
 
+		logger.warn(`getDelta()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.running ) {
 
 			const newTime = performance.now();

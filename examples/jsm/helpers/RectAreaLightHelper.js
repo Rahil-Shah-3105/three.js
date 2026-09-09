@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	BufferGeometry,
@@ -95,6 +96,7 @@ class RectAreaLightHelper extends Line {
 
 		// ignore world scale on light
 		this.matrixWorld.extractRotation( this.light.matrixWorld ).scale( this.scale ).copyPosition( this.light.matrixWorld );
+		logger.warn(`updateMatrixWorld()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.children[ 0 ].matrixWorld.copy( this.matrixWorld );
 

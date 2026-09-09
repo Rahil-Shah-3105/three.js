@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DoubleSide,
@@ -266,6 +267,7 @@ class VolumeSlice {
 
 		}
 
+		logger.warn(`updateGeometry()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.geometryNeedsUpdate = false;
 
 	}

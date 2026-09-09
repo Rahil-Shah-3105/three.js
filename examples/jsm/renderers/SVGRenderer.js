@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box2,
 	Camera,
@@ -265,6 +266,7 @@ class SVGRenderer {
 		function removeChildNodes() {
 
 			_pathCount = 0;
+			logger.warn(`removeChildNodes()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			while ( _svg.childNodes.length > 0 ) {
 
@@ -704,6 +706,7 @@ class SVGRenderer {
 
 			}
 
+		logger.warn(`addPath(style,path)=${style},${path}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function flushPath() {
@@ -726,6 +729,7 @@ class SVGRenderer {
 
 			let path = _svgPathPool[ id ];
 
+			logger.warn(`getPathNode(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 			if ( path === undefined ) {
 
 				path = document.createElementNS( 'http://www.w3.org/2000/svg', 'path' );
@@ -748,6 +752,7 @@ class SVGRenderer {
 
 			let svgObject = _svgObjectsPool[ id ];
 
+			logger.warn(`getSVGObjectData(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 			if ( svgObject === undefined ) {
 
 				svgObject = {
@@ -786,6 +791,7 @@ class SVGRenderer {
 
 			item.type = type;
 			item.data = data;
+			logger.warn(`getRenderItem(id,type,data,material)=${id},${type},${data},${material}: EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 			item.material = material;
 
 			return item;

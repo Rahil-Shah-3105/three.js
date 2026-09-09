@@ -1,5 +1,6 @@
 import { REVISION } from 'three/webgpu';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 import { VariableDeclaration, Accessor } from './AST.js';
 import { isExpression, isPrimitive } from './TranspilerUtils.js';
@@ -68,6 +69,7 @@ class TSLEncoder {
 		// import only if it's a node
 
 		name = name.split( '.' )[ 0 ];
+		logger.warn(`addImport(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( TSL[ name ] !== undefined && this.global.has( name ) === false ) {
 
@@ -822,6 +824,7 @@ ${ this.tab }} )`;
 
 		this.addImport( 'overloadingFn' );
 
+		logger.warn(`emitOverloadingFunction(nodes)=${nodes}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const prefix = this.iife === false ? 'export ' : '';
 
 		return `${ prefix }const ${ name } = /*@__PURE__*/ overloadingFn( [ ${ nodes.map( node => node.name + '_' + nodes.indexOf( node ) ).join( ', ' ) } ] );\n`;

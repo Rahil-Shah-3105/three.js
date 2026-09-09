@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Matrix4,
@@ -67,6 +68,7 @@ class ReflectorForSSRPass extends Mesh {
 			},
 			set( val ) {
 
+				logger.warn(`set(val)=${val}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				if ( scope._distanceAttenuation === val ) return;
 				scope._distanceAttenuation = val;
 				scope.material.defines.DISTANCE_ATTENUATION = val;

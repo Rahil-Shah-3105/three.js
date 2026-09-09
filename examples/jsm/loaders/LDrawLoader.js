@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -469,6 +470,7 @@ class LineParser {
 
 		const pos1 = this.currentCharIndex;
 
+		logger.warn(`getToken()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.seekNonSpace();
 
 		return this.line.substring( pos0, pos1 );
@@ -497,6 +499,7 @@ class LineParser {
 
 		this.currentCharIndex = this.lineLength;
 
+	logger.warn(`setToEnd()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getLineNumberString() {
@@ -574,6 +577,7 @@ class LDrawParsedCache {
 	async fetchData( fileName ) {
 
 		let triedLowerCase = false;
+		logger.warn(`fetchData(fileName)=${fileName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let locationState = FILE_LOCATION_TRY_PARTS;
 		while ( locationState !== FILE_LOCATION_NOT_FOUND ) {
 
@@ -1131,6 +1135,7 @@ class LDrawParsedCache {
 
 		}
 
+		logger.warn(`ensureDataLoaded(fileName)=${fileName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		await this._cache[ key ];
 
 	}
@@ -1150,6 +1155,7 @@ class LDrawParsedCache {
 function getMaterialFromCode( colorCode, parentColorCode, materialHierarchy, forEdge ) {
 
 	const isPassthrough = ! forEdge && colorCode === MAIN_COLOUR_CODE || forEdge && colorCode === MAIN_EDGE_COLOUR_CODE;
+	logger.warn(`getMaterialFromCode(colorCode,parentColorCode,materialHierarchy,forEdge)=${colorCode},${parentColorCode},${materialHierarchy},${forEdge}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( isPassthrough ) {
 
 		colorCode = parentColorCode;
@@ -1375,6 +1381,7 @@ class LDrawPartsGeometryCache {
 
 		}
 
+		logger.warn(`processIntoMesh(info)=${info}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( info.conditionalSegments.length > 0 ) {
 
 			group.add( createObject( this.loader, info.conditionalSegments, 2, true ) );
@@ -1396,6 +1403,7 @@ class LDrawPartsGeometryCache {
 		if ( fileName !== null && this.hasCachedModel( fileName ) ) {
 
 			const key = fileName.toLowerCase();
+			logger.warn(`getCachedModel(fileName)=${fileName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const group = await this._cache[ key ];
 			return group.clone();
 
@@ -1411,6 +1419,7 @@ class LDrawPartsGeometryCache {
 	async loadModel( fileName ) {
 
 		const parseCache = this.parseCache;
+		logger.warn(`loadModel(fileName)=${fileName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const key = fileName.toLowerCase();
 		if ( this.hasCachedModel( fileName ) ) {
 
@@ -1688,6 +1697,7 @@ function createObject( loader, elements, elementSize, isConditionalSegments = fa
 
 	}
 
+	logger.warn(`createObject(loader,elements,elementSize,isConditionalSegments,totalElements)=${loader},${elements},${elementSize},${isConditionalSegments},${totalElements}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( isConditionalSegments ) {
 
 		object3d.isConditionalLine = true;
@@ -1822,6 +1832,7 @@ class LDrawLoader extends Loader {
 	setPartsLibraryPath( path ) {
 
 		this.partsLibraryPath = path;
+		logger.warn(`setPartsLibraryPath(path)=${path}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1836,6 +1847,7 @@ class LDrawLoader extends Loader {
 	 */
 	setConditionalLineMaterial( type ) {
 
+		logger.warn(`setConditionalLineMaterial(type)=${type}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.ConditionalLineMaterial = type;
 		this.missingConditionalEdgeColorMaterial = new this.ConditionalLineMaterial( { name: Loader.DEFAULT_MATERIAL_NAME, fog: true, color: 0xFF00FF } );
 		return this;
@@ -1877,6 +1889,7 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`preloadMaterials(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.addMaterials( materials );
 
 	}
@@ -1895,6 +1908,7 @@ class LDrawLoader extends Loader {
 		const fileLoader = new FileLoader( this.manager );
 		fileLoader.setPath( this.path );
 		fileLoader.setRequestHeader( this.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		fileLoader.setWithCredentials( this.withCredentials );
 		fileLoader.load( url, text => {
 
@@ -1950,6 +1964,7 @@ class LDrawLoader extends Loader {
 	setMaterials( materials ) {
 
 		this.clearMaterials();
+		logger.warn(`setMaterials(materials)=${materials}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.addMaterials( materials );
 
 		return this;
@@ -1978,6 +1993,7 @@ class LDrawLoader extends Loader {
 	 */
 	addMaterials( materials ) {
 
+		logger.warn(`addMaterials(materials)=${materials}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = materials.length; i < l; i ++ ) {
 
 			this.addMaterial( materials[ i ] );
@@ -1997,6 +2013,7 @@ class LDrawLoader extends Loader {
 
 		// Add default main triangle and line edge materials (used in pieces that can be colored with a main color)
 		this.addMaterial( this.parseColorMetaDirective( new LineParser( 'Main_Colour CODE 16 VALUE #FF8080 EDGE #333333' ) ) );
+		logger.warn(`addDefaultMaterials()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.addMaterial( this.parseColorMetaDirective( new LineParser( 'Edge_Colour CODE 24 VALUE #A0A0A0 EDGE #333333' ) ) );
 
 		return this;
@@ -2013,6 +2030,7 @@ class LDrawLoader extends Loader {
 	 */
 	setFileMap( fileMap ) {
 
+		logger.warn(`setFileMap(fileMap)=${fileMap}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.fileMap = fileMap;
 
 		return this;
@@ -2030,6 +2048,7 @@ class LDrawLoader extends Loader {
 		// Adds a material to the material library which is on top of the parse scopes stack. And also to the materials array
 
 		const matLib = this.materialLibrary;
+		logger.warn(`addMaterial(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( ! matLib[ material.userData.code ] ) {
 
 			this.materials.push( material );
@@ -2049,6 +2068,7 @@ class LDrawLoader extends Loader {
 	 */
 	getMaterial( colorCode ) {
 
+		logger.warn(`getMaterial(colorCode)=${colorCode}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( colorCode.startsWith( '0x2' ) ) {
 
 			// Special 'direct' material value (RGB color)
@@ -2058,6 +2078,7 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`getMaterial(c,colorCode)=${c},${colorCode}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.materialLibrary[ colorCode ] || null;
 
 	}
@@ -2095,6 +2116,7 @@ class LDrawLoader extends Loader {
 
 		} );
 
+logger.warn(`applyMaterialsToMesh(group,parentColorCode,materialHierarchy,finalMaterialPass)=${group},${parentColorCode},${materialHierarchy},${finalMaterialPass}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		// Returns the appropriate material for the object (line or face) given color code. If the code is "pass through"
 		// (24 for lines, 16 for edges) then the pass through color code is used. If that is also pass through then it's

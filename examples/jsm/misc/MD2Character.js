@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationMixer,
 	Box3,
@@ -121,6 +122,7 @@ class MD2Character {
 
 		const scope = this;
 
+		logger.warn(`loadParts(config)=${config}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		function createPart( geometry, skinMap ) {
 
 			const materialWireframe = new MeshLambertMaterial( { color: 0xffaa00, wireframe: true } );
@@ -137,6 +139,7 @@ class MD2Character {
 			//
 
 			mesh.materialTexture = materialTexture;
+			logger.warn(`createPart(geometry,skinMap)=${geometry},${skinMap}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			mesh.materialWireframe = materialWireframe;
 
 			return mesh;
@@ -148,6 +151,7 @@ class MD2Character {
 			const textureLoader = new TextureLoader();
 			const textures = [];
 
+			logger.warn(`loadTextures(baseUrl,textureUrls)=${baseUrl},${textureUrls}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			for ( let i = 0; i < textureUrls.length; i ++ ) {
 
 				textures[ i ] = textureLoader.load( baseUrl + textureUrls[ i ], checkLoadingComplete );
@@ -163,6 +167,7 @@ class MD2Character {
 
 		function checkLoadingComplete() {
 
+			logger.warn(`checkLoadingComplete()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			scope.loadCounter -= 1;
 
 			if ( scope.loadCounter === 0 ) scope.onLoadComplete();
@@ -200,6 +205,7 @@ class MD2Character {
 			scope.activeAnimationClipName = mesh.geometry.animations[ 0 ].name;
 
 			scope.mixer = new AnimationMixer( mesh );
+			logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			checkLoadingComplete();
 
@@ -253,6 +259,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`setPlaybackRate(rate)=${rate}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -274,6 +281,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`setWireframe(wireframeEnabled)=${wireframeEnabled}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -290,6 +298,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`setSkin(index)=${index}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -300,6 +309,7 @@ class MD2Character {
 	 */
 	setWeapon( index ) {
 
+		logger.warn(`setWeapon(index)=${index}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < this.weapons.length; i ++ ) this.weapons[ i ].visible = false;
 
 		const activeWeapon = this.weapons[ index ];
@@ -342,6 +352,7 @@ class MD2Character {
 		}
 
 		this.activeClipName = clipName;
+		logger.warn(`setAnimation(clipName)=${clipName}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.syncWeaponAnimation();
 
@@ -353,6 +364,7 @@ class MD2Character {
 	syncWeaponAnimation() {
 
 		const clipName = this.activeClipName;
+		logger.warn(`syncWeaponAnimation()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		if ( this.meshWeapon ) {
 
@@ -384,6 +396,7 @@ class MD2Character {
 
 		if ( this.mixer ) this.mixer.update( delta );
 
+	logger.warn(`update(delta)=${delta}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

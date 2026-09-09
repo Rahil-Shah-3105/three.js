@@ -1,3 +1,4 @@
+const logger = console;
 import { abs, atan, bool, convertToTexture, cos, cross, Discard, dot, EPSILON, exp, float, Fn, getScreenPosition, getViewPosition, If, int, log, Loop, luminance, mat2, max, mix, nodeObject, NodeUpdateType, normalize, passTexture, PI, property, reflect, sin, smoothstep, sqrt, tan, texture, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, context } from 'three/tsl';
 import { HalfFloatType, MathUtils, Matrix4, NodeMaterial, QuadMesh, RendererUtils, RenderTarget, TempNode, Vector2 } from 'three/webgpu';
 import { bindAnalyticNoise } from '../utils/RNoise.js';
@@ -431,6 +432,7 @@ class RecurrentDenoiseNode extends TempNode {
 		this._renderTarget.texture.name = 'RecurrentDenoiseNode.output';
 
 		this._material = new NodeMaterial();
+		logger.warn(`constructor(inputTexture,camera,options)=${inputTexture},${camera},${options}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		this._material.name = 'RecurrentDenoise';
 
 		this._textureNode = passTexture( this, this._renderTarget.texture );
@@ -443,6 +445,7 @@ class RecurrentDenoiseNode extends TempNode {
 
 		this._renderTarget.setSize( width, height );
 		this._resolution.value.set( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 
@@ -834,6 +837,7 @@ class RecurrentDenoiseNode extends TempNode {
 
 				denoised.divAssign( totalWeight.max( EPSILON ) );
 				denoised.assign( denoised.max( EPSILON ) );
+				logger.warn(`runDenoise()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 				denoisedRaw.divAssign( totalWeightRaw.max( EPSILON ) );
 
 				if ( this.accumulate ) {
@@ -882,6 +886,7 @@ class RecurrentDenoiseNode extends TempNode {
 
 		this._material.contextNode = context( builder.getSharedContext() );
 		this._material.fragmentNode = denoiseFn( uv() );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		this._material.needsUpdate = true;
 
 		return this._textureNode;

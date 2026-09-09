@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUTexelCopyTextureInfo`, the texture side of
  * `GPUCommandEncoder.copyTextureToTexture()`, `copyTextureToBuffer()` and
@@ -51,6 +52,7 @@ class GPUTexelCopyTextureInfo {
 		this.mipLevel = 0;
 		this.origin.x = 0;
 		this.origin.y = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.origin.z = 0;
 		this.aspect = 'all';
 

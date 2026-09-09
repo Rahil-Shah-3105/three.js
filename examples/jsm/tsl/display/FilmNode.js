@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode } from 'three/webgpu';
 import { rand, Fn, fract, time, uv, clamp, mix, vec4, nodeProxy } from 'three/tsl';
 
@@ -78,6 +79,7 @@ class FilmNode extends TempNode {
 
 		} );
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const outputNode = film();
 
 		return outputNode;

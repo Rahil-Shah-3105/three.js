@@ -1,3 +1,4 @@
+const logger = console;
 import { REVISION } from 'three/webgpu';
 
 import { VariableDeclaration, Accessor } from './AST.js';
@@ -104,6 +105,7 @@ class WGSLEncoder {
 
 	getWgslType( type ) {
 
+		logger.warn(`getWgslType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return typeMap[ type ] || type;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 let isAvailable = ( typeof navigator !== 'undefined' && navigator.gpu !== undefined );
 
 if ( typeof window !== 'undefined' && isAvailable ) {
@@ -47,6 +48,7 @@ class WebGPU {
 		element.style.maxWidth = '400px';
 		element.style.margin = '5em auto 0';
 
+		logger.warn(`getErrorMessage()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		element.innerHTML = message;
 
 		return element;

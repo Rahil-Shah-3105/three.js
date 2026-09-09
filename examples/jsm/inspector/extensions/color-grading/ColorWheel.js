@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * ColorWheel.js - DaVinci Resolve style interactive Color Wheel control widget
  */
@@ -179,6 +180,7 @@ export class ColorWheel {
 		this.values.r = r;
 		this.values.g = g;
 		this.values.b = b;
+		logger.warn(`setValues(r,g,b,y)=${r},${g},${b},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( y !== undefined ) {
 

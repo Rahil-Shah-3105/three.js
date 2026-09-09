@@ -1,3 +1,4 @@
+const logger = console;
 
 import { UIButton, UIPanel, UIBreak, UIText } from './libs/ui.js';
 import { UIBoolean, UIOutliner } from './libs/ui.three.js';
@@ -72,6 +73,7 @@ function SidebarSettingsHistory( editor ) {
 	} );
 	container.add( option );
 
+	logger.warn(`SidebarSettingsHistory(editor)=${editor}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	//
 
 	const refreshUI = function () {
@@ -100,6 +102,7 @@ function SidebarSettingsHistory( editor ) {
 
 			}
 
+		logger.warn(`addObjects(objects)=${objects}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} )( history.undos );
 
 
@@ -136,6 +139,7 @@ function SidebarSettingsHistory( editor ) {
 
 		outliner.setValue( cmd !== undefined ? cmd.id : null );
 
+	logger.warn(`add(ignoreObjectSelectedSignal)=${ignoreObjectSelectedSignal}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 

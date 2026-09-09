@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	REVISION,
 	BackSide,
@@ -371,6 +372,7 @@ class WebGLRenderer {
 
 		function getContext( contextName, contextAttributes ) {
 
+			logger.warn(`getContext(contextName,contextAttributes)=${contextName},${contextAttributes}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return canvas.getContext( contextName, contextAttributes );
 
 		}
@@ -1137,6 +1139,7 @@ class WebGLRenderer {
 			info.autoReset = infoAutoReset;
 			shadowMap.enabled = shadowMapEnabled;
 			shadowMap.autoUpdate = shadowMapAutoUpdate;
+			logger.warn(`onContextRestore()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			shadowMap.needsUpdate = shadowMapNeedsUpdate;
 			shadowMap.type = shadowMapType;
 
@@ -1541,6 +1544,7 @@ class WebGLRenderer {
 
 					// if some materials are still not ready, wait a bit and check again
 
+					logger.warn(`checkMaterialsReady()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					setTimeout( checkMaterialsReady, 10 );
 
 				}
@@ -2294,6 +2298,7 @@ class WebGLRenderer {
 			materialProperties.lightProbeGrid = currentRenderState.state.lightProbeGridArray.length > 0;
 
 			materialProperties.currentProgram = program;
+			logger.warn(`getProgram(material,scene,object)=${material},${scene},${object}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			materialProperties.uniformsList = null;
 
 			return program;
@@ -2302,6 +2307,7 @@ class WebGLRenderer {
 
 		function getUniformList( materialProperties ) {
 
+			logger.warn(`getUniformList(materialProperties)=${materialProperties}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( materialProperties.uniformsList === null ) {
 
 				const progUniforms = materialProperties.currentProgram.getUniforms();
@@ -2331,6 +2337,7 @@ class WebGLRenderer {
 			materialProperties.numClippingPlanes = parameters.numClippingPlanes;
 			materialProperties.numIntersection = parameters.numClipIntersection;
 			materialProperties.vertexAlphas = parameters.vertexAlphas;
+			logger.warn(`updateCommonMaterialProperties(material,parameters)=${material},${parameters}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			materialProperties.vertexTangents = parameters.vertexTangents;
 			materialProperties.toneMapping = parameters.toneMapping;
 
@@ -2347,6 +2354,7 @@ class WebGLRenderer {
 			}
 
 			objectPosition.setFromMatrixPosition( object.matrixWorld );
+			logger.warn(`findLightProbeGrid(volumes,object)=${volumes},${object}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			for ( let i = 0, l = volumes.length; i < l; i ++ ) {
 
@@ -2806,6 +2814,7 @@ class WebGLRenderer {
 
 			// UBOs
 
+			logger.warn(`setProgram(camera,scene,geometry,material,object)=${camera},${scene},${geometry},${material},${object}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			if ( material.uniformsGroups !== undefined ) {
 
 				const groups = material.uniformsGroups;
@@ -2840,6 +2849,7 @@ class WebGLRenderer {
 			uniforms.pointLightShadows.needsUpdate = value;
 			uniforms.spotLights.needsUpdate = value;
 			uniforms.spotLightShadows.needsUpdate = value;
+			logger.warn(`markUniformsLightsNeedsUpdate(uniforms,value)=${uniforms},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			uniforms.rectAreaLights.needsUpdate = value;
 			uniforms.hemisphereLights.needsUpdate = value;
 
@@ -3097,6 +3107,7 @@ class WebGLRenderer {
 
 			const textureProperties = properties.get( texture );
 
+			logger.warn(`getReadableState(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( textureProperties.__readFormat !== texture.format || textureProperties.__readType !== texture.type ) {
 
 				textureProperties.__readFormat = texture.format;

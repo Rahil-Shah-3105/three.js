@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Matrix4,
@@ -147,6 +148,7 @@ class Refractor extends Mesh {
 				// flip the normal because we want to cull everything above the plane
 
 				normal.negate();
+				logger.warn(`updateRefractorPlane()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				refractorPlane.setFromNormalAndCoplanarPoint( normal, position );
 
@@ -194,6 +196,7 @@ class Refractor extends Mesh {
 
 				projectionMatrix.elements[ 2 ] = clipVector.x;
 				projectionMatrix.elements[ 6 ] = clipVector.y;
+				logger.warn(`updateVirtualCamera(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				projectionMatrix.elements[ 10 ] = clipVector.z + 1.0 - clipBias;
 				projectionMatrix.elements[ 14 ] = clipVector.w;
 
@@ -220,6 +223,7 @@ class Refractor extends Mesh {
 			// and the model matrix of the refractor
 
 			textureMatrix.multiply( camera.projectionMatrix );
+			logger.warn(`updateTextureMatrix(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			textureMatrix.multiply( camera.matrixWorldInverse );
 			textureMatrix.multiply( scope.matrixWorld );
 

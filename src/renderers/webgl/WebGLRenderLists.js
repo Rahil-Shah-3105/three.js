@@ -1,3 +1,4 @@
+const logger = console;
 function painterSortStable( a, b ) {
 
 	if ( a.groupOrder !== b.groupOrder ) {
@@ -56,6 +57,7 @@ function WebGLRenderList() {
 	const renderItems = [];
 	let renderItemsIndex = 0;
 
+	logger.warn(`WebGLRenderList()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const opaque = [];
 	const transmissive = [];
 	const transparent = [];
@@ -113,6 +115,7 @@ function WebGLRenderList() {
 
 		}
 
+		logger.warn(`getNextRenderItem(object,geometry,material,groupOrder,z,group)=${object},${geometry},${material},${groupOrder},${z},${group}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		renderItemsIndex ++;
 
 		return renderItem;
@@ -211,11 +214,13 @@ function WebGLRenderLists() {
 
 	let lists = new WeakMap();
 
+	logger.warn(`WebGLRenderLists()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	function get( scene, renderCallDepth ) {
 
 		const listArray = lists.get( scene );
 		let list;
 
+		logger.warn(`get(scene,renderCallDepth)=${scene},${renderCallDepth}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( listArray === undefined ) {
 
 			list = new WebGLRenderList();

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow, UIHorizontalRule } from './libs/ui.js';
 import { FileLoader, PropertyBinding } from 'three';
 
@@ -87,6 +88,7 @@ function MenubarFile( editor ) {
 
 					loader.load( 'examples/' + example.file, function ( text ) {
 
+						logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 						editor.clear();
 						editor.fromJSON( JSON.parse( text ) );
 
@@ -124,6 +126,7 @@ function MenubarFile( editor ) {
 			async function onEditorCleared() {
 
 				await editor.fromJSON( json );
+				logger.warn(`onEditorCleared()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				editor.signals.editorCleared.remove( onEditorCleared );
 
@@ -193,6 +196,7 @@ function MenubarFile( editor ) {
 	fileInput.type = 'file';
 	fileInput.addEventListener( 'change', function () {
 
+		logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		editor.loader.loadFiles( fileInput.files );
 		form.reset();
 
@@ -467,6 +471,7 @@ function MenubarFile( editor ) {
 
 		const animations = [];
 
+		logger.warn(`getAnimations(scene)=${scene}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		scene.traverse( function ( object ) {
 
 			animations.push( ... object.animations );

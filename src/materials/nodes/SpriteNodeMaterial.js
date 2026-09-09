@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { materialRotation } from '../../nodes/accessors/MaterialNode.js';
 import { modelViewMatrix, modelWorldMatrix } from '../../nodes/accessors/ModelNode.js';
 import { positionGeometry } from '../../nodes/accessors/Position.js';
@@ -142,6 +143,7 @@ class SpriteNodeMaterial extends NodeMaterial {
 
 		const rotation = float( rotationNode || materialRotation );
 
+		logger.warn(`setupPositionView(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const rotatedPosition = rotate( alignedPosition, rotation );
 
 		return vec4( mvPosition.xy.add( rotatedPosition ), mvPosition.zw );

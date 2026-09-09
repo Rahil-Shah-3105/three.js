@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UIInput, UIPanel, UIRow, UISelect, UIText, UITextArea } from './libs/ui.js';
 
@@ -465,6 +466,7 @@ function SidebarMaterial( editor ) {
 		}
 
 		let material = editor.getObjectMaterial( currentObject, currentMaterialSlot );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( material ) {
 
@@ -564,6 +566,7 @@ function SidebarMaterial( editor ) {
 	function setRowVisibility() {
 
 		const material = currentObject.material;
+		logger.warn(`setRowVisibility()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( Array.isArray( material ) ) {
 
@@ -668,6 +671,7 @@ function SidebarMaterial( editor ) {
 
 		}
 
+		logger.warn(`add(hasMaterial)=${hasMaterial}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( hasMaterial ) {
 
 			currentObject = object;

@@ -1,3 +1,4 @@
+const logger = console;
 import { SampledTexture } from '../SampledTexture.js';
 
 /**
@@ -55,6 +56,7 @@ class NodeSampledTexture extends SampledTexture {
 
 		const { textureNode } = this;
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.texture !== textureNode.value ) {
 
 			this.texture = textureNode.value;

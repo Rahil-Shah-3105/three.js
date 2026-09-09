@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -310,6 +311,7 @@ class SAOPass extends Pass {
 		this.vBlurMaterial.uniforms[ 'size' ].value.set( width, height );
 		this.vBlurMaterial.needsUpdate = true;
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this.hBlurMaterial.uniforms[ 'size' ].value.set( width, height );
 		this.hBlurMaterial.needsUpdate = true;
 

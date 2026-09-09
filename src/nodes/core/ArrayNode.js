@@ -1,4 +1,5 @@
 import TempNode from './TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
 
 /**
@@ -97,6 +98,7 @@ class ArrayNode extends TempNode {
 	 */
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeType( builder );
 
 	}
@@ -110,6 +112,7 @@ class ArrayNode extends TempNode {
 	 */
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.nodeType === null ) {
 
 			return this.values[ 0 ].getMemberType( builder, name );

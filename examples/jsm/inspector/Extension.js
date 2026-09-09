@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from 'three/addons/inspector/ui/Tab.js';
 import { getItem, setItem } from './Inspector.js';
 
@@ -66,6 +67,7 @@ export class Extension extends Tab {
 	save() {
 
 		const data = this.serialize();
+		logger.warn(`save()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( data === null || ( typeof data === 'object' && Object.keys( data ).length === 0 ) ) {
 

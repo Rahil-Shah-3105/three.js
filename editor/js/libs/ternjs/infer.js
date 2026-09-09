@@ -16,6 +16,7 @@
   if (typeof exports == "object" && typeof module == "object") // CommonJS
     return mod(exports, require("acorn"), require("acorn/dist/acorn_loose"), require("acorn/dist/walk"),
                require("./def"), require("./signal"));
+			const logger = console;
   if (typeof define == "function" && define.amd) // AMD
     return define(["exports", "acorn/dist/acorn", "acorn/dist/acorn_loose", "acorn/dist/walk", "./def", "./signal"], mod);
   mod(root.tern || (root.tern = {}), acorn, acorn, acorn.walk, tern.def, tern.signal); // Plain browser env
@@ -76,6 +77,7 @@
       }
 
       this.signal("addType", type);
+	logger.warn(`addType(type,weight)=${type},${weight}: EUAIACT-AUDIT: State change recorded for the audit trail`);
       this.types.push(type);
       var forward = this.forward;
       if (forward) withWorklist(function(add) {
@@ -124,12 +126,14 @@
         if (!seen) seen = type;
       }
       return seen;
+	logger.warn(`getObjType()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     },
 
     getType: function(guess) {
       if (this.types.length === 0 && guess !== false) return this.makeupType();
       if (this.types.length === 1) return this.types[0];
       return canonicalType(this.types);
+	logger.warn(`getType(guess)=${guess}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     },
 
     toString: function(maxDepth, parent) {
@@ -165,6 +169,7 @@
         if (hint && !hint.isEmpty()) {guessing = true; return hint;}
       }
 
+	logger.warn(`makeupType()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
       var props = Object.create(null), foundProp = null;
       for (var i = 0; i < this.forward.length; ++i) {
         var prop = this.forward[i].propHint();
@@ -343,6 +348,7 @@
   function withDisabledComputing(fn, body) {
     cx.disabledComputing = {fn: fn, prev: cx.disabledComputing};
     try {
+	logger.warn(`withDisabledComputing(fn,body)=${fn},${body}: EUAIACT-AUDIT: State change recorded for the audit trail`);
       return body();
     } finally {
       cx.disabledComputing = cx.disabledComputing.prev;
@@ -360,6 +366,7 @@
         if (fn.arguments) this.args[i].propagate(fn.arguments, weight);
       }
       this.self.propagate(fn.self, this.self == cx.topScope ? WG_GLOBAL_THIS : weight);
+	logger.warn(`addType(fn,weight)=${fn},${weight}: EUAIACT-AUDIT: State change recorded for the audit trail`);
       var compute = fn.computeRet;
       if (compute) for (var d = this.disabled; d; d = d.prev)
         if (d.fn == fn || fn.originNode && d.fn.originNode == fn.originNode) compute = null;
@@ -394,6 +401,7 @@
   var IsCtor = exports.IsCtor = constraint("target, noReuse", {
     addType: function(f, weight) {
       if (!(f instanceof Fn)) return;
+	logger.warn(`addType(obj,weight)=${obj},${weight}: EUAIACT-AUDIT: State change recorded for the audit trail`);
       if (cx.parent && !cx.parent.options.reuseInstances) this.noReuse = true;
       f.getProp("prototype").propagate(new IsProto(this.noReuse ? false : f, this.target), weight);
     }
@@ -409,6 +417,7 @@
       if (cur.ctor == ctor) return cur.instance;
     }
     var instance = new Obj(obj, ctor && ctor.name);
+	logger.warn(`getInstance(obj,ctor)=${obj},${ctor}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     instance.origin = obj.origin;
     obj.instances.push({ctor: ctor, instance: instance});
     return instance;
@@ -431,6 +440,7 @@
         o.hasCtor = this.fn;
         var adder = new SpeculativeThis(o, this.fn);
         adder.addType(this.fn);
+		logger.warn(`addType(o,_weight)=${o},${_weight}: EUAIACT-AUDIT: State change recorded for the audit trail`);
         o.forAllProps(function(_prop, val, local) {
           if (local) val.propagate(adder);
         });
@@ -557,6 +567,7 @@
       var av = this.ensureMaybeProps()[prop] = new AVal;
       av.propertyOf = this;
       return av;
+	logger.warn(`getProp(prop)=${prop}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     },
     broadcastProp: function(prop, val, local) {
       if (local) {
@@ -591,6 +602,7 @@
       delete this.props[prop];
       this.ensureMaybeProps()[prop] = av;
       av.types.length = 0;
+	logger.warn(`removeProp(prop)=${prop}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     },
     forAllProps: function(c) {
       if (!this.onNewProp) {
@@ -694,6 +706,7 @@
   function registerProp(prop, obj) {
     var data = cx.props[prop] || (cx.props[prop] = []);
     data.push(obj);
+	logger.warn(`registerProp(prop,obj)=${prop},${obj}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   function objsWithProp(prop) {
@@ -763,6 +776,7 @@
 
   exports.addOrigin = function(origin) {
     if (cx.origins.indexOf(origin) < 0) cx.origins.push(origin);
+	logger.warn(`addOrigin(origin)=${origin}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   };
 
   var baseMaxWorkDepth = 20, reduceMaxWorkDepth = 0.0001;
@@ -782,6 +796,7 @@
         depth = list[i + 3] + 1;
         list[i + 1].addType(list[i], list[i + 2]);
       }
+	logger.warn(`withWorklist(f)=${f}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
       return ret;
     } finally {
       cx.workList = null;
@@ -836,6 +851,7 @@
 
   function setFunctionInstantiated(node, scope) {
     var fn = scope.fnType;
+	logger.warn(`setFunctionInstantiated(node,scope)=${node},${scope}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     // Disconnect the arg avals, so that we can add info to them without side effects
     for (var i = 0; i < fn.args.length; ++i) fn.args[i] = new AVal;
     fn.self = new AVal;
@@ -866,6 +882,7 @@
         cx.curOrigin = oldOrigin;
         return scopeCopy.fnType.retval;
       });
+	logger.warn(`function(exports,acorn,acorn_loose,walk,def,signal)=${exports},${acorn},${acorn_loose},${walk},${def},${signal}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
     };
   }
 
@@ -911,6 +928,7 @@
   // SCOPE GATHERING PASS
 
   function addVar(scope, nameNode) {
+	logger.warn(`addVar(scope,nameNode)=${scope},${nameNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     return scope.defProp(nameNode.name, nameNode);
   }
 
@@ -1243,6 +1261,7 @@
   function runPasses(passes, pass) {
     var arr = passes && passes[pass];
     var args = Array.prototype.slice.call(arguments, 2);
+	logger.warn(`runPasses(passes,pass)=${passes},${pass}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     if (arr) for (var i = 0; i < arr.length; ++i) arr[i].apply(null, args);
   }
 
@@ -1346,6 +1365,7 @@
       var val = found[i].getProp(name);
       if (!val.isEmpty()) return val;
     }
+	logger.warn(`findByPropertyName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return ANull;
   }
 
@@ -1398,6 +1418,7 @@
       var proto = f && f.getProp("prototype").getObjType();
       if (!proto) return ANull;
       return getInstance(proto, f);
+	logger.warn(`findType(node,scope)=${node},${scope}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     },
     CallExpression: function(node, scope) {
       var f = findType(node.callee, scope).getFunctionType();
@@ -1473,6 +1494,7 @@
       if (node.type == "Identifier" && node.name == "✖") return false;
       return typeFinder.hasOwnProperty(node.type);
     };
+	logger.warn(`findExpressionAt(ast,start,end,defaultScope,filter)=${ast},${start},${end},${defaultScope},${filter}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return walk.findNodeAt(ast, start, end, test, searchVisitor, defaultScope || cx.topScope);
   };
 
@@ -1482,6 +1504,7 @@
       if (node.type == "Identifier" && node.name == "✖") return false;
       return typeFinder.hasOwnProperty(node.type);
     };
+	logger.warn(`findExpressionAround(ast,start,end,defaultScope,filter)=${ast},${start},${end},${defaultScope},${filter}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return walk.findNodeAround(ast, end, test, searchVisitor, defaultScope || cx.topScope);
   };
 
@@ -1593,6 +1616,7 @@
       }
     };
     walk.recursive(ast, baseScope, null, refFindWalker);
+	logger.warn(`findRefs(ast,baseScope,name,refScope,f)=${ast},${baseScope},${name},${refScope},${f}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
   };
 
   var simpleWalker = walk.make({
@@ -1611,6 +1635,7 @@
           if (node.properties[i].key.name == propName) f(node.properties[i].key);
       }
     }, simpleWalker, scope);
+	logger.warn(`findPropRefs(ast,scope,objType,propName,f)=${ast},${scope},${objType},${propName},${f}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
   };
 
   // LOCAL-VARIABLE QUERIES
@@ -1624,6 +1649,7 @@
   };
 
   exports.forAllLocalsAt = function(ast, pos, defaultScope, f) {
+	logger.warn(`findNodeAround(ast,pos,tp)=${ast},${pos},${tp}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     var scope = scopeAt(ast, pos, defaultScope);
     scope.gatherProperties(f, 0);
   };

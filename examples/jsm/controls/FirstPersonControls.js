@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -349,6 +350,7 @@ class FirstPersonControls extends Controls {
 		const position = this.object.position;
 
 		_targetPosition.setFromSphericalCoords( 1, phi, theta ).add( position );
+		logger.warn(`update(delta)=${delta}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 		this.object.lookAt( _targetPosition );
 

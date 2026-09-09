@@ -1,3 +1,4 @@
+const logger = console;
 import { DefaultLoadingManager } from './LoadingManager.js';
 
 /**
@@ -92,6 +93,7 @@ class Loader {
 
 		const scope = this;
 
+		logger.warn(`loadAsync(url,onProgress)=${url},${onProgress}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		return new Promise( function ( resolve, reject ) {
 
 			scope.load( url, resolve, onProgress, reject );
@@ -119,6 +121,7 @@ class Loader {
 	setCrossOrigin( crossOrigin ) {
 
 		this.crossOrigin = crossOrigin;
+		logger.warn(`setCrossOrigin(crossOrigin)=${crossOrigin}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -135,6 +138,7 @@ class Loader {
 	setWithCredentials( value ) {
 
 		this.withCredentials = value;
+		logger.warn(`setWithCredentials(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -148,6 +152,7 @@ class Loader {
 	setPath( path ) {
 
 		this.path = path;
+		logger.warn(`setPath(path)=${path}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -161,6 +166,7 @@ class Loader {
 	setResourcePath( resourcePath ) {
 
 		this.resourcePath = resourcePath;
+		logger.warn(`setResourcePath(resourcePath)=${resourcePath}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -175,6 +181,7 @@ class Loader {
 	setRequestHeader( requestHeader ) {
 
 		this.requestHeader = requestHeader;
+		logger.warn(`setRequestHeader(requestHeader)=${requestHeader}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { toFloatType, isBuiltinType } from './TranspilerUtils.js';
 
 export class ASTNode {
@@ -50,6 +51,7 @@ export class ASTNode {
 
 		let current = this;
 
+		logger.warn(`getProgram()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( current.parent !== null ) {
 
 			current = current.parent;
@@ -68,6 +70,7 @@ export class ASTNode {
 
 		}
 
+		logger.warn(`getParent()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		parents.push( this.parent );
 
 		return this.parent.getParent( parents );

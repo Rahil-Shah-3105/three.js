@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIButton } from './libs/ui.js';
 
 function Toolbar( editor ) {
@@ -65,6 +66,7 @@ function Toolbar( editor ) {
 			case 'scale': scale.dom.classList.add( 'selected' ); break;
 
 		}
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	} );
 

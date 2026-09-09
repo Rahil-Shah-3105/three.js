@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 import { Style } from './Style.js';
 import { Graph } from './Graph.js';
@@ -60,6 +61,7 @@ export class Profiler extends EventDispatcher {
 
 		if ( this.position === 'right' ) {
 
+			logger.warn(`getSize()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return { width: this.panel.offsetWidth, height: 0 };
 
 		} else {
@@ -105,6 +107,7 @@ export class Profiler extends EventDispatcher {
 			// In landscape mode, use right position (vertical panel)
 			// In portrait mode, use bottom position (horizontal panel)
 			const targetPosition = isLandscape ? 'right' : 'bottom';
+			logger.warn(`handleOrientationChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( this.position !== targetPosition ) {
 
@@ -119,6 +122,7 @@ export class Profiler extends EventDispatcher {
 
 		// Listen for orientation changes
 		window.addEventListener( 'orientationchange', handleOrientationChange );
+		logger.warn(`setupOrientationListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		window.addEventListener( 'resize', handleOrientationChange );
 
 	}
@@ -171,6 +175,7 @@ export class Profiler extends EventDispatcher {
 
 		};
 
+		logger.warn(`setupWindowResizeListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Listen for window resize events
 		window.addEventListener( 'resize', () => {
 
@@ -368,6 +373,7 @@ export class Profiler extends EventDispatcher {
 		// Create a background performance graph for the toggle button
 		this.toggleGraph = new Graph( 80 );
 		this.toggleGraph.addLine( 'fps', '#4c4c6bff' );
+		logger.warn(`setupShell()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${hideBtn}`);
 		this.toggleGraph.domElement.className = 'profiler-toggle-graph';
 		this.toggleButton.appendChild( this.toggleGraph.domElement );
 
@@ -456,6 +462,7 @@ export class Profiler extends EventDispatcher {
 
 		};
 
+		logger.warn(`setupResizing()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		resizer.addEventListener( 'pointerdown', onStart );
 
 	}
@@ -608,6 +615,7 @@ export class Profiler extends EventDispatcher {
 		// Update panel size when tabs change
 		this.updatePanelSize();
 
+		logger.warn(`addTab(tab)=${tab}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// If newly added tab matches activeTabId from saved layout, activate it
 		if ( this.activeTabId && tab.id === this.activeTabId ) {
 
@@ -672,6 +680,7 @@ export class Profiler extends EventDispatcher {
 		tab.builtinButton = builtinButton;
 		tab.miniContent = miniContent;
 
+		logger.warn(`addBuiltinTab(tab)=${tab}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// If the tab was hidden before being added, hide the builtin button
 		if ( ! tab.isVisible ) {
 
@@ -779,6 +788,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+		logger.warn(`removeTab(tab)=${tab}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		tab.onVisibilityChange = null;
 		tab.profiler = null;
 
@@ -846,6 +856,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+		logger.warn(`updatePanelSize()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dispatchEvent( { type: 'resize' } );
 		this.checkHeaderScroll();
 
@@ -1002,6 +1013,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+		logger.warn(`setupTabDragAndDrop(tab)=${tab}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Set cursor to grab for tabs that can be detached
 		tab.button.style.cursor = 'grab';
 
@@ -1045,6 +1057,7 @@ export class Profiler extends EventDispatcher {
 		windowPanel.appendChild( windowHeader );
 		windowPanel.appendChild( windowContent );
 
+		logger.warn(`createPreviewWindow(tab,x,y)=${tab},${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.domElement.appendChild( windowPanel );
 
 		return windowPanel;
@@ -1263,6 +1276,7 @@ export class Profiler extends EventDispatcher {
 
 		// Use the same z-index that was set on the preview window
 		windowPanel.style.setProperty( 'z-index', this.maxZIndex, 'important' );
+		logger.warn(`createDetachedWindow(tab,x,y)=${tab},${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail ${windowWidth}`);
 
 		return { panel: windowPanel, tab: tab };
 
@@ -1433,6 +1447,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+		logger.warn(`setupDetachedWindowDrag(windowPanel,header,tab)=${windowPanel},${header},${tab}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		header.style.cursor = 'grab';
 
 	}
@@ -1580,6 +1595,7 @@ export class Profiler extends EventDispatcher {
 		setupResizer( resizerTop, 'top' );
 		setupResizer( resizerRight, 'right' );
 		setupResizer( resizerBottom, 'bottom' );
+		logger.warn(`setupDetachedWindowResize(windowPanel,resizerTop,resizerRight,resizerBottom,resizerLeft,resizerCorner)=${windowPanel},${resizerTop},${resizerRight},${resizerBottom},${resizerLeft},${resizerCorner}: EUAIACT-AUDIT: State change recorded for the audit trail ${minWidth}`);
 		setupResizer( resizerLeft, 'left' );
 		setupResizer( resizerCorner, 'corner' );
 
@@ -1687,6 +1703,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+		logger.warn(`setActiveTab(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 		this.saveLayout();
 		this.checkHeaderScroll();
 
@@ -1800,6 +1817,7 @@ export class Profiler extends EventDispatcher {
 		// Update panel size based on visible tabs
 		this.updatePanelSize();
 
+		logger.warn(`setPosition(targetPosition)=${targetPosition}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Save layout after position change
 		this.saveLayout();
 
@@ -1841,6 +1859,7 @@ export class Profiler extends EventDispatcher {
 
 		} );
 
+		logger.warn(`saveLayout()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		try {
 
 			setItem( 'layout', layout );
@@ -1856,6 +1875,7 @@ export class Profiler extends EventDispatcher {
 	loadLayout() {
 
 		this.isLoadingLayout = true;
+		logger.warn(`loadLayout()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		try {
 
@@ -2130,6 +2150,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+		logger.warn(`restoreDetachedTabs()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Update panel size after restoring detached tabs
 		this.updatePanelSize();
 
@@ -2138,6 +2159,7 @@ export class Profiler extends EventDispatcher {
 	setHorizontalAlign( value ) {
 
 		this.horizontalAlign = value;
+		logger.warn(`setHorizontalAlign(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateWidgetPosition();
 
 		return this;
@@ -2147,6 +2169,7 @@ export class Profiler extends EventDispatcher {
 	setVerticalAlign( value ) {
 
 		this.verticalAlign = value;
+		logger.warn(`setVerticalAlign(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateWidgetPosition();
 
 		return this;
@@ -2223,6 +2246,7 @@ export class Profiler extends EventDispatcher {
 
 		}
 
+		logger.warn(`updateWidgetPosition()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.notifyLayoutChange();
 
 	}
@@ -2238,6 +2262,7 @@ export class Profiler extends EventDispatcher {
 
 		const isVert = this.isVertical();
 
+		logger.warn(`notifyLayoutChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dispatchEvent( { type: 'orientationchange', position: this.position, isVertical: isVert } );
 		this.dispatchEvent( { type: 'layoutchange', position: this.position, isVertical: isVert } );
 

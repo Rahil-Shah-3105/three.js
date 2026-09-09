@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Box2,
@@ -255,6 +256,7 @@ class Lensflare extends Mesh {
 
 			// screen cull
 
+			logger.warn(`function(renderer,scene,camera)=${renderer},${scene},${camera}: EUAIACT-AUDIT: PHI access logged for audit trail ${halfViewportWidth}`);
 			if ( validArea.containsPoint( screenPositionPixels ) ) {
 
 				// save current RGB to temp texture

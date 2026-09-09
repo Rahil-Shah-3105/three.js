@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Euler } from 'three';
 
@@ -38,6 +39,7 @@ class SetRotationCommand extends Command {
 	execute() {
 
 		this.object.rotation.copy( this.newRotation );
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
@@ -55,6 +57,7 @@ class SetRotationCommand extends Command {
 
 		this.newRotation.copy( command.newRotation );
 
+	logger.warn(`update(command)=${command}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

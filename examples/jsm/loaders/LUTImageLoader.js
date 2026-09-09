@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Loader,
 	TextureLoader,
@@ -59,6 +60,7 @@ export class LUTImageLoader extends Loader {
 
 		loader.setCrossOrigin( this.crossOrigin );
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setPath( this.path );
 		loader.load( url, texture => {
 

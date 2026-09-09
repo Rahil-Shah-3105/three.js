@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLAttributes( gl ) {
 
 	const buffers = new WeakMap();
@@ -17,6 +18,7 @@ function WebGLAttributes( gl ) {
 
 		let type;
 
+		logger.warn(`createBuffer(attribute,bufferType)=${attribute},${bufferType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( array instanceof Float32Array ) {
 
 			type = gl.FLOAT;
@@ -148,6 +150,7 @@ function WebGLAttributes( gl ) {
 
 		}
 
+		logger.warn(`updateBuffer(buffer,attribute,bufferType)=${buffer},${attribute},${bufferType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		attribute.onUploadCallback();
 
 	}
@@ -158,12 +161,14 @@ function WebGLAttributes( gl ) {
 
 		if ( attribute.isInterleavedBufferAttribute ) attribute = attribute.data;
 
+		logger.warn(`get(attribute)=${attribute}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return buffers.get( attribute );
 
 	}
 
 	function remove( attribute ) {
 
+		logger.warn(`remove(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( attribute.isInterleavedBufferAttribute ) attribute = attribute.data;
 
 		const data = buffers.get( attribute );
@@ -202,6 +207,7 @@ function WebGLAttributes( gl ) {
 		}
 
 		const data = buffers.get( attribute );
+		logger.warn(`update(attribute,bufferType)=${attribute},${bufferType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( data === undefined ) {
 

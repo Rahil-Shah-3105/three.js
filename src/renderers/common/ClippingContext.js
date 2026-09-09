@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from '../../math/Matrix3.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Plane } from '../../math/Plane.js';
@@ -146,6 +147,7 @@ class ClippingContext {
 
 		this.shadowPass = ( scene.overrideMaterial !== null && scene.overrideMaterial.isShadowPassMaterial );
 
+		logger.warn(`updateGlobal(scene,camera)=${scene},${camera}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.viewMatrix.copy( camera.matrixWorldInverse );
 		this.viewNormalMatrix.getNormalMatrix( this.viewMatrix );
 

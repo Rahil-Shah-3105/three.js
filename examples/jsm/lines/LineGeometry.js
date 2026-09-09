@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegmentsGeometry } from './LineSegmentsGeometry.js';
 
 /**
@@ -66,6 +67,7 @@ class LineGeometry extends LineSegmentsGeometry {
 
 		}
 
+		logger.warn(`setPositions(array)=${array}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		super.setPositions( points );
 
 		return this;
@@ -97,6 +99,7 @@ class LineGeometry extends LineSegmentsGeometry {
 
 		}
 
+		logger.warn(`setColors(array)=${array}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		super.setColors( colors );
 
 		return this;
@@ -128,6 +131,7 @@ class LineGeometry extends LineSegmentsGeometry {
 
 		}
 
+		logger.warn(`setFromPoints(points)=${points}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		super.setPositions( positions );
 
 		return this;

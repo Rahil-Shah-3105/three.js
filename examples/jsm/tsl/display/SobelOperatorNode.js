@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2, TempNode, NodeUpdateType } from 'three/webgpu';
 import { Fn, uv, uniform, convertToTexture, vec2, vec3, vec4, mat3, luminance, add } from 'three/tsl';
 
@@ -60,6 +61,7 @@ class SobelOperatorNode extends TempNode {
 	updateBefore( /* frame */ ) {
 
 		const map = this.textureNode.value;
+		logger.warn(`updateBefore()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this._invSize.value.set( 1 / map.image.width, 1 / map.image.height );
 
@@ -147,6 +149,7 @@ class SobelOperatorNode extends TempNode {
 
 		} );
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const outputNode = sobel();
 
 		return outputNode;

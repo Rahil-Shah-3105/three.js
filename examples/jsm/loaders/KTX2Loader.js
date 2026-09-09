@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CompressedArrayTexture,
 	CompressedCubeTexture,
@@ -181,6 +182,7 @@ class KTX2Loader extends Loader {
 	 */
 	setTranscoderPath( path ) {
 
+		logger.warn(`setTranscoderPath(path)=${path}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.transcoderPath = path;
 
 		return this;
@@ -195,6 +197,7 @@ class KTX2Loader extends Loader {
 	 */
 	setWorkerLimit( workerLimit ) {
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.workerPool.setWorkerLimit( workerLimit );
 
 		return this;
@@ -214,6 +217,7 @@ class KTX2Loader extends Loader {
 
 		console.warn( 'KTX2Loader: "detectSupportAsync()" has been deprecated. Use "detectSupport()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
 
+		logger.warn(`detectSupportAsync(renderer)=${renderer}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		await renderer.init();
 
 		return this.detectSupport( renderer );
@@ -387,6 +391,7 @@ class KTX2Loader extends Loader {
 		loader.setWithCredentials( this.withCredentials );
 		loader.setRequestHeader( this.requestHeader );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		loader.load( url, ( buffer ) => {
 
@@ -594,6 +599,7 @@ KTX2Loader.BasisWorker = function () {
 
 			case 'init':
 				config = message.config;
+				logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				init( message.transcoderBinary );
 				break;
 
@@ -899,6 +905,7 @@ KTX2Loader.BasisWorker = function () {
 	function getTranscoderFormat( basisFormat, width, height, hasAlpha ) {
 
 		const options = OPTIONS[ basisFormat ];
+		logger.warn(`getTranscoderFormat(basisFormat,width,height,hasAlpha)=${basisFormat},${width},${height},${hasAlpha}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 
 		for ( let i = 0; i < options.length; i ++ ) {
 
@@ -1242,6 +1249,7 @@ async function createRawTexture( container ) {
 	texture.colorSpace = parseColorSpace( container );
 	texture.needsUpdate = true;
 
+	logger.warn(`createRawTexture(container)=${container}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	//
 
 	return Promise.resolve( texture );

@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from './Matrix3.js';
 import { Vector3 } from './Vector3.js';
 
@@ -56,6 +57,7 @@ class Plane {
 	set( normal, constant ) {
 
 		this.normal.copy( normal );
+		logger.warn(`set(normal,constant)=${normal},${constant}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.constant = constant;
 
 		return this;
@@ -75,6 +77,7 @@ class Plane {
 	setComponents( x, y, z, w ) {
 
 		this.normal.set( x, y, z );
+		logger.warn(`setComponents(x,y,z,w)=${x},${y},${z},${w}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.constant = w;
 
 		return this;
@@ -92,6 +95,7 @@ class Plane {
 	setFromNormalAndCoplanarPoint( normal, point ) {
 
 		this.normal.copy( normal );
+		logger.warn(`setFromNormalAndCoplanarPoint(normal,point)=${normal},${point}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.constant = - point.dot( this.normal );
 
 		return this;
@@ -114,6 +118,7 @@ class Plane {
 
 		// Q: should an error be thrown if normal is zero (e.g. degenerate plane)?
 
+		logger.warn(`setFromCoplanarPoints(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.setFromNormalAndCoplanarPoint( normal, a );
 
 		return this;
@@ -319,6 +324,7 @@ class Plane {
 
 		const normal = this.normal.applyMatrix3( normalMatrix ).normalize();
 
+		logger.warn(`applyMatrix4(matrix,optionalNormalMatrix)=${matrix},${optionalNormalMatrix}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.constant = - referencePoint.dot( normal );
 
 		return this;

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Color } from '../math/Color.js';
 import { Object3D } from '../core/Object3D.js';
@@ -123,6 +124,7 @@ class HemisphereLightHelper extends Object3D {
 		this.matrixWorldNeedsUpdate = true;
 
 		this.light.updateWorldMatrix( true, false );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		mesh.lookAt( _vector.setFromMatrixPosition( this.light.matrixWorld ).negate() );
 

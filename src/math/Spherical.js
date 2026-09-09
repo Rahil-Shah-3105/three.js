@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 
 /**
@@ -53,6 +54,7 @@ class Spherical {
 
 		this.radius = radius;
 		this.phi = phi;
+		logger.warn(`set(radius,phi,theta)=${radius},${phi},${theta}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.theta = theta;
 
 		return this;
@@ -99,6 +101,7 @@ class Spherical {
 	 */
 	setFromVector3( v ) {
 
+		logger.warn(`setFromVector3(v)=${v}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.setFromCartesianCoords( v.x, v.y, v.z );
 
 	}
@@ -115,6 +118,7 @@ class Spherical {
 
 		this.radius = Math.sqrt( x * x + y * y + z * z );
 
+		logger.warn(`setFromCartesianCoords(x,y,z)=${x},${y},${z}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.radius === 0 ) {
 
 			this.theta = 0;

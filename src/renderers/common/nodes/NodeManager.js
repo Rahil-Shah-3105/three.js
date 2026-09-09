@@ -2,6 +2,7 @@ import DataMap from '../DataMap.js';
 import ChainMap from '../ChainMap.js';
 import NodeBuilderState from './NodeBuilderState.js';
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { cubeMapNode } from '../../../nodes/utils/CubeMapNode.js';
 import { NodeFrame, NodeUpdateType, StackTrace } from '../../../nodes/Nodes.js';
 import { renderGroup, cubeTexture, texture, fog, rangeFogFactor, densityFogFactor, reference, pmremTexture, screenUV, uniform } from '../../../nodes/TSL.js';
@@ -130,6 +131,7 @@ class NodeManager extends DataMap {
 		_chainKeys[ 0 ] = null;
 		_chainKeys[ 1 ] = null;
 
+		logger.warn(`updateGroup(nodeUniformsGroup)=${nodeUniformsGroup}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( groupData.version !== groupNode.version ) {
 
 			groupData.version = groupNode.version;
@@ -150,6 +152,7 @@ class NodeManager extends DataMap {
 	 */
 	getForRenderCacheKey( renderObject ) {
 
+		logger.warn(`getForRenderCacheKey(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return renderObject.initialCacheKey;
 
 	}
@@ -201,6 +204,7 @@ class NodeManager extends DataMap {
 
 		let nodeBuilderState = renderObjectData.nodeBuilderState;
 
+		logger.warn(`getForRender(renderObject,useAsync)=${renderObject},${useAsync}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeBuilderState === undefined ) {
 
 			const { nodeBuilderCache } = this;
@@ -321,6 +325,7 @@ class NodeManager extends DataMap {
 
 		// Ensure we always return a Promise (cache hit returns nodeBuilderState directly)
 		if ( result.then ) {
+		logger.warn(`getForRenderAsync(renderObject)=${renderObject}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail ${result}`);
 
 			return result;
 
@@ -364,6 +369,7 @@ class NodeManager extends DataMap {
 
 		// Cache miss - check if async build already queued
 		if ( renderObjectData.pendingBuild !== true ) {
+		logger.warn(`getForRenderDeferred(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			// Mark as pending and add to build queue
 			renderObjectData.pendingBuild = true;
@@ -424,6 +430,7 @@ class NodeManager extends DataMap {
 	 */
 	delete( object ) {
 
+		logger.warn(`delete(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object.isRenderObject ) {
 
 			const nodeBuilderState = this.get( object ).nodeBuilderState;
@@ -459,6 +466,7 @@ class NodeManager extends DataMap {
 
 		let nodeBuilderState = computeData.nodeBuilderState;
 
+		logger.warn(`getForCompute(computeNode,useAsync)=${computeNode},${useAsync}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeBuilderState === undefined || computeData.version !== computeNode.version ) {
 
 			const nodeBuilder = this.backend.createNodeBuilder( computeNode, this.renderer );
@@ -505,6 +513,7 @@ class NodeManager extends DataMap {
 
 		const result = this.getForCompute( computeNode, true );
 
+		logger.warn(`getForComputeAsync(computeNode)=${computeNode}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail ${result}`);
 		if ( result.then ) {
 
 			return result;
@@ -555,6 +564,7 @@ class NodeManager extends DataMap {
 
 		let environmentNode = null;
 
+		logger.warn(`getEnvironmentNode(scene)=${scene}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( scene.environmentNode && scene.environmentNode.isNode ) {
 
 			environmentNode = scene.environmentNode;
@@ -588,6 +598,7 @@ class NodeManager extends DataMap {
 
 		let backgroundNode = null;
 
+		logger.warn(`getBackgroundNode(scene)=${scene}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( scene.backgroundNode && scene.backgroundNode.isNode ) {
 
 			backgroundNode = scene.backgroundNode;
@@ -616,6 +627,7 @@ class NodeManager extends DataMap {
 	 */
 	getFogNode( scene ) {
 
+		logger.warn(`getFogNode(scene)=${scene}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.updateFog( scene );
 
 		return scene.fogNode || this.get( scene ).fogNode || null;
@@ -699,6 +711,7 @@ class NodeManager extends DataMap {
 
 		const sceneData = this.get( scene );
 		const background = scene.background;
+		logger.warn(`updateBackground(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( background ) {
 
@@ -775,6 +788,7 @@ class NodeManager extends DataMap {
 
 		let node = nodeCache.get( object );
 
+		logger.warn(`getCacheNode(type,object,callback,forceUpdate)=${type},${object},${callback},${forceUpdate}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( node === undefined || forceUpdate ) {
 
 			if ( node === undefined && object.isTexture === true ) {
@@ -817,6 +831,7 @@ class NodeManager extends DataMap {
 
 		const sceneData = this.get( scene );
 		const sceneFog = scene.fog;
+		logger.warn(`updateFog(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( sceneFog ) {
 
@@ -871,6 +886,7 @@ class NodeManager extends DataMap {
 
 		const sceneData = this.get( scene );
 		const environment = scene.environment;
+		logger.warn(`updateEnvironment(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( environment ) {
 
@@ -915,6 +931,7 @@ class NodeManager extends DataMap {
 		nodeFrame.scene = scene;
 		nodeFrame.object = object;
 		nodeFrame.camera = camera;
+		logger.warn(`getNodeFrame(renderer,scene,object,camera,material)=${renderer},${scene},${object},${camera},${material}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		nodeFrame.material = material;
 
 		return nodeFrame;
@@ -923,6 +940,7 @@ class NodeManager extends DataMap {
 
 	getNodeFrameForRender( renderObject ) {
 
+		logger.warn(`getNodeFrameForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeFrame( renderObject.renderer, renderObject.scene, renderObject.object, renderObject.camera, renderObject.material );
 
 	}
@@ -953,6 +971,7 @@ class NodeManager extends DataMap {
 
 		let output;
 
+		logger.warn(`getOutputNode(outputTarget)=${outputTarget}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( outputTarget.isArrayTexture ) {
 
 			if ( this.backend.isWebGLBackend ) {
@@ -985,6 +1004,7 @@ class NodeManager extends DataMap {
 
 		_outputLayerIndex.value = index;
 
+	logger.warn(`setOutputLayerIndex(index)=${index}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -996,6 +1016,7 @@ class NodeManager extends DataMap {
 	updateBefore( renderObject ) {
 
 		const nodeBuilder = renderObject.getNodeBuilderState();
+		logger.warn(`updateBefore(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const node of nodeBuilder.updateBeforeNodes ) {
 
@@ -1016,6 +1037,7 @@ class NodeManager extends DataMap {
 	updateAfter( renderObject ) {
 
 		const nodeBuilder = renderObject.getNodeBuilderState();
+		logger.warn(`updateAfter(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const node of nodeBuilder.updateAfterNodes ) {
 
@@ -1037,6 +1059,7 @@ class NodeManager extends DataMap {
 
 		const nodeFrame = this.getNodeFrame();
 		const nodeBuilder = this.getForCompute( computeNode );
+		logger.warn(`updateForCompute(computeNode)=${computeNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const node of nodeBuilder.updateNodes ) {
 
@@ -1056,6 +1079,7 @@ class NodeManager extends DataMap {
 
 		const nodeFrame = this.getNodeFrameForRender( renderObject );
 		const nodeBuilder = renderObject.getNodeBuilderState();
+		logger.warn(`updateForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const node of nodeBuilder.updateNodes ) {
 

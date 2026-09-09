@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Line3,
 	Mesh,
@@ -213,6 +214,7 @@ class ConvexObjectBreaker {
 
 			// vert = 0, 1 or 2.
 
+			logger.warn(`getVertexIndex(faceIdx,vert)=${faceIdx},${vert}: EUAIACT-AUDIT: Record access recorded for the audit trail ${faceIdx}`);
 			const idx = faceIdx * 3 + vert;
 
 			return indices ? indices[ idx ] : idx;

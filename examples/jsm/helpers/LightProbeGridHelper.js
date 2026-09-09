@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	InstancedBufferAttribute,
 	InstancedMesh,
@@ -145,6 +146,7 @@ class LightProbeGridHelper extends InstancedMesh {
 
 		this.geometry.setAttribute( 'instanceUVW', new InstancedBufferAttribute( uvwArray, 3 ) );
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._atlas.value = probes.texture;
 		this._resolution.value.copy( res );
 

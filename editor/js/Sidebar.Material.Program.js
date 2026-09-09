@@ -1,3 +1,4 @@
+const logger = console;
 import { UIButton, UIRow, UIText } from './libs/ui.js';
 
 function SidebarMaterialProgram( editor, property ) {
@@ -44,6 +45,7 @@ function SidebarMaterialProgram( editor, property ) {
 		object = currentObject;
 		materialSlot = currentMaterialSlot;
 
+		logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object === null ) return;
 		if ( object.material === undefined ) return;
 

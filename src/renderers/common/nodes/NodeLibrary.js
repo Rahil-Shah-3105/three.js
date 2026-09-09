@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../../../utils.js';
 
 /**
@@ -105,6 +106,7 @@ class NodeLibrary {
 	 */
 	getMaterialNodeClass( materialType ) {
 
+		logger.warn(`getMaterialNodeClass(materialType)=${materialType}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.materialNodes.get( materialType ) || null;
 
 	}
@@ -119,6 +121,7 @@ class NodeLibrary {
 
 		this.addType( materialNodeClass, materialClassType, this.materialNodes );
 
+	logger.warn(`addMaterial(materialNodeClass,materialClassType)=${materialNodeClass},${materialClassType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -129,6 +132,7 @@ class NodeLibrary {
 	 */
 	getLightNodeClass( light ) {
 
+		logger.warn(`getLightNodeClass(light)=${light}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.lightNodes.get( light ) || null;
 
 	}
@@ -143,6 +147,7 @@ class NodeLibrary {
 
 		this.addClass( lightNodeClass, lightClass, this.lightNodes );
 
+	logger.warn(`addLight(lightNodeClass,lightClass)=${lightNodeClass},${lightClass}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -154,6 +159,7 @@ class NodeLibrary {
 	 */
 	addType( nodeClass, type, library ) {
 
+		logger.warn(`addType(nodeClass,type,library)=${nodeClass},${type},${library}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( library.has( type ) ) {
 
 			warn( `Redefinition of node ${ type }` );
@@ -177,6 +183,7 @@ class NodeLibrary {
 	 */
 	addClass( nodeClass, baseClass, library ) {
 
+		logger.warn(`addClass(nodeClass,baseClass,library)=${nodeClass},${baseClass},${library}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( library.has( baseClass ) ) {
 
 			warn( `Redefinition of node ${ baseClass.name }` );

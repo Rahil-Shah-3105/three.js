@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3,
 	Object3D,
@@ -136,6 +137,7 @@ class TileShadowNode extends ShadowBaseNode {
 			this.originalLight.target.getWorldPosition( new Vector3() ),
 			this.originalLight.getWorldPosition( new Vector3() )
 		).normalize();
+		logger.warn(`updateLightDirection()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -235,6 +237,7 @@ class TileShadowNode extends ShadowBaseNode {
 		const lsMax = new Vector2( shadowCam.right, shadowCam.top );
 		const fullWidth = lsMax.x - lsMin.x;
 		const fullHeight = lsMax.y - lsMin.y;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 
 		for ( let i = 0; i < this.lights.length; i ++ ) {
 
@@ -323,6 +326,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+		logger.warn(`updateShadow(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_cameraLayers.length = 0;
 
 	}
@@ -350,6 +354,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( needsUpdate ) {
 
 			this.update();
@@ -384,6 +389,7 @@ class TileShadowNode extends ShadowBaseNode {
 		lwLight.scale.copy( sourceLight.scale );
 		lwLight.updateMatrix();
 		lwLight.updateMatrixWorld( true );
+		logger.warn(`syncLightTransformation(lwLight,sourceLight)=${lwLight},${sourceLight}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		lwLight.target.updateMatrix();
 		lwLight.target.updateMatrixWorld( true );
 
@@ -397,6 +403,7 @@ class TileShadowNode extends ShadowBaseNode {
 	 */
 	setup( builder ) {
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.lights.length === 0 ) {
 
 			this.init( builder );

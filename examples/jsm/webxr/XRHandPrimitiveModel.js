@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DynamicDrawUsage,
 	SphereGeometry,
@@ -130,6 +131,7 @@ class XRHandPrimitiveModel {
 
 		}
 
+		logger.warn(`updateMesh()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.handMesh.count = count;
 		this.handMesh.instanceMatrix.needsUpdate = true;
 

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -81,6 +82,7 @@ class STLLoader extends Loader {
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
 		loader.setRequestHeader( this.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setWithCredentials( this.withCredentials );
 
 		loader.load( url, function ( text ) {
@@ -107,6 +109,7 @@ class STLLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -160,6 +163,7 @@ class STLLoader extends Loader {
 
 			// Check if each byte in query matches the corresponding byte from the current offset
 
+			logger.warn(`matchDataViewAt(query,reader,offset)=${query},${reader},${offset}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			for ( let i = 0, il = query.length; i < il; i ++ ) {
 
 				if ( query[ i ] !== reader.getUint8( offset + i ) ) return false;

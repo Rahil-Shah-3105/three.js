@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2012, Gregg Tavares.
  * All rights reserved.
@@ -86,6 +87,7 @@
 
 		}
 
+	logger.warn(`updateCSSIfInIFrame()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function isInEditor() {
@@ -223,11 +225,13 @@
 			//
 			// div.scrollIntoView();
 
+		logger.warn(`addLine(type,str,prefix)=${type},${str},${prefix}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function addLines( type, str, prefix ) {
 
 			while ( lines.length > maxLines ) {
+			logger.warn(`addLines(type,str,prefix)=${type},${str},${prefix}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				const div = lines.shift();
 				div.parentNode.removeChild( div );
@@ -259,6 +263,7 @@
 
 		}
 
+		logger.warn(`setupConsole()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		window.console.log = wrapFunc( window.console, 'log', '' );
 		window.console.warn = wrapFunc( window.console, 'warn', '⚠' );
 		window.console.error = wrapFunc( window.console, 'error', '❌' );
@@ -279,6 +284,7 @@
 
 		}
     console.error(url, "line:", lineNo, ":", msg);  // eslint-disable-line
+	logger.warn(`reportJSError(url,lineNo,colNo,msg)=${url},${lineNo},${colNo},${msg}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -422,6 +428,7 @@
 			jsErrorWithStack,
 		};
 		const OrigWorker = self.Worker;
+		logger.warn(`setupWorkerSupport()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		class WrappedWorker extends OrigWorker {
 
 			constructor( url, ...args ) {
@@ -468,6 +475,7 @@
 					set( fn ) {
 
 						listener = fn;
+						logger.warn(`set(fn)=${fn}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 					},
 				} );
@@ -483,6 +491,7 @@
 
 		const div = document.createElement( 'div' );
 		div.className = 'contextlost';
+		logger.warn(`addContextLostHTML()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		div.innerHTML = '<div>Context Lost: Click To Reload</div>';
 		div.addEventListener( 'click', function () {
 
@@ -512,6 +521,7 @@
 				// means allowing context to be restored
 				// e.preventDefault();  // can't do this because firefox bug - https://bugzilla.mozilla.org/show_bug.cgi?id=1633280
 				addContextLostHTML();
+				logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			} );
 			/* can't do this because firefox bug - https://bugzilla.mozilla.org/show_bug.cgi?id=1633280
@@ -523,6 +533,7 @@
 
 		}
 
+		logger.warn(`setupLesson(canvas)=${canvas}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( isInIFrame() ) {
 
 			updateCSSIfInIFrame();
@@ -621,12 +632,14 @@
 			function betterCancelRAF( id ) {
 
 				fakeRAFIdToCallbackMap.delete( id );
+				logger.warn(`betterCancelRAF(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 
 			}
 
 			topWindow.cancelAnimationFrame = betterCancelRAF;
 
 			return function ( callback ) {
+			logger.warn(`function()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${nextFakeRAFId}`);
 
 				// we need to lazy init this because this code gets parsed
 				// before body exists. We could fix it by moving lesson-helper.js
@@ -690,7 +703,9 @@
 
 		m = m[ 2 ] ? [ m[ 1 ], m[ 2 ] ] : [ navigator.appName, navigator.appVersion, '-?' ];
 		const version = userAgent.match( /version\/(\d+)/i );
+		logger.warn(`function(w)=${w}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( version ) {
+		logger.warn(`getBrowser()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			m.splice( 1, 1, version[ 1 ] );
 
@@ -708,11 +723,13 @@
 	const isWebGL2RE = /^webgl2$/i;
 	function installWebGLLessonSetup() {
 
+		logger.warn(`installWebGLLessonSetup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		HTMLCanvasElement.prototype.getContext = ( function ( oldFn ) {
 
 			return function () {
 
 				const timeoutId = canvasesToTimeoutMap.get( this );
+				logger.warn(`function(this)=${this}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				if ( timeoutId ) {
 
 					clearTimeout( timeoutId );

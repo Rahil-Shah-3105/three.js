@@ -1,6 +1,7 @@
 import { error } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
 import PropertyNode from './PropertyNode.js';
+const logger = console;
 
 /**
  * Special version of {@link PropertyNode} which is used for parameters.
@@ -50,6 +51,7 @@ class ParameterNode extends PropertyNode {
 
 		let memberType;
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( struct !== null ) {
 
 			memberType = struct.getMemberType( builder, name );

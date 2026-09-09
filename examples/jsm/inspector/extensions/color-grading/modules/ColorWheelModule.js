@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { ColorWheel } from '../ColorWheel.js';
 
@@ -37,6 +38,7 @@ export class ColorWheelModule extends Module {
 
 				const lr = pr + py;
 				const lg = pg + py;
+				logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				const lb = pb + py;
 
 				target[ 0 ] = r + lr * ( 1 - Math.max( 0, Math.min( 1, r ) ) );
@@ -98,6 +100,7 @@ export class ColorWheelModule extends Module {
 		this.params.b = 0;
 		this.params.y = 0;
 
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.wheel.setValues( 0, 0, 0, 0 );
 		this.onParamChange();
 
@@ -107,6 +110,7 @@ export class ColorWheelModule extends Module {
 
 		this.wheel.setValues( this.params.r, this.params.g, this.params.b, this.params.y );
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from './Camera.js';
 
 /**
@@ -168,6 +169,7 @@ class OrthographicCamera extends Camera {
 		this.view.offsetY = y;
 		this.view.width = width;
 		this.view.height = height;
+		logger.warn(`setViewOffset(fullWidth,fullHeight,x,y,width,height)=${fullWidth},${fullHeight},${x},${y},${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 
 		this.updateProjectionMatrix();
 
@@ -184,6 +186,7 @@ class OrthographicCamera extends Camera {
 
 		}
 
+		logger.warn(`clearViewOffset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateProjectionMatrix();
 
 	}
@@ -217,6 +220,7 @@ class OrthographicCamera extends Camera {
 		}
 
 		this.projectionMatrix.makeOrthographic( left, right, top, bottom, this.near, this.far, this.coordinateSystem, this.reversedDepth );
+		logger.warn(`updateProjectionMatrix()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 		this.projectionMatrixInverse.copy( this.projectionMatrix ).invert();
 

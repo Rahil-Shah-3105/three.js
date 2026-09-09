@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Matrix4
@@ -165,6 +166,7 @@ function cityLayout( parameters ) {
 // deterministic PRNG (mulberry32) so a seed always lays out the same city
 function createRandom( seed ) {
 
+	logger.warn(`createRandom(seed)=${seed}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
@@ -238,6 +240,7 @@ function createBuildingMaterial( layout, seed = 0 ) {
 	const cellKey = uint( cellX.add( 4096 ) ).mul( uint( 73856093 ) ).bitXor( uint( cellZ.add( 4096 ) ).mul( uint( 19349663 ) ) ).bitXor( uint( ( seed * 2654435761 ) >>> 0 ) ).toVar();
 	const cellHash = ( a, b ) => hash( cellKey.add( uint( Math.round( ( a + b * 7 ) * 100 ) ) ) );
 
+	logger.warn(`createBuildingMaterial(layout,seed)=${layout},${seed}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const pick = cellHash( 127.1, 311.7 );
 	let buildingBase = palette[ 0 ];
 	for ( let i = 1; i < palette.length; i ++ ) buildingBase = mix( buildingBase, palette[ i ], step( i / palette.length, pick ) );
@@ -337,6 +340,7 @@ function createRoadMaterial( layout ) {
 	const surface = mix( asphalt, asphalt.mul( 0.6 ), wet ).mul( crack.mul( 0.5 ).oneMinus() );
 	material.colorNode = mix( surface, color( 0xd0ccc0 ), paint ); // worn white paint
 	material.roughnessNode = mix( float( 0.95 ).sub( paint.mul( 0.2 ) ), float( 0.32 ), wet );
+	logger.warn(`createRoadMaterial(layout)=${layout}): EUAIACT-AUDIT: State change recorded for the audit trail ${dividerV}`);
 	material.normalNode = bumpNormal( grit.mul( 0.003 ).sub( crack.mul( 0.01 ) ).mul( detail ) ); // world units: ~3 mm aggregate, ~10 mm cracks
 
 	return material;

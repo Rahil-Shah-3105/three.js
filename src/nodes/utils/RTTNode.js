@@ -5,6 +5,7 @@ import { uv } from '../accessors/UV.js';
 import { context } from '../core/ContextNode.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
+const logger = console;
 
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -144,6 +145,7 @@ class RTTNode extends TextureNode {
 		this._quadMesh.material.contextNode = context( builder.getSharedContext() );
 		this._quadMesh.material.fragmentNode = this.node;
 		this._quadMesh.material.name = 'RTT';
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._quadMesh.material.needsUpdate = true;
 
 		return super.setup( builder );
@@ -162,6 +164,7 @@ class RTTNode extends TextureNode {
 		const effectiveHeight = Math.floor( height * this._resolutionScale );
 
 		this.renderTarget.setSize( effectiveWidth, effectiveHeight );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this.textureNeedsUpdate = true;
 
@@ -178,6 +181,7 @@ class RTTNode extends TextureNode {
 
 		this._resolutionScale = resolutionScale;
 
+		logger.warn(`setResolutionScale(resolutionScale)=${resolutionScale}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.autoResize === false ) {
 
 			this.setSize( this.width, this.height );
@@ -243,6 +247,7 @@ class RTTNode extends TextureNode {
 		renderer.setRenderTarget( this.renderTarget );
 
 		this._quadMesh.render( renderer );
+		logger.warn(`updateBefore(renderer)=${renderer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		renderer.setRenderTarget( currentRenderTarget );
 

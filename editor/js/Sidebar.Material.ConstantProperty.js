@@ -1,3 +1,4 @@
+const logger = console;
 import { UIRow, UISelect, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
@@ -32,6 +33,7 @@ function SidebarMaterialConstantProperty( editor, property, name, options ) {
 		object = currentObject;
 		materialSlot = currentMaterialSlot;
 
+		logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object === null ) return;
 		if ( object.material === undefined ) return;
 

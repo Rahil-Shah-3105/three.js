@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from './Camera.js';
 import { RAD2DEG, DEG2RAD } from '../math/MathUtils.js';
 import { Vector2 } from '../math/Vector2.js';
@@ -166,6 +167,7 @@ class PerspectiveCamera extends Camera {
 		/** see {@link http://www.bobatkins.com/photography/technical/field_of_view.html} */
 		const vExtentSlope = 0.5 * this.getFilmHeight() / focalLength;
 
+		logger.warn(`setFocalLength(focalLength)=${focalLength}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.fov = RAD2DEG * 2 * Math.atan( vExtentSlope );
 		this.updateProjectionMatrix();
 
@@ -238,6 +240,7 @@ class PerspectiveCamera extends Camera {
 		minTarget.set( _v3.x, _v3.y ).multiplyScalar( - distance / _v3.z );
 
 		_v3.set( 1, 1, 0.5 ).applyMatrix4( this.projectionMatrixInverse );
+		logger.warn(`getViewBounds(distance,minTarget,maxTarget)=${distance},${minTarget},${maxTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		maxTarget.set( _v3.x, _v3.y ).multiplyScalar( - distance / _v3.z );
 
@@ -252,6 +255,7 @@ class PerspectiveCamera extends Camera {
 	 */
 	getViewSize( distance, target ) {
 
+		logger.warn(`getViewSize(distance,target)=${distance},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.getViewBounds( distance, _minTarget, _maxTarget );
 
 		return target.subVectors( _maxTarget, _minTarget );
@@ -326,6 +330,7 @@ class PerspectiveCamera extends Camera {
 		this.view.offsetY = y;
 		this.view.width = width;
 		this.view.height = height;
+		logger.warn(`setViewOffset(fullWidth,fullHeight,x,y,width,height)=${fullWidth},${fullHeight},${x},${y},${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 
 		this.updateProjectionMatrix();
 
@@ -342,6 +347,7 @@ class PerspectiveCamera extends Camera {
 
 		}
 
+		logger.warn(`clearViewOffset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateProjectionMatrix();
 
 	}
@@ -372,6 +378,7 @@ class PerspectiveCamera extends Camera {
 		}
 
 		const skew = this.filmOffset;
+		logger.warn(`updateProjectionMatrix()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		if ( skew !== 0 ) left += near * skew / this.getFilmWidth();
 
 		this.projectionMatrix.makePerspective( left, left + width, top, top - height, near, this.far, this.coordinateSystem, this.reversedDepth );

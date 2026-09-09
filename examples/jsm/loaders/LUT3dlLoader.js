@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	Data3DTexture,
@@ -52,6 +53,7 @@ export class LUT3dlLoader extends Loader {
 	 */
 	setType( type ) {
 
+		logger.warn(`setType(type)=${type}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.type = type;
 
 		return this;
@@ -71,6 +73,7 @@ export class LUT3dlLoader extends Loader {
 
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setResponseType( 'text' );
 		loader.load( url, text => {
 

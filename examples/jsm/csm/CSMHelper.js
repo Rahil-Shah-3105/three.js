@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Mesh,
@@ -100,6 +101,7 @@ class CSMHelper extends Group {
 
 		}
 
+		logger.warn(`updateVisibility()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		frustumLines.visible = displayFrustum;
 
 	}
@@ -199,6 +201,7 @@ class CSMHelper extends Group {
 		frustumLinePositions.setXYZ( 4, nearVerts[ 0 ].x, nearVerts[ 0 ].y, nearVerts[ 0 ].z );
 		frustumLinePositions.setXYZ( 5, nearVerts[ 3 ].x, nearVerts[ 3 ].y, nearVerts[ 3 ].z );
 		frustumLinePositions.setXYZ( 6, nearVerts[ 2 ].x, nearVerts[ 2 ].y, nearVerts[ 2 ].z );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		frustumLinePositions.setXYZ( 7, nearVerts[ 1 ].x, nearVerts[ 1 ].y, nearVerts[ 1 ].z );
 		frustumLinePositions.needsUpdate = true;
 

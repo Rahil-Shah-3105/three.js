@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { cubeMapNode } from '../utils/CubeMapNode.js';
 
 /**
@@ -40,6 +41,7 @@ class BasicEnvironmentNode extends LightingNode {
 
 		// environment property is used in the finish() method of BasicLightingModel
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		builder.context.environment = cubeMapNode( this.envNode );
 
 	}

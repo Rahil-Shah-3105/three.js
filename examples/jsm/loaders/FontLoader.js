@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -45,6 +46,7 @@ class FontLoader extends Loader {
 
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( text ) {
@@ -145,6 +147,7 @@ function createPaths( text, size, data, direction ) {
 
 	}
 
+	logger.warn(`createPaths(text,size,data,direction)=${text},${size},${data},${direction}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < chars.length; i ++ ) {
 
 		const char = chars[ i ];
@@ -195,6 +198,7 @@ function createPath( char, scale, offsetX, offsetY, data ) {
 
 	let x, y, cpx, cpy, cpx1, cpy1, cpx2, cpy2;
 
+	logger.warn(`createPath(char,scale,offsetX,offsetY,data)=${char},${scale},${offsetX},${offsetY},${data}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( glyph.o ) {
 
 		const outline = glyph._cachedOutline || ( glyph._cachedOutline = glyph.o.split( ' ' ) );

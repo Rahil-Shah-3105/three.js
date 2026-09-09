@@ -1,4 +1,5 @@
 import InputNode from '../core/InputNode.js';
+const logger = console;
 import { addMethodChaining, mat3, mat4 } from '../tsl/TSLCore.js';
 import { varying } from '../core/VaryingNode.js';
 
@@ -26,6 +27,7 @@ function _getBufferAttribute( value, itemSize ) {
 
 	let buffer = _bufferLib.get( value );
 
+	logger.warn(`_getBufferAttribute(value,itemSize)=${value},${itemSize}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( buffer === undefined ) {
 
 		buffer = new InterleavedBuffer( value, itemSize );
@@ -167,6 +169,7 @@ class BufferAttributeNode extends InputNode {
 
 		let id;
 
+		logger.warn(`getHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.bufferStride === 0 && this.bufferOffset === 0 ) {
 
 			let bufferData = builder.globalCache.getData( this.value );
@@ -251,6 +254,7 @@ class BufferAttributeNode extends InputNode {
 
 		buffer.setUsage( this.usage );
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail ${stride}`);
 		this.attribute = bufferAttribute;
 		this.attribute.isInstancedBufferAttribute = this.instanced; // @TODO: Add a possible: InstancedInterleavedBufferAttribute
 
@@ -322,6 +326,7 @@ class BufferAttributeNode extends InputNode {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.attribute && this.attribute.isBufferAttribute === true ) {
 
 			this.attribute.usage = value;
@@ -340,6 +345,7 @@ class BufferAttributeNode extends InputNode {
 	 */
 	setInstanced( value ) {
 
+		logger.warn(`setInstanced(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.instanced = value;
 
 		return this;
@@ -364,6 +370,7 @@ export default BufferAttributeNode;
  */
 function createBufferAttribute( array, type = null, stride = 0, offset = 0, usage = StaticDrawUsage, instanced = false ) {
 
+	logger.warn(`createBufferAttribute(array,type,stride,offset,usage,instanced)=${array},${type},${stride},${offset},${usage},${instanced}: EUAIACT-AUDIT: State change recorded for the audit trail ${stride}`);
 	if ( type === 'mat3' || ( type === null && array.itemSize === 9 ) ) {
 
 		return mat3(

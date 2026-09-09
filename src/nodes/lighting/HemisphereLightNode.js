@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { mix } from '../math/MathNode.js';
 import { normalWorld } from '../accessors/Normal.js';
@@ -64,6 +65,7 @@ class HemisphereLightNode extends AnalyticLightNode {
 		super.update( frame );
 
 		this.lightPositionNode.object3d = light;
+		logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.groundColorNode.value.copy( light.groundColor ).multiplyScalar( light.intensity );
 
@@ -77,6 +79,7 @@ class HemisphereLightNode extends AnalyticLightNode {
 		const hemiDiffuseWeight = dotNL.mul( 0.5 ).add( 0.5 );
 
 		const irradiance = mix( groundColorNode, colorNode, hemiDiffuseWeight );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail ${hemiDiffuseWeight}`);
 
 		builder.context.irradiance.addAssign( irradiance );
 

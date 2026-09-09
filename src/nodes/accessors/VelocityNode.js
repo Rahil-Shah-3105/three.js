@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { modelViewMatrix } from './ModelNode.js';
 import { positionLocal, positionPrevious } from './Position.js';
 import { nodeImmutable } from '../tsl/TSLBase.js';
@@ -95,6 +96,7 @@ class VelocityNode extends TempNode {
 
 		this.projectionMatrix = projectionMatrix;
 
+	logger.warn(`setProjectionMatrix(projectionMatrix)=${projectionMatrix}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -111,6 +113,7 @@ class VelocityNode extends TempNode {
 		//
 
 		const cameraData = getData( camera );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( cameraData.frameId !== frameId ) {
 
@@ -153,6 +156,7 @@ class VelocityNode extends TempNode {
 
 		getPreviousMatrix( object ).copy( object.matrixWorld );
 
+	logger.warn(`updateAfter()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -173,6 +177,7 @@ class VelocityNode extends TempNode {
 		const ndcPositionCurrent = clipPositionCurrent.xy.div( clipPositionCurrent.w );
 		const ndcPositionPrevious = clipPositionPrevious.xy.div( clipPositionPrevious.w );
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const velocity = sub( ndcPositionCurrent, ndcPositionPrevious );
 
 		return velocity;
@@ -185,6 +190,7 @@ function getData( object ) {
 
 	let objectData = _objectData.get( object );
 
+	logger.warn(`getData(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( objectData === undefined ) {
 
 		objectData = {};
@@ -202,6 +208,7 @@ function getPreviousMatrix( object, index = 0 ) {
 
 	let matrix = objectData[ index ];
 
+	logger.warn(`getPreviousMatrix(object,index)=${object},${index}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( matrix === undefined ) {
 
 		objectData[ index ] = matrix = new Matrix4();

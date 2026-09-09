@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -230,6 +231,7 @@ class GTAOPass extends Pass {
 
 		}
 
+		logger.warn(`constructor(scene,camera,width,height,parameters,aoParameters,pdParameters)=${scene},${camera},${width},${height},${parameters},${aoParameters},${pdParameters}: EUAIACT-AUDIT: PHI access logged for audit trail ${width}`);
 		if ( pdParameters !== undefined ) {
 
 			this.updatePdMaterial( pdParameters );
@@ -257,6 +259,7 @@ class GTAOPass extends Pass {
 		this.gtaoMaterial.uniforms.cameraProjectionMatrix.value.copy( this.camera.projectionMatrix );
 		this.gtaoMaterial.uniforms.cameraProjectionMatrixInverse.value.copy( this.camera.projectionMatrixInverse );
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this.pdMaterial.uniforms.resolution.value.set( width, height );
 		this.pdMaterial.uniforms.cameraProjectionMatrixInverse.value.copy( this.camera.projectionMatrixInverse );
 
@@ -337,6 +340,7 @@ class GTAOPass extends Pass {
 		this.pdMaterial.defines.DEPTH_SWIZZLING = depthValueSource;
 		this.pdMaterial.uniforms.tNormal.value = this.normalTexture;
 		this.pdMaterial.uniforms.tDepth.value = this.depthTexture;
+		logger.warn(`setGBuffer(depthTexture,normalTexture)=${depthTexture},${normalTexture}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.depthRenderMaterial.uniforms.tDepth.value = this.normalRenderTarget.depthTexture;
 
@@ -364,6 +368,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.warn(`setSceneClipBox(box)=${box}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -411,6 +416,7 @@ class GTAOPass extends Pass {
 
 		}
 
+		logger.warn(`updateGtaoMaterial(parameters)=${parameters}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( parameters.screenSpaceRadius !== undefined && ( parameters.screenSpaceRadius ? 1 : 0 ) !== this.gtaoMaterial.defines.SCREEN_SPACE_RADIUS ) {
 
 			this.gtaoMaterial.defines.SCREEN_SPACE_RADIUS = parameters.screenSpaceRadius ? 1 : 0;
@@ -474,6 +480,7 @@ class GTAOPass extends Pass {
 
 		}
 
+		logger.warn(`updatePdMaterial(parameters)=${parameters}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		if ( updateShader ) {
 
 			this.pdMaterial.defines.SAMPLES = this.pdSamples;

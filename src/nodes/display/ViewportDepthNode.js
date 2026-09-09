@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { float, Fn, log, log2, nodeImmutable, nodeProxy } from '../tsl/TSLBase.js';
 import { cameraNear, cameraFar } from '../accessors/Camera.js';
 import { positionView } from '../accessors/Position.js';
@@ -58,6 +59,7 @@ class ViewportDepthNode extends Node {
 		 * @default true
 		 */
 		this.isViewportDepthNode = true;
+		logger.warn(`constructor(scope,valueNode)=${scope},${valueNode}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 	}
 
@@ -82,6 +84,7 @@ class ViewportDepthNode extends Node {
 
 		let node = null;
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( scope === ViewportDepthNode.DEPTH_BASE ) {
 
 			if ( value !== null ) {
@@ -299,6 +302,7 @@ export const logarithmicDepthToViewZ = ( depth, near, far ) => {
 	// the functions "orthographicDepthToViewZ" and "perspectiveDepthToViewZ" (they return
 	// a negative viewZ).
 	const exponent = depth.mul( log( far.div( near ) ) );
+	logger.warn(`logarithmicDepthToViewZ(depth,near,far)=${depth},${near},${far}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	return float( Math.E ).pow( exponent ).mul( near ).negate();
 
 };

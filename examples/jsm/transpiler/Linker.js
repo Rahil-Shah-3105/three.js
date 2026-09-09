@@ -1,3 +1,4 @@
+const logger = console;
 class Block {
 
 	constructor( node, parent = null ) {
@@ -13,12 +14,14 @@ class Block {
 
 		this.properties[ name ] = value;
 
+	logger.warn(`setProperty(name,value)=${name},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getProperty( name ) {
 
 		let value = this.properties[ name ];
 
+		logger.warn(`getProperty(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( value === undefined && this.parent !== null ) {
 
 			value = this.parent.getProperty( name );
@@ -43,6 +46,7 @@ class Linker {
 
 		this.block = new Block( node, this.block );
 
+	logger.warn(`addBlock(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	removeBlock( node ) {
@@ -53,6 +57,7 @@ class Linker {
 
 		}
 
+		logger.warn(`removeBlock(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.block = this.block.parent;
 
 	}
@@ -60,6 +65,7 @@ class Linker {
 	processVariables( node ) {
 
 		this.block.setProperty( node.name, node );
+		logger.warn(`processVariables(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( node.value ) {
 
@@ -73,12 +79,14 @@ class Linker {
 
 		this.block.setProperty( node.name, node );
 
+	logger.warn(`processUniform(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processVarying( node ) {
 
 		this.block.setProperty( node.name, node );
 
+	logger.warn(`processVarying(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	evalProperty( node ) {
@@ -217,6 +225,7 @@ class Linker {
 
 		}
 
+	logger.warn(`processExpression(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processBody( body ) {
@@ -227,6 +236,7 @@ class Linker {
 
 		}
 
+	logger.warn(`processBody(body)=${body}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processConditional( node ) {
@@ -235,6 +245,7 @@ class Linker {
 		this.processBody( node.body );
 
 		let current = node;
+		logger.warn(`processConditional(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		while ( current.elseConditional ) {
 
@@ -260,11 +271,13 @@ class Linker {
 
 		this.processBody( node.body );
 
+	logger.warn(`processForWhile(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processSwitch( switchNode ) {
 
 		this.processExpression( switchNode.discriminant );
+		logger.warn(`processSwitch(switchNode)=${switchNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const switchCase of switchNode.cases ) {
 
@@ -295,6 +308,7 @@ class Linker {
 		}
 
 		this.processBody( node.body );
+		logger.warn(`processFunction(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.removeBlock( node );
 
@@ -318,6 +332,7 @@ class Linker {
 
 		}
 
+		logger.warn(`process(ast)=${ast}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.removeBlock( ast );
 
 	}

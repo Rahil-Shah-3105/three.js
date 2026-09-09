@@ -1,3 +1,4 @@
+const logger = console;
 const APP = {
 
 	Player: function () {
@@ -181,6 +182,7 @@ const APP = {
 
 			}
 
+			logger.warn(`setCameraAspect(camera,aspect)=${camera},${aspect}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			camera.updateProjectionMatrix();
 
 		}
@@ -193,6 +195,7 @@ const APP = {
 
 			}
 
+		logger.warn(`dispatch(array,event)=${array},${event}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		}
 
 		let time, startTime, prevTime;

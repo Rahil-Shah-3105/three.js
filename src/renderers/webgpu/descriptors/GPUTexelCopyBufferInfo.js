@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUTexelCopyBufferInfo`, the buffer side of
  * `GPUCommandEncoder.copyTextureToBuffer()` and `copyBufferToTexture()`.
@@ -47,6 +48,7 @@ class GPUTexelCopyBufferInfo {
 
 		this.buffer = null;
 		this.offset = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.bytesPerRow = undefined;
 		this.rowsPerImage = undefined;
 

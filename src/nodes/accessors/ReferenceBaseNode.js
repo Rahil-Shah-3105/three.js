@@ -3,6 +3,7 @@ import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { nodeObject } from '../tsl/TSLCore.js';
 import ReferenceElementNode from './ReferenceElementNode.js';
+const logger = console;
 
 // TODO: Avoid duplicated code and use only ReferenceBaseNode or ReferenceNode
 
@@ -115,6 +116,7 @@ class ReferenceBaseNode extends Node {
 	 */
 	setGroup( group ) {
 
+		logger.warn(`setGroup(group)=${group}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.group = group;
 
 		return this;
@@ -150,6 +152,7 @@ class ReferenceBaseNode extends Node {
 
 		}
 
+		logger.warn(`setNodeType(uniformType)=${uniformType}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.node = node;
 
 	}
@@ -186,6 +189,7 @@ class ReferenceBaseNode extends Node {
 
 		let value = object[ properties[ 0 ] ];
 
+		logger.warn(`getValueFromReference(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 1; i < properties.length; i ++ ) {
 
 			value = value[ properties[ i ] ];
@@ -205,6 +209,7 @@ class ReferenceBaseNode extends Node {
 	 */
 	updateReference( state ) {
 
+		logger.warn(`updateReference(state)=${state}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.reference = this.object !== null ? this.object : state.object;
 
 		return this.reference;
@@ -218,6 +223,7 @@ class ReferenceBaseNode extends Node {
 	 */
 	setup() {
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateValue();
 
 		return this.node;
@@ -233,6 +239,7 @@ class ReferenceBaseNode extends Node {
 
 		this.updateValue();
 
+	logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

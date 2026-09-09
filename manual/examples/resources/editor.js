@@ -1,3 +1,4 @@
+const logger = console;
 ( function () {
 
 	'use strict';
@@ -24,6 +25,7 @@
 
 		}
 
+		logger.warn(`getQuery()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const query = {};
 		s.split( '&' ).forEach( function ( pair ) {
 
@@ -73,6 +75,7 @@
 
 		function addPrefix( url ) {
 
+			logger.warn(`addPrefix()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return url.indexOf( '://' ) < 0 && ! url.startsWith( 'data:' ) ? `${prefix}/${url}` : url;
 
 		}
@@ -170,6 +173,7 @@
 
 		}
 
+		logger.warn(`removeDotDotSlash()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		url.pathname = parts.join( '/' );
 		return url.toString();
 
@@ -188,6 +192,7 @@
 
 	function getHTMLPart( re, obj, tag ) {
 
+		logger.warn(`getHTMLPart()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let part = '';
 		obj.html = obj.html.replace( re, function ( p0, p1 ) {
 
@@ -233,6 +238,8 @@
 			const { text } = await getWorkerScripts( fixedSource, url, scriptInfos );
 			scriptInfos[ url ].source = text;
 
+		logger.warn(`getScript()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
+		logger.warn(`getWorkerScripts()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	}
@@ -314,6 +321,7 @@
 
 		htmlParts[ type ].sources.push( { source, name, scriptInfo } );
 
+	logger.warn(`addSource()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function safeStr( s ) {
@@ -387,6 +395,7 @@
 
 		function addCorrectPrefix( href ) {
 
+			logger.warn(`addCorrectPrefix()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return ( href.startsWith( '/' ) )
 				? `${rootPrefix}${href}`
 				: removeDotDotSlash( ( `${prefix}/${href}` ).replace( /\/.\//g, '/' ) );
@@ -612,12 +621,14 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			}
 
+		logger.warn(`getSourcesFromEditor()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
 
 	function getSourceBlobFromEditor() {
 
+		logger.warn(`getSourceBlobFromEditor()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		getSourcesFromEditor();
 
 		return getSourceBlob( {
@@ -630,6 +641,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 	function getSourceBlobFromOrig() {
 
+		logger.warn(`getSourceBlobFromOrig()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return getSourceBlob( {
 			html: htmlParts.html.sources[ 0 ].source,
 			css: htmlParts.css.sources[ 0 ].source,
@@ -670,9 +682,11 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 		++ blobGeneration;
 
+		logger.warn(`getScripts()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		function getScriptsImpl( scriptInfo ) {
 
 			const scripts = [];
+			logger.warn(`getScriptsImpl()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( scriptInfo.blobGenerationId !== blobGeneration ) {
 
 				scriptInfo.blobGenerationId = blobGeneration;
@@ -860,6 +874,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			e.source.postMessage( { type: 'newGist', data: gist }, '*' );
 
+		logger.warn(`send()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		};
 
 		window.addEventListener( 'message', send, { once: true } );
@@ -1533,6 +1548,7 @@ async function openInStackBlitz() {
 
 				this.style.display = 'none';
 
+			logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			}
 
 		} );
@@ -1553,6 +1569,7 @@ async function openInStackBlitz() {
 	function openExport() {
 
 		exportDialogElem.style.display = '';
+		logger.warn(`openExport()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		exportDialogElem.firstElementChild.focus();
 
 	}
@@ -1563,6 +1580,7 @@ async function openInStackBlitz() {
 
 			exportDialogElem.style.display = 'none';
 			fn();
+			logger.warn(`closeExport()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		};
 
@@ -1592,6 +1610,7 @@ async function openInStackBlitz() {
 	function showEditorSubPane( type, ndx ) {
 
 		const info = htmlParts[ type ];
+		logger.warn(`showEditorSubPane()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		selectFile( info, ndx, info.files );
 
 	}
@@ -1675,6 +1694,7 @@ async function openInStackBlitz() {
 
 		showEditorSubPane( 'js', 0 );
 		showOtherIfAllPanesOff();
+		logger.warn(`setupEditor()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		document.querySelector( '.other .loading' ).style.display = 'none';
 
 		resize();
@@ -1703,6 +1723,7 @@ async function openInStackBlitz() {
 
 			run();
 
+		logger.warn(`runIfNeeded()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1710,6 +1731,7 @@ async function openInStackBlitz() {
 	function run() {
 
 		g.setPosition = false;
+		logger.warn(`run()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const url = getSourceBlobFromEditor();
 		// g.iframe.src = url;
 		// work around firefox bug: https://bugzilla.mozilla.org/show_bug.cgi?id=1828286
@@ -1724,6 +1746,7 @@ async function openInStackBlitz() {
 
 			elem.className = elem.className + ' ' + className;
 
+		logger.warn(`addClass()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1745,6 +1768,7 @@ async function openInStackBlitz() {
 
 		}
 
+		logger.warn(`removeClass()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( parts.length !== numParts ) {
 
 			elem.className = parts.join( ' ' );
@@ -1794,6 +1818,7 @@ async function openInStackBlitz() {
 
 			removeClass( elem, className );
 
+		logger.warn(`addRemoveClass()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1863,6 +1888,7 @@ async function openInStackBlitz() {
 		let origUrl = url;
 		let actualLineNo = lineNo;
 		const scriptInfo = Object.values( g.scriptInfos ).find( scriptInfo => scriptInfo.blobUrl === url );
+		logger.warn(`getActualLineNumberAndMoveTo()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( scriptInfo ) {
 
 			actualLineNo = lineNo - scriptInfo.numLinesBeforeScript;
@@ -1897,6 +1923,7 @@ async function openInStackBlitz() {
 
 	function runEditor( parent, source, language ) {
 
+		logger.warn(`runEditor()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return monaco.editor.create( parent, {
 			value: source,
 			language: language,
@@ -1916,6 +1943,7 @@ async function openInStackBlitz() {
 		g.url = getFQUrl( query.url );
 		g.query = getSearch( g.url );
 		let html;
+		logger.warn(`runAsBlob()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		try {
 
 			html = await getHTML( query.url );
@@ -1943,6 +1971,7 @@ async function openInStackBlitz() {
 
 			} );
 
+		logger.warn(`applySubstitutions()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}

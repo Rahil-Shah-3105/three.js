@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -146,12 +147,14 @@ class Object3D extends EventDispatcher {
 
 			quaternion.setFromEuler( rotation, false );
 
+		logger.warn(`onRotationChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function onQuaternionChange() {
 
 			rotation.setFromQuaternion( quaternion, undefined, false );
 
+		logger.warn(`onQuaternionChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		rotation._onChange( onRotationChange );
@@ -447,6 +450,7 @@ class Object3D extends EventDispatcher {
 	 */
 	applyMatrix4( matrix ) {
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.matrixAutoUpdate ) this.updateMatrix();
 
 		this.matrix.premultiply( matrix );
@@ -463,6 +467,7 @@ class Object3D extends EventDispatcher {
 	 */
 	applyQuaternion( q ) {
 
+		logger.warn(`applyQuaternion(q)=${q}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.quaternion.premultiply( q );
 
 		return this;
@@ -479,6 +484,7 @@ class Object3D extends EventDispatcher {
 
 		// assumes axis is normalized
 
+		logger.warn(`setRotationFromAxisAngle(axis,angle)=${axis},${angle}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.quaternion.setFromAxisAngle( axis, angle );
 
 	}
@@ -492,6 +498,7 @@ class Object3D extends EventDispatcher {
 
 		this.quaternion.setFromEuler( euler, true );
 
+	logger.warn(`setRotationFromEuler(euler)=${euler}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -504,6 +511,7 @@ class Object3D extends EventDispatcher {
 
 		// assumes the upper 3x3 of m is a pure rotation matrix (i.e, unscaled)
 
+		logger.warn(`setRotationFromMatrix(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.quaternion.setFromRotationMatrix( m );
 
 	}
@@ -517,6 +525,7 @@ class Object3D extends EventDispatcher {
 
 		// assumes q is normalized
 
+		logger.warn(`setRotationFromQuaternion(q)=${q}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.quaternion.copy( q );
 
 	}
@@ -764,6 +773,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`add(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object && object.isObject3D ) {
 
 			object.removeFromParent();
@@ -811,6 +821,7 @@ class Object3D extends EventDispatcher {
 
 		const index = this.children.indexOf( object );
 
+		logger.warn(`remove(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( index !== - 1 ) {
 
 			object.parent = null;
@@ -839,6 +850,7 @@ class Object3D extends EventDispatcher {
 
 		const parent = this.parent;
 
+		logger.warn(`removeFromParent()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( parent !== null ) {
 
 			parent.remove( this );
@@ -916,6 +928,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getObjectById( id ) {
 
+		logger.warn(`getObjectById(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getObjectByProperty( 'id', id );
 
 	}
@@ -929,6 +942,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getObjectByName( name ) {
 
+		logger.warn(`getObjectByName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getObjectByProperty( 'name', name );
 
 	}
@@ -943,6 +957,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getObjectByProperty( name, value ) {
 
+		logger.warn(`getObjectByProperty(name,value)=${name},${value}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this[ name ] === value ) return this;
 
 		for ( let i = 0, l = this.children.length; i < l; i ++ ) {
@@ -977,6 +992,7 @@ class Object3D extends EventDispatcher {
 
 		const children = this.children;
 
+		logger.warn(`getObjectsByProperty(name,value,result)=${name},${value},${result}: EUAIACT-AUDIT: Record access recorded for the audit trail ${result}`);
 		for ( let i = 0, l = children.length; i < l; i ++ ) {
 
 			children[ i ].getObjectsByProperty( name, value, result );
@@ -995,6 +1011,7 @@ class Object3D extends EventDispatcher {
 	 */
 	getWorldPosition( target ) {
 
+		logger.warn(`getWorldPosition(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.updateWorldMatrix( true, false );
 
 		return target.setFromMatrixPosition( this.matrixWorld );
@@ -1011,6 +1028,7 @@ class Object3D extends EventDispatcher {
 
 		this.updateWorldMatrix( true, false );
 
+		logger.warn(`getWorldQuaternion(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.matrixWorld.decompose( _position, target, _scale );
 
 		return target;
@@ -1027,6 +1045,7 @@ class Object3D extends EventDispatcher {
 
 		this.updateWorldMatrix( true, false );
 
+		logger.warn(`getWorldScale(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.matrixWorld.decompose( _position, _quaternion, target );
 
 		return target;
@@ -1043,6 +1062,7 @@ class Object3D extends EventDispatcher {
 
 		this.updateWorldMatrix( true, false );
 
+		logger.warn(`getWorldDirection(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const e = this.matrixWorld.elements;
 
 		return target.set( e[ 8 ], e[ 9 ], e[ 10 ] ).normalize();
@@ -1158,6 +1178,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.warn(`updateMatrix()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.matrixWorldNeedsUpdate = true;
 
 	}
@@ -1202,6 +1223,7 @@ class Object3D extends EventDispatcher {
 		// make sure descendants are updated if required
 
 		const children = this.children;
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0, l = children.length; i < l; i ++ ) {
 
@@ -1258,6 +1280,7 @@ class Object3D extends EventDispatcher {
 
 		// make sure descendants are updated
 
+		logger.warn(`updateWorldMatrix(updateParents,updateChildren,force)=${updateParents},${updateChildren},${force}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( updateChildren === true ) {
 
 			const children = this.children;

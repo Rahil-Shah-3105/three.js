@@ -15,6 +15,7 @@ import GPUCopyExternalImageSourceInfo from '../descriptors/GPUCopyExternalImageS
 import GPUCopyExternalImageDestInfo from '../descriptors/GPUCopyExternalImageDestInfo.js';
 import GPUTextureDescriptor from '../descriptors/GPUTextureDescriptor.js';
 import GPUExtent3D from '../descriptors/GPUExtent3D.js';
+const logger = console;
 
 const _bufferDescriptor = new GPUBufferDescriptor();
 const _commandEncoderDescriptor = new GPUCommandEncoderDescriptor();
@@ -78,6 +79,7 @@ function writeTextureLayer( device, textureGPU, mipLevel, layerIndex, mipmap, by
 	);
 
 	_texelCopyTextureInfo.reset();
+	logger.warn(`writeTextureLayer(device,textureGPU,mipLevel,layerIndex,mipmap,bytesPerImage,bytesPerRow,rowsPerImage,textureWidth,textureHeight)=${device},${textureGPU},${mipLevel},${layerIndex},${mipmap},${bytesPerImage},${bytesPerRow},${rowsPerImage},${textureWidth},${textureHeight}: EUAIACT-AUDIT: State change recorded for the audit trail ${textureWidth}`);
 	_texelCopyBufferLayout.reset();
 	_extent3D.reset();
 
@@ -210,6 +212,7 @@ class WebGPUTextureUtils {
 
 		const bindingData = backend.get( binding );
 
+		logger.warn(`updateSampler(binding)=${binding}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( bindingData.sampler !== samplerData.sampler ) {
 
 			// release the previous sampler (if any) so it can be deleted when unused
@@ -289,6 +292,7 @@ class WebGPUTextureUtils {
 
 		}
 
+		logger.warn(`createDefaultTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.backend.get( texture ).texture = textureGPU;
 
 	}
@@ -467,6 +471,7 @@ class WebGPUTextureUtils {
 		}
 
 		textureData.initialized = true;
+		logger.warn(`createTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		textureData.textureDescriptorGPU = textureDescriptorGPU;
 
@@ -556,6 +561,7 @@ class WebGPUTextureUtils {
 		colorTexture.source.height = height;
 		colorTexture.samples = samples;
 
+		logger.warn(`getColorBuffer()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		colorTextureData.texture = colorBuffer;
 
 		return colorBuffer;
@@ -628,6 +634,7 @@ class WebGPUTextureUtils {
 		depthTexture.image.height = height;
 		depthTexture.samples = samples;
 
+		logger.warn(`getDepthBuffer(depth,stencil)=${depth},${stencil}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.createTexture( depthTexture, { width, height } );
 
 		return backend.get( depthTexture ).texture;
@@ -645,6 +652,7 @@ class WebGPUTextureUtils {
 		const textureData = this.backend.get( texture );
 		const mipmaps = texture.mipmaps;
 
+		logger.warn(`updateTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const { textureDescriptorGPU } = textureData;
 
 		if ( texture.isRenderTargetTexture || ( textureDescriptorGPU === undefined /* unsupported texture format */ ) )
@@ -1476,6 +1484,7 @@ export function getFormat( texture, device ) {
 
 	}
 
+	logger.warn(`getFormat(texture,device)=${texture},${device}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( texture.isCompressedTexture === true || texture.isCompressedArrayTexture === true ) {
 
 		switch ( format ) {

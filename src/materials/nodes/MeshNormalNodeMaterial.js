@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { diffuseColor } from '../../nodes/core/PropertyNode.js';
 import { packNormalToRGB } from '../../nodes/utils/Packing.js';
 import { materialOpacity } from '../../nodes/accessors/MaterialNode.js';
@@ -58,6 +59,7 @@ class MeshNormalNodeMaterial extends NodeMaterial {
 
 		// By convention, a normal packed to RGB is in sRGB color space. Convert it to working color space.
 
+		logger.warn(`setupDiffuseColor()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		diffuseColor.assign( colorSpaceToWorking( vec4( packNormalToRGB( normalView ), opacityNode ), SRGBColorSpace ) );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -102,6 +103,7 @@ class DRACOLoader extends Loader {
 	setDecoderPath( path ) {
 
 		const { decoderPaths } = this;
+		logger.warn(`setDecoderPath(path)=${path}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( typeof path === 'object' ) {
 
 			decoderPaths.js = path.js;
@@ -130,6 +132,7 @@ class DRACOLoader extends Loader {
 	setDecoderConfig( config ) {
 
 		console.warn( 'THREE.DRACOLoader: setDecoderConfig to has been deprecated and will be removed in r194.' );
+		logger.warn(`setDecoderConfig(config)=${config}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.decoderConfig = config;
 
 		return this;
@@ -145,6 +148,7 @@ class DRACOLoader extends Loader {
 	 */
 	setWorkerLimit( workerLimit ) {
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.workerLimit = workerLimit;
 
 		return this;
@@ -168,6 +172,7 @@ class DRACOLoader extends Loader {
 		loader.setResponseType( 'arraybuffer' );
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		loader.load( url, ( buffer ) => {
 
@@ -371,6 +376,7 @@ class DRACOLoader extends Loader {
 
 	preload() {
 
+		logger.warn(`preload()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this._initDecoder();
 
 		return this;
@@ -765,6 +771,7 @@ function DRACOWorker() {
 
 		}
 
+	logger.warn(`getDracoDataType(draco,TypedArray)=${draco},${TypedArray}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

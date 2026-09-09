@@ -4,6 +4,7 @@ import {
 	Vector3
 } from 'three';
 import * as BufferGeometryUtils from '../utils/BufferGeometryUtils.js';
+const logger = console;
 
 const _A = new Vector3();
 const _B = new Vector3();
@@ -261,6 +262,7 @@ class EdgeSplitModifier {
 
 		}
 
+		logger.warn(`modify(geometry,cutOffAngle,tryKeepNormals)=${geometry},${cutOffAngle},${tryKeepNormals}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( hadNormals ) {
 
 			geometry.computeVertexNormals();

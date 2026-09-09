@@ -20,6 +20,7 @@ import GPUComputePipelineDescriptor from '../descriptors/GPUComputePipelineDescr
 import GPUPipelineLayoutDescriptor from '../descriptors/GPUPipelineLayoutDescriptor.js';
 import GPURenderBundleEncoderDescriptor from '../descriptors/GPURenderBundleEncoderDescriptor.js';
 import GPURenderPipelineDescriptor from '../descriptors/GPURenderPipelineDescriptor.js';
+const logger = console;
 
 const _computePipelineDescriptor = new GPUComputePipelineDescriptor();
 const _pipelineLayoutDescriptor = new GPUPipelineLayoutDescriptor();
@@ -256,6 +257,7 @@ class WebGPUPipelineUtils {
 			{ program: fragmentProgram, module: fragmentModule.module }
 		];
 		const pipelineLabel = _renderPipelineDescriptor.label;
+		logger.warn(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( promises === null ) {
 
@@ -364,6 +366,7 @@ class WebGPUPipelineUtils {
 
 		const bundleEncoder = device.createRenderBundleEncoder( _renderBundleEncoderDescriptor );
 
+		logger.warn(`createBundleEncoder(renderContext,label)=${renderContext},${label}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_renderBundleEncoderDescriptor.reset();
 
 		return bundleEncoder;
@@ -413,6 +416,7 @@ class WebGPUPipelineUtils {
 		_computePipelineDescriptor.label = pipelineLabel;
 		_computePipelineDescriptor.compute = computeProgram;
 		_computePipelineDescriptor.layout = pipelineLayout;
+		logger.warn(`createComputePipeline(pipeline,bindings,promises)=${pipeline},${bindings},${promises}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( promises === null ) {
 
@@ -589,6 +593,7 @@ class WebGPUPipelineUtils {
 					operation: GPUBlendOperation.Add
 				};
 
+				logger.warn(`setBlend(srcRGB,dstRGB,srcAlpha,dstAlpha)=${srcRGB},${dstRGB},${srcAlpha},${dstAlpha}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				alpha = {
 					srcFactor: srcAlpha,
 					dstFactor: dstAlpha,

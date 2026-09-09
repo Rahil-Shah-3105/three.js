@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, NodeMaterial, RendererUtils, QuadMesh, TempNode, NodeUpdateType } from 'three/webgpu';
 import { Fn, float, uv, uniform, convertToTexture, vec2, vec4, passTexture, luminance, abs, exp, max, context } from 'three/tsl';
 
@@ -151,6 +152,7 @@ class BilateralBlurNode extends TempNode {
 		height = Math.max( Math.round( height * this.resolutionScale ), 1 );
 
 		this._invSize.value.set( 1 / width, 1 / height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._horizontalRT.setSize( width, height );
 		this._verticalRT.setSize( width, height );
 
@@ -205,6 +207,7 @@ class BilateralBlurNode extends TempNode {
 		// restore
 
 		textureNode.value = currentTexture;
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
@@ -312,6 +315,7 @@ class BilateralBlurNode extends TempNode {
 		const properties = builder.getNodeProperties( this );
 		properties.textureNode = textureNode;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		//
 
 		return this._textureNode;

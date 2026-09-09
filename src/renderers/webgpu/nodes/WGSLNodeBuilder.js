@@ -15,6 +15,7 @@ import { NodeAccess } from '../../../nodes/core/constants.js';
 
 import VarNode from '../../../nodes/core/VarNode.js';
 import ExpressionNode from '../../../nodes/code/ExpressionNode.js';
+const logger = console;
 
 import { FloatType, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, Compatibility, ShortType, UnsignedShortType } from '../../../constants.js';
 import { warn, error } from '../../../utils.js';
@@ -505,6 +506,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				}
 
+			logger.warn(`addWrapSnippet(wrap,axis)=${wrap},${axis}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			};
 
 			addWrapSnippet( texture.wrapS, 'x' );
@@ -750,6 +752,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		let snippet;
 
+		logger.warn(`generateStorageTextureLoad(texture,textureProperty,uvIndexSnippet,levelSnippet,depthSnippet,offsetSnippet)=${texture},${textureProperty},${uvIndexSnippet},${levelSnippet},${depthSnippet},${offsetSnippet}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( depthSnippet ) {
 
 			snippet = `textureLoad( ${ textureProperty }, ${ uvIndexSnippet }, ${ depthSnippet } )`;
@@ -787,6 +790,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		let snippet;
 
+		logger.warn(`generateTextureLoad(texture,textureProperty,uvIndexSnippet,levelSnippet,depthSnippet,offsetSnippet)=${texture},${textureProperty},${uvIndexSnippet},${levelSnippet},${depthSnippet},${offsetSnippet}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( depthSnippet ) {
 
 			snippet = `textureLoad( ${ textureProperty }, ${ uvIndexSnippet }, ${ depthSnippet }, u32( ${ levelSnippet } ) )`;
@@ -821,6 +825,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		let snippet;
 
+		logger.warn(`generateTextureStore(texture,textureProperty,uvIndexSnippet,depthSnippet,valueSnippet)=${texture},${textureProperty},${uvIndexSnippet},${depthSnippet},${valueSnippet}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( depthSnippet ) {
 
 			snippet = `textureStore( ${ textureProperty }, ${ uvIndexSnippet }, ${ depthSnippet }, ${ valueSnippet } )`;
@@ -1159,6 +1164,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 	 */
 	getPropertyName( node, shaderStage = this.shaderStage ) {
 
+		logger.warn(`getPropertyName(node,shaderStage)=${node},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( node.isNodeVarying === true && node.needsInterpolation === true ) {
 
 			if ( shaderStage === 'vertex' ) {
@@ -1231,6 +1237,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		const fnOp = wgslFnOpLib[ op ];
 
+		logger.warn(`getFunctionOperator(op)=${op}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( fnOp !== undefined ) {
 
 			this._include( fnOp );
@@ -1252,6 +1259,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 	 */
 	getNodeAccess( node, shaderStage ) {
 
+		logger.warn(`getNodeAccess(node,shaderStage)=${node},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( shaderStage !== 'compute' ) {
 
 			if ( node.isAtomic === true ) {
@@ -1288,6 +1296,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 	 */
 	getStorageAccess( node, shaderStage ) {
 
+		logger.warn(`getStorageAccess(node,shaderStage)=${node},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return accessNames[ this.getNodeAccess( node, shaderStage ) ];
 
 	}
@@ -1310,6 +1319,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 		const uniformNode = super.getUniformFromNode( node, type, shaderStage, name );
 		const nodeData = this.getDataFromNode( node, shaderStage, this.globalCache );
 
+		logger.warn(`getUniformFromNode(node,type,shaderStage,name)=${node},${type},${shaderStage},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeData.uniformGPU === undefined ) {
 
 			let uniformGPU;
@@ -1453,6 +1463,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		const map = this.builtins[ shaderStage ] || ( this.builtins[ shaderStage ] = new Map() );
 
+		logger.warn(`getBuiltin(name,property,type,shaderStage)=${name},${property},${type},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( map.has( name ) === false ) {
 
 			map.set( name, {
@@ -1487,6 +1498,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 	 */
 	getVertexIndex() {
 
+		logger.warn(`getVertexIndex()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.shaderStage === 'vertex' ) {
 
 			return this.getBuiltin( 'vertex_index', 'vertexIndex', 'u32', 'attribute' );
@@ -1533,6 +1545,7 @@ ${ flowData.code }
 
 		//
 
+		logger.warn(`getType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return code;
 
 	}
@@ -1545,6 +1558,7 @@ ${ flowData.code }
 	 */
 	getInstanceIndex() {
 
+		logger.warn(`getInstanceIndex()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.shaderStage === 'vertex' ) {
 
 			return this.getBuiltin( 'instance_index', 'instanceIndex', 'u32', 'attribute' );
@@ -1680,6 +1694,7 @@ ${ flowData.code }
 	 */
 	enableDirective( name, shaderStage = this.shaderStage ) {
 
+		logger.warn(`enableDirective(name,shaderStage)=${name},${shaderStage}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const stage = this.directives[ shaderStage ] || ( this.directives[ shaderStage ] = new Set() );
 		stage.add( name );
 
@@ -1696,6 +1711,7 @@ ${ flowData.code }
 		const snippets = [];
 		const directives = this.directives[ shaderStage ];
 
+		logger.warn(`getDirectives(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( directives !== undefined ) {
 
 			for ( const directive of directives ) {
@@ -1717,6 +1733,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'subgroups' );
 
+	logger.warn(`enableSubGroups()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1726,6 +1743,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'subgroups-f16' );
 
+	logger.warn(`enableSubgroupsF16()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1735,6 +1753,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'clip_distances' );
 
+	logger.warn(`enableClipDistances()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1744,6 +1763,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'f16' );
 
+	logger.warn(`enableShaderF16()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1753,6 +1773,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'dual_source_blending' );
 
+	logger.warn(`enableDualSourceBlending()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1762,6 +1783,7 @@ ${ flowData.code }
 	 */
 	enableHardwareClipping( planeCount ) {
 
+		logger.warn(`enableHardwareClipping(planeCount)=${planeCount}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.enableClipDistances();
 		this.getBuiltin( 'clip_distances', 'hw_clip_distances', `array<f32, ${ planeCount } >`, 'vertex' );
 
@@ -1778,6 +1800,7 @@ ${ flowData.code }
 		const snippets = [];
 		const builtins = this.builtins[ shaderStage ];
 
+		logger.warn(`getBuiltins(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( builtins !== undefined ) {
 
 			for ( const { name, property, type } of builtins.values() ) {
@@ -1805,6 +1828,7 @@ ${ flowData.code }
 	 */
 	getScopedArray( name, scope, bufferType, bufferCount ) {
 
+		logger.warn(`getScopedArray(name,scope,bufferType,bufferCount)=${name},${scope},${bufferType},${bufferCount}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.scopedArrays.has( name ) === false ) {
 
 			this.scopedArrays.set( name, {
@@ -1837,6 +1861,7 @@ ${ flowData.code }
 
 		const snippets = [];
 
+		logger.warn(`getScopedArrays(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const { name, scope, bufferType, bufferCount } of this.scopedArrays.values() ) {
 
 			const type = this.getType( bufferType );
@@ -1875,6 +1900,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getAttributes(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( shaderStage === 'vertex' || shaderStage === 'compute' ) {
 
 			const builtins = this.getBuiltins( 'attribute' );
@@ -1925,6 +1951,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getStructMembers(struct)=${struct}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( struct.output ) {
 
 			snippets.push( `\t${ this.getBuiltins( 'output' ) }` );
@@ -1947,6 +1974,7 @@ ${ flowData.code }
 
 		const structs = this.structs[ shaderStage ];
 
+		logger.warn(`getStructs(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail ${result}`);
 		if ( structs.length > 0 ) {
 
 			const snippets = [];
@@ -1982,6 +2010,7 @@ ${ flowData.code }
 
 		let snippet = `var${ qualifier } ${ name } : `;
 
+		logger.warn(`getVar(type,name,count,qualifier)=${type},${name},${count},${qualifier}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( count !== null ) {
 
 			snippet += this.generateArrayDeclaration( type, count );
@@ -2015,6 +2044,7 @@ ${ flowData.code }
 		const snippets = [];
 		const vars = this.vars[ shaderStage ];
 
+		logger.warn(`getVars(shaderStage,global)=${shaderStage},${global}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( vars !== undefined ) {
 
 			for ( const variable of vars ) {
@@ -2087,6 +2117,7 @@ ${ flowData.code }
 		}
 
 		const builtins = this.getBuiltins( shaderStage );
+		logger.warn(`getVaryings(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( builtins ) snippets.push( builtins );
 
@@ -2298,6 +2329,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getUniforms(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const code = [ ...bindingSnippets, ...bufferSnippets, ...structSnippets ].join( '\n' );
 
 		return code;
@@ -2434,6 +2466,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getMethod(method,output)=${method},${output}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( wgslMethod === undefined ) {
 
 			wgslMethod = this._getWGSLMethod( method );
@@ -2452,6 +2485,7 @@ ${ flowData.code }
 	 */
 	getBitcastMethod( type ) {
 
+		logger.warn(`getBitcastMethod(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const dataType = this.getType( type );
 
 		return `bitcast<${ dataType }>`;
@@ -2467,6 +2501,7 @@ ${ flowData.code }
 	 */
 	getFloatPackingMethod( encoding, layout = '2x16' ) {
 
+		logger.warn(`getFloatPackingMethod(encoding,layout)=${encoding},${layout}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getMethod( `floatpack_${ encoding }_${ layout }` );
 
 	}
@@ -2480,6 +2515,7 @@ ${ flowData.code }
 	 */
 	getFloatUnpackingMethod( encoding, layout = '2x16' ) {
 
+		logger.warn(`getFloatUnpackingMethod(encoding,layout)=${encoding},${layout}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getMethod( `floatunpack_${ encoding }_${ layout }` );
 
 	}
@@ -2494,6 +2530,7 @@ ${ flowData.code }
 	 */
 	getTernary( condSnippet, ifSnippet, elseSnippet ) {
 
+		logger.warn(`getTernary(condSnippet,ifSnippet,elseSnippet)=${condSnippet},${ifSnippet},${elseSnippet}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return `select( ${elseSnippet}, ${ifSnippet}, ${condSnippet} )`;
 
 	}

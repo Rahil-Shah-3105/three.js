@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from '../../math/MathUtils.js';
 import { Vector2 } from '../../math/Vector2.js';
 import { Vector3 } from '../../math/Vector3.js';
@@ -69,6 +70,7 @@ class Curve {
 
 		warn( 'Curve: .getPoint() not implemented.' );
 
+	logger.warn(`getPoint(t)=${t}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -83,6 +85,7 @@ class Curve {
 	getPointAt( u, optionalTarget ) {
 
 		const t = this.getUtoTmapping( u );
+		logger.warn(`getPointAt(u,optionalTarget)=${u},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getPoint( t, optionalTarget );
 
 	}
@@ -98,6 +101,7 @@ class Curve {
 
 		const points = [];
 
+		logger.warn(`getPoints(divisions)=${divisions}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let d = 0; d <= divisions; d ++ ) {
 
 			points.push( this.getPoint( d / divisions ) );
@@ -122,6 +126,7 @@ class Curve {
 
 		const points = [];
 
+		logger.warn(`getSpacedPoints(divisions)=${divisions}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let d = 0; d <= divisions; d ++ ) {
 
 			points.push( this.getPointAt( d / divisions ) );
@@ -177,6 +182,7 @@ class Curve {
 
 		}
 
+		logger.warn(`getLengths(divisions)=${divisions}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.cacheArcLengths = cache;
 
 		return cache; // { sums: cache, sum: sum }; Sum is in the last element.
@@ -191,6 +197,7 @@ class Curve {
 	 */
 	updateArcLengths() {
 
+		logger.warn(`updateArcLengths()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.needsUpdate = true;
 		this.getLengths();
 
@@ -274,6 +281,7 @@ class Curve {
 
 		// add that fractional amount to t
 
+		logger.warn(`getUtoTmapping(u,distance)=${u},${distance}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const t = ( i + segmentFraction ) / ( il - 1 );
 
 		return t;
@@ -306,6 +314,7 @@ class Curve {
 
 		const tangent = optionalTarget || ( ( pt1.isVector2 ) ? new Vector2() : new Vector3() );
 
+		logger.warn(`getTangent(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		tangent.copy( pt2 ).sub( pt1 ).normalize();
 
 		return tangent;
@@ -323,6 +332,7 @@ class Curve {
 	getTangentAt( u, optionalTarget ) {
 
 		const t = this.getUtoTmapping( u );
+		logger.warn(`getTangentAt(u,optionalTarget)=${u},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getTangent( t, optionalTarget );
 
 	}

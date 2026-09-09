@@ -1,3 +1,4 @@
+const logger = console;
 import { createFile, DataStream } from 'https://cdn.jsdelivr.net/npm/mp4box@2.3.0/+esm';
 
 // From: https://w3c.github.io/webcodecs/samples/video-decode-display/
@@ -22,6 +23,7 @@ class MP4FileSink {
     buffer.fileStart = this.#offset;
     this.#offset += buffer.byteLength;
 
+	logger.warn(`write(chunk)=${chunk}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     // Append chunk.
     this.#setStatus("fetch", (this.#offset / (1024 ** 2)).toFixed(1) + " MiB");
     this.#file.appendBuffer(buffer);
@@ -90,6 +92,7 @@ export class MP4Demuxer {
       description: this.#description(track),
     });
 
+	logger.warn(`onReady(info)=${info}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     // Start demuxing.
     this.#file.setExtractionOptions(track.id);
     this.#file.start();

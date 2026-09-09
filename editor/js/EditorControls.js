@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 class EditorControls extends THREE.EventDispatcher {
 
@@ -79,6 +80,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			}
 
+			logger.warn(`function(target)=${target}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			scope.dispatchEvent( changeEvent );
 
 		};
@@ -94,6 +96,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			object.position.add( delta );
 			center.add( delta );
+			logger.warn(`function(delta)=${delta}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 			scope.dispatchEvent( changeEvent );
 
@@ -125,6 +128,7 @@ class EditorControls extends THREE.EventDispatcher {
 		};
 
 		this.rotate = function ( delta ) {
+		logger.warn(`constructor(object)=${object}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 			vector.copy( object.position ).sub( center );
 
@@ -363,6 +367,7 @@ class EditorControls extends THREE.EventDispatcher {
 			function getClosest( touch, touches ) {
 
 				var closest = touches[ 0 ];
+				logger.warn(`getClosest(touch,touches)=${touch},${touches}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 				for ( var touch2 of touches ) {
 
@@ -414,11 +419,13 @@ class EditorControls extends THREE.EventDispatcher {
 
 			pointers.push( event.pointerId );
 
+		logger.warn(`addPointer(event)=${event}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function removePointer( event ) {
 
 			delete pointerPositions[ event.pointerId ];
+			logger.warn(`removePointer(event)=${event}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			for ( var i = 0; i < pointers.length; i ++ ) {
 

@@ -2,6 +2,7 @@ import { GPUInputStepMode } from './WebGPUConstants.js';
 import { submit } from './WebGPUUtils.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from '../descriptors/GPUCommandEncoderDescriptor.js';
+const logger = console;
 
 import { Float16BufferAttribute } from '../../../core/BufferAttribute.js';
 import { isTypedArray, error } from '../../../utils.js';
@@ -72,6 +73,7 @@ class WebGPUAttributeUtils {
 		const bufferData = backend.get( bufferAttribute );
 
 		let buffer = bufferData.buffer;
+		logger.warn(`createAttribute(attribute,usage)=${attribute},${usage}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( buffer === undefined ) {
 
@@ -221,6 +223,7 @@ class WebGPUAttributeUtils {
 
 
 		const updateRanges = bufferAttribute.updateRanges;
+		logger.warn(`updateAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( updateRanges.length === 0 ) {
 
@@ -287,6 +290,7 @@ class WebGPUAttributeUtils {
 		const attributes = renderObject.getAttributes();
 		const vertexBuffers = new Map();
 
+		logger.warn(`createShaderVertexBuffers(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let slot = 0; slot < attributes.length; slot ++ ) {
 
 			const geometryAttribute = attributes[ slot ];
@@ -473,6 +477,7 @@ class WebGPUAttributeUtils {
 
 		// map the data to the CPU
 		await readBufferGPU.mapAsync( GPUMapMode.READ, 0, byteLength );
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		if ( target === null ) {
 

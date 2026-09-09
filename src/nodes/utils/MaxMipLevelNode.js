@@ -1,4 +1,5 @@
 import UniformNode from '../core/UniformNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
 
@@ -77,6 +78,7 @@ class MaxMipLevelNode extends UniformNode {
 		const texture = this.texture;
 		const images = texture.images;
 		const image = ( images && images.length > 0 ) ? ( ( images[ 0 ] && images[ 0 ].image ) || images[ 0 ] ) : texture.image;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( image && image.width !== undefined ) {
 

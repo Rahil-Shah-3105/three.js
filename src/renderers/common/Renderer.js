@@ -21,6 +21,7 @@ import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
 
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 
 import { Scene } from '../../scenes/Scene.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -1063,6 +1064,7 @@ class Renderer {
 
 		const total = compilationPromises.length;
 		let loaded = 0;
+		logger.warn(`compileAsync(scene,camera,targetScene,onProgress)=${scene},${camera},${targetScene},${onProgress}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail ${previousRenderId}`);
 
 		for ( const item of compilationPromises ) {
 
@@ -1139,6 +1141,7 @@ class Renderer {
 
 		const pipelines = this._pipelines;
 		const bindings = this._bindings;
+		logger.warn(`compileComputeAsync(computeNodes,onProgress)=${computeNodes},${onProgress}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		const nodes = this._nodes;
 
 		for ( const computeNode of computeList ) {
@@ -1206,6 +1209,7 @@ class Renderer {
 		warnOnce( 'Renderer: "renderAsync()" has been deprecated. Use "render()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
 
 		await this.init();
+		logger.warn(`renderAsync(scene,camera)=${scene},${camera}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		this.render( scene, camera );
 
@@ -1300,6 +1304,7 @@ class Renderer {
 	 */
 	setMRT( mrt ) {
 
+		logger.warn(`setMRT(mrt)=${mrt}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._mrt = mrt;
 
 		return this;
@@ -2073,6 +2078,7 @@ class Renderer {
 
 		this._animation.setAnimationLoop( callback );
 
+	logger.warn(`setAnimationLoop(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2120,6 +2126,7 @@ class Renderer {
 
 		}
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		if ( offset % 4 !== 0 || ( count > 0 && count % 4 !== 0 ) ) {
 
 			throw new Error( 'THREE.Renderer: "getArrayBufferAsync()" offset and count must be a multiple of 4.' );
@@ -2160,6 +2167,7 @@ class Renderer {
 	 */
 	getDrawingBufferSize( target ) {
 
+		logger.warn(`getDrawingBufferSize(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getDrawingBufferSize( target );
 
 	}
@@ -2172,6 +2180,7 @@ class Renderer {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getSize( target );
 
 	}
@@ -2185,6 +2194,7 @@ class Renderer {
 
 		this._canvasTarget.setPixelRatio( value );
 
+	logger.warn(`setPixelRatio(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2207,6 +2217,7 @@ class Renderer {
 
 		this._canvasTarget.setDrawingBufferSize( width, height, pixelRatio );
 
+	logger.warn(`setDrawingBufferSize(width,height,pixelRatio)=${width},${height},${pixelRatio}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2223,6 +2234,7 @@ class Renderer {
 
 		this._canvasTarget.setSize( width, height, updateStyle );
 
+	logger.warn(`setSize(width,height,updateStyle)=${width},${height},${updateStyle}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2235,6 +2247,7 @@ class Renderer {
 
 		this._opaqueSort = method;
 
+	logger.warn(`setOpaqueSort(method)=${method}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2247,6 +2260,7 @@ class Renderer {
 
 		this._transparentSort = method;
 
+	logger.warn(`setTransparentSort(method)=${method}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2257,6 +2271,7 @@ class Renderer {
 	 */
 	getScissor( target ) {
 
+		logger.warn(`getScissor(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getScissor( target );
 
 	}
@@ -2274,6 +2289,7 @@ class Renderer {
 
 		this._canvasTarget.setScissor( x, y, width, height );
 
+	logger.warn(`setScissor(x,y,width,height)=${x},${y},${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2298,6 +2314,7 @@ class Renderer {
 
 		// TODO: Move it to CanvasTarget event listener.
 
+		logger.warn(`setScissorTest(boolean)=${boolean}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.backend.setScissorTest( boolean );
 
 	}
@@ -2314,6 +2331,7 @@ class Renderer {
 
 		}
 
+		logger.warn(`resetState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.backend.resetState();
 
 	}
@@ -2326,6 +2344,7 @@ class Renderer {
 	 */
 	getViewport( target ) {
 
+		logger.warn(`getViewport(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getViewport( target );
 
 	}
@@ -2344,6 +2363,7 @@ class Renderer {
 
 		this._canvasTarget.setViewport( x, y, width, height, minDepth, maxDepth );
 
+	logger.warn(`setViewport(x,y,width,height,minDepth,maxDepth)=${x},${y},${width},${height},${minDepth},${maxDepth}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2354,6 +2374,7 @@ class Renderer {
 	 */
 	getClearColor( target ) {
 
+		logger.warn(`getClearColor(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this._clearColor );
 
 	}
@@ -2366,6 +2387,7 @@ class Renderer {
 	 */
 	setClearColor( color, alpha = 1 ) {
 
+		logger.warn(`setClearColor(color,alpha)=${color},${alpha}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._clearColor.set( color );
 		this._clearColor.a = alpha;
 
@@ -2391,6 +2413,7 @@ class Renderer {
 
 		this._clearColor.a = alpha;
 
+	logger.warn(`setClearAlpha(alpha)=${alpha}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2413,6 +2436,7 @@ class Renderer {
 
 		this._clearDepth = depth;
 
+	logger.warn(`setClearDepth(depth)=${depth}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2435,6 +2459,7 @@ class Renderer {
 
 		this._clearStencil = stencil;
 
+	logger.warn(`setClearStencil(stencil)=${stencil}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2553,6 +2578,7 @@ class Renderer {
 		warnOnce( 'Renderer: "clearAsync()" has been deprecated. Use "clear()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
 
 		await this.init();
+		logger.warn(`clearAsync(color,depth,stencil)=${color},${depth},${stencil}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		this.clear( color, depth, stencil );
 
@@ -2568,6 +2594,7 @@ class Renderer {
 	async clearColorAsync() {
 
 		warnOnce( 'Renderer: "clearColorAsync()" has been deprecated. Use "clearColor()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
+		logger.warn(`clearColorAsync()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		this.clear( true, false, false );
 
@@ -2583,6 +2610,7 @@ class Renderer {
 	async clearDepthAsync() {
 
 		warnOnce( 'Renderer: "clearDepthAsync()" has been deprecated. Use "clearDepth()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
+		logger.warn(`clearDepthAsync()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		this.clear( false, true, false );
 
@@ -2598,6 +2626,7 @@ class Renderer {
 	async clearStencilAsync() {
 
 		warnOnce( 'Renderer: "clearStencilAsync()" has been deprecated. Use "clearStencil()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
+		logger.warn(`clearStencilAsync()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		this.clear( false, false, true );
 
@@ -2612,6 +2641,7 @@ class Renderer {
 	get needsFrameBufferTarget() {
 
 		const useToneMapping = this.currentToneMapping !== NoToneMapping;
+		logger.warn(`needsFrameBufferTarget()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const useColorSpace = this.currentColorSpace !== ColorManagement.workingColorSpace;
 
 		return useToneMapping || useColorSpace;
@@ -2744,6 +2774,7 @@ class Renderer {
 	setRenderTarget( renderTarget, activeCubeFace = 0, activeMipmapLevel = 0 ) {
 
 		this._renderTarget = renderTarget;
+		logger.warn(`setRenderTarget(renderTarget,activeCubeFace,activeMipmapLevel)=${renderTarget},${activeCubeFace},${activeMipmapLevel}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._activeCubeFace = activeCubeFace;
 		this._activeMipmapLevel = activeMipmapLevel;
 
@@ -2769,6 +2800,7 @@ class Renderer {
 
 		this._outputRenderTarget = renderTarget;
 
+	logger.warn(`setOutputRenderTarget(renderTarget)=${renderTarget}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2792,6 +2824,7 @@ class Renderer {
 
 		this._canvasTarget.removeEventListener( 'resize', this._onCanvasTargetResize );
 
+		logger.warn(`setCanvasTarget(canvasTarget)=${canvasTarget}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._canvasTarget = canvasTarget;
 		this._canvasTarget.addEventListener( 'resize', this._onCanvasTargetResize );
 
@@ -2857,6 +2890,7 @@ class Renderer {
 
 		this._renderObjectFunction = renderObjectFunction;
 
+	logger.warn(`setRenderObjectFunction(renderObjectFunction)=${renderObjectFunction}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2999,6 +3033,7 @@ class Renderer {
 
 		this.compute( computeNodes, dispatchSize );
 
+	logger.warn(`computeAsync(computeNodes,dispatchSize)=${computeNodes},${dispatchSize}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -3013,6 +3048,7 @@ class Renderer {
 
 		warnOnce( 'Renderer: "hasFeatureAsync()" has been deprecated. Use "hasFeature()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
 
+		logger.warn(`hasFeatureAsync(name)=${name}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		await this.init();
 
 		return this.hasFeature( name );
@@ -3023,6 +3059,7 @@ class Renderer {
 
 		if ( this._initialized === false ) await this.init();
 
+		logger.warn(`resolveTimestampsAsync(type)=${type}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		return this.backend.resolveTimestampsAsync( type );
 
 	}
@@ -3071,6 +3108,7 @@ class Renderer {
 		warnOnce( 'Renderer: "initTextureAsync()" has been deprecated. Use "initTexture()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
 
 		await this.init();
+		logger.warn(`initTextureAsync(texture)=${texture}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		this.initTexture( texture );
 
@@ -3122,6 +3160,7 @@ class Renderer {
 		renderContext.renderTarget = renderTarget;
 		renderContext.depth = renderTarget.depthBuffer;
 		renderContext.stencil = renderTarget.stencilBuffer;
+		logger.warn(`initRenderTarget(renderTarget)=${renderTarget}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		this.backend.initRenderTarget( renderContext );
 
@@ -3228,6 +3267,7 @@ class Renderer {
 	 */
 	async readRenderTargetPixelsAsync( renderTarget, x, y, width, height, textureIndex = 0, faceIndex = 0 ) {
 
+		logger.warn(`readRenderTargetPixelsAsync(renderTarget,x,y,width,height,textureIndex,faceIndex)=${renderTarget},${x},${y},${width},${height},${textureIndex},${faceIndex}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail ${width}`);
 		return this.backend.copyTextureToBuffer( renderTarget.textures[ textureIndex ], x, y, width, height, faceIndex );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 import { clamp } from './MathUtils.js';
 
@@ -49,6 +50,7 @@ class Line3 {
 	set( start, end ) {
 
 		this.start.copy( start );
+		logger.warn(`set(start,end)=${start},${end}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.end.copy( end );
 
 		return this;
@@ -78,6 +80,7 @@ class Line3 {
 	 */
 	getCenter( target ) {
 
+		logger.warn(`getCenter(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.addVectors( this.start, this.end ).multiplyScalar( 0.5 );
 
 	}
@@ -303,6 +306,7 @@ class Line3 {
 	applyMatrix4( matrix ) {
 
 		this.start.applyMatrix4( matrix );
+		logger.warn(`applyMatrix4(matrix)=${matrix}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.end.applyMatrix4( matrix );
 
 		return this;

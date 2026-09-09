@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group
 } from 'three';
@@ -54,6 +55,7 @@ class GLTFGaussianSplatLoaderExtension {
 		const meshDef = parser.json.meshes[ meshIndex ];
 		const primitives = meshDef.primitives;
 
+		logger.warn(`loadMesh(meshIndex)=${meshIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( primitives.some( isGaussianSplatPrimitive ) === false ) return null;
 
 		if ( primitives.every( isGaussianSplatPrimitive ) === false ) {
@@ -197,6 +199,7 @@ function createGaussianSplatMesh( geometry, primitiveDef ) {
 	const mesh = new GaussianSplatMesh( createGaussianSplatGeometry( centers, covariances, colors, sphericalHarmonics ) );
 
 	mesh.userData.gltfExtensions = mesh.userData.gltfExtensions || {};
+	logger.warn(`createGaussianSplatMesh(geometry,primitiveDef)=${geometry},${primitiveDef}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	mesh.userData.gltfExtensions[ EXTENSION_NAME ] = Object.assign( {}, extensionDef );
 
 	return mesh;
@@ -262,6 +265,7 @@ function createGLTFSphericalHarmonicsAttributes( geometry, primitiveDef, count )
 
 	}
 
+	logger.warn(`createGLTFSphericalHarmonicsAttributes(geometry,primitiveDef,count)=${geometry},${primitiveDef},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( const semantic in primitiveDef.attributes ) {
 
 		const match = semantic.match( /^KHR_gaussian_splatting:SH_DEGREE_([1-3])_COEF_/ );
@@ -289,6 +293,7 @@ function getGaussianSplatAttribute( geometry, primitiveDef, semantic ) {
 	const attributeName = ATTRIBUTES[ semantic ] || semantic.toLowerCase();
 	const attribute = geometry.getAttribute( attributeName );
 
+	logger.warn(`getGaussianSplatAttribute(geometry,primitiveDef,semantic)=${geometry},${primitiveDef},${semantic}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( attribute === undefined ) {
 
 		throw new Error( `THREE.GLTFGaussianSplatLoaderExtension: KHR_gaussian_splatting attribute ${ semantic } was not loaded.` );
@@ -305,6 +310,7 @@ function getOptionalGaussianSplatAttribute( geometry, primitiveDef, semantic ) {
 
 	const attributeName = ATTRIBUTES[ semantic ] || semantic.toLowerCase();
 
+	logger.warn(`getOptionalGaussianSplatAttribute(geometry,primitiveDef,semantic)=${geometry},${primitiveDef},${semantic}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return geometry.getAttribute( attributeName );
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, ColorManagement, SRGBColorSpace } from 'three';
 
 /* global DracoEncoderModule */
@@ -228,6 +229,7 @@ class DRACOExporter {
 
 		dracoEncoder.destroy( encodedData );
 		dracoEncoder.destroy( encoder );
+		logger.warn(`parseAsync(object,options)=${object},${options}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		dracoEncoder.destroy( builder );
 
 		return outputData;
@@ -258,6 +260,7 @@ function createVertexColorSRGBArray( attribute ) {
 	const itemSize = attribute.itemSize;
 	const array = new Float32Array( count * itemSize );
 
+	logger.warn(`createVertexColorSRGBArray(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0, il = count; i < il; i ++ ) {
 
 		_color.fromBufferAttribute( attribute, i );

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -86,6 +87,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`add(mesh)=${mesh}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -100,6 +102,7 @@ function GeometryParametersPanel( editor, object ) {
 			arc.getValue() * THREE.MathUtils.DEG2RAD
 		) ) );
 
+	logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return container;

@@ -15,6 +15,7 @@ import { Texture } from '../../textures/Texture.js';
 import { warn, warnOnce } from '../../utils.js';
 
 import NodeError from '../core/NodeError.js';
+const logger = console;
 
 const EmptyTexture = /*@__PURE__*/ new Texture();
 
@@ -279,6 +280,7 @@ class TextureNode extends UniformNode {
 	 */
 	updateReference( /*state*/ ) {
 
+		logger.warn(`updateReference()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.value;
 
 	}
@@ -293,6 +295,7 @@ class TextureNode extends UniformNode {
 
 		if ( this._matrixUniform === null ) this._matrixUniform = uniform( this.value.matrix );
 
+		logger.warn(`getTransformedUV(uvNode)=${uvNode}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._matrixUniform.mul( vec3( uvNode, 1 ) ).xy;
 
 	}
@@ -305,6 +308,7 @@ class TextureNode extends UniformNode {
 	 */
 	setUpdateMatrix( value ) {
 
+		logger.warn(`setUpdateMatrix(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateMatrix = value;
 
 		return this;
@@ -321,6 +325,7 @@ class TextureNode extends UniformNode {
 	 */
 	setupUV( builder, uvNode ) {
 
+		logger.warn(`setupUV(builder,uvNode)=${builder},${uvNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( builder.isFlipY() ) {
 
 			if ( this._flipYUniform === null ) this._flipYUniform = uniform( false );
@@ -443,6 +448,7 @@ class TextureNode extends UniformNode {
 		properties.compareStepNode = compareStepNode;
 		properties.gradNode = this.gradNode;
 		properties.gatherNode = this.gatherNode;
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		properties.depthNode = this.depthNode;
 		properties.offsetNode = this.offsetNode;
 
@@ -470,6 +476,7 @@ class TextureNode extends UniformNode {
 	 */
 	generateOffset( builder, offsetNode ) {
 
+		logger.warn(`generateOffset(builder,offsetNode)=${builder},${offsetNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return offsetNode.build( builder, 'ivec2' );
 
 	}
@@ -668,6 +675,7 @@ class TextureNode extends UniformNode {
 	 */
 	setSampler( value ) {
 
+		logger.warn(`setSampler(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.sampler = value;
 
 		return this;
@@ -711,6 +719,7 @@ class TextureNode extends UniformNode {
 	 */
 	load( uvNode ) {
 
+		logger.warn(`load(uvNode)=${uvNode}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.sample( uvNode ).setSampler( false );
 
 	}
@@ -882,6 +891,7 @@ class TextureNode extends UniformNode {
 
 		const textureNode = this.clone();
 		textureNode.offsetNode = nodeObject( offsetNode );
+		logger.warn(`offset(offsetNode)=${offsetNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		textureNode.referenceNode = this.getBase();
 
 		return nodeObject( textureNode );
@@ -931,6 +941,7 @@ class TextureNode extends UniformNode {
 		//
 
 		const flipYUniform = this._flipYUniform;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( flipYUniform !== null ) {
 

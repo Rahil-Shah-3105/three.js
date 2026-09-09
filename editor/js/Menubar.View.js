@@ -1,3 +1,4 @@
+const logger = console;
 import { UIHorizontalRule, UIPanel, UIRow } from './libs/ui.js';
 
 function MenubarView( editor ) {
@@ -92,6 +93,7 @@ function MenubarView( editor ) {
 
 		signals.showHelpersChanged.dispatch( states );
 
+	logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -184,6 +186,7 @@ function MenubarView( editor ) {
 
 	}
 
+	logger.warn(`MenubarView(editor)=${editor}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	//
 
 	return container;

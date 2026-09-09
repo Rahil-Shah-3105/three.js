@@ -1,3 +1,4 @@
+const logger = console;
 import { Parameters } from './Parameters.js';
 import { WebGPURenderer, WebGLBackend, Node } from 'three/webgpu';
 import { getItem, setItem } from '../Inspector.js';
@@ -62,6 +63,7 @@ function _loadState() {
 
 	}
 
+	logger.warn(`_loadState()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( _state.captureStackTrace ) {
 
 		Node.captureStackTrace = true;
@@ -81,6 +83,7 @@ function _saveState() {
 		storage: _state.storage
 	} );
 
+logger.warn(`_saveState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 _loadState();
@@ -220,6 +223,7 @@ Shares the same state across any page within the current origin.` );
 
 		const extension = this.extensions[ name ];
 		const inspector = this.inspector;
+		logger.warn(`setActiveExtension(name,value)=${name},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( extension ) {
 

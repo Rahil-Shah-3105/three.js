@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferGeometry,
@@ -125,6 +126,7 @@ class TransformControls extends Controls {
 
 					}
 
+				logger.warn(`set(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				}
 
 			} );
@@ -845,6 +847,7 @@ class TransformControls extends Controls {
 
 		}
 
+	logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -879,6 +882,7 @@ class TransformControls extends Controls {
 
 		this.mode = mode;
 
+	logger.warn(`setMode(mode)=${mode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -890,6 +894,7 @@ class TransformControls extends Controls {
 
 		this.translationSnap = translationSnap;
 
+	logger.warn(`setTranslationSnap(translationSnap)=${translationSnap}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -901,6 +906,7 @@ class TransformControls extends Controls {
 
 		this.rotationSnap = rotationSnap;
 
+	logger.warn(`setRotationSnap(rotationSnap)=${rotationSnap}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -912,6 +918,7 @@ class TransformControls extends Controls {
 
 		this.scaleSnap = scaleSnap;
 
+	logger.warn(`setScaleSnap(scaleSnap)=${scaleSnap}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -923,6 +930,7 @@ class TransformControls extends Controls {
 
 		this.size = size;
 
+	logger.warn(`setSize(size)=${size}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -934,6 +942,7 @@ class TransformControls extends Controls {
 
 		this.space = space;
 
+	logger.warn(`setSpace(space)=${space}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -957,6 +966,7 @@ class TransformControls extends Controls {
 		materialLib.zAxisTransparent.color.set( zAxis );
 		materialLib.activeTransparent.color.set( active );
 
+		logger.warn(`setColors(xAxis,yAxis,zAxis,active)=${xAxis},${yAxis},${zAxis},${active}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// update color caches
 
 		if ( materialLib.xAxis._color ) materialLib.xAxis._color.set( xAxis );
@@ -1007,6 +1017,7 @@ function getPointer( event ) {
 
 		}
 
+		logger.warn(`getPointer(event)=${event}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return {
 			x: ( event.clientX - rect.left - originX ) / regionWidth * 2 - 1,
 			y: - ( event.clientY - rect.top - originY ) / regionHeight * 2 + 1,
@@ -1171,6 +1182,7 @@ class TransformControlsRoot extends Object3D {
 
 		super.updateMatrixWorld( force );
 
+	logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	dispose() {
@@ -1501,6 +1513,7 @@ class TransformControlsGizmo extends Object3D {
 
 			const gizmo = new Object3D();
 
+			logger.warn(`setupGizmo(gizmoMap)=${gizmoMap}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( const name in gizmoMap ) {
 
 				for ( let i = gizmoMap[ name ].length; i --; ) {

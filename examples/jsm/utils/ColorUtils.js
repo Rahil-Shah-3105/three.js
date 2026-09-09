@@ -1,3 +1,4 @@
+const logger = console;
 import { MathUtils, SRGBColorSpace } from 'three';
 
 /**
@@ -51,6 +52,7 @@ function setKelvin( color, kelvin ) {
 
 	// Blue channel
 	if ( temp >= 66 ) {
+	logger.warn(`setKelvin(color,kelvin)=${color},${kelvin}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		b = 255;
 

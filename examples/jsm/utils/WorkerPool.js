@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A simple pool for managing Web Workers.
  *
@@ -106,6 +107,7 @@ export class WorkerPool {
 
 		this.workerCreator = workerCreator;
 
+	logger.warn(`setWorkerCreator(workerCreator)=${workerCreator}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -117,6 +119,7 @@ export class WorkerPool {
 
 		this.pool = pool;
 
+	logger.warn(`setWorkerLimit(pool)=${pool}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

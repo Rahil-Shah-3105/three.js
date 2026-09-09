@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class MoveObjectCommand extends Command {
@@ -52,6 +53,7 @@ class MoveObjectCommand extends Command {
 		this.object.dispatchEvent( { type: 'added' } );
 		this.editor.signals.objectChanged.dispatch( this.object );
 		this.editor.signals.objectChanged.dispatch( this.newParent );
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.editor.signals.objectChanged.dispatch( this.oldParent );
 		this.editor.signals.sceneGraphChanged.dispatch();
 

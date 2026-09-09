@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from 'three';
 
 /**
@@ -70,6 +71,7 @@ class TileCreasedNormalsPlugin {
 
 		const promises = [];
 
+		logger.warn(`processTileModel(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		scene.traverse( ( mesh ) => {
 
 			if ( mesh.geometry ) {

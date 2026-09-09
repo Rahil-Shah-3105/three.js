@@ -1,5 +1,6 @@
 import { nodeProxy } from '../tsl/TSLBase.js';
 import ArrayElementNode from './ArrayElementNode.js';
+const logger = console;
 
 /**
  * This class enables element access on instances of {@link StorageBufferNode}.
@@ -63,6 +64,7 @@ class StorageArrayElementNode extends ArrayElementNode {
 
 		const structTypeNode = this.storageBufferNode.structTypeNode;
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( structTypeNode ) {
 
 			return structTypeNode.getMemberType( builder, name );
@@ -75,6 +77,7 @@ class StorageArrayElementNode extends ArrayElementNode {
 
 	setup( builder ) {
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( builder.isAvailable( 'storageBuffer' ) === false ) {
 
 			if ( this.node.isPBO === true ) {

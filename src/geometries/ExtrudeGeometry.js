@@ -1,6 +1,7 @@
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import * as Curves from '../extras/curves/Curves.js';
+const logger = console;
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Shape } from '../extras/core/Shape.js';
@@ -164,6 +165,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 			}
 
+			logger.warn(`addShape(shape)=${shape}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			/**Merges index-adjacent points that are within a threshold distance of each other. Array is modified in-place. Threshold distance is empirical, and scaled based on the magnitude of point coordinates.
 			 * @param {Array<Vector2>} points
 			*/
@@ -257,6 +259,7 @@ class ExtrudeGeometry extends BufferGeometry {
 				// check for collinear edges
 				const collinear0 = ( v_prev_x * v_next_y - v_prev_y * v_next_x );
 
+				logger.warn(`getBevelVec(inPt,inPrev,inNext)=${inPt},${inPrev},${inNext}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				if ( Math.abs( collinear0 ) > Number.EPSILON ) {
 
 					// not collinear
@@ -733,6 +736,7 @@ class ExtrudeGeometry extends BufferGeometry {
 			function addVertex( index ) {
 
 				verticesArray.push( placeholder[ index * 3 + 0 ] );
+				logger.warn(`addVertex(index)=${index}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				verticesArray.push( placeholder[ index * 3 + 1 ] );
 				verticesArray.push( placeholder[ index * 3 + 2 ] );
 
@@ -741,6 +745,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 			function addUV( vector2 ) {
 
+				logger.warn(`addUV(vector2)=${vector2}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				uvArray.push( vector2.x );
 				uvArray.push( vector2.y );
 

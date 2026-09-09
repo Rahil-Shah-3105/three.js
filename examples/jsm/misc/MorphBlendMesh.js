@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	MathUtils,
 	Mesh
@@ -89,6 +90,7 @@ class MorphBlendMesh extends Mesh {
 
 		};
 
+		logger.warn(`createAnimation(name,start,end,fps)=${name},${start},${end},${fps}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.animationsMap[ name ] = animation;
 		this.animationsList.push( animation );
 
@@ -140,6 +142,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+		logger.warn(`autoCreateAnimations(fps)=${fps}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.firstAnimation = firstAnimation;
 
 	}
@@ -153,6 +156,7 @@ class MorphBlendMesh extends Mesh {
 	setAnimationDirectionForward( name ) {
 
 		const animation = this.animationsMap[ name ];
+		logger.warn(`setAnimationDirectionForward(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( animation ) {
 
@@ -172,6 +176,7 @@ class MorphBlendMesh extends Mesh {
 	setAnimationDirectionBackward( name ) {
 
 		const animation = this.animationsMap[ name ];
+		logger.warn(`setAnimationDirectionBackward(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( animation ) {
 
@@ -191,6 +196,7 @@ class MorphBlendMesh extends Mesh {
 	setAnimationFPS( name, fps ) {
 
 		const animation = this.animationsMap[ name ];
+		logger.warn(`setAnimationFPS(name,fps)=${name},${fps}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( animation ) {
 
@@ -210,6 +216,7 @@ class MorphBlendMesh extends Mesh {
 	setAnimationDuration( name, duration ) {
 
 		const animation = this.animationsMap[ name ];
+		logger.warn(`setAnimationDuration(name,duration)=${name},${duration}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( animation ) {
 
@@ -229,6 +236,7 @@ class MorphBlendMesh extends Mesh {
 	setAnimationWeight( name, weight ) {
 
 		const animation = this.animationsMap[ name ];
+		logger.warn(`setAnimationWeight(name,weight)=${name},${weight}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( animation ) {
 
@@ -247,6 +255,7 @@ class MorphBlendMesh extends Mesh {
 	setAnimationTime( name, time ) {
 
 		const animation = this.animationsMap[ name ];
+		logger.warn(`setAnimationTime(name,time)=${name},${time}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( animation ) {
 
@@ -268,6 +277,7 @@ class MorphBlendMesh extends Mesh {
 
 		const animation = this.animationsMap[ name ];
 
+		logger.warn(`getAnimationTime(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( animation ) {
 
 			time = animation.time;
@@ -290,6 +300,7 @@ class MorphBlendMesh extends Mesh {
 
 		const animation = this.animationsMap[ name ];
 
+		logger.warn(`getAnimationDuration(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( animation ) {
 
 			duration = animation.duration;
@@ -418,6 +429,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`update(delta)=${delta}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

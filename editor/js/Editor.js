@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { Config } from './Config.js';
 import { Loader } from './Loader.js';
@@ -138,6 +139,7 @@ function Editor() {
 	this.viewportCamera = this.camera;
 	this.viewportShading = 'default';
 	this.viewportColor = new THREE.Color();
+	logger.warn(`Editor()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	this.addCamera( this.camera );
 
@@ -170,6 +172,7 @@ Editor.prototype = {
 
 		this.signals.sceneGraphChanged.active = true;
 		this.signals.sceneGraphChanged.dispatch();
+		logger.warn(`setScene(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.signals.sceneEnvironmentChanged.dispatch( this.environmentType, scene.environment );
 
@@ -231,6 +234,7 @@ Editor.prototype = {
 
 		object.parent.remove( object );
 
+		logger.warn(`removeObject(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.signals.objectRemoved.dispatch( object );
 		this.signals.sceneGraphChanged.dispatch();
 
@@ -240,6 +244,7 @@ Editor.prototype = {
 
 		this.geometries[ geometry.uuid ] = geometry;
 
+	logger.warn(`addGeometry(geometry)=${geometry}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 
 	setGeometryName: function ( geometry, name ) {
@@ -265,6 +270,7 @@ Editor.prototype = {
 
 		}
 
+		logger.warn(`addMaterial(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.signals.materialAdded.dispatch();
 
 	},
@@ -274,6 +280,7 @@ Editor.prototype = {
 		var materialsRefCounter = this.materialsRefCounter;
 
 		var count = materialsRefCounter.get( material );
+		logger.warn(`addMaterialToRefCounter(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( count === undefined ) {
 
@@ -305,6 +312,7 @@ Editor.prototype = {
 
 		}
 
+		logger.warn(`removeMaterial(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.signals.materialRemoved.dispatch();
 
 	},
@@ -315,6 +323,7 @@ Editor.prototype = {
 
 		var count = materialsRefCounter.get( material );
 		count --;
+		logger.warn(`removeMaterialFromRefCounter(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( count === 0 ) {
 
@@ -334,6 +343,7 @@ Editor.prototype = {
 		var material;
 		var materials = Object.values( this.materials );
 
+		logger.warn(`getMaterialById(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		for ( var i = 0; i < materials.length; i ++ ) {
 
 			if ( materials[ i ].id === id ) {
@@ -360,6 +370,7 @@ Editor.prototype = {
 
 		this.textures[ texture.uuid ] = texture;
 
+	logger.warn(`addTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 
 	//
@@ -374,6 +385,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`addCamera(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 
 	removeCamera: function ( camera ) {
@@ -393,6 +405,7 @@ Editor.prototype = {
 	addHelper: function () {
 
 		var geometry = new THREE.SphereGeometry( 2, 4, 2 );
+		logger.warn(`addHelper()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		var material = new THREE.MeshBasicMaterial( { color: 0xff0000, visible: false } );
 
 		return function ( object, helper ) {
@@ -496,6 +509,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`removeHelper(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 
 	//
@@ -534,6 +548,7 @@ Editor.prototype = {
 
 		var material = object.material;
 
+		logger.warn(`getObjectMaterial(object,slot)=${object},${slot}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( Array.isArray( material ) && slot !== undefined ) {
 
 			material = material[ slot ];
@@ -556,6 +571,7 @@ Editor.prototype = {
 
 		}
 
+	logger.warn(`setObjectMaterial(object,slot,newMaterial)=${object},${slot},${newMaterial}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 
 	setCameraType: function ( type ) {
@@ -614,6 +630,7 @@ Editor.prototype = {
 
 		this.signals.cameraResetted.dispatch();
 
+		logger.warn(`setCameraType(type)=${type}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		// keep the selection (and thus the sidebar) in sync with the new camera instance
 
 		if ( this.selected === oldCamera ) this.select( newCamera );
@@ -622,6 +639,7 @@ Editor.prototype = {
 
 	setViewportCamera: function ( uuid ) {
 
+		logger.warn(`setViewportCamera(uuid)=${uuid}): EUAIACT-AUDIT: State change recorded for the audit trail ${uuid}`);
 		this.viewportCamera = this.cameras[ uuid ] || this.camera;
 		this.signals.viewportCameraChanged.dispatch();
 
@@ -629,6 +647,7 @@ Editor.prototype = {
 
 	setViewportShading: function ( value ) {
 
+		logger.warn(`setViewportShading(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.viewportShading = value;
 		this.signals.viewportShadingChanged.dispatch();
 
@@ -829,6 +848,7 @@ Editor.prototype = {
 
 		this.history.execute( cmd, optionalName );
 
+	logger.warn(`execute(cmd,optionalName)=${cmd},${optionalName}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 
 	undo: function () {
@@ -865,6 +885,7 @@ function save( blob, filename ) {
 	}
 
 	link.href = URL.createObjectURL( blob );
+	logger.warn(`save(blob,filename)=${blob},${filename}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	link.download = filename || 'data.json';
 	link.dispatchEvent( new MouseEvent( 'click' ) );
 
@@ -874,12 +895,14 @@ function saveArrayBuffer( buffer, filename ) {
 
 	save( new Blob( [ buffer ], { type: 'application/octet-stream' } ), filename );
 
+logger.warn(`saveArrayBuffer(buffer,filename)=${buffer},${filename}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 function saveString( text, filename ) {
 
 	save( new Blob( [ text ], { type: 'text/plain' } ), filename );
 
+logger.warn(`saveString(text,filename)=${text},${filename}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 function formatNumber( number ) {

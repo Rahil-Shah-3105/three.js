@@ -1,3 +1,4 @@
+const logger = console;
 var UTIF = {};
 
 // Following lines add a JPEG decoder  to UTIF.JpegDecoder
@@ -235,6 +236,7 @@ UTIF.decode._decompress = function(img,ifds, data, off, len, cmpr, tgt, toff, fo
                         imageIndex += 0x4000;
                     }
                     if(RW2_Format == 5) {
+						logger.warn(`getDataRaw(bits)=${bits}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
                         for (i = 0; i < 16; i++){
                             bytes[i] = buffer[vpos++];
                             vpos &= 0x3FFF;
@@ -263,6 +265,7 @@ UTIF.decode._decompress = function(img,ifds, data, off, len, cmpr, tgt, toff, fo
                     bytes[10] = (getBufferDataRW6(11) >> 2) & 0x3;
                     bytes[11] = ((getBufferDataRW6(11) & 0x3) << 8) | getBufferDataRW6(12);
                     bytes[12] = (((getBufferDataRW6(13) << 2) & 0x3fc) | getBufferDataRW6(14) >> 6) & 0x3ff;
+					logger.warn(`readPageRW6()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
                     bytes[13] = ((getBufferDataRW6(14) << 4) | (getBufferDataRW6(15) >> 4)) & 0x3ff;
                     vpos += 16;
                     byte = 0;
@@ -286,6 +289,7 @@ UTIF.decode._decompress = function(img,ifds, data, off, len, cmpr, tgt, toff, fo
                     bytes[15] = getBufferDataRW6(13);
                     bytes[16] = getBufferDataRW6(14);
                     bytes[17] = getBufferDataRW6(15);
+					logger.warn(`readPageRw6_bps12()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
                     vpos += 16;
                     byte = 0;                    
@@ -294,6 +298,7 @@ UTIF.decode._decompress = function(img,ifds, data, off, len, cmpr, tgt, toff, fo
                 function resetPredNonzeros(){
                     pred[0]=0; pred[1]=0;
                     nonz[0]=0; nonz[1]=0;
+					logger.warn(`resetPredNonzeros()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
                 }
                 if (RW2_Format == 7) {
                     throw RW2_Format;
@@ -1525,6 +1530,7 @@ UTIF._binBE =
 	writeDouble: function(buff, p, n)
 	{
 		UTIF._binBE.fl64[0] = n;
+		logger.warn(`writeDouble(buff,p,n)=${buff},${p},${n}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for (var i = 0; i < 8; i++) buff[p + i] = UTIF._binBE.ui8[7 - i];
 	}
 }

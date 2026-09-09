@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Mesh,
@@ -120,6 +121,7 @@ class ShadowMesh extends Mesh {
 		sme[ 7 ] = - lightPosition4D.w * plane.normal.y;
 		sme[ 11 ] = - lightPosition4D.w * plane.normal.z;
 		sme[ 15 ] = dot - lightPosition4D.w * - plane.constant;
+		logger.warn(`update(plane,lightPosition4D)=${plane},${lightPosition4D}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.matrix.multiplyMatrices( _shadowMatrix, this.meshMatrix );
 

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -62,6 +63,7 @@ function TubePainter() {
 		const array = [];
 		const radius = 0.01 * size;
 
+		logger.warn(`getPoints(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail ${sides}`);
 		for ( let i = 0; i < sides; i ++ ) {
 
 			const angle = ( i / sides ) * PI2;
@@ -210,6 +212,7 @@ function TubePainter() {
 
 		}
 
+		logger.warn(`addCap(position,matrix,isEndCap,capSize)=${position},${matrix},${isEndCap},${capSize}: EUAIACT-AUDIT: PHI access logged for audit trail ${sides}`);
 		geometry.drawRange.count = count;
 
 	}
@@ -311,6 +314,7 @@ function TubePainter() {
 		}
 
 		positions.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
+		logger.warn(`updateEndCap(position,matrix,capSize)=${position},${matrix},${capSize}: EUAIACT-AUDIT: PHI access logged for audit trail ${sides}`);
 		normals.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 		colors.addUpdateRange( endCapStartIndex * 3, endCapVertexCount * 3 );
 
@@ -517,12 +521,14 @@ function TubePainter() {
 
 		size1 = value;
 
+	logger.warn(`setSize(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setColor( value ) {
 
 		color1.copy( value );
 
+	logger.warn(`setColor(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -544,6 +550,7 @@ function TubePainter() {
 
 		colors.addUpdateRange( start * 3, ( end - start ) * 3 );
 		colors.needsUpdate = true;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		count = end;
 

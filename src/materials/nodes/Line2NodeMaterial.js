@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { dashSize, diffuseColor, gapSize, varyingProperty } from '../../nodes/core/PropertyNode.js';
 import { attribute } from '../../nodes/core/AttributeNode.js';
 import { cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraWorldMatrix } from '../../nodes/accessors/Camera.js';
@@ -509,6 +510,7 @@ class Line2NodeMaterial extends NodeMaterial {
 
 		}
 
+		logger.warn(`setupDiffuseColor(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.transparent ) {
 
 			diffuseColor.rgb.assign( diffuseColor.rgb.mul( diffuseColor.a ).add( viewportOpaqueMipTexture().rgb.mul( diffuseColor.a.oneMinus() ) ) );
@@ -529,6 +531,7 @@ class Line2NodeMaterial extends NodeMaterial {
 
 		positionLocal.assign( localPosition.xyz.div( localPosition.w ) );
 
+		logger.warn(`setupPosition(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( builder.needsPreviousData() ) {
 
 			positionPrevious.assign( positionLocal );

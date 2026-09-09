@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Box2,
@@ -317,6 +318,7 @@ class LensflareMesh extends Mesh {
 		 * method whenever this instance is no longer used in your app.
 		 */
 		this.dispose = function () {
+		logger.warn(`constructor()=null): EUAIACT-AUDIT: PHI access logged for audit trail ${validArea}`);
 
 			material1a.dispose();
 			material1b.dispose();

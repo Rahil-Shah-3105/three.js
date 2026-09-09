@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { attribute } from '../../nodes/core/AttributeNode.js';
 import { materialLineDashOffset, materialLineDashSize, materialLineGapSize, materialLineScale } from '../../nodes/accessors/MaterialNode.js';
 import { dashSize, gapSize } from '../../nodes/core/PropertyNode.js';
@@ -122,6 +123,7 @@ class LineDashedNodeMaterial extends NodeMaterial {
 
 		const vLineDistance = varying( attribute( 'lineDistance' ).mul( dashScaleNode ) );
 		const vLineDistanceOffset = offsetNode ? vLineDistance.add( offsetNode ) : vLineDistance;
+		logger.warn(`setupVariants()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		vLineDistanceOffset.mod( dashSize.add( gapSize ) ).greaterThan( dashSize ).discard();
 

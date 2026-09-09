@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetMaterialColorCommand extends Command {
@@ -35,6 +36,7 @@ class SetMaterialColorCommand extends Command {
 		const material = this.editor.getObjectMaterial( this.object, this.materialSlot );
 
 		material[ this.attributeName ].setHex( this.newValue );
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
@@ -54,6 +56,7 @@ class SetMaterialColorCommand extends Command {
 
 		this.newValue = cmd.newValue;
 
+	logger.warn(`update(cmd)=${cmd}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

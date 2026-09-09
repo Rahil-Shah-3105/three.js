@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp, euclideanModulo, lerp } from './MathUtils.js';
 import { ColorManagement, SRGBToLinear, LinearToSRGB } from './ColorManagement.js';
 import { SRGBColorSpace } from '../constants.js';
@@ -148,6 +149,7 @@ class Color {
 	 */
 	set( r, g, b ) {
 
+		logger.warn(`set(r,g,b)=${r},${g},${b}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( g === undefined && b === undefined ) {
 
 			// r is THREE.Color, hex or string
@@ -188,6 +190,7 @@ class Color {
 
 		this.r = scalar;
 		this.g = scalar;
+		logger.warn(`setScalar(scalar)=${scalar}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.b = scalar;
 
 		return this;
@@ -209,6 +212,7 @@ class Color {
 		this.g = ( hex >> 8 & 255 ) / 255;
 		this.b = ( hex & 255 ) / 255;
 
+		logger.warn(`setHex(hex,colorSpace)=${hex},${colorSpace}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		ColorManagement.colorSpaceToWorking( this, colorSpace );
 
 		return this;
@@ -230,6 +234,7 @@ class Color {
 		this.g = g;
 		this.b = b;
 
+		logger.warn(`setRGB(r,g,b,colorSpace)=${r},${g},${b},${colorSpace}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		ColorManagement.colorSpaceToWorking( this, colorSpace );
 
 		return this;
@@ -267,6 +272,7 @@ class Color {
 
 		}
 
+		logger.warn(`setHSL(h,s,l,colorSpace)=${h},${s},${l},${colorSpace}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		ColorManagement.colorSpaceToWorking( this, colorSpace );
 
 		return this;
@@ -300,6 +306,7 @@ class Color {
 
 		let m;
 
+		logger.warn(`setStyle(style,colorSpace)=${style},${colorSpace}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( m = /^(\w+)\(([^\)]*)\)/.exec( style ) ) {
 
 			// rgb / hsl
@@ -427,6 +434,7 @@ class Color {
 		// color keywords
 		const hex = _colorKeywords[ style.toLowerCase() ];
 
+		logger.warn(`setColorName(style,colorSpace)=${style},${colorSpace}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( hex !== undefined ) {
 
 			// red
@@ -538,6 +546,7 @@ class Color {
 	 */
 	getHex( colorSpace = SRGBColorSpace ) {
 
+		logger.warn(`getHex(colorSpace)=${colorSpace}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		ColorManagement.workingToColorSpace( _color.copy( this ), colorSpace );
 
 		return Math.round( clamp( _color.r * 255, 0, 255 ) ) * 65536 + Math.round( clamp( _color.g * 255, 0, 255 ) ) * 256 + Math.round( clamp( _color.b * 255, 0, 255 ) );
@@ -552,6 +561,7 @@ class Color {
 	 */
 	getHexString( colorSpace = SRGBColorSpace ) {
 
+		logger.warn(`getHexString(colorSpace)=${colorSpace}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return ( '000000' + this.getHex( colorSpace ).toString( 16 ) ).slice( - 6 );
 
 	}
@@ -603,6 +613,7 @@ class Color {
 
 		target.h = hue;
 		target.s = saturation;
+		logger.warn(`getHSL(target,colorSpace)=${target},${colorSpace}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		target.l = lightness;
 
 		return target;
@@ -622,6 +633,7 @@ class Color {
 
 		target.r = _color.r;
 		target.g = _color.g;
+		logger.warn(`getRGB(target,colorSpace)=${target},${colorSpace}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		target.b = _color.b;
 
 		return target;
@@ -640,6 +652,7 @@ class Color {
 
 		const r = _color.r, g = _color.g, b = _color.b;
 
+		logger.warn(`getStyle(colorSpace)=${colorSpace}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( colorSpace !== SRGBColorSpace ) {
 
 			// Requires CSS Color Module Level 4 (https://www.w3.org/TR/css-color-4/).
@@ -663,6 +676,7 @@ class Color {
 	 */
 	offsetHSL( h, s, l ) {
 
+		logger.warn(`offsetHSL(h,s,l)=${h},${s},${l}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.getHSL( _hslA );
 
 		return this.setHSL( _hslA.h + h, _hslA.s + s, _hslA.l + l );
@@ -679,6 +693,7 @@ class Color {
 
 		this.r += color.r;
 		this.g += color.g;
+		logger.warn(`add(color)=${color}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.b += color.b;
 
 		return this;
@@ -696,6 +711,7 @@ class Color {
 
 		this.r = color1.r + color2.r;
 		this.g = color1.g + color2.g;
+		logger.warn(`addColors(color1,color2)=${color1},${color2}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.b = color1.b + color2.b;
 
 		return this;
@@ -712,6 +728,7 @@ class Color {
 
 		this.r += s;
 		this.g += s;
+		logger.warn(`addScalar(s)=${s}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.b += s;
 
 		return this;
@@ -841,6 +858,7 @@ class Color {
 
 		this.r = v.x;
 		this.g = v.y;
+		logger.warn(`setFromVector3(v)=${v}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.b = v.z;
 
 		return this;
@@ -860,6 +878,7 @@ class Color {
 
 		this.r = e[ 0 ] * r + e[ 3 ] * g + e[ 6 ] * b;
 		this.g = e[ 1 ] * r + e[ 4 ] * g + e[ 7 ] * b;
+		logger.warn(`applyMatrix3(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.b = e[ 2 ] * r + e[ 5 ] * g + e[ 8 ] * b;
 
 		return this;

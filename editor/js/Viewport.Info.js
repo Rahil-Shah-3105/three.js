@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIText } from './libs/ui.js';
 
 function ViewportInfo( editor ) {
@@ -39,6 +40,7 @@ function ViewportInfo( editor ) {
 
 	//
 
+	logger.warn(`ViewportInfo(editor)=${editor}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const pluralRules = new Intl.PluralRules( editor.config.getKey( 'language' ) );
 
 	//
@@ -102,6 +104,7 @@ function ViewportInfo( editor ) {
 		const verticesStringKey = ( pluralRules.select( vertices ) === 'one' ) ? 'viewport/info/vertex' : 'viewport/info/vertices';
 		verticesUnitText.setValue( strings.getKey( verticesStringKey ) );
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const trianglesStringKey = ( pluralRules.select( triangles ) === 'one' ) ? 'viewport/info/triangle' : 'viewport/info/triangles';
 		trianglesUnitText.setValue( strings.getKey( trianglesStringKey ) );
 
@@ -111,6 +114,7 @@ function ViewportInfo( editor ) {
 
 		frametimeText.setValue( Number( frametime ).toFixed( 2 ) );
 
+	logger.warn(`updateFrametime(frametime)=${frametime}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -121,6 +125,7 @@ function ViewportInfo( editor ) {
 
 		samplesText.setValue( samples );
 
+		logger.warn(`add(samples)=${samples}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const samplesStringKey = ( pluralRules.select( samples ) === 'one' ) ? 'viewport/info/sample' : 'viewport/info/samples';
 		samplesUnitText.setValue( strings.getKey( samplesStringKey ) );
 
@@ -132,6 +137,7 @@ function ViewportInfo( editor ) {
 
 		samplesText.setHidden( ! isRealisticShading );
 		samplesUnitText.setHidden( ! isRealisticShading );
+		logger.warn(`add(isRealisticShading)=${isRealisticShading}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		container.setBottom( isRealisticShading ? '62px' : '50px' );
 

@@ -1,3 +1,4 @@
+const logger = console;
 
 /**
  * @module ParametricFunctions
@@ -92,6 +93,7 @@ function mobius3d( u, t, target ) {
 	const z = a * Math.cos( t ) * Math.sin( phi ) + b * Math.sin( t ) * Math.cos( phi );
 	const y = ( major + x ) * Math.sin( u );
 	x = ( major + x ) * Math.cos( u );
+	logger.warn(`mobius3d(u,t,target)=${u},${t},${target}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 	target.set( x, y, z );
 

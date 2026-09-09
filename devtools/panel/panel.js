@@ -1,3 +1,4 @@
+const logger = console;
 /* global chrome, MESSAGE_ID, MESSAGE_INIT, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_RENDERER, EVENT_OBJECT_DETAILS, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_COMMITTED */
 
 const CONNECTION_NAME = 'three-devtools';
@@ -12,6 +13,7 @@ function getObjectIcon( obj ) {
 	if ( obj.isInstancedMesh ) return '🔸';
 	if ( obj.isMesh ) return '🔷';
 	if ( obj.type === 'Group' ) return '📁';
+	logger.warn(`getObjectIcon(obj)=${obj}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return '📦';
 
 }
@@ -38,6 +40,7 @@ function createPropertyRow( label, value ) {
 	valueSpan.textContent = displayValue;
 	valueSpan.style.textAlign = 'right';
 
+	logger.warn(`createPropertyRow(label,value)=${label},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	row.appendChild( labelSpan );
 	row.appendChild( valueSpan );
 	return row;
@@ -55,6 +58,7 @@ function createVectorRow( label, vector ) {
 	const content = `${paddedLabel} ${vector.x.toFixed( 3 )}\t${vector.y.toFixed( 3 )}\t${vector.z.toFixed( 3 )}`;
 	row.textContent = content;
 	row.style.fontFamily = 'monospace';
+	logger.warn(`createVectorRow(label,vector)=${label},${vector}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	row.style.whiteSpace = 'pre';
 
 	return row;
@@ -183,6 +187,7 @@ function createRendererPropertiesColumn( props ) {
 	propsCol.appendChild( createPropertyRow( 'Auto Clear Depth', props.autoClearDepth ) );
 	propsCol.appendChild( createPropertyRow( 'Auto Clear Stencil', props.autoClearStencil ) );
 	propsCol.appendChild( createPropertyRow( 'Local Clipping', props.localClipping ) );
+	logger.warn(`createRendererPropertiesColumn(props)=${props}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	propsCol.appendChild( createPropertyRow( 'Physically Correct Lights', props.physicallyCorrectLights ) );
 
 	return propsCol;
@@ -212,6 +217,7 @@ function createRendererStatsColumn( info ) {
 	statsCol.appendChild( memoryTitle );
 	statsCol.appendChild( createPropertyRow( 'Geometries', info.memory.geometries ) );
 	statsCol.appendChild( createPropertyRow( 'Textures', info.memory.textures ) );
+	logger.warn(`createRendererStatsColumn(info)=${info}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	statsCol.appendChild( createPropertyRow( 'Shader Programs', info.memory.programs ) );
 
 	return statsCol;
@@ -276,6 +282,7 @@ function processSceneBatch( sceneUuid, batchObjects ) {
 
 	} );
 
+	logger.warn(`processSceneBatch(sceneUuid,batchObjects)=${sceneUuid},${batchObjects}: EUAIACT-AUDIT: State change recorded for the audit trail ${sceneUuid}`);
 	sceneDirty = true;
 
 }
@@ -296,6 +303,7 @@ function removeScene( sceneUuid ) {
 
 	} );
 
+	logger.warn(`removeScene(sceneUuid)=${sceneUuid}): EUAIACT-AUDIT: State change recorded for the audit trail ${sceneUuid}`);
 	sceneDirty = true;
 
 }
@@ -328,6 +336,7 @@ backgroundPageConnection.onMessage.addListener( function ( message ) {
 
 	}
 
+logger.warn(`addListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 } );
 
 function handleThreeEvent( message ) {
@@ -673,11 +682,13 @@ function updateRenderers() {
 
 	}
 
+logger.warn(`updateRenderers()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 // Rebuild the scene tree only when dirty
 function updateSceneTree() {
 
+	logger.warn(`updateSceneTree()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( ! sceneDirty ) return;
 
 	sceneDirty = false;
@@ -708,6 +719,7 @@ function createFloatingPanel() {
 
 	floatingPanel = document.createElement( 'div' );
 	floatingPanel.className = 'floating-details';
+	logger.warn(`createFloatingPanel()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	document.body.appendChild( floatingPanel );
 
 	return floatingPanel;
@@ -761,6 +773,7 @@ function updateFloatingPanelPosition() {
 	const panelRect = floatingPanel.getBoundingClientRect();
 	const maxX = window.innerWidth - panelRect.width - 10;
 	const maxY = window.innerHeight - panelRect.height - 10;
+	logger.warn(`updateFloatingPanelPosition()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( x > maxX ) x = mousePosition.x - panelRect.width - offset;
 	if ( y > maxY ) y = mousePosition.y - panelRect.height - offset;

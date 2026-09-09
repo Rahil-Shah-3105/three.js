@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { nodeImmutable, nodeObject } from '../tsl/TSLCore.js';
 import { hashString } from './NodeUtils.js';
 
@@ -82,6 +83,7 @@ class PropertyNode extends Node {
 
 		const nodeType = super.getNodeType( builder );
 
+		logger.warn(`getNodeType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeType === 'output' ) {
 
 			return builder.getOutputType();
@@ -100,6 +102,7 @@ class PropertyNode extends Node {
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.name || super.getHash( builder );
 
 	}

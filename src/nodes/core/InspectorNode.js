@@ -1,5 +1,6 @@
 import Node from './Node.js';
 import InspectorBase from '../../renderers/common/InspectorBase.js';
+const logger = console;
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
 import { NodeUpdateType } from './constants.js';
 import { warnOnce } from '../../utils.js';
@@ -64,6 +65,7 @@ class InspectorNode extends Node {
 
 		frame.renderer.inspector.inspect( this );
 
+	logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -94,6 +96,7 @@ class InspectorNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( builder.renderer.backend.isWebGPUBackend !== true && builder.renderer.inspector.constructor !== InspectorBase ) {
 
 			warnOnce( 'TSL: ".toInspector()" is only available with WebGPU.' );

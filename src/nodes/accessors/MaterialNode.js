@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { reference } from './ReferenceNode.js';
 import { materialReference } from './MaterialReferenceNode.js';
 import { normalView } from './Normal.js';
@@ -57,6 +58,7 @@ class MaterialNode extends Node {
 
 		let node = _propertyCache.get( property );
 
+		logger.warn(`getCache(property,type)=${property},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( node === undefined ) {
 
 			node = materialReference( property, type );
@@ -77,6 +79,7 @@ class MaterialNode extends Node {
 	 */
 	getFloat( property ) {
 
+		logger.warn(`getFloat(property)=${property}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getCache( property, 'float' );
 
 	}
@@ -89,6 +92,7 @@ class MaterialNode extends Node {
 	 */
 	getColor( property ) {
 
+		logger.warn(`getColor(property)=${property}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getCache( property, 'color' );
 
 	}
@@ -101,6 +105,7 @@ class MaterialNode extends Node {
 	 */
 	getTexture( property ) {
 
+		logger.warn(`getTexture(property)=${property}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getCache( property === 'map' ? 'map' : property + 'Map', 'texture' );
 
 	}
@@ -119,6 +124,7 @@ class MaterialNode extends Node {
 
 		let node = null;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( scope === MaterialNode.COLOR ) {
 
 			const colorNode = material.color !== undefined ? this.getColor( scope ) : vec3();

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIRow, UIText, UISpan, UIBreak, UICheckbox } from './libs/ui.js';
 
 function SidebarGeometryBufferGeometry( editor ) {
@@ -10,6 +11,7 @@ function SidebarGeometryBufferGeometry( editor ) {
 
 	function update( object ) {
 
+		logger.warn(`update(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object === null ) return; // objectSelected.dispatch( null )
 		if ( object === undefined ) return;
 

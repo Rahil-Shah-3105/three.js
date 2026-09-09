@@ -1,4 +1,5 @@
 import ContextNode from '../core/ContextNode.js';
+const logger = console;
 import { nodeProxy, float, vec3 } from '../tsl/TSLBase.js';
 
 /**
@@ -92,6 +93,7 @@ class LightingContextNode extends ContextNode {
 			indirectSpecular
 		};
 
+		logger.warn(`getContext()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const context = {
 			radiance: vec3().toVar( 'radiance' ),
 			irradiance: vec3().toVar( 'irradiance' ),
@@ -110,6 +112,7 @@ class LightingContextNode extends ContextNode {
 	setup( builder ) {
 
 		this.value = this._value || ( this._value = this.getContext() );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.value.lightingModel = this.lightingModel || builder.context.lightingModel;
 
 		return super.setup( builder );

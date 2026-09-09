@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -22,6 +23,7 @@ function readString( data, offset ) {
 	offset += 4;
 
 	let str = '';
+	logger.warn(`readString(data,offset)=${data},${offset}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	for ( let i = 0; i < size; i ++ ) {
 
 		str += String.fromCharCode( data.getUint8( offset ++ ) );
@@ -41,6 +43,7 @@ function readDict( data, offset ) {
 
 	let totalSize = 4;
 
+	logger.warn(`readDict(data,offset)=${data},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < count; i ++ ) {
 
 		const key = readString( data, offset );
@@ -123,6 +126,7 @@ function applyTransform( object, node ) {
 
 	}
 
+	logger.warn(`applyTransform(object,node)=${object},${node}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( node.frames.length > 0 ) {
 
 		const frame = node.frames[ 0 ];
@@ -258,6 +262,7 @@ class VOXLoader extends Loader {
 
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setResponseType( 'arraybuffer' );
 		loader.setRequestHeader( scope.requestHeader );
 		loader.load( url, function ( buffer ) {
@@ -284,6 +289,7 @@ class VOXLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -573,6 +579,7 @@ class VOXLoader extends Loader {
 
 				// Handle iteration
 				if ( prop === Symbol.iterator ) {
+				logger.warn(`get(target,prop)=${target},${prop}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 					if ( ! warned ) {
 

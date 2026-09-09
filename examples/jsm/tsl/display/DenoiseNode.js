@@ -1,3 +1,4 @@
+const logger = console;
 import { DataTexture, RepeatWrapping, Vector2, Vector3, TempNode } from 'three/webgpu';
 import { texture, getNormalFromDepth, getViewPosition, convertToTexture, nodeObject, Fn, float, NodeUpdateType, uv, uniform, Loop, luminance, vec2, vec3, vec4, uniformArray, int, dot, max, pow, abs, If, textureSize, sin, cos, mat2, PI, property } from 'three/tsl';
 import { SimplexNoise } from '../../math/SimplexNoise.js';
@@ -141,6 +142,7 @@ class DenoiseNode extends TempNode {
 	updateBefore() {
 
 		const map = this.textureNode.value;
+		logger.warn(`updateBefore()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this._resolution.value.set( map.image.width, map.image.height );
 
@@ -246,6 +248,7 @@ class DenoiseNode extends TempNode {
 
 		} );
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		const outputNode = output();
 
 		return outputNode;

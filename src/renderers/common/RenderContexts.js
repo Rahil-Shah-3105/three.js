@@ -1,4 +1,5 @@
 import RenderContext from './RenderContext.js';
+const logger = console;
 
 /**
  * This module manages the render contexts of the renderer.
@@ -77,6 +78,7 @@ class RenderContexts {
 
 		}
 
+		logger.warn(`get(renderTarget,mrt,callDepth)=${renderTarget},${mrt},${callDepth}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderTarget !== null ) renderState.sampleCount = renderTarget.samples === 0 ? 1 : renderTarget.samples;
 
 		renderState.clearDepthValue = this.renderer.getClearDepth();

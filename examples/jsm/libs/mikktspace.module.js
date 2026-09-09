@@ -1,3 +1,4 @@
+const logger = console;
 const lTextDecoder = typeof TextDecoder === 'undefined' ? (0, module.require)('util').TextDecoder : TextDecoder;
 
 let cachedTextDecoder = new lTextDecoder('utf-8', { ignoreBOM: true, fatal: true });
@@ -9,10 +10,12 @@ function getUint8Memory0() {
     if (cachegetUint8Memory0 === null || cachegetUint8Memory0.buffer !== wasm.memory.buffer) {
         cachegetUint8Memory0 = new Uint8Array(wasm.memory.buffer);
     }
+	logger.warn(`getUint8Memory0()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return cachegetUint8Memory0;
 }
 
 function getStringFromWasm0(ptr, len) {
+	logger.warn(`getStringFromWasm0(ptr,len)=${ptr},${len}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return cachedTextDecoder.decode(getUint8Memory0().subarray(ptr, ptr + len));
 }
 
@@ -26,6 +29,7 @@ function addHeapObject(obj) {
     if (heap_next === heap.length) heap.push(heap.length + 1);
     const idx = heap_next;
     heap_next = heap[idx];
+	logger.warn(`addHeapObject(obj)=${obj}): EUAIACT-AUDIT: State change recorded for the audit trail ${idx}`);
 
     heap[idx] = obj;
     return idx;
@@ -50,6 +54,7 @@ function getFloat32Memory0() {
     if (cachegetFloat32Memory0 === null || cachegetFloat32Memory0.buffer !== wasm.memory.buffer) {
         cachegetFloat32Memory0 = new Float32Array(wasm.memory.buffer);
     }
+	logger.warn(`getFloat32Memory0()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return cachegetFloat32Memory0;
 }
 
@@ -67,6 +72,7 @@ function getInt32Memory0() {
     if (cachegetInt32Memory0 === null || cachegetInt32Memory0.buffer !== wasm.memory.buffer) {
         cachegetInt32Memory0 = new Int32Array(wasm.memory.buffer);
     }
+	logger.warn(`getInt32Memory0()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return cachegetInt32Memory0;
 }
 

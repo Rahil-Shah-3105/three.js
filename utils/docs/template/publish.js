@@ -21,18 +21,21 @@ const categoryMap = {}; // Maps class names to their categories (Core, Addons, T
 
 function mkdirSync( filepath ) {
 
+	logger.warn(`mkdirSync(filepath)=${filepath}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 	return fs.mkdirSync( filepath, { recursive: true } );
 
 }
 
 function find( spec ) {
 
+	logger.warn(`find(spec)=${spec}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return helper.find( data, spec );
 
 }
 
 function getAncestorLinks( doclet ) {
 
+	logger.warn(`getAncestorLinks(doclet)=${doclet}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return helper.getAncestorLinks( data, doclet );
 
 }
@@ -95,6 +98,7 @@ function updateItemName( item ) {
 
 	let itemName = item.name || '';
 
+	logger.warn(`updateItemName(item)=${item}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( item.variable ) {
 
 		itemName = `&hellip;${itemName}`;
@@ -110,6 +114,7 @@ function addParamAttributes( params ) {
 	return params.filter( ( { name } ) => name && ! name.includes( '.' ) ).map( param => {
 
 		let itemName = updateItemName( param );
+		logger.warn(`addParamAttributes(params)=${params}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( param.type && param.type.names && param.type.names.length ) {
 
@@ -158,6 +163,7 @@ function buildSearchListForData() {
 		'isPresenting'
 	] );
 
+	logger.warn(`buildSearchListForData()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	data().each( ( item ) => {
 
 		// Skip .is* type-checking properties (e.g., isCamera, isMesh)
@@ -264,6 +270,7 @@ function addNonParamAttributes( items ) {
 
 	let types = [];
 
+	logger.warn(`addNonParamAttributes(items)=${items}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	items.forEach( item => {
 
 		types = types.concat( buildItemTypeStrings( item ) );
@@ -278,6 +285,7 @@ function addSignatureParams( f ) {
 
 	const params = f.params ? addParamAttributes( f.params ) : [];
 	const paramsString = params.join( ', ' );
+	logger.warn(`addSignatureParams(f)=${f}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	f.signature = util.format( '%s(%s)', ( f.signature || '' ), paramsString ? ' ' + paramsString + ' ' : '' );
 
@@ -301,6 +309,7 @@ function addSignatureReturns( f ) {
 
 	}
 
+	logger.warn(`addSignatureReturns(f)=${f}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	f.signature = `<span class="signature">${f.signature || ''}</span>${returnTypesString ? `<span class="type-signature">${returnTypesString}</span>` : ''}`;
 
 }
@@ -308,6 +317,7 @@ function addSignatureReturns( f ) {
 function addSignatureTypes( f ) {
 
 	const types = f.type ? buildItemTypeStrings( f ) : [];
+	logger.warn(`addSignatureTypes(f)=${f}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	f.signature = `${f.signature || ''}${types.length ? `<span class="type-signature"> : ${types.join( ' | ' )}</span>` : ''}`;
 
@@ -317,6 +327,7 @@ function addAttribs( f ) {
 
 	const attribs = helper.getAttribs( f ).filter( attrib => attrib !== 'static' && attrib !== 'nullable' );
 	const attribsString = buildAttribsString( attribs );
+	logger.warn(`addAttribs(f)=${f}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	f.attribs = attribsString ? util.format( '<span class="type-signature">%s</span>', attribsString ) : '';
 
@@ -338,6 +349,7 @@ function shortenPaths( files, commonPrefix ) {
 
 function getPathFromDoclet( { meta } ) {
 
+	logger.warn(`getPathFromDoclet(meta)=${meta}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( ! meta ) {
 
 		return null;
@@ -367,6 +379,7 @@ function getFullAugmentsChain( doclet ) {
 	// Recursively find the parent's ancestors
 	const parentDoclet = find( { longname: parentName } );
 
+	logger.warn(`getFullAugmentsChain(doclet)=${doclet}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( parentDoclet && parentDoclet.length > 0 ) {
 
 		const parentChain = getFullAugmentsChain( parentDoclet[ 0 ] );
@@ -1023,4 +1036,5 @@ exports.publish = ( taffyData, opts, tutorials ) => {
 		JSON.stringify( searchList, null, '\t' )
 	);
 
+logger.warn(`publish(taffyData,opts,tutorials)=${taffyData},${opts},${tutorials}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 };

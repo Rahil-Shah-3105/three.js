@@ -1,3 +1,4 @@
+const logger = console;
 import { PropertyBinding } from './PropertyBinding.js';
 import { generateUUID } from '../math/MathUtils.js';
 import { error } from '../utils.js';
@@ -182,6 +183,7 @@ class AnimationObjectGroup {
 			} // else the object is already where we want it to be
 
 		} // for arguments
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.nCachedObjects_ = nCachedObjects;
 
@@ -236,6 +238,7 @@ class AnimationObjectGroup {
 			}
 
 		} // for arguments
+		logger.warn(`remove()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.nCachedObjects_ = nCachedObjects;
 

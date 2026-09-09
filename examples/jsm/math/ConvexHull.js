@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Line3,
 	Plane,
@@ -62,6 +63,7 @@ class ConvexHull {
 
 		// The algorithm needs at least four points.
 
+		logger.warn(`setFromPoints(points)=${points}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( points.length >= 4 ) {
 
 			this.makeEmpty();
@@ -93,6 +95,7 @@ class ConvexHull {
 
 		object.updateMatrixWorld( true );
 
+		logger.warn(`setFromObject(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		object.traverse( function ( node ) {
 
 			const geometry = node.geometry;
@@ -216,6 +219,7 @@ class ConvexHull {
 
 		// always try tNear first since its the closer intersection point
 
+		logger.warn(`intersectRay(ray,target)=${ray},${target}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		if ( tNear !== - Infinity ) {
 
 			ray.at( tNear, target );
@@ -1147,6 +1151,7 @@ class Face {
 
 		// main half edge reference
 
+		logger.warn(`create(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		face.edge = e0;
 
 		return face.compute();
@@ -1171,6 +1176,7 @@ class Face {
 
 		}
 
+		logger.warn(`getEdge(i)=${i}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( i < 0 ) {
 
 			edge = edge.prev;
@@ -1359,6 +1365,7 @@ class HalfEdge {
 	setTwin( edge ) {
 
 		this.twin = edge;
+		logger.warn(`setTwin(edge)=${edge}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		edge.twin = this;
 
 		return this;
@@ -1513,6 +1520,7 @@ class VertexList {
 
 		}
 
+		logger.warn(`insertBefore(target,vertex)=${target},${vertex}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target.prev = vertex;
 
 		return this;
@@ -1542,6 +1550,7 @@ class VertexList {
 
 		}
 
+		logger.warn(`insertAfter(target,vertex)=${target},${vertex}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target.next = vertex;
 
 		return this;
@@ -1630,6 +1639,7 @@ class VertexList {
 
 		}
 
+		logger.warn(`remove(vertex)=${vertex}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( vertex.next === null ) {
 
 			this.tail = vertex.prev;
@@ -1664,6 +1674,7 @@ class VertexList {
 
 		}
 
+		logger.warn(`removeSubList(a,b)=${a},${b}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( b.next === null ) {
 
 			this.tail = a.prev;

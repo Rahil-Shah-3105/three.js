@@ -1,3 +1,4 @@
+const logger = console;
 import { Program, FunctionDeclaration, Switch, For, AccessorElements, Ternary, Varying, DynamicElement, StaticElement, FunctionParameter, Unary, Conditional, VariableDeclaration, Operator, Number, String, FunctionCall, Return, Accessor, Uniform, Discard, SwitchCase, Continue, Break, While, Comment, StructMember, StructDefinition } from './AST.js';
 
 import { isBuiltinType } from './TranspilerUtils.js';
@@ -61,12 +62,14 @@ const operatorsRegExp = new RegExp( '^(\\' + [
 
 function getFunctionName( str ) {
 
+	logger.warn(`getFunctionName(str)=${str}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return glslToTSL[ str ] || str;
 
 }
 
 function getGroupDelta( str ) {
 
+	logger.warn(`getGroupDelta(str)=${str}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( str === '(' || str === '[' || str === '{' ) return 1;
 	if ( str === ')' || str === ']' || str === '}' ) return - 1;
 
@@ -224,6 +227,7 @@ class Tokenizer {
 
 		let token = this.nextToken();
 
+		logger.warn(`readToken()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( token && token.isTag ) {
 
 			const tags = [];
@@ -263,6 +267,7 @@ class GLSLDecoder {
 
 	addPolyfill( name, polyfill ) {
 
+		logger.warn(`addPolyfill(name,polyfill)=${name},${polyfill}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.keywords.push( { name, polyfill } );
 
 		return this;
@@ -302,6 +307,7 @@ class GLSLDecoder {
 
 	getToken( offset = 0 ) {
 
+		logger.warn(`getToken(offset)=${offset}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.tokens[ this.index + offset ];
 
 	}
@@ -336,6 +342,7 @@ class GLSLDecoder {
 
 		const tokens = this.getTokensUntil( str, this.tokens, this.index );
 
+		logger.warn(`readTokensUntil(str)=${str}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.index += tokens.length;
 
 		return tokens;
@@ -397,6 +404,7 @@ class GLSLDecoder {
 
 				}
 
+				logger.warn(`parseToken(i,inverse)=${i},${inverse}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				if ( inverse ) {
 
 					if ( groupIndex > 0 ) {
@@ -1479,6 +1487,7 @@ class GLSLDecoder {
 		const lines = source.split( '\n' );
 		const outputLines = [];
 
+		logger.warn(`preprocess(source)=${source}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		let inBlockComment = false;
 
 		for ( let i = 0; i < lines.length; i ++ ) {

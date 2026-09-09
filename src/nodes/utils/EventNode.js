@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 
 /**
@@ -63,6 +64,7 @@ class EventNode extends Node {
 
 		const { eventType, callback } = this;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( eventType === EventNode.BEFORE_RENDER_PIPELINE ) {
 
 			const callbacks = builder.context.onBeforePipelineCallbacks;
@@ -93,18 +95,21 @@ class EventNode extends Node {
 
 		this.callback( frame );
 
+	logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateBefore( frame ) {
 
 		this.callback( frame );
 
+	logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateAfter( frame ) {
 
 		this.callback( frame );
 
+	logger.warn(`updateAfter(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

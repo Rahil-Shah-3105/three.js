@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Triangle,
 	Vector2,
@@ -78,6 +79,7 @@ class MeshSurfaceSampler {
 	 */
 	setWeightAttribute( name ) {
 
+		logger.warn(`setWeightAttribute(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.weightAttribute = name ? this.geometry.getAttribute( name ) : null;
 
 		return this;
@@ -162,6 +164,7 @@ class MeshSurfaceSampler {
 	setRandomGenerator( randomFunction ) {
 
 		this.randomFunction = randomFunction;
+		logger.warn(`setRandomGenerator(randomFunction)=${randomFunction}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

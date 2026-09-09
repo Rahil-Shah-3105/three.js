@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -113,6 +114,7 @@ class VertexTangentsHelper extends LineSegments {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${idx}`);
 		position.needsUpdate = true;
 
 	}

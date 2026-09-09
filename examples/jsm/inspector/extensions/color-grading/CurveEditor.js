@@ -1,3 +1,4 @@
+const logger = console;
 import { evaluateSpline } from './LUTMath.js';
 
 export class CurveEditor {
@@ -133,6 +134,7 @@ export class CurveEditor {
 
 		} );
 
+		logger.warn(`setChannel(channelId)=${channelId}): EUAIACT-AUDIT: State change recorded for the audit trail ${channelId}`);
 		this.render();
 
 	}
@@ -147,10 +149,12 @@ export class CurveEditor {
 		this.selectedIndex = - 1;
 		this.render();
 
+	logger.warn(`setCurves(curves)=${curves}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getCurves() {
 
+		logger.warn(`getCurves()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return {
 			rgb: this.curves.rgb.map( p => ( { ...p } ) ),
 			red: this.curves.red.map( p => ( { ...p } ) ),
@@ -216,6 +220,7 @@ export class CurveEditor {
 			const clientY = e.touches ? e.touches[ 0 ].clientY : e.clientY;
 
 			const scaleX = this.canvas.width / rect.width;
+			logger.warn(`getPointerPos(e)=${e}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const scaleY = this.canvas.height / rect.height;
 
 			return {
@@ -435,6 +440,7 @@ export class CurveEditor {
 
 		}
 
+	logger.warn(`notifyChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	render() {

@@ -1,3 +1,4 @@
+const logger = console;
 import { PassNode, RenderTarget, BlendMode, RendererUtils, Vector2, HalfFloatType, UnsignedByteType, RedFormat, CustomBlending, NormalBlending, OneFactor, ZeroFactor, OneMinusSrcColorFactor } from 'three/webgpu';
 import { float, mix, mrt, output, positionView, texture, vec4 } from 'three/tsl';
 
@@ -203,6 +204,7 @@ class OITPassNode extends PassNode {
 	setSize( width, height ) {
 
 		super.setSize( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._oitRenderTarget.setSize( this.renderTarget.width, this.renderTarget.height );
 
@@ -234,6 +236,7 @@ class OITPassNode extends PassNode {
 		const accumNode = texture( this._oitRenderTarget.textures[ 0 ] );
 		const revealageNode = texture( this._oitRenderTarget.textures[ 1 ] ).r;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const accumColor = accumNode.rgb.div( accumNode.a.max( 1e-5 ) );
 
 		return vec4( mix( accumColor, beautyNode.rgb, revealageNode ), beautyNode.a );
@@ -306,6 +309,7 @@ class OITPassNode extends PassNode {
 		renderer.opaque = currentOpaque;
 
 		camera.layers.mask = currentMask;
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this._renderer = null;
 

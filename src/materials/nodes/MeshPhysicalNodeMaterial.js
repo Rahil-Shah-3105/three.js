@@ -5,6 +5,7 @@ import getRoughness from '../../nodes/functions/material/getRoughness.js';
 import { TBNViewMatrix } from '../../nodes/accessors/AccessorsUtils.js';
 import PhysicalLightingModel from '../../nodes/functions/PhysicalLightingModel.js';
 import MeshStandardNodeMaterial from './MeshStandardNodeMaterial.js';
+const logger = console;
 import { mix, pow2, min } from '../../nodes/math/MathNode.js';
 import { subBuild } from '../../nodes/core/SubBuildNode.js';
 
@@ -339,6 +340,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	get useTransmission() {
 
+		logger.warn(`useTransmission()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.transmission > 0 || this.transmissionNode !== null;
 
 	}
@@ -378,6 +380,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 
 		ior.assign( iorNode );
 		specularColor.assign( min( pow2( ior.sub( 1.0 ).div( ior.add( 1.0 ) ) ).mul( specularColorNode ), vec3( 1.0 ) ).mul( specularIntensityNode ) );
+		logger.warn(`setupSpecular()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		specularColorBlended.assign( mix( specularColor, diffuseColor.rgb, metalness ) );
 		specularF90.assign( mix( specularIntensityNode, 1.0, metalness ) );
 
@@ -390,6 +393,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new PhysicalLightingModel( this.useClearcoat, this.useSheen, this.useIridescence, this.useAnisotropy, this.useTransmission, this.useDispersion, this.useRetroreflection );
 
 	}
@@ -480,6 +484,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 
 		// TRANSMISSION
 
+		logger.warn(`setupVariants(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.useTransmission ) {
 
 			const transmissionNode = this.transmissionNode ? float( this.transmissionNode ) : materialTransmission;
@@ -511,6 +516,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	setupClearcoatNormal() {
 
+		logger.warn(`setupClearcoatNormal()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.clearcoatNormalNode ? vec3( this.clearcoatNormalNode ) : materialClearcoatNormal;
 
 	}
@@ -518,6 +524,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	setup( builder ) {
 
 		builder.context.setupClearcoatNormal = () => subBuild( this.setupClearcoatNormal( builder ), 'NORMAL', 'vec3' );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		super.setup( builder );
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
@@ -73,6 +74,7 @@ class AxesHelper extends LineSegments {
 		color.toArray( array, 12 );
 		color.toArray( array, 15 );
 
+		logger.warn(`setColors(xAxisColor,yAxisColor,zAxisColor)=${xAxisColor},${yAxisColor},${zAxisColor}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.geometry.attributes.color.needsUpdate = true;
 
 		return this;

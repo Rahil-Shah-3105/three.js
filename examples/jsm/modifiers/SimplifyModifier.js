@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry
@@ -128,6 +129,7 @@ class SimplifyModifier {
 
 		}
 
+		logger.warn(`modify(geometry,count)=${geometry},${count}: EUAIACT-AUDIT: State change recorded for the audit trail ${attributeStride}`);
 		simplifiedGeometry.setIndex( new BufferAttribute( indices, 1 ) );
 
 		return simplifiedGeometry;

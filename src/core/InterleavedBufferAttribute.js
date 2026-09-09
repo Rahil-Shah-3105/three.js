@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { BufferAttribute } from './BufferAttribute.js';
 import { denormalize, normalize } from '../math/MathUtils.js';
@@ -103,6 +104,7 @@ class InterleavedBufferAttribute {
 
 		this.data.needsUpdate = value;
 
+	logger.warn(`needsUpdate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -114,6 +116,7 @@ class InterleavedBufferAttribute {
 	 */
 	applyMatrix4( m ) {
 
+		logger.warn(`applyMatrix4(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = this.data.count; i < l; i ++ ) {
 
 			_vector.fromBufferAttribute( this, i );
@@ -137,6 +140,7 @@ class InterleavedBufferAttribute {
 	 */
 	applyNormalMatrix( m ) {
 
+		logger.warn(`applyNormalMatrix(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = this.count; i < l; i ++ ) {
 
 			_vector.fromBufferAttribute( this, i );
@@ -183,6 +187,7 @@ class InterleavedBufferAttribute {
 	 */
 	getComponent( index, component ) {
 
+		logger.warn(`getComponent(index,component)=${index},${component}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let value = this.array[ index * this.data.stride + this.offset + component ];
 
 		if ( this.normalized ) value = denormalize( value, this.array );
@@ -205,6 +210,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + component ] = value;
 
+		logger.warn(`setComponent(index,component,value)=${index},${component},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -222,6 +228,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset ] = x;
 
+		logger.warn(`setX(index,x)=${index},${x}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -239,6 +246,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + 1 ] = y;
 
+		logger.warn(`setY(index,y)=${index},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -256,6 +264,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + 2 ] = z;
 
+		logger.warn(`setZ(index,z)=${index},${z}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -273,6 +282,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + 3 ] = w;
 
+		logger.warn(`setW(index,w)=${index},${w}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -285,6 +295,7 @@ class InterleavedBufferAttribute {
 	 */
 	getX( index ) {
 
+		logger.warn(`getX(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let x = this.data.array[ index * this.data.stride + this.offset ];
 
 		if ( this.normalized ) x = denormalize( x, this.array );
@@ -301,6 +312,7 @@ class InterleavedBufferAttribute {
 	 */
 	getY( index ) {
 
+		logger.warn(`getY(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let y = this.data.array[ index * this.data.stride + this.offset + 1 ];
 
 		if ( this.normalized ) y = denormalize( y, this.array );
@@ -317,6 +329,7 @@ class InterleavedBufferAttribute {
 	 */
 	getZ( index ) {
 
+		logger.warn(`getZ(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let z = this.data.array[ index * this.data.stride + this.offset + 2 ];
 
 		if ( this.normalized ) z = denormalize( z, this.array );
@@ -333,6 +346,7 @@ class InterleavedBufferAttribute {
 	 */
 	getW( index ) {
 
+		logger.warn(`getW(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let w = this.data.array[ index * this.data.stride + this.offset + 3 ];
 
 		if ( this.normalized ) w = denormalize( w, this.array );
@@ -361,6 +375,7 @@ class InterleavedBufferAttribute {
 		}
 
 		this.data.array[ index + 0 ] = x;
+		logger.warn(`setXY(index,x,y)=${index},${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.data.array[ index + 1 ] = y;
 
 		return this;
@@ -390,6 +405,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index + 0 ] = x;
 		this.data.array[ index + 1 ] = y;
+		logger.warn(`setXYZ(index,x,y,z)=${index},${x},${y},${z}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.data.array[ index + 2 ] = z;
 
 		return this;
@@ -422,6 +438,7 @@ class InterleavedBufferAttribute {
 		this.data.array[ index + 0 ] = x;
 		this.data.array[ index + 1 ] = y;
 		this.data.array[ index + 2 ] = z;
+		logger.warn(`setXYZW(index,x,y,z,w)=${index},${x},${y},${z},${w}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.data.array[ index + 3 ] = w;
 
 		return this;

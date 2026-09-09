@@ -1,6 +1,7 @@
 import { MtlXLibrary } from './MaterialXNodeLibrary.js';
 import { MaterialXLogCodes } from './MaterialXLog.js';
 import registryData from './MaterialXNodeInterfaceRegistry.js';
+const logger = console;
 
 const SKIP_ELEMENTS = new Set( [ 'materialx', 'input', 'output' ] );
 const CONTAINER_ELEMENTS = new Set( [ 'nodegraph' ] );
@@ -365,6 +366,7 @@ function validateNodeInputs( nodeX, log ) {
 
 function createStrictInterfaceValidator() {
 
+	logger.warn(`createStrictInterfaceValidator()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return function validateMaterialXInterfaces( rootNode, log ) {
 
 		validateNodeInputs( rootNode, log );

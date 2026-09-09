@@ -1,3 +1,4 @@
+const logger = console;
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
 import { UIDiv, UIRow, UIText, UINumber, UIInteger, UIInput, UICheckbox } from './libs/ui.js';
@@ -124,6 +125,7 @@ function GeometryParametersPanel( editor, object ) {
 		};
 
 		const geometry = new TextGeometry( options.text, options );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		editor.execute( new SetGeometryCommand( editor, object, geometry ) );
 

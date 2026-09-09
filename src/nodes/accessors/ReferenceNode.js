@@ -7,6 +7,7 @@ import { buffer } from './BufferNode.js';
 import { nodeObject } from '../tsl/TSLBase.js';
 import { uniformArray } from './UniformArrayNode.js';
 import ReferenceElementNode from './ReferenceElementNode.js';
+const logger = console;
 import { warn } from '../../utils.js';
 
 // TODO: Avoid duplicated code and use only ReferenceBaseNode or ReferenceNode
@@ -141,6 +142,7 @@ class ReferenceNode extends Node {
 	 */
 	setGroup( group ) {
 
+		logger.warn(`setGroup(group)=${group}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.group = group;
 
 		return this;
@@ -155,6 +157,7 @@ class ReferenceNode extends Node {
 	 */
 	setName( name ) {
 
+		logger.warn(`setName(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.name = name;
 
 		return this;
@@ -209,6 +212,7 @@ class ReferenceNode extends Node {
 
 		}
 
+		logger.warn(`setNodeType(uniformType)=${uniformType}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.group !== null ) {
 
 			node.setGroup( this.group );
@@ -253,6 +257,7 @@ class ReferenceNode extends Node {
 
 		let value = object[ properties[ 0 ] ];
 
+		logger.warn(`getValueFromReference(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 1; i < properties.length; i ++ ) {
 
 			value = value[ properties[ i ] ];
@@ -272,6 +277,7 @@ class ReferenceNode extends Node {
 	 */
 	updateReference( state ) {
 
+		logger.warn(`updateReference(state)=${state}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.reference = this.object !== null ? this.object : state.object;
 
 		return this.reference;
@@ -286,6 +292,7 @@ class ReferenceNode extends Node {
 	 */
 	setup( /* builder */ ) {
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateValue();
 
 		return this.node;
@@ -301,6 +308,7 @@ class ReferenceNode extends Node {
 
 		this.updateValue();
 
+	logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -6,6 +7,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function addShape( color, geometry ) {
 
 		const material = new THREE.MeshPhongMaterial( { color } );
+		logger.warn(`addShape(color,geometry)=${color},${geometry}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new THREE.Mesh( geometry, material );
 
 	}
@@ -15,6 +17,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			create() {
 
 				const width = 8;
+				logger.warn(`create()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 				const height = 8;
 				const depth = 8;
 				return addShape( 'hsl(150,100%,40%)', new THREE.BoxGeometry( width, height, depth ) );

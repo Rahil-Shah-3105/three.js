@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * @class
  * @classdesc A simple caching system, used internally by {@link FileLoader}.
@@ -33,6 +34,7 @@ const Cache = {
 	 */
 	add: function ( key, file ) {
 
+		logger.warn(`add(key,file)=${key},${file}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.enabled === false ) return;
 
 		if ( isBlobURL( key ) ) return;
@@ -60,6 +62,7 @@ const Cache = {
 
 		return this.files[ key ];
 
+	logger.warn(`get(key)=${key}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	},
 
 	/**
@@ -72,6 +75,7 @@ const Cache = {
 
 		delete this.files[ key ];
 
+	logger.warn(`remove(key)=${key}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 
 	/**

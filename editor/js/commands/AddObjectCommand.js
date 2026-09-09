@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -26,6 +27,7 @@ class AddObjectCommand extends Command {
 
 	execute() {
 
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.editor.addObject( this.object );
 		this.editor.select( this.object );
 

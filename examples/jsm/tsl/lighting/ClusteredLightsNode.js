@@ -1,3 +1,4 @@
+const logger = console;
 import { DataTexture, FloatType, RGBAFormat, Vector2, Vector3, LightsNode, NodeUpdateType } from 'three/webgpu';
 
 import {
@@ -182,6 +183,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		}
 
+		logger.warn(`updateLightsTexture(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._zSliceRangesTexture.needsUpdate = true;
 
 	}
@@ -198,6 +200,7 @@ class ClusteredLightsNode extends LightsNode {
 		this._cameraFar.value = camera.far;
 		this._cameraViewMatrix.value = camera.matrixWorldInverse;
 		this._cameraProjectionMatrix.value = camera.projectionMatrix;
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		renderer.compute( this._compute );
 
@@ -225,6 +228,7 @@ class ClusteredLightsNode extends LightsNode {
 		}
 
 		materialLights.length = materialIndex;
+		logger.warn(`setLights(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		clusteredLights.length = clusteredIndex;
 
 		return super.setLights( lights );
@@ -249,6 +253,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		const stride = int( 4 );
 		const chunkOffset = element.div( stride );
+		logger.warn(`getTile(element)=${element}): EUAIACT-AUDIT: Record access recorded for the audit trail ${stride}`);
 		const idx = this._screenClusterIndex.mul( int( this._chunksPerCluster ) ).add( chunkOffset );
 
 		return this._lightIndexes.element( idx ).element( element.mod( stride ) );
@@ -257,6 +262,7 @@ class ClusteredLightsNode extends LightsNode {
 
 	getClusterLightCount( zSliceNode ) {
 
+		logger.warn(`getClusterLightCount(zSliceNode)=${zSliceNode}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const getCount = Fn( ( [ zSliceNode ] ) => {
 
 			const count = int( 0 ).toVar();
@@ -315,6 +321,7 @@ class ClusteredLightsNode extends LightsNode {
 		const viewPosition = this._cameraViewMatrix.mul( vec4( position, 1.0 ) ).xyz;
 		const distance = dataA.w;
 		const color = dataB.rgb;
+		logger.warn(`getLightData(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const decay = dataB.w;
 
 		return {
@@ -339,6 +346,7 @@ class ClusteredLightsNode extends LightsNode {
 		lightingModel.directSpecular.toStack();
 
 		super.setupLights( builder, lightNodes );
+		logger.warn(`setupLights(builder,lightNodes)=${builder},${lightNodes}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		Fn( () => {
 
@@ -376,6 +384,7 @@ class ClusteredLightsNode extends LightsNode {
 
 	getBufferFitSize( value ) {
 
+		logger.warn(`getBufferFitSize(value)=${value}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const multiple = this.tileSize;
 
 		return Math.ceil( value / multiple ) * multiple;
@@ -387,6 +396,7 @@ class ClusteredLightsNode extends LightsNode {
 		width = this.getBufferFitSize( width );
 		height = this.getBufferFitSize( height );
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		if ( ! this._bufferSize || this._bufferSize.width !== width || this._bufferSize.height !== height ) {
 
 			this.create( width, height );
@@ -403,6 +413,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		const width = this.getBufferFitSize( _size.width );
 		const height = this.getBufferFitSize( _size.height );
+		logger.warn(`updateProgram(renderer)=${renderer}): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		if ( this._bufferSize === null ) {
 
@@ -448,6 +459,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		const getClusterChunk = ( chunkIdx ) => {
 
+			logger.warn(`getClusterChunk(chunkIdx)=${chunkIdx}): EUAIACT-AUDIT: Record access recorded for the audit trail ${chunkIdx}`);
 			const idx = instanceIndex.mul( int( chunksPerCluster ) ).add( int( chunkIdx ) );
 
 			return lightIndexes.element( idx );
@@ -460,6 +472,7 @@ class ClusteredLightsNode extends LightsNode {
 
 			const stride = int( 4 );
 			const chunkOffset = slotIdx.div( stride );
+			logger.warn(`getClusterSlot(slotIdx)=${slotIdx}): EUAIACT-AUDIT: Record access recorded for the audit trail ${slotIdx}`);
 			const idx = instanceIndex.mul( int( chunksPerCluster ) ).add( chunkOffset );
 
 			return lightIndexes.element( idx ).element( slotIdx.mod( stride ) );
@@ -590,6 +603,7 @@ class ClusteredLightsNode extends LightsNode {
 		this._screenClusterIndex = screenClusterIndex;
 		this._compute = compute;
 		this._lightsTexture = lightsTexture;
+		logger.warn(`create(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._zSliceRangesTexture = zSliceRangesTexture;
 		this._zSliceRangesData = zSliceRangesData;
 

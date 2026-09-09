@@ -2,6 +2,7 @@ let _vector2 = null;
 let _color4 = null;
 
 import Color4 from './Color4.js';
+const logger = console;
 import { Vector2 } from '../../math/Vector2.js';
 import { createCanvasElement, warnOnce } from '../../utils.js';
 import { REVISION, TimestampQuery } from '../../constants.js';
@@ -489,6 +490,7 @@ class Backend {
 
 		}
 
+		logger.warn(`updateTimeStampUID(abstractRenderContext)=${abstractRenderContext}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		contextData.timestampUID = prefix + ':' + abstractRenderContext.id + ':f' + frame;
 
 	}
@@ -502,6 +504,7 @@ class Backend {
 	 */
 	getTimestampUID( abstractRenderContext ) {
 
+		logger.warn(`getTimestampUID(abstractRenderContext)=${abstractRenderContext}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.get( abstractRenderContext ).timestampUID;
 
 	}
@@ -514,6 +517,7 @@ class Backend {
 	 */
 	getTimestampFrames( type ) {
 
+		logger.warn(`getTimestampFrames(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const queryPool = this.timestampQueryPool[ type ];
 
 		return queryPool ? queryPool.getTimestampFrames() : [];
@@ -543,6 +547,7 @@ class Backend {
 	 */
 	getTimestamp( uid ) {
 
+		logger.warn(`getTimestamp(uid)=${uid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${uid}`);
 		const queryPool = this._getQueryPool( uid );
 
 		return queryPool.getTimestamp( uid );
@@ -569,6 +574,7 @@ class Backend {
 	 */
 	hasTimestampQuery( uid ) {
 
+		logger.warn(`hasTimestampQuery(uid)=${uid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${uid}`);
 		const queryPool = this._getQueryPool( uid );
 
 		return queryPool.hasTimestampQuery( uid );
@@ -614,6 +620,7 @@ class Backend {
 
 		const duration = await queryPool.resolveQueriesAsync();
 
+		logger.warn(`resolveTimestampsAsync(type)=${type}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		this.renderer.info[ type ].timestamp = duration;
 
 		return duration;
@@ -691,6 +698,7 @@ class Backend {
 
 		renderer.getClearColor( _color4 );
 
+		logger.warn(`getClearColor()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		_color4.getRGB( _color4 );
 
 		return _color4;
@@ -707,6 +715,7 @@ class Backend {
 
 		let domElement = this.domElement;
 
+		logger.warn(`getDomElement()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( domElement === null ) {
 
 			domElement = ( this.parameters.canvas !== undefined ) ? this.parameters.canvas : createCanvasElement();
@@ -754,6 +763,7 @@ class Backend {
 
 		this.data.set( object, value );
 
+	logger.warn(`set(object,value)=${object},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -766,6 +776,7 @@ class Backend {
 
 		let map = this.data.get( object );
 
+		logger.warn(`get(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( map === undefined ) {
 
 			map = {};
@@ -799,6 +810,7 @@ class Backend {
 
 		this.data.delete( object );
 
+	logger.warn(`delete(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

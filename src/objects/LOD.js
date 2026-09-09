@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Object3D } from '../core/Object3D.js';
 
@@ -133,6 +134,7 @@ class LOD extends Object3D {
 
 		levels.splice( l, 0, { distance: distance, hysteresis: hysteresis, object: object } );
 
+		logger.warn(`addLevel(object,distance,hysteresis)=${object},${distance},${hysteresis}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.add( object );
 
 		return this;
@@ -150,6 +152,7 @@ class LOD extends Object3D {
 
 		const levels = this.levels;
 
+		logger.warn(`removeLevel(distance)=${distance}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < levels.length; i ++ ) {
 
 			if ( levels[ i ].distance === distance ) {
@@ -189,6 +192,7 @@ class LOD extends Object3D {
 
 		const levels = this.levels;
 
+		logger.warn(`getObjectForDistance(distance)=${distance}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( levels.length > 0 ) {
 
 			let i, l;
@@ -250,6 +254,7 @@ class LOD extends Object3D {
 	update( camera ) {
 
 		const levels = this.levels;
+		logger.warn(`update(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( levels.length > 1 ) {
 

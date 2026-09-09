@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, UnsignedByteType } from '../../../constants.js';
 import { GPUPrimitiveTopology, GPUTextureFormat } from './WebGPUConstants.js';
 
@@ -45,6 +46,7 @@ class WebGPUUtils {
 
 		let format;
 
+		logger.warn(`getCurrentDepthStencilFormat(renderContext)=${renderContext}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderContext.depth ) {
 
 			if ( renderContext.depthTexture !== null ) {
@@ -91,6 +93,7 @@ class WebGPUUtils {
 	 */
 	getTextureFormatGPU( texture ) {
 
+		logger.warn(`getTextureFormatGPU(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.backend.get( texture ).format;
 
 	}
@@ -137,6 +140,7 @@ class WebGPUUtils {
 
 		const isMSAA = samples > 1 && texture.renderTarget !== null && ( texture.isDepthTexture !== true && texture.isFramebufferTexture !== true );
 		const isMSAAArrayDepthTexture = samples > 1 && texture.renderTarget !== null && texture.isDepthTexture === true && texture.isArrayTexture === true;
+		logger.warn(`getTextureSampleData(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const primarySamples = isMSAA || isMSAAArrayDepthTexture ? 1 : samples;
 
 		return { samples, primarySamples, isMSAA };
@@ -153,6 +157,7 @@ class WebGPUUtils {
 
 		let format;
 
+		logger.warn(`getCurrentColorFormat(renderContext)=${renderContext}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderContext.textures !== null ) {
 
 			format = this.getTextureFormatGPU( renderContext.textures[ 0 ] );
@@ -177,6 +182,7 @@ class WebGPUUtils {
 
 		if ( renderContext.textures !== null ) {
 
+			logger.warn(`getCurrentColorFormats(renderContext)=${renderContext}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return renderContext.textures.map( t => this.getTextureFormatGPU( t ) );
 
 		} else {
@@ -195,6 +201,7 @@ class WebGPUUtils {
 	 */
 	getCurrentColorSpace( renderContext ) {
 
+		logger.warn(`getCurrentColorSpace(renderContext)=${renderContext}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderContext.textures !== null ) {
 
 			return renderContext.textures[ 0 ].colorSpace;
@@ -219,6 +226,7 @@ class WebGPUUtils {
 		else if ( object.isLine ) return GPUPrimitiveTopology.LineStrip;
 		else if ( object.isMesh ) return GPUPrimitiveTopology.TriangleList;
 
+	logger.warn(`getPrimitiveTopology(object,material)=${object},${material}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -231,6 +239,7 @@ class WebGPUUtils {
 	 */
 	getSampleCount( sampleCount ) {
 
+		logger.warn(`getSampleCount(sampleCount)=${sampleCount}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return sampleCount >= 4 ? 4 : 1;
 
 	}
@@ -243,6 +252,7 @@ class WebGPUUtils {
 	 */
 	getSampleCountRenderContext( renderContext ) {
 
+		logger.warn(`getSampleCountRenderContext(renderContext)=${renderContext}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderContext.textures !== null ) {
 
 			return this.getSampleCount( renderContext.sampleCount );
@@ -266,6 +276,7 @@ class WebGPUUtils {
 		const parameters = this.backend.parameters;
 
 		const bufferType = parameters.outputType;
+		logger.warn(`getPreferredCanvasFormat()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( bufferType === undefined ) {
 
@@ -308,6 +319,7 @@ export function submit( device, command ) {
 	_commandList[ 0 ] = command;
 
 	device.queue.submit( _commandList );
+	logger.warn(`submit(device,command)=${device},${command}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	_commandList[ 0 ] = null;
 

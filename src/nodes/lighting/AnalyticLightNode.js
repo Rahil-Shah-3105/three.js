@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { Color } from '../../math/Color.js';
@@ -160,6 +161,7 @@ class AnalyticLightNode extends LightingNode {
 	 */
 	getLightVector( builder ) {
 
+		logger.warn(`getLightVector(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return lightViewPosition( this.light ).sub( builder.context.positionView || positionView );
 
 	}
@@ -241,6 +243,7 @@ class AnalyticLightNode extends LightingNode {
 
 		}
 
+		logger.warn(`setupShadow(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.colorNode = shadowColorNode;
 
 	}
@@ -281,6 +284,7 @@ class AnalyticLightNode extends LightingNode {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( directRectAreaLightData ) {
 
 			builder.lightsNode.setupDirectRectAreaLight( builder, this, directRectAreaLightData );
@@ -299,6 +303,7 @@ class AnalyticLightNode extends LightingNode {
 	update( /*frame*/ ) {
 
 		const { light } = this;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.color.copy( light.color ).multiplyScalar( light.intensity );
 

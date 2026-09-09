@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -94,6 +95,7 @@ class ThreeMFLoader extends Loader {
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( buffer ) {
@@ -120,6 +122,7 @@ class ThreeMFLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(sourceURI)=${sourceURI}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -258,6 +261,7 @@ class ThreeMFLoader extends Loader {
 
 			//
 
+			logger.warn(`loadDocument(data)=${data}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let i = 0; i < texturesPartNames.length; i ++ ) {
 
 				const texturesPartName = texturesPartNames[ i ];
@@ -356,6 +360,7 @@ class ThreeMFLoader extends Loader {
 
 		function parseTexture2DNode( texture2DNode ) {
 
+			logger.warn(`parseTexture2DNode(texture2DNode)=${texture2DNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const texture2dData = {
 				id: texture2DNode.getAttribute( 'id' ), // required
 				path: texture2DNode.getAttribute( 'path' ), // required
@@ -391,6 +396,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.warn(`parseTextures2DGroupNode(texture2DGroupNode)=${texture2DGroupNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			texture2DGroupData[ 'uvs' ] = new Float32Array( uvs );
 
 			return texture2DGroupData;
@@ -746,6 +752,7 @@ class ThreeMFLoader extends Loader {
 				t[ 2 ], t[ 5 ], t[ 8 ], t[ 11 ],
 				 0.0, 0.0, 0.0, 1.0
 			);
+			logger.warn(`parseTransform(transform)=${transform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			return matrix;
 
@@ -1466,6 +1473,7 @@ class ThreeMFLoader extends Loader {
 
 			if ( modelData.resources.texture2dgroup[ pid ] !== undefined ) {
 
+				logger.warn(`getResourceType(pid,modelData)=${pid},${modelData}: EUAIACT-AUDIT: Record access recorded for the audit trail ${pid}`);
 				return 'texture';
 
 			} else if ( modelData.resources.basematerials[ pid ] !== undefined ) {
@@ -1569,6 +1577,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.warn(`applyExtensions(extensions,meshData,modelXml)=${extensions},${meshData},${modelXml}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let i = 0; i < availableExtensions.length; i ++ ) {
 
 				const extension = availableExtensions[ i ];
@@ -1584,6 +1593,7 @@ class ThreeMFLoader extends Loader {
 
 			data.build = builder( data, objects, modelData, textureData, objectData );
 
+			logger.warn(`getBuild(data,objects,modelData,textureData,objectData,builder)=${data},${objects},${modelData},${textureData},${objectData},${builder}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return data.build;
 
 		}
@@ -1767,6 +1777,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+		logger.warn(`fetch3DModelPart(rels)=${rels}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function build( objects, data3mf ) {
@@ -1815,6 +1826,7 @@ class ThreeMFLoader extends Loader {
 
 		this.availableExtensions.push( extension );
 
+	logger.warn(`addExtension(extension)=${extension}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

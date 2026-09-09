@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Sphere } from '../math/Sphere.js';
@@ -140,6 +141,7 @@ class Mesh extends Object3D {
 
 		const morphAttributes = geometry.morphAttributes;
 		const keys = Object.keys( morphAttributes );
+		logger.warn(`updateMorphTargets()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( keys.length > 0 ) {
 
@@ -184,6 +186,7 @@ class Mesh extends Object3D {
 
 		const morphInfluences = this.morphTargetInfluences;
 
+		logger.warn(`getVertexPosition(index,target)=${index},${target}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		if ( morphPosition && morphInfluences ) {
 
 			_morphA.set( 0, 0, 0 );

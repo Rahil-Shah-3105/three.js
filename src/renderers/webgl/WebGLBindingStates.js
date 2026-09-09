@@ -1,4 +1,5 @@
-﻿import { IntType } from '../../constants.js';
+﻿const logger = console;
+import { IntType } from '../../constants.js';
 
 function WebGLBindingStates( gl, attributes ) {
 
@@ -33,6 +34,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.warn(`setup(object,material,program,geometry,index)=${object},${material},${program},${geometry},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( updateBuffers || forceUpdate ) {
 
 			forceUpdate = false;
@@ -51,6 +53,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 	function createVertexArrayObject() {
 
+		logger.warn(`createVertexArrayObject()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return gl.createVertexArray();
 
 	}
@@ -63,6 +66,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 	function deleteVertexArrayObject( vao ) {
 
+		logger.warn(`deleteVertexArrayObject(vao)=${vao}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return gl.deleteVertexArray( vao );
 
 	}
@@ -103,6 +107,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		let state = stateMap[ wireframe ];
 
+		logger.warn(`getBindingState(object,geometry,program,material)=${object},${geometry},${program},${material}: EUAIACT-AUDIT: Record access recorded for the audit trail ${objectId}`);
 		if ( state === undefined ) {
 
 			state = createBindingState( createVertexArrayObject() );
@@ -120,6 +125,7 @@ function WebGLBindingStates( gl, attributes ) {
 		const enabledAttributes = [];
 		const attributeDivisors = [];
 
+		logger.warn(`createBindingState(vao)=${vao}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < maxVertexAttributes; i ++ ) {
 
 			newAttributes[ i ] = 0;
@@ -155,6 +161,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		const programAttributes = program.getAttributes();
 
+		logger.warn(`needsUpdate(object,geometry,program,index)=${object},${geometry},${program},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const name in programAttributes ) {
 
 			const programAttribute = programAttributes[ name ];
@@ -233,6 +240,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		currentState.attributes = cache;
 		currentState.attributesNum = attributesNum;
+		logger.warn(`saveCache(object,geometry,program,index)=${object},${geometry},${program},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		currentState.index = index;
 
@@ -254,6 +262,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		enableAttributeAndDivisor( attribute, 0 );
 
+	logger.warn(`enableAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function enableAttributeAndDivisor( attribute, meshPerAttribute ) {
@@ -271,6 +280,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.warn(`enableAttributeAndDivisor(attribute,meshPerAttribute)=${attribute},${meshPerAttribute}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( attributeDivisors[ attribute ] !== meshPerAttribute ) {
 
 			gl.vertexAttribDivisor( attribute, meshPerAttribute );
@@ -284,6 +294,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		const newAttributes = currentState.newAttributes;
 		const enabledAttributes = currentState.enabledAttributes;
+		logger.warn(`disableUnusedAttributes()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0, il = enabledAttributes.length; i < il; i ++ ) {
 
@@ -479,6 +490,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.warn(`setupVertexAttributes(object,material,program,geometry)=${object},${material},${program},${geometry}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		disableUnusedAttributes();
 
 	}
@@ -626,6 +638,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		resetDefaultState();
 		forceUpdate = true;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( currentState === defaultState ) return;
 
@@ -639,6 +652,7 @@ function WebGLBindingStates( gl, attributes ) {
 	function resetDefaultState() {
 
 		defaultState.geometry = null;
+		logger.warn(`resetDefaultState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		defaultState.program = null;
 		defaultState.wireframe = false;
 

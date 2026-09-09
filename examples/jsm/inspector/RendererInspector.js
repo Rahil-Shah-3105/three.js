@@ -1,3 +1,4 @@
+const logger = console;
 
 import { InspectorBase, TimestampQuery, warnOnce, RendererUtils, MeshBasicNodeMaterial, AdditiveBlending, NoToneMapping, LinearSRGBColorSpace } from 'three/webgpu';
 import { vec3 } from 'three/tsl';
@@ -221,6 +222,7 @@ export class RendererInspector extends InspectorBase {
 
 		let primary = null;
 
+		logger.warn(`getPrimaryPass()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const render of frame.renders ) {
 
 			if ( render.scene.isScene === true ) {
@@ -244,6 +246,7 @@ export class RendererInspector extends InspectorBase {
 
 	getFrameById( frameId ) {
 
+		logger.warn(`getFrameById(frameId)=${frameId}): EUAIACT-AUDIT: Record access recorded for the audit trail ${frameId}`);
 		return this.framesLib[ frameId ] || null;
 
 	}
@@ -445,6 +448,7 @@ export class RendererInspector extends InspectorBase {
 
 		this.frames.push( frame );
 		this.framesLib[ frame.frameId ] = frame;
+		logger.warn(`addFrame(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.isAvailable ) {
 

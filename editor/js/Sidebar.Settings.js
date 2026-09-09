@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow, UISelect, UISpan, UIText } from './libs/ui.js';
 
 import { SidebarSettingsShortcuts } from './Sidebar.Settings.Shortcuts.js';
@@ -49,6 +50,7 @@ function SidebarSettings( editor ) {
 	//
 
 	container.add( new SidebarSettingsShortcuts( editor ) );
+	logger.warn(`SidebarSettings(editor)=${editor}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	container.add( new SidebarSettingsHistory( editor ) );
 
 	return container;

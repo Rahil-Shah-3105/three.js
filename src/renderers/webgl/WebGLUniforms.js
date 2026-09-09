@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Uniforms of a program.
  * Those form a tree structure with a special top-level container for the root,
@@ -164,6 +165,7 @@ function setValueV1f( gl, v ) {
 
 	const cache = this.cache;
 
+	logger.warn(`setValueV1f(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( cache[ 0 ] === v ) return;
 
 	gl.uniform1f( this.addr, v );
@@ -177,6 +179,7 @@ function setValueV1f( gl, v ) {
 function setValueV2f( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV2f(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -204,6 +207,7 @@ function setValueV2f( gl, v ) {
 function setValueV3f( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV3f(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -244,6 +248,7 @@ function setValueV3f( gl, v ) {
 function setValueV4f( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV4f(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -276,6 +281,7 @@ function setValueM2( gl, v ) {
 
 	const cache = this.cache;
 	const elements = v.elements;
+	logger.warn(`setValueM2(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( elements === undefined ) {
 
@@ -303,6 +309,7 @@ function setValueM3( gl, v ) {
 
 	const cache = this.cache;
 	const elements = v.elements;
+	logger.warn(`setValueM3(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( elements === undefined ) {
 
@@ -330,6 +337,7 @@ function setValueM4( gl, v ) {
 
 	const cache = this.cache;
 	const elements = v.elements;
+	logger.warn(`setValueM4(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( elements === undefined ) {
 
@@ -359,6 +367,7 @@ function setValueV1i( gl, v ) {
 
 	const cache = this.cache;
 
+	logger.warn(`setValueV1i(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( cache[ 0 ] === v ) return;
 
 	gl.uniform1i( this.addr, v );
@@ -372,6 +381,7 @@ function setValueV1i( gl, v ) {
 function setValueV2i( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV2i(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -399,6 +409,7 @@ function setValueV2i( gl, v ) {
 function setValueV3i( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV3i(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -427,6 +438,7 @@ function setValueV3i( gl, v ) {
 function setValueV4i( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV4i(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -459,6 +471,7 @@ function setValueV1ui( gl, v ) {
 
 	const cache = this.cache;
 
+	logger.warn(`setValueV1ui(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( cache[ 0 ] === v ) return;
 
 	gl.uniform1ui( this.addr, v );
@@ -472,6 +485,7 @@ function setValueV1ui( gl, v ) {
 function setValueV2ui( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV2ui(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -499,6 +513,7 @@ function setValueV2ui( gl, v ) {
 function setValueV3ui( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV3ui(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -527,6 +542,7 @@ function setValueV3ui( gl, v ) {
 function setValueV4ui( gl, v ) {
 
 	const cache = this.cache;
+	logger.warn(`setValueV4ui(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( v.x !== undefined ) {
 
@@ -581,6 +597,7 @@ function setValueT1( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT1(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	textures.setTexture2D( v || emptyTexture2D, unit );
 
 }
@@ -597,6 +614,7 @@ function setValueT3D1( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT3D1(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	textures.setTexture3D( v || empty3dTexture, unit );
 
 }
@@ -613,6 +631,7 @@ function setValueT6( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT6(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	textures.setTextureCube( v || emptyCubeTexture, unit );
 
 }
@@ -629,6 +648,7 @@ function setValueT2DArray1( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT2DArray1(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	textures.setTexture2DArray( v || emptyArrayTexture, unit );
 
 }
@@ -680,6 +700,7 @@ function getSingularSetter( type ) {
 		case 0x8dcf: // INT_SAMPLER_2D_ARRAY
 		case 0x8dd7: // UNSIGNED_INT_SAMPLER_2D_ARRAY
 		case 0x8dc4: // SAMPLER_2D_ARRAY_SHADOW
+			logger.warn(`getSingularSetter(type)=${type}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return setValueT2DArray1;
 
 	}
@@ -693,6 +714,7 @@ function setValueV1fArray( gl, v ) {
 
 	gl.uniform1fv( this.addr, v );
 
+logger.warn(`setValueV1fArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of vectors (from flat array or array of THREE.VectorN)
@@ -700,6 +722,7 @@ function setValueV1fArray( gl, v ) {
 function setValueV2fArray( gl, v ) {
 
 	const data = flatten( v, this.size, 2 );
+	logger.warn(`setValueV2fArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	gl.uniform2fv( this.addr, data );
 
@@ -708,6 +731,7 @@ function setValueV2fArray( gl, v ) {
 function setValueV3fArray( gl, v ) {
 
 	const data = flatten( v, this.size, 3 );
+	logger.warn(`setValueV3fArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	gl.uniform3fv( this.addr, data );
 
@@ -716,6 +740,7 @@ function setValueV3fArray( gl, v ) {
 function setValueV4fArray( gl, v ) {
 
 	const data = flatten( v, this.size, 4 );
+	logger.warn(`setValueV4fArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	gl.uniform4fv( this.addr, data );
 
@@ -726,6 +751,7 @@ function setValueV4fArray( gl, v ) {
 function setValueM2Array( gl, v ) {
 
 	const data = flatten( v, this.size, 4 );
+	logger.warn(`setValueM2Array(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	gl.uniformMatrix2fv( this.addr, false, data );
 
@@ -734,6 +760,7 @@ function setValueM2Array( gl, v ) {
 function setValueM3Array( gl, v ) {
 
 	const data = flatten( v, this.size, 9 );
+	logger.warn(`setValueM3Array(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	gl.uniformMatrix3fv( this.addr, false, data );
 
@@ -742,6 +769,7 @@ function setValueM3Array( gl, v ) {
 function setValueM4Array( gl, v ) {
 
 	const data = flatten( v, this.size, 16 );
+	logger.warn(`setValueM4Array(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	gl.uniformMatrix4fv( this.addr, false, data );
 
@@ -753,6 +781,7 @@ function setValueV1iArray( gl, v ) {
 
 	gl.uniform1iv( this.addr, v );
 
+logger.warn(`setValueV1iArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of integer / boolean vectors (from flat array)
@@ -761,18 +790,21 @@ function setValueV2iArray( gl, v ) {
 
 	gl.uniform2iv( this.addr, v );
 
+logger.warn(`setValueV2iArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3iArray( gl, v ) {
 
 	gl.uniform3iv( this.addr, v );
 
+logger.warn(`setValueV3iArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4iArray( gl, v ) {
 
 	gl.uniform4iv( this.addr, v );
 
+logger.warn(`setValueV4iArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of unsigned integer
@@ -781,6 +813,7 @@ function setValueV1uiArray( gl, v ) {
 
 	gl.uniform1uiv( this.addr, v );
 
+logger.warn(`setValueV1uiArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 // Array of unsigned integer vectors (from flat array)
@@ -789,18 +822,21 @@ function setValueV2uiArray( gl, v ) {
 
 	gl.uniform2uiv( this.addr, v );
 
+logger.warn(`setValueV2uiArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV3uiArray( gl, v ) {
 
 	gl.uniform3uiv( this.addr, v );
 
+logger.warn(`setValueV3uiArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 function setValueV4uiArray( gl, v ) {
 
 	gl.uniform4uiv( this.addr, v );
 
+logger.warn(`setValueV4uiArray(gl,v)=${gl},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 
@@ -834,6 +870,7 @@ function setValueT1Array( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT1Array(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i !== n; ++ i ) {
 
 		textures.setTexture2D( v[ i ] || emptyTexture2D, units[ i ] );
@@ -858,6 +895,7 @@ function setValueT3DArray( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT3DArray(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i !== n; ++ i ) {
 
 		textures.setTexture3D( v[ i ] || empty3dTexture, units[ i ] );
@@ -882,6 +920,7 @@ function setValueT6Array( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT6Array(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i !== n; ++ i ) {
 
 		textures.setTextureCube( v[ i ] || emptyCubeTexture, units[ i ] );
@@ -906,6 +945,7 @@ function setValueT2DArrayArray( gl, v, textures ) {
 
 	}
 
+	logger.warn(`setValueT2DArrayArray(gl,v,textures)=${gl},${v},${textures}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i !== n; ++ i ) {
 
 		textures.setTexture2DArray( v[ i ] || emptyArrayTexture, units[ i ] );
@@ -962,6 +1002,7 @@ function getPureArraySetter( type ) {
 		case 0x8dcf: // INT_SAMPLER_2D_ARRAY
 		case 0x8dd7: // UNSIGNED_INT_SAMPLER_2D_ARRAY
 		case 0x8dc4: // SAMPLER_2D_ARRAY_SHADOW
+			logger.warn(`getPureArraySetter(type)=${type}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return setValueT2DArrayArray;
 
 	}
@@ -1046,6 +1087,7 @@ const RePathPart = /(\w+)(\])?(\[|\.)?/g;
 
 function addUniform( container, uniformObject ) {
 
+	logger.warn(`addUniform(container,uniformObject)=${container},${uniformObject}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	container.seq.push( uniformObject );
 	container.map[ uniformObject.id ] = uniformObject;
 
@@ -1159,6 +1201,7 @@ class WebGLUniforms {
 
 	setOptional( gl, object, name ) {
 
+		logger.warn(`setOptional(gl,object,name)=${gl},${object},${name}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const v = object[ name ];
 
 		if ( v !== undefined ) this.setValue( gl, name, v );
@@ -1181,6 +1224,7 @@ class WebGLUniforms {
 
 		}
 
+	logger.warn(`upload(gl,seq,values,textures)=${gl},${seq},${values},${textures}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	static seqWithValue( seq, values ) {

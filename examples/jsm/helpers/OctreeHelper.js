@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	LineSegments,
 	BufferGeometry,
@@ -56,6 +57,7 @@ class OctreeHelper extends LineSegments {
 
 		const vertices = [];
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		function traverse( tree ) {
 
 			for ( let i = 0; i < tree.length; i ++ ) {

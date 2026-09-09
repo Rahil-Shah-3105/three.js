@@ -1,3 +1,4 @@
+const logger = console;
 import { LightShadow } from './LightShadow.js';
 import { RAD2DEG } from '../math/MathUtils.js';
 import { PerspectiveCamera } from '../cameras/PerspectiveCamera.js';
@@ -61,6 +62,7 @@ class SpotLightShadow extends LightShadow {
 
 		}
 
+		logger.warn(`updateMatrices(light)=${light}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		super.updateMatrices( light );
 
 	}

@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { vectorComponents } from '../core/constants.js';
 
@@ -103,6 +104,7 @@ class AssignNode extends TempNode {
 		scopeData.assign = true;
 
 		const properties = builder.getNodeProperties( this );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		properties.sourceNode = sourceNode;
 		properties.targetNode = targetNode.context( { assign: true } );
 

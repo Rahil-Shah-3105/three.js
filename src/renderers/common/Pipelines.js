@@ -2,6 +2,7 @@ import DataMap from './DataMap.js';
 import RenderObjectPipeline from './RenderObjectPipeline.js';
 import ComputePipeline from './ComputePipeline.js';
 import ProgrammableStage from './ProgrammableStage.js';
+const logger = console;
 
 /**
  * This renderer module manages the pipelines of the renderer.
@@ -90,6 +91,7 @@ class Pipelines extends DataMap {
 
 		const data = this.get( computeNode );
 
+		logger.warn(`getForCompute(computeNode,bindings,promises)=${computeNode},${bindings},${promises}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._needsComputeUpdate( computeNode ) ) {
 
 			const previousPipeline = data.pipeline;
@@ -164,6 +166,7 @@ class Pipelines extends DataMap {
 
 		const data = this.get( renderObject );
 
+		logger.warn(`getForRender(renderObject,promises)=${renderObject},${promises}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._needsRenderUpdate( renderObject ) ) {
 
 			const previousPipeline = data.pipeline;
@@ -257,6 +260,7 @@ class Pipelines extends DataMap {
 
 		const data = this.get( renderObject );
 		const pipeline = data.pipeline;
+		logger.warn(`isReady(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( pipeline === undefined ) return false;
 
@@ -276,6 +280,7 @@ class Pipelines extends DataMap {
 
 		const pipeline = this.get( object ).pipeline;
 
+		logger.warn(`delete(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( pipeline ) {
 
 			// pipeline
@@ -333,6 +338,7 @@ class Pipelines extends DataMap {
 
 		this.getForRender( renderObject );
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

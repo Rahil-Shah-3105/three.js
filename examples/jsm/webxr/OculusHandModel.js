@@ -1,3 +1,4 @@
+const logger = console;
 import { Object3D, Sphere, Box3 } from 'three';
 import { XRHandMeshModel } from './XRHandMeshModel.js';
 
@@ -110,6 +111,7 @@ class OculusHandModel extends Object3D {
 	updateMatrixWorld( force ) {
 
 		super.updateMatrixWorld( force );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.motionController ) {
 
@@ -129,6 +131,7 @@ class OculusHandModel extends Object3D {
 		const indexFingerTip = this.controller.joints[ POINTING_JOINT ];
 		if ( indexFingerTip ) {
 
+			logger.warn(`getPointerPosition()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return indexFingerTip.position;
 
 		} else {

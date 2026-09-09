@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { SetUuidCommand } from './SetUuidCommand.js';
 import { SetValueCommand } from './SetValueCommand.js';
@@ -47,6 +48,7 @@ class SetSceneCommand extends Command {
 
 		}
 
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.editor.signals.sceneGraphChanged.active = true;
 		this.editor.signals.sceneGraphChanged.dispatch();
 

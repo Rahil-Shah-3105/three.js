@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive XR sessions based on WebXR. The button can be created
@@ -27,6 +28,7 @@ class XRButton {
 
 		const button = document.createElement( 'button' );
 
+		logger.warn(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		function showStartXR( mode ) {
 
 			let currentSession = null;
@@ -136,6 +138,7 @@ class XRButton {
 
 			button.onmouseenter = null;
 			button.onmouseleave = null;
+			logger.warn(`disableButton()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			button.onclick = null;
 

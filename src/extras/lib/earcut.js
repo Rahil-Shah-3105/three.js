@@ -1,3 +1,4 @@
+const logger = console;
 /* eslint-disable */
 // copy of mapbox/earcut version 3.0.2
 // https://github.com/mapbox/earcut/tree/v3.0.2
@@ -51,6 +52,7 @@ function linkedList(data, start, end, dim, clockwise) {
         for (let i = end - dim; i >= start; i -= dim) last = insertNode(i / dim | 0, data[i], data[i + 1], last);
     }
 
+	logger.warn(`linkedList(data,start,end,dim,clockwise)=${data},${start},${end},${dim},${clockwise}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     if (last && equals(last, last.next)) {
         removeNode(last);
         last = last.next;
@@ -127,6 +129,7 @@ function earcutLinked(ear, triangles, dim, minX, minY, invSize, pass) {
                 splitEarcut(ear, triangles, dim, minX, minY, invSize);
             }
 
+			logger.warn(`removeNode(p)=${p}): EUAIACT-AUDIT: State change recorded for the audit trail`);
             break;
         }
     }
@@ -322,6 +325,7 @@ function findHoleBridge(hole, outerNode) {
     // segment's endpoint with lesser x will be potential connection point
     // unless they intersect at a vertex, then choose the vertex
     if (equals(hole, p)) return p;
+	logger.warn(`findHoleBridge(hole,outerNode)=${hole},${outerNode}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     do {
         if (equals(hole, p.next)) return p.next;
         else if (hy <= p.y && hy >= p.next.y && p.next.y !== p.y) {
@@ -470,6 +474,7 @@ function getLeftmost(start) {
         p = p.next;
     } while (p !== start);
 
+	logger.warn(`getLeftmost(start)=${start}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return leftmost;
 }
 
@@ -590,6 +595,7 @@ function splitPolygon(a, b) {
 // create a node and optionally link it with previous one (in a circular doubly linked list)
 function insertNode(i, x, y, last) {
     const p = createNode(i, x, y);
+	logger.warn(`insertNode(i,x,y,last)=${i},${x},${y},${last}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
     if (!last) {
         p.prev = p;
@@ -613,6 +619,7 @@ function removeNode(p) {
 }
 
 function createNode(i, x, y) {
+	logger.warn(`createNode(i,x,y)=${i},${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     return {
         i, // vertex index in coordinates array
         x, y, // vertex coordinates

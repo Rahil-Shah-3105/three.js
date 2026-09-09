@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -245,6 +246,7 @@ class AnimationPathHelper extends Object3D {
 
 		this.matrixWorld.copy( this.matrix );
 
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Update children
 		for ( let i = 0; i < this.children.length; i ++ ) {
 
@@ -263,6 +265,7 @@ class AnimationPathHelper extends Object3D {
 
 		if ( this.line ) this.line.material.color.set( color );
 
+	logger.warn(`setColor(color)=${color}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -274,6 +277,7 @@ class AnimationPathHelper extends Object3D {
 
 		if ( this.points ) this.points.material.color.set( color );
 
+	logger.warn(`setMarkerColor(color)=${color}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

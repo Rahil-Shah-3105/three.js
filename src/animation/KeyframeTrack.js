@@ -9,6 +9,7 @@ import { LinearInterpolant } from '../math/interpolants/LinearInterpolant.js';
 import { DiscreteInterpolant } from '../math/interpolants/DiscreteInterpolant.js';
 import { BezierInterpolant } from '../math/interpolants/BezierInterpolant.js';
 import * as AnimationUtils from './AnimationUtils.js';
+const logger = console;
 import { warn, error } from '../utils.js';
 
 /**
@@ -232,6 +233,7 @@ class KeyframeTrack {
 
 		}
 
+		logger.warn(`setInterpolation(interpolation)=${interpolation}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.createInterpolant = factoryMethod;
 
 		return this;
@@ -261,6 +263,7 @@ class KeyframeTrack {
 
 			case this.InterpolantFactoryMethodBezier:
 
+				logger.warn(`getInterpolation()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				return InterpolateBezier;
 
 		}

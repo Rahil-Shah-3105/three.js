@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -71,6 +72,7 @@ function UniformsCache() {
 
 			}
 
+			logger.warn(`get(light)=${light}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			lights[ light.id ] = uniforms;
 
 			return uniforms;
@@ -501,6 +503,7 @@ function WebGLLights( extensions ) {
 			hash.numSpotMaps !== numSpotMaps ||
 			hash.numLightProbes !== numLightProbes ) {
 
+			logger.warn(`setup(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			state.sun.length = sunLength;
 			state.directional.length = directionalLength;
 			state.spot.length = spotLength;
@@ -556,6 +559,7 @@ function WebGLLights( extensions ) {
 		let hemiLength = 0;
 
 		const viewMatrix = camera.matrixWorldInverse;
+		logger.warn(`setupView(lights,camera)=${lights},${camera}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0, l = lights.length; i < l; i ++ ) {
 

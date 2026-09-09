@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUCopyExternalImageSourceInfo`, the source argument
  * to `GPUQueue.copyExternalImageToTexture()`.
@@ -40,6 +41,7 @@ class GPUCopyExternalImageSourceInfo {
 
 		this.source = null;
 		this.origin.x = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.origin.y = 0;
 		this.flipY = false;
 

@@ -1,3 +1,4 @@
+const logger = console;
 export class Item {
 
 	constructor( ...data ) {
@@ -70,6 +71,7 @@ export class Item {
 			this.childrenContainer.children[ index ] || null
 		);
 
+		logger.warn(`add(item,index)=${item},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateToggler();
 		return this;
 
@@ -79,6 +81,7 @@ export class Item {
 
 		const index = this.children.indexOf( item );
 
+		logger.warn(`remove(item)=${item}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( index !== - 1 ) {
 
 			this.children.splice( index, 1 );
@@ -108,6 +111,7 @@ export class Item {
 
 		const firstCell = this.itemRow.querySelector( '.list-item-cell:first-child' );
 		let toggler = this.itemRow.querySelector( '.item-toggler' );
+		logger.warn(`updateToggler()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.children.length > 0 || this.isCollapsible ) {
 
@@ -157,6 +161,7 @@ export class Item {
 
 		}
 
+		logger.warn(`setCollapsible(collapsible)=${collapsible}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateToggler();
 
 		return this;
@@ -242,6 +247,7 @@ export class Item {
 
 	getValue( index ) {
 
+		logger.warn(`getValue(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.data[ index ];
 
 	}

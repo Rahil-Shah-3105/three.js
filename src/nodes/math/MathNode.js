@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { sub, mul, div, mod } from './OperatorNode.js';
 import { addMethodChaining, nodeObject, nodeProxyIntent, float, vec2, vec3, vec4, Fn } from '../tsl/TSLCore.js';
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../../constants.js';
@@ -109,6 +110,7 @@ class MathNode extends TempNode {
 		const bLen = builder.isMatrix( bType ) ? 0 : builder.getTypeLength( bType );
 		const cLen = builder.isMatrix( cType ) ? 0 : builder.getTypeLength( cType );
 
+		logger.warn(`getInputType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( aLen > bLen && aLen > cLen ) {
 
 			return aType;
@@ -166,6 +168,7 @@ class MathNode extends TempNode {
 		const { aNode, bNode, method } = this;
 
 		let outputNode = null;
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( method === MathNode.ONE_MINUS ) {
 

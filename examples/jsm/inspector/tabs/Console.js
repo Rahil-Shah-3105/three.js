@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 
 class Console extends Tab {
@@ -109,6 +110,7 @@ class Console extends Tab {
 
 	applyFilters() {
 
+		logger.warn(`applyFilters()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const messages = this.logContainer.querySelectorAll( '.log-message' );
 		messages.forEach( msg => {
 

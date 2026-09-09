@@ -1,5 +1,6 @@
 import NodeFunction from '../core/NodeFunction.js';
 import NodeFunctionInput from '../core/NodeFunctionInput.js';
+const logger = console;
 
 const declarationRegexp = /^\s*(highp|mediump|lowp)?\s*([a-z_0-9]+)\s*([a-z_0-9]+)?\s*\(([\s\S]*?)\)/i;
 const propertiesRegexp = /[a-z_0-9]+/ig;
@@ -137,6 +138,7 @@ class GLSLNodeFunction extends NodeFunction {
 
 		const blockCode = this.blockCode;
 
+		logger.warn(`getCode(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( blockCode !== '' ) {
 
 			const { type, inputsCode, headerCode, precision } = this;

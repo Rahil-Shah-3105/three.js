@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -55,6 +56,7 @@ class USDLoader extends Loader {
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -81,6 +83,7 @@ class USDLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -124,6 +127,7 @@ class USDLoader extends Loader {
 			const lastSlash = filename.lastIndexOf( '/' );
 			if ( lastSlash > lastDot ) return '';
 
+			logger.warn(`getLowercaseExtension(filename)=${filename}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return filename.slice( lastDot + 1 ).toLowerCase();
 
 		}
@@ -132,6 +136,7 @@ class USDLoader extends Loader {
 
 			const data = {};
 
+			logger.warn(`parseAssets(zip)=${zip}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( const filename in zip ) {
 
 				const fileBytes = zip[ filename ];
@@ -215,6 +220,7 @@ class USDLoader extends Loader {
 
 			}
 
+			logger.warn(`findUSD(zip)=${zip}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( isCrate ) {
 
 				return { file: zip[ firstFileName ], filename: firstFileName, basePath };

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -53,6 +54,7 @@ export class SaturationModule extends Module {
 
 		const [ nr, ng, nb ] = hsvToRgb( h, s, v );
 		target[ 0 ] = nr;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = ng;
 		target[ 2 ] = nb;
 		return target;
@@ -62,6 +64,7 @@ export class SaturationModule extends Module {
 	reset() {
 
 		this.params.saturation = 1.0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -71,6 +74,7 @@ export class SaturationModule extends Module {
 
 		this.saturationControl._setValue( this.params.saturation );
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { materialReference } from '../../nodes/accessors/MaterialReferenceNode.js';
 import { diffuseColor } from '../../nodes/core/PropertyNode.js';
 import { vec3 } from '../../nodes/tsl/TSLBase.js';
@@ -67,6 +68,7 @@ class MeshMatcapNodeMaterial extends NodeMaterial {
 
 		}
 
+		logger.warn(`setupVariants(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		diffuseColor.rgb.mulAssign( matcapColor.rgb );
 
 	}

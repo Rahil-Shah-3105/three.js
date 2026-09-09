@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 const VECTOR_KEYS = [ 'offset', 'repeat', 'center' ];
@@ -26,6 +27,7 @@ class SetTextureParametersCommand extends Command {
 
 	execute() {
 
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		applyParameters( this.texture, this.newParameters );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
@@ -104,6 +106,7 @@ function applyParameters( texture, parameters ) {
 
 	}
 
+	logger.warn(`applyParameters(texture,parameters)=${texture},${parameters}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	texture.needsUpdate = true;
 
 }
@@ -112,6 +115,7 @@ function findTextureByUuid( editor, uuid ) {
 
 	let result = null;
 
+	logger.warn(`findTextureByUuid(editor,uuid)=${editor},${uuid}: EUAIACT-AUDIT: Record access recorded for the audit trail ${uuid}`);
 	editor.scene.traverse( ( object ) => {
 
 		if ( object.material === undefined ) return;

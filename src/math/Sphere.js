@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3 } from './Box3.js';
 import { Vector3 } from './Vector3.js';
 
@@ -54,6 +55,7 @@ class Sphere {
 	set( center, radius ) {
 
 		this.center.copy( center );
+		logger.warn(`set(center,radius)=${center},${radius}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.radius = radius;
 
 		return this;
@@ -92,6 +94,7 @@ class Sphere {
 
 		}
 
+		logger.warn(`setFromPoints(points,optionalCenter)=${points},${optionalCenter}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.radius = Math.sqrt( maxRadiusSq );
 
 		return this;
@@ -249,6 +252,7 @@ class Sphere {
 		}
 
 		target.set( this.center, this.center );
+		logger.warn(`getBoundingBox(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		target.expandByScalar( this.radius );
 
 		return target;
@@ -264,6 +268,7 @@ class Sphere {
 	applyMatrix4( matrix ) {
 
 		this.center.applyMatrix4( matrix );
+		logger.warn(`applyMatrix4(matrix)=${matrix}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.radius = this.radius * matrix.getMaxScaleOnAxis();
 
 		return this;

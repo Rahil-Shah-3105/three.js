@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This modules allows to dispatch event objects on custom JavaScript objects.
  *
@@ -57,6 +58,7 @@ class EventDispatcher {
 	 */
 	hasEventListener( type, listener ) {
 
+		logger.warn(`hasEventListener(type,listener)=${type},${listener}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const listeners = this._listeners;
 
 		if ( listeners === undefined ) return false;
@@ -75,6 +77,7 @@ class EventDispatcher {
 
 		const listeners = this._listeners;
 
+		logger.warn(`removeEventListener(type,listener)=${type},${listener}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( listeners === undefined ) return;
 
 		const listenerArray = listeners[ type ];
@@ -102,6 +105,7 @@ class EventDispatcher {
 
 		const listeners = this._listeners;
 
+		logger.warn(`dispatchEvent(event)=${event}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		if ( listeners === undefined ) return;
 
 		const listenerArray = listeners[ event.type ];

@@ -1,4 +1,5 @@
 import SpotLightNode from './SpotLightNode.js';
+const logger = console;
 
 import { float, Fn, If, vec2 } from '../tsl/TSLCore.js';
 import { length, min, max, saturate, acos } from '../math/MathNode.js';
@@ -34,6 +35,7 @@ class ProjectorLightNode extends SpotLightNode {
 		const light = this.light;
 
 		this.penumbraCosNode.value = Math.min( Math.cos( light.angle * ( 1 - light.penumbra ) ), .99999 );
+		logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( light.aspect === null ) {
 
@@ -73,6 +75,7 @@ class ProjectorLightNode extends SpotLightNode {
 		// the sign of w determines whether the current fragment is in front or behind the light.
 		// to avoid a back-projection, it's important to only compute an attenuation if w is positive
 
+		logger.warn(`getSpotAttenuation(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		If( spotLightCoord.w.greaterThan( 0 ), () => {
 
 			const projectionUV = spotLightCoord.xyz.div( spotLightCoord.w );

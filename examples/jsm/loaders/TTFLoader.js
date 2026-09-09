@@ -3,6 +3,7 @@ import {
 	Loader
 } from 'three';
 import opentype from 'https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm';
+const logger = console;
 
 /**
  * A loader for the TTF format.
@@ -56,6 +57,7 @@ class TTFLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( buffer ) {
@@ -82,6 +84,7 @@ class TTFLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -102,6 +105,7 @@ class TTFLoader extends Loader {
 			const glyphIndexMap = font.encoding.cmap.glyphIndexMap;
 			const unicodes = Object.keys( glyphIndexMap );
 
+			logger.warn(`convert(font,reversed)=${font},${reversed}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			for ( let i = 0; i < unicodes.length; i ++ ) {
 
 				const unicode = unicodes[ i ];
@@ -191,6 +195,7 @@ class TTFLoader extends Loader {
 
 		function reverseCommands( commands ) {
 
+			logger.warn(`parse(arraybuffer)=${arraybuffer}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			const paths = [];
 			let path;
 

@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject, vec4 } from '../tsl/TSLCore.js';
 import { rendererReference } from '../accessors/RendererReferenceNode.js';
 
@@ -76,6 +77,7 @@ class ToneMappingNode extends TempNode {
 	 */
 	setToneMapping( value ) {
 
+		logger.warn(`setToneMapping(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._toneMapping = value;
 
 		return this;
@@ -104,6 +106,7 @@ class ToneMappingNode extends TempNode {
 
 		const toneMappingFn = builder.renderer.library.getToneMappingFunction( toneMapping );
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( toneMappingFn !== null ) {
 
 			outputNode = vec4( toneMappingFn( colorNode.rgb, this.exposureNode ), colorNode.a );

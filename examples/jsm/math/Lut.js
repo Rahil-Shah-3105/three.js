@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	LinearSRGBColorSpace,
@@ -85,6 +86,7 @@ class Lut {
 	 */
 	set( value ) {
 
+		logger.warn(`set(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( value.isLut === true ) {
 
 			this.copy( value );
@@ -103,6 +105,7 @@ class Lut {
 	 */
 	setMin( min ) {
 
+		logger.warn(`setMin(min)=${min}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.minV = min;
 
 		return this;
@@ -117,6 +120,7 @@ class Lut {
 	 */
 	setMax( max ) {
 
+		logger.warn(`setMax(max)=${max}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.maxV = max;
 
 		return this;
@@ -173,6 +177,7 @@ class Lut {
 
 		// sample at 1
 
+		logger.warn(`setColorMap(colormap,count)=${colormap},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.lut.push( new Color( this.map[ this.map.length - 1 ][ 1 ] ) );
 
 		return this;
@@ -209,6 +214,7 @@ class Lut {
 
 		alpha = ( alpha - this.minV ) / ( this.maxV - this.minV );
 
+		logger.warn(`getColor(alpha)=${alpha}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const colorPosition = Math.round( alpha * this.n );
 
 		return this.lut[ colorPosition ];
@@ -225,6 +231,7 @@ class Lut {
 	 */
 	addColorMap( name, arrayOfColors ) {
 
+		logger.warn(`addColorMap(name,arrayOfColors)=${name},${arrayOfColors}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		ColorMapKeywords[ name ] = arrayOfColors;
 
 		return this;
@@ -242,6 +249,7 @@ class Lut {
 		canvas.width = 1;
 		canvas.height = this.n;
 
+		logger.warn(`createCanvas()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateCanvas( canvas );
 
 		return canvas;
@@ -297,6 +305,7 @@ class Lut {
 
 		}
 
+		logger.warn(`updateCanvas(canvas)=${canvas}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		ctx.putImageData( imageData, 0, 0 );
 
 		return canvas;

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../../math/Vector3.js';
 import { Curve } from '../core/Curve.js';
 
@@ -254,6 +255,7 @@ class CatmullRomCurve3 extends Curve {
 			pz.calc( weight )
 		);
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return point;
 
 	}

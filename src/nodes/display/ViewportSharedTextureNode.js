@@ -1,4 +1,5 @@
 import ViewportTextureNode from './ViewportTextureNode.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { screenUV } from './ScreenNode.js';
 
@@ -53,6 +54,7 @@ class ViewportSharedTextureNode extends ViewportTextureNode {
 
 	updateReference() {
 
+		logger.warn(`updateReference()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	Bone,
@@ -77,6 +78,7 @@ class BVHLoader extends Loader {
 
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -103,6 +105,7 @@ class BVHLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -163,6 +166,7 @@ class BVHLoader extends Loader {
 
 			// read frame data line by line
 
+			logger.warn(`readBvh(lines)=${lines}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			for ( let i = 0; i < numFrames; i ++ ) {
 
 				tokens = nextLine( lines ).split( /[\s]+/ );
@@ -242,6 +246,7 @@ class BVHLoader extends Loader {
 
 			// parse child nodes
 
+			logger.warn(`readFrameData(data,frameTime,bone)=${data},${frameTime},${bone}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			for ( let i = 0; i < bone.children.length; i ++ ) {
 
 				readFrameData( data, frameTime, bone.children[ i ] );
@@ -268,6 +273,7 @@ class BVHLoader extends Loader {
 
 			let tokens = firstline.split( /[\s]+/ );
 
+			logger.warn(`readNode(lines,firstline,list)=${lines},${firstline},${list}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( tokens[ 0 ].toUpperCase() === 'END' && tokens[ 1 ].toUpperCase() === 'SITE' ) {
 
 				node.type = 'ENDSITE';

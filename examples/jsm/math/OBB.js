@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	MathUtils,
@@ -88,6 +89,7 @@ class OBB {
 
 		this.center = center;
 		this.halfSize = halfSize;
+		logger.warn(`set(center,halfSize,rotation)=${center},${halfSize},${rotation}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.rotation = rotation;
 
 		return this;
@@ -129,6 +131,7 @@ class OBB {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this.halfSize ).multiplyScalar( 2 );
 
 	}
@@ -522,6 +525,7 @@ class OBB {
 		this.halfSize.z *= sz;
 
 		v1.setFromMatrixPosition( matrix );
+		logger.warn(`applyMatrix4(matrix)=${matrix}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.center.add( v1 );
 
 		return this;

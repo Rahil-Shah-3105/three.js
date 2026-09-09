@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { uniform } from '../core/UniformNode.js';
@@ -82,6 +83,7 @@ class ScreenNode extends Node {
 
 		}
 
+		logger.warn(`getUpdateType()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateType = updateType;
 
 		return updateType;
@@ -97,6 +99,7 @@ class ScreenNode extends Node {
 	update( { renderer } ) {
 
 		const renderTarget = renderer.getRenderTarget();
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.scope === ScreenNode.VIEWPORT ) {
 
@@ -135,6 +138,7 @@ class ScreenNode extends Node {
 
 		let output = null;
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( scope === ScreenNode.SIZE ) {
 
 			output = uniform( _screenSizeVec || ( _screenSizeVec = new Vector2() ) ).setGroup( renderGroup );

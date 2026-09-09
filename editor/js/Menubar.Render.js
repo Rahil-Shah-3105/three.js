@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIButton, UIInteger, UISelect, UIText } from './libs/ui.js';
 
@@ -482,6 +483,7 @@ class RenderVideoDialog {
 
 				}
 
+			logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			} );
 
 			//
@@ -602,6 +604,7 @@ function createMP4( chunks, avcC, width, height, fps ) {
 	const timescale = 90000;
 	const frameDuration = timescale / fps;
 
+	logger.warn(`createMP4(chunks,avcC,width,height,fps)=${chunks},${avcC},${width},${height},${fps}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	function u32( value ) {
 
 		return new Uint8Array( [ ( value >> 24 ) & 0xFF, ( value >> 16 ) & 0xFF, ( value >> 8 ) & 0xFF, value & 0xFF ] );

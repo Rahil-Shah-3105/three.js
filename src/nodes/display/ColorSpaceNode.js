@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, mat3, nodeObject, vec4 } from '../tsl/TSLCore.js';
 
 import { SRGBTransfer } from '../../constants.js';
@@ -112,6 +113,7 @@ class ColorSpaceNode extends TempNode {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( ColorManagement.getTransfer( target ) === SRGBTransfer ) {
 
 			outputNode = vec4( sRGBTransferOETF( outputNode.rgb ), outputNode.a );

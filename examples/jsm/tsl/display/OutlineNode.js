@@ -1,3 +1,4 @@
+const logger = console;
 import { DepthTexture, FloatType, RenderTarget, Vector2, TempNode, QuadMesh, NodeMaterial, SpriteNodeMaterial, RendererUtils, NodeUpdateType } from 'three/webgpu';
 import { Loop, int, exp, min, float, mul, uv, vec2, vec3, Fn, textureSize, orthographicDepthToViewZ, screenUV, nodeObject, uniform, vec4, passTexture, texture, perspectiveDepthToViewZ, positionView, reference, color } from 'three/tsl';
 
@@ -445,6 +446,7 @@ class OutlineNode extends TempNode {
 		resx = Math.round( resx / 2 );
 		resy = Math.round( resy / 2 );
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._renderTargetEdgeBuffer2.setSize( resx, resy );
 		this._renderTargetBlurBuffer2.setSize( resx, resy );
 
@@ -601,6 +603,7 @@ class OutlineNode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererAndSceneState( renderer, scene, _rendererState );
 
 	}
@@ -631,6 +634,7 @@ class OutlineNode extends TempNode {
 
 			}
 
+			logger.warn(`prepareMask()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			const depthTest = positionView.z.lessThanEqual( viewZNode ).select( 1, 0 );
 			return vec3( 0.0, depthTest, 1.0 );
 
@@ -736,6 +740,7 @@ class OutlineNode extends TempNode {
 		} );
 
 		this._compositeMaterial.fragmentNode = composite();
+		logger.warn(`setup()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		this._compositeMaterial.needsUpdate = true;
 
 		return this._textureNode;

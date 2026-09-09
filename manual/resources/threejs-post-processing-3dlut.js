@@ -1,3 +1,4 @@
+const logger = console;
 {
 
 	class Waiter {
@@ -20,6 +21,7 @@
 		elem.data = '';
 		elem.data = data;
 		const waiter = new Waiter();
+		logger.warn(`getSVGDocument(elem)=${elem}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		elem.addEventListener( 'load', waiter.resolve );
 		await waiter.promise;
 		return elem.getSVGDocument();
@@ -133,6 +135,7 @@
 
 		}
 
+		logger.warn(`createDiagram(base)=${base}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		info.init( base );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { ColorManagement } from '../../math/ColorManagement.js';
 import { warn } from '../../utils.js';
 
@@ -138,6 +139,7 @@ export function getUnlitUniformColorSpace( renderer ) {
 
 	// https://github.com/mrdoob/three.js/issues/27868
 	if ( currentRenderTarget.isXRRenderTarget === true ) {
+	logger.warn(`getUnlitUniformColorSpace(renderer)=${renderer}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		return currentRenderTarget.texture.colorSpace;
 

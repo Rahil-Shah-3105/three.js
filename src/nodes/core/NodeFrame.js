@@ -1,3 +1,4 @@
+const logger = console;
 import { NodeUpdateType } from './constants.js';
 
 /**
@@ -148,6 +149,7 @@ class NodeFrame {
 
 		const updateType = node.getUpdateBeforeType();
 		const reference = node.updateReference( this );
+		logger.warn(`updateBeforeNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( updateType === NodeUpdateType.FRAME ) {
 
@@ -205,6 +207,7 @@ class NodeFrame {
 
 		const updateType = node.getUpdateAfterType();
 		const reference = node.updateReference( this );
+		logger.warn(`updateAfterNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( updateType === NodeUpdateType.FRAME ) {
 
@@ -254,6 +257,7 @@ class NodeFrame {
 
 		const updateType = node.getUpdateType();
 		const reference = node.updateReference( this );
+		logger.warn(`updateNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( updateType === NodeUpdateType.FRAME ) {
 
@@ -304,6 +308,7 @@ class NodeFrame {
 		this.deltaTime = ( performance.now() - this.lastTime ) / 1000;
 
 		this.lastTime = performance.now();
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.time += this.deltaTime;
 

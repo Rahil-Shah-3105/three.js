@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { property, vec3 } from '../tsl/TSLBase.js';
 import { hashArray } from '../core/NodeUtils.js';
 import { warn } from '../../utils.js';
@@ -184,6 +185,7 @@ class LightsNode extends Node {
 
 		const nodeData = builder.getDataFromNode( this );
 
+		logger.warn(`getHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeData.lightNodesHash === undefined ) {
 
 			const lightNodes = this.setupLightsNode( builder );
@@ -246,6 +248,7 @@ class LightsNode extends Node {
 		const lights = sortLights( [ ...materialLightings, ...builtinLights ] );
 		const nodeLibrary = builder.renderer.library;
 
+		logger.warn(`setupLightsNode(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const light of lights ) {
 
 			if ( light.isNode ) {
@@ -310,6 +313,7 @@ class LightsNode extends Node {
 			reflectedLight
 		}, builder );
 
+	logger.warn(`setupDirectLight(builder,lightNode,lightData)=${builder},${lightNode},${lightData}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -346,12 +350,14 @@ class LightsNode extends Node {
 
 		}
 
+	logger.warn(`setupLights(builder,lightNodes)=${builder},${lightNodes}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getLightNodes( builder ) {
 
 		const nodeData = builder.getDataFromNode( this );
 
+		logger.warn(`getLightNodes(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeData.lightNodes === undefined ) {
 
 			nodeData.lightNodes = this.setupLightsNode( builder );
@@ -429,6 +435,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		builder.lightsNode = currentLightsNode;
 
 		return outgoingLightNode;
@@ -443,6 +450,7 @@ class LightsNode extends Node {
 	 */
 	setLights( lights ) {
 
+		logger.warn(`setLights(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._lights = lights;
 
 		return this;

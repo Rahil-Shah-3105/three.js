@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 
 /**
@@ -41,6 +42,7 @@ class Color4 extends Color {
 	 */
 	set( r, g, b, a = 1 ) {
 
+		logger.warn(`set(r,g,b,a)=${r},${g},${b},${a}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.a = a;
 
 		return super.set( r, g, b );

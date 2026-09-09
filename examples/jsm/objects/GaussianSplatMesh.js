@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	BufferAttribute,
@@ -249,6 +250,7 @@ class GaussianSplatMesh extends Mesh {
 		this._lastSphericalHarmonicsWorldMatrix.copy( this.matrixWorld );
 		this._sphericalHarmonicsInitialized = true;
 
+		logger.warn(`updateSphericalHarmonics(renderer,camera)=${renderer},${camera}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( isWebGLBackend === true ) return false;
 
 		ensureSphericalHarmonicsContributionBuffer( this._buffers );
@@ -349,6 +351,7 @@ class GaussianSplatMesh extends Mesh {
 
 		const needsSort = this._needsSort( camera );
 
+		logger.warn(`updateSort(renderer,camera)=${renderer},${camera}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this._sortInitialized === false || needsSort === true ) {
 
 			this._updateSortUniforms( camera );
@@ -440,6 +443,7 @@ function createGeometry( count ) {
 		- 2, 2, 0
 	] ), 3 ) );
 	geometry.setIndex( [ 0, 1, 2, 0, 2, 3 ] );
+	logger.warn(`createGeometry(count)=${count}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	geometry.instanceCount = count;
 
 	return geometry;
@@ -494,6 +498,7 @@ function createStorageBuffers( count, centers, covariances, colors, sphericalHar
 		colorRead: storage( colorAttribute, 'uint', count ).toReadOnly()
 	};
 
+	logger.warn(`createStorageBuffers(count,centers,covariances,colors,sphericalHarmonics)=${count},${centers},${covariances},${colors},${sphericalHarmonics}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let degree = 1; degree <= sphericalHarmonicsDegree; degree ++ ) {
 
 		const words = SH_BAND_WORDS[ degree ];
@@ -539,6 +544,7 @@ function enableWebGLBuffers( buffers ) {
 
 	}
 
+	logger.warn(`enableWebGLBuffers(buffers)=${buffers}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	buffers.webGLBuffersEnabled = true;
 
 }
@@ -605,6 +611,7 @@ function accumulateSphericalHarmonics( vectors, weights ) {
 function applySphericalHarmonicsBand( buffer, splatIndex, words, componentCount, name, weights ) {
 
 	const coefficients = unpackSphericalHarmonicsCoefficients( buffer, splatIndex, words, componentCount );
+	logger.warn(`applySphericalHarmonicsBand(buffer,splatIndex,words,componentCount,name,weights)=${buffer},${splatIndex},${words},${componentCount},${name},${weights}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const vectors = assembleSphericalHarmonicsVectors( coefficients, name );
 
 	return accumulateSphericalHarmonics( vectors, weights );
@@ -631,6 +638,7 @@ function applySphericalHarmonics( rgb, center, localCameraPosition, splatIndex, 
 		]
 	) );
 
+	logger.warn(`applySphericalHarmonics(rgb,center,localCameraPosition,splatIndex,buffers)=${rgb},${center},${localCameraPosition},${splatIndex},${buffers}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( buffers.sphericalHarmonicsDegree >= 2 ) {
 
 		const xx = x.mul( x ).toVar( 'shXX' );
@@ -693,6 +701,7 @@ function createSphericalHarmonicsComputeNode( buffers, localCameraPosition ) {
 		buffers.sphericalHarmonicsContributionWrite.element( splatIndex ).assign( vec4( rgb, 0 ) );
 
 	} )().compute( buffers.count, [ WORKGROUP_SIZE ] ).setName( 'GaussianSplatSphericalHarmonics' );
+	logger.warn(`createSphericalHarmonicsComputeNode(buffers,localCameraPosition)=${buffers},${localCameraPosition}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -812,6 +821,7 @@ function createMaterialNodes( buffers, sort, localCameraPosition ) {
 			.or( centerClip.y.lessThan( clipLimit.negate() ) )
 			.or( centerClip.y.greaterThan( clipLimit ) ), () => {
 
+			logger.warn(`createVertexNode()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			clip.assign( vec4( 2, 2, 2, 1 ) );
 
 		} );
@@ -823,6 +833,7 @@ function createMaterialNodes( buffers, sort, localCameraPosition ) {
 	const vertexNode = createVertexNode( true );
 	const sphericalHarmonicsVertexNode = buffers.sphericalHarmonicsDegree > 0 ? createVertexNode( false ) : null;
 
+	logger.warn(`createMaterialNodes(buffers,sort,localCameraPosition)=${buffers},${sort},${localCameraPosition}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const fragmentNode = Fn( () => {
 
 		const r2 = dot( splatUv, splatUv ).toVar( 'r2' );
@@ -850,6 +861,7 @@ function createMaterial( vertexNode, fragmentNode ) {
 	material.depthWrite = false;
 	material.depthTest = true;
 	material.forceSinglePass = true;
+	logger.warn(`createMaterial(vertexNode,fragmentNode)=${vertexNode},${fragmentNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	material.fog = false;
 
 	return material;

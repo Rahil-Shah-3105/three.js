@@ -4,6 +4,7 @@ import { submit } from './WebGPUUtils.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from '../descriptors/GPUCommandEncoderDescriptor.js';
 import GPUQuerySetDescriptor from '../descriptors/GPUQuerySetDescriptor.js';
+const logger = console;
 
 const _bufferDescriptor = new GPUBufferDescriptor();
 const _commandEncoderDescriptor = new GPUCommandEncoderDescriptor();
@@ -108,6 +109,7 @@ class WebGPUTimestampQueryPool extends TimestampQueryPool {
 		}
 
 		this.pendingResolve = this._resolveQueries();
+		logger.warn(`resolveQueriesAsync()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		try {
 

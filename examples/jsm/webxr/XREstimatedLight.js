@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DirectionalLight,
 	Group,
@@ -60,6 +61,7 @@ class SessionLightProbe {
 	updateReflection() {
 
 		const textureProperties = this.renderer.properties.get( this.xrLight.environment );
+		logger.warn(`updateReflection()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( textureProperties ) {
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide, FrontSide, CubeUVReflectionMapping, SRGBTransfer } from '../../constants.js';
 import { BoxGeometry } from '../../geometries/BoxGeometry.js';
 import { PlaneGeometry } from '../../geometries/PlaneGeometry.js';
@@ -32,6 +33,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 
 		let background = scene.isScene === true ? scene.background : null;
 
+		logger.warn(`getBackground(scene)=${scene}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( background && background.isTexture ) {
 
 			const usePMREM = scene.backgroundBlurriness > 0; // use PMREM if the user wants to blur the background
@@ -88,6 +90,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 	function addToRenderList( renderList, scene ) {
 
 		const background = getBackground( scene );
+		logger.warn(`addToRenderList(renderList,scene)=${renderList},${scene}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( background && ( background.isCubeTexture || background.mapping === CubeUVReflectionMapping ) ) {
 
@@ -239,6 +242,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 	function setClear( color, alpha ) {
 
 		color.getRGB( _rgb, getUnlitUniformColorSpace( renderer ) );
+		logger.warn(`setClear(color,alpha)=${color},${alpha}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		state.buffers.color.setClear( _rgb.r, _rgb.g, _rgb.b, alpha, premultipliedAlpha );
 
@@ -276,6 +280,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 		setClearColor: function ( color, alpha = 1 ) {
 
 			clearColor.set( color );
+			logger.warn(`setClearColor(color,alpha)=${color},${alpha}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			clearAlpha = alpha;
 			setClear( clearColor, clearAlpha );
 
@@ -287,6 +292,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 		},
 		setClearAlpha: function ( alpha ) {
 
+			logger.warn(`setClearAlpha(alpha)=${alpha}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			clearAlpha = alpha;
 			setClear( clearColor, clearAlpha );
 

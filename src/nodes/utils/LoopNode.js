@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { expression } from '../code/ExpressionNode.js';
 import { nodeArray, Fn, bool } from '../tsl/TSLBase.js';
 import { error } from '../../utils.js';
@@ -69,6 +70,7 @@ class LoopNode extends Node {
 	 */
 	getVarName( index ) {
 
+		logger.warn(`getVarName(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return String.fromCharCode( 'i'.charCodeAt( 0 ) + index );
 
 	}
@@ -118,6 +120,7 @@ class LoopNode extends Node {
 
 		}
 
+		logger.warn(`getProperties(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		builder.removeStack();
 
 		return properties;
@@ -143,6 +146,7 @@ class LoopNode extends Node {
 		// setup properties
 
 		this.getProperties( builder );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( builder.fnCall ) {
 

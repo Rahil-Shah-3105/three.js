@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { warn } from '../../utils.js';
 
 /**
@@ -45,6 +46,7 @@ class ComputeBuiltinNode extends Node {
 	 */
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getBuiltinName( builder );
 
 	}
@@ -69,6 +71,7 @@ class ComputeBuiltinNode extends Node {
 	 */
 	setBuiltinName( builtinName ) {
 
+		logger.warn(`setBuiltinName(builtinName)=${builtinName}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._builtinName = builtinName;
 
 		return this;

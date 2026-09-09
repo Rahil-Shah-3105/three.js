@@ -1,3 +1,4 @@
+const logger = console;
 // Pre-compiled regex patterns for performance
 const DEF_MATCH_REGEX = /^def\s+(?:(\w+)\s+)?"?([^"]+)"?$/;
 const VARIANT_STRING_REGEX = /^string\s+(\w+)$/;
@@ -24,6 +25,7 @@ class USDAParser {
 		let string = null;
 		let target = root;
 
+		logger.warn(`parseText(text)=${text}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const stack = [ root ];
 
 		for ( const line of lines ) {

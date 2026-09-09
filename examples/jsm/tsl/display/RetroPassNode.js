@@ -1,3 +1,4 @@
+const logger = console;
 import { MeshBasicNodeMaterial, PassNode, UnsignedByteType, NearestFilter, CubeMapNode, MeshPhongNodeMaterial } from 'three/webgpu';
 import { float, vec2, vec4, Fn, uv, varying, cameraProjectionMatrix, cameraViewMatrix, positionWorld, screenSize, materialColor, uint, texture, uniform, context, reflectVector } from 'three/tsl';
 
@@ -208,6 +209,7 @@ class RetroPassNode extends PassNode {
 		} );
 
 		super.updateBefore( frame );
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		renderer.setRenderObjectFunction( currentRenderObjectFunction );
 

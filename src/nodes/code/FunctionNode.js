@@ -1,4 +1,5 @@
 import CodeNode from './CodeNode.js';
+const logger = console;
 import { nodeProxyConstructor } from '../tsl/TSLCore.js';
 
 /**
@@ -71,6 +72,7 @@ class FunctionNode extends CodeNode {
 
 		const type = this.getNodeType( builder );
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const structType = builder.getStructTypeNode( type );
 
 		return structType.getMemberType( builder, name );
@@ -85,6 +87,7 @@ class FunctionNode extends CodeNode {
 	 */
 	getInputs( builder ) {
 
+		logger.warn(`getInputs(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeFunction( builder ).inputs;
 
 	}
@@ -101,6 +104,7 @@ class FunctionNode extends CodeNode {
 
 		let nodeFunction = nodeData.nodeFunction;
 
+		logger.warn(`getNodeFunction(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeFunction === undefined ) {
 
 			nodeFunction = builder.parser.parseFunction( this.code );

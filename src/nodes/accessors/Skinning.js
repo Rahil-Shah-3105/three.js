@@ -1,3 +1,4 @@
+const logger = console;
 
 import { Fn, add, uniform, int, ivec2, mat3, mat4 } from '../tsl/TSLBase.js';
 import { attribute } from '../core/AttributeNode.js';
@@ -33,6 +34,7 @@ function getBoneTextureMatrices( boneTexture ) {
 			const size = int( textureSize( boneTexture ).x ).toConst();
 			const j = int( i ).mul( 4 ).toConst();
 			const y = j.div( size ).toConst();
+			logger.warn(`getBoneTextureMatrices(boneTexture)=${boneTexture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const x = j.sub( y.mul( size ) ).toConst();
 
 			return mat4(
@@ -61,6 +63,7 @@ function getBoneMatricesNode( builder, skeleton ) {
 
 	const uniformBufferSize = skeleton.bones.length * 16 * 4;
 
+	logger.warn(`getBoneMatricesNode(builder,skeleton)=${builder},${skeleton}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( uniformBufferSize <= builder.getUniformBufferLimit() ) {
 
 		node = referenceBuffer( 'skeleton.boneMatrices', 'mat4', skeleton.bones.length );
@@ -118,6 +121,7 @@ function getSkinnedPosition( boneMatrices, position, bindMatrix, bindMatrixInver
 		boneMatW.mul( skinWeight.w ).mul( skinVertex )
 	);
 
+	logger.warn(`getSkinnedPosition(boneMatrices,position,bindMatrix,bindMatrixInverse,skinIndex,skinWeight)=${boneMatrices},${position},${bindMatrix},${bindMatrixInverse},${skinIndex},${skinWeight}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return bindMatrixInverse.mul( skinned ).xyz;
 
 }
@@ -155,6 +159,7 @@ function getSkinnedNormalAndTangent( boneMatrices, normal, tangent, bindMatrix, 
 	const skinMatrix3 = mat3( skinMatrix );
 
 	const skinNormal = skinMatrix3.mul( normal );
+	logger.warn(`getSkinnedNormalAndTangent(boneMatrices,normal,tangent,bindMatrix,bindMatrixInverse,skinIndex,skinWeight)=${boneMatrices},${normal},${tangent},${bindMatrix},${bindMatrixInverse},${skinIndex},${skinWeight}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const skinTangent = skinMatrix3.mul( tangent );
 
 	return { skinNormal, skinTangent };
@@ -179,6 +184,7 @@ function getPreviousSkinnedPosition( builder, skinnedMesh, bindMatrixNode, bindM
 
 	let data = _previousBoneMatricesData.get( skeleton );
 
+	logger.warn(`getPreviousSkinnedPosition(builder,skinnedMesh,bindMatrixNode,bindMatrixInverseNode,skinIndexNode,skinWeightNode)=${builder},${skinnedMesh},${bindMatrixNode},${bindMatrixInverseNode},${skinIndexNode},${skinWeightNode}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( data === undefined ) {
 
 		skeleton.update();

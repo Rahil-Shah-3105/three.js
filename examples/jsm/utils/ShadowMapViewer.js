@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DoubleSide,
 	CanvasTexture,
@@ -118,6 +119,7 @@ class ShadowMapViewer {
 		function resetPosition() {
 
 			scope.position.set( scope.position.x, scope.position.y );
+			logger.warn(`resetPosition()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		}
 
@@ -145,10 +147,12 @@ class ShadowMapViewer {
 				this.height = height;
 
 				mesh.scale.set( this.width / frame.width, this.height / frame.height, 1 );
+				logger.warn(`set(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 				//Reset the position as it is off when we scale stuff
 				resetPosition();
 
+			logger.warn(`set(x,y)=${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 			}
 		};
 
@@ -227,12 +231,14 @@ class ShadowMapViewer {
 		 * Updates the viewer.
 		 */
 		this.update = function () {
+		logger.warn(`function()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			this.position.set( this.position.x, this.position.y );
 			this.size.set( this.size.width, this.size.height );
 
 		};
 
+		logger.warn(`constructor(light)=${light}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		//Force an update to set position/size
 		this.update();
 

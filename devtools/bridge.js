@@ -1,3 +1,4 @@
+const logger = console;
 /* global MESSAGE_ID, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_OBSERVE, EVENT_RENDERER, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_OBJECT_DETAILS, EVENT_DEVTOOLS_READY */
 
 /**
@@ -31,11 +32,13 @@
 				// If this is the first listener for a type, and we have backlogged events,
 				// check if we should process them
 				if ( type !== EVENT_DEVTOOLS_READY && this._backlog.length > 0 ) {
+				logger.warn(`addEventListener(type,listener,options)=${type},${listener},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 					this.dispatchEvent( new CustomEvent( EVENT_DEVTOOLS_READY ) );
 
 				}
 
+			logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			}
 
 			dispatchEvent( event ) {
@@ -56,6 +59,7 @@
 				} else {
 
 					this._backlog.push( event );
+					logger.warn(`dispatchEvent(event)=${event}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 					return false; // Return false to indicate synchronous handling
 
 				}
@@ -78,6 +82,7 @@
 				observedScenes.length = 0;
 				observedRenderers.length = 0;
 				sceneObjectCountCache.clear();
+				logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				sceneEmptyTicks.clear();
 				removedScenes.clear();
 
@@ -151,6 +156,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting renderer data:', error );
+				logger.warn(`getRendererData(renderer)=${renderer}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -212,6 +218,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting object data:', error );
+				logger.warn(`getObjectData(obj)=${obj}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -302,6 +309,7 @@
 		// Function to get renderer properties
 		function getRendererProperties( renderer ) {
 
+			logger.warn(`getRendererProperties(renderer)=${renderer}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const parameters = renderer.getContextAttributes ? renderer.getContextAttributes() : {};
 
 			return {
@@ -441,6 +449,7 @@
 			// cycles is hidden from the panel; if it gains children again, we
 			// resurrect it (reloadSceneObjects re-dispatches the batch).
 			for ( const scene of observedScenes ) {
+			logger.warn(`sendState()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 				const isEmpty = scene.children.length === 0;
 				const wasRemoved = removedScenes.has( scene.uuid );
@@ -491,6 +500,7 @@
 
 			}
 
+			logger.warn(`findObjectInScenes(uuid)=${uuid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			return null;
 
 		}
@@ -529,6 +539,7 @@
 
 			parent.appendChild( overlay );
 
+			logger.warn(`createHighlightOverlay(targetElement)=${targetElement}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			// Auto-remove after duration
 			setTimeout( () => {
 
@@ -545,6 +556,7 @@
 		function sendObjectDetails( uuid ) {
 
 			const object = findObjectInScenes( uuid );
+			logger.warn(`sendObjectDetails(uuid)=${uuid}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail ${uuid}`);
 
 			if ( object ) {
 
@@ -655,6 +667,7 @@
 			// --- Caching Logic ---
 			const currentObjectCount = batchObjects.length;
 			const previousObjectCount = sceneObjectCountCache.get( scene.uuid );
+			logger.warn(`reloadSceneObjects(scene)=${scene}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			if ( currentObjectCount !== previousObjectCount ) {
 

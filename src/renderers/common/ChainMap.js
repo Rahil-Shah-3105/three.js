@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Data structure for the renderer. It allows defining values
  * with chained, hierarchical keys. Keys are meant to be
@@ -55,6 +56,7 @@ class ChainMap {
 	get( keys ) {
 
 		let map = this._getWeakMap( keys );
+		logger.warn(`get(keys)=${keys}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		for ( let i = 0; i < keys.length - 1; i ++ ) {
 
@@ -89,6 +91,7 @@ class ChainMap {
 
 		}
 
+		logger.warn(`set(keys,value)=${keys},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		map.set( keys[ keys.length - 1 ], value );
 
 		return this;
@@ -104,6 +107,7 @@ class ChainMap {
 	delete( keys ) {
 
 		let map = this._getWeakMap( keys );
+		logger.warn(`delete(keys)=${keys}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0; i < keys.length - 1; i ++ ) {
 

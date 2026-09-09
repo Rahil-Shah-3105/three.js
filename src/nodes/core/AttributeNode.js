@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { varying } from '../tsl/TSLBase.js';
 import { warn } from '../../utils.js';
 
@@ -39,6 +40,7 @@ class AttributeNode extends Node {
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getAttributeName( builder );
 
 	}
@@ -79,6 +81,7 @@ class AttributeNode extends Node {
 	 */
 	setAttributeName( attributeName ) {
 
+		logger.warn(`setAttributeName(attributeName)=${attributeName}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._attributeName = attributeName;
 
 		return this;

@@ -1,3 +1,4 @@
+const logger = console;
 import { SRGBColorSpace, LinearSRGBColorSpace, SRGBTransfer, LinearTransfer, NoColorSpace } from '../constants.js';
 import { Matrix3 } from './Matrix3.js';
 import { warnOnce } from '../utils.js';
@@ -93,6 +94,7 @@ function createColorManagement() {
 
 			return this.spaces[ colorSpace ].primaries;
 
+		logger.warn(`getPrimaries(colorSpace)=${colorSpace}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		getTransfer: function ( colorSpace ) {
@@ -101,18 +103,21 @@ function createColorManagement() {
 
 			return this.spaces[ colorSpace ].transfer;
 
+		logger.warn(`getTransfer(colorSpace)=${colorSpace}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		},
 
 		getToneMappingMode: function ( colorSpace ) {
 
 			return this.spaces[ colorSpace ].outputColorSpaceConfig.toneMappingMode || 'standard';
 
+		logger.warn(`getToneMappingMode(colorSpace)=${colorSpace}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		getLuminanceCoefficients: function ( target, colorSpace = this.workingColorSpace ) {
 
 			return target.fromArray( this.spaces[ colorSpace ].luminanceCoefficients );
 
+		logger.warn(`getLuminanceCoefficients(target,colorSpace)=${target},${colorSpace}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		define: function ( colorSpaces ) {
@@ -196,6 +201,7 @@ function createColorManagement() {
 
 	} );
 
+	logger.warn(`createColorManagement()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return ColorManagement;
 
 }

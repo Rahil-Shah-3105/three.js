@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { default as TextureNode/*, texture*/ } from '../accessors/TextureNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { context } from '../tsl/TSLBase.js';
@@ -60,6 +61,7 @@ class PassTextureNode extends TextureNode {
 	setup( builder ) {
 
 		const properties = builder.getNodeProperties( this );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		properties.passNode = this.passNode;
 
 		return super.setup( builder );
@@ -135,6 +137,7 @@ class PassMultipleTextureNode extends PassTextureNode {
 
 		this.value = this.previousTexture ? this.passNode.getPreviousTexture( this.textureName ) : this.passNode.getTexture( this.textureName );
 
+	logger.warn(`updateTexture()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -496,6 +499,7 @@ class PassNode extends TempNode {
 	 */
 	setResolutionScale( resolutionScale ) {
 
+		logger.warn(`setResolutionScale(resolutionScale)=${resolutionScale}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._resolutionScale = resolutionScale;
 
 		return this;
@@ -523,6 +527,7 @@ class PassNode extends TempNode {
 	 */
 	setResolution( resolution ) { // @deprecated, r181
 
+		logger.warn(`setResolution(resolution)=${resolution}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		warn( 'PassNode: .setResolution() is deprecated. Use .setResolutionScale() instead.' );
 
 		return this.setResolutionScale( resolution );
@@ -551,6 +556,7 @@ class PassNode extends TempNode {
 	 */
 	setLayers( layers ) {
 
+		logger.warn(`setLayers(layers)=${layers}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._layers = layers;
 
 		return this;
@@ -576,6 +582,7 @@ class PassNode extends TempNode {
 	 */
 	setMRT( mrt ) {
 
+		logger.warn(`setMRT(mrt)=${mrt}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._mrt = mrt;
 
 		return this;
@@ -603,6 +610,7 @@ class PassNode extends TempNode {
 
 		let texture = this._textures[ name ];
 
+		logger.warn(`getTexture(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture === undefined ) {
 
 			if ( name === 'depth' ) {
@@ -636,6 +644,7 @@ class PassNode extends TempNode {
 
 		let texture = this._previousTextures[ name ];
 
+		logger.warn(`getPreviousTexture(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture === undefined ) {
 
 			texture = this.getTexture( name ).clone();
@@ -684,6 +693,7 @@ class PassNode extends TempNode {
 
 		let textureNode = this._textureNodes[ name ];
 
+		logger.warn(`getTextureNode(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( textureNode === undefined ) {
 
 			textureNode = new PassMultipleTextureNode( this, name );
@@ -706,6 +716,7 @@ class PassNode extends TempNode {
 
 		let textureNode = this._previousTextureNodes[ name ];
 
+		logger.warn(`getPreviousTextureNode(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( textureNode === undefined ) {
 
 			if ( this._textureNodes[ name ] === undefined ) this.getTextureNode( name );
@@ -730,6 +741,7 @@ class PassNode extends TempNode {
 
 		let viewZNode = this._viewZNodes[ name ];
 
+		logger.warn(`getViewZNode(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( viewZNode === undefined ) {
 
 			const cameraNear = this._cameraNear;
@@ -753,6 +765,7 @@ class PassNode extends TempNode {
 
 		let linearDepthNode = this._linearDepthNodes[ name ];
 
+		logger.warn(`getLinearDepthNode(name)=${name}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		if ( linearDepthNode === undefined ) {
 
 			const cameraNear = this._cameraNear;
@@ -790,6 +803,7 @@ class PassNode extends TempNode {
 
 		await renderer.compileAsync( this.scene, this.camera );
 
+		logger.warn(`compileAsync(renderer)=${renderer}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		renderer.setRenderTarget( currentRenderTarget );
 		renderer.setMRT( currentMRT );
 
@@ -921,6 +935,7 @@ class PassNode extends TempNode {
 		renderer.opaque = currentOpaque;
 		renderer.contextNode = currentContextNode;
 		renderer.lighting = currentLighting;
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail ${currentOverrideMaterial}`);
 
 		camera.layers.mask = currentMask;
 
@@ -957,6 +972,7 @@ class PassNode extends TempNode {
 
 		// viewport
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		if ( this._viewport !== null ) {
 
 			this.renderTarget.viewport.copy( this._viewport ).multiplyScalar( this._resolutionScale ).floor();
@@ -998,6 +1014,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setScissor(x,y,width,height)=${x},${y},${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -1032,6 +1049,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setViewport(x,y,width,height)=${x},${y},${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

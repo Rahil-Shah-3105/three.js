@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from '../../math/Matrix3.js';
 import { Plane } from '../../math/Plane.js';
 
@@ -115,6 +116,7 @@ function WebGLClipping( properties ) {
 
 		}
 
+		logger.warn(`resetGlobalState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		scope.numPlanes = numGlobalPlanes;
 		scope.numIntersection = 0;
 

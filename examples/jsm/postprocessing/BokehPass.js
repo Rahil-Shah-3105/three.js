@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	HalfFloatType,
@@ -184,6 +185,7 @@ class BokehPass extends Pass {
 	setSize( width, height ) {
 
 		this.materialBokeh.uniforms[ 'aspect' ].value = width / height;
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._renderTargetDepth.setSize( width, height );
 

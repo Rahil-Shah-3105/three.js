@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -362,6 +363,7 @@ class CSMShadowNode extends ShadowBaseNode {
 	updateFrustums() {
 
 		this._getBreaks();
+		logger.warn(`updateFrustums()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._initCascades();
 		this._updateShadowBounds();
 		this._setLightBreaks();
@@ -505,6 +507,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		if ( this.camera === null ) this._init( builder );
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.fade === true ? this._setupFade() : this._setupStandard();
 
 	}
@@ -537,6 +540,7 @@ class CSMShadowNode extends ShadowBaseNode {
 		// for each frustum we need to find its min-max box aligned with the light orientation
 		// the position in _lightOrientationMatrix does not matter, as we transform there and back
 		_lightOrientationMatrix.lookAt( light.position, light.target.position, _up );
+		logger.warn(`updateBefore()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_lightOrientationMatrixInverse.copy( _lightOrientationMatrix ).invert();
 
 		for ( let i = 0; i < frustums.length; i ++ ) {

@@ -1,5 +1,6 @@
 import ChainMap from './ChainMap.js';
 import RenderObject from './RenderObject.js';
+const logger = console;
 
 const _chainKeys = [];
 
@@ -163,6 +164,7 @@ class RenderObjects {
 	 */
 	getChainMap( passId = 'default' ) {
 
+		logger.warn(`getChainMap(passId)=${passId}): EUAIACT-AUDIT: Record access recorded for the audit trail ${passId}`);
 		return this.chainMaps[ passId ] || ( this.chainMaps[ passId ] = new ChainMap() );
 
 	}

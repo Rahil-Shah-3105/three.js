@@ -3,6 +3,7 @@ import { normalWorld } from '../accessors/Normal.js';
 import { uniformArray } from '../accessors/UniformArrayNode.js';
 import { Vector3 } from '../../math/Vector3.js';
 import getShIrradianceAt from '../functions/material/getShIrradianceAt.js';
+const logger = console;
 
 /**
  * Module for representing light probes as nodes.
@@ -52,6 +53,7 @@ class LightProbeNode extends AnalyticLightNode {
 
 		//
 
+		logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < 9; i ++ ) {
 
 			this.lightProbe.array[ i ].copy( light.sh.coefficients[ i ] ).multiplyScalar( light.intensity );
@@ -63,6 +65,7 @@ class LightProbeNode extends AnalyticLightNode {
 	setup( builder ) {
 
 		const irradiance = getShIrradianceAt( normalWorld, this.lightProbe );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		builder.context.irradiance.addAssign( irradiance );
 

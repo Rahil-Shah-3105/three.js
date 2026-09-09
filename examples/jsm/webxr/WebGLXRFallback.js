@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Sets up a construction-time WebGL fallback for WebGPU XR examples.
  *
@@ -10,6 +11,7 @@ function setupWebGLXRFallback( renderer, createFallbackRenderer, onFallback = ()
 	let currentRenderer = renderer;
 	const patchedRenderers = new WeakSet();
 
+	logger.warn(`setupWebGLXRFallback(renderer,createFallbackRenderer,onFallback)=${renderer},${createFallbackRenderer},${onFallback}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	function patchRenderer( renderer ) {
 
 		if ( patchedRenderers.has( renderer ) ) return;

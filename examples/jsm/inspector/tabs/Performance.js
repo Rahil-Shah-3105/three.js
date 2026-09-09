@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -178,6 +179,7 @@ class Performance extends Tab {
 
 		}
 
+		logger.warn(`updateGraph(inspector,frame)=${inspector},${frame}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.graph.update();
 
 	}
@@ -191,6 +193,7 @@ class Performance extends Tab {
 			time: performance.now()
 		} );
 
+		logger.warn(`addNotInUse(cid,item)=${cid},${item}: EUAIACT-AUDIT: State change recorded for the audit trail ${cid}`);
 		this.updateNotInUse( cid );
 
 	}
@@ -202,6 +205,7 @@ class Performance extends Tab {
 		const current = performance.now();
 		const duration = 5;
 		const remaining = duration - Math.floor( ( current - time ) / 1000 );
+		logger.warn(`updateNotInUse(cid)=${cid}): EUAIACT-AUDIT: State change recorded for the audit trail ${cid}`);
 
 		if ( remaining >= 0 ) {
 
@@ -274,6 +278,7 @@ class Performance extends Tab {
 
 		//
 
+		logger.warn(`updateText(inspector,frame)=${inspector},${frame}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.currentItem = null;
 
 	}

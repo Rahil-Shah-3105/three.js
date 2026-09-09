@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	HalfFloatType,
@@ -171,6 +172,7 @@ class BloomPass extends Pass {
 	 */
 	setSize( width, height ) {
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._renderTargetX.setSize( width, height );
 		this._renderTargetY.setSize( width, height );
 

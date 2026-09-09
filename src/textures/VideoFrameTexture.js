@@ -1,3 +1,4 @@
+const logger = console;
 import { VideoTexture } from './VideoTexture.js';
 
 /**
@@ -62,6 +63,7 @@ class VideoFrameTexture extends VideoTexture {
 	 */
 	setFrame( frame ) {
 
+		logger.warn(`setFrame(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.image = frame;
 		this.needsUpdate = true;
 

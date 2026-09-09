@@ -1,6 +1,7 @@
 import NodeMaterial from './NodeMaterial.js';
 import BasicEnvironmentNode from '../../nodes/lighting/BasicEnvironmentNode.js';
 import PhongLightingModel from '../../nodes/functions/PhongLightingModel.js';
+const logger = console;
 
 import { MeshLambertMaterial } from '../MeshLambertMaterial.js';
 
@@ -60,6 +61,7 @@ class MeshLambertNodeMaterial extends NodeMaterial {
 	 */
 	setupEnvironment( builder ) {
 
+		logger.warn(`setupEnvironment(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const envNode = super.setupEnvironment( builder );
 
 		return envNode ? new BasicEnvironmentNode( envNode ) : null;
@@ -73,6 +75,7 @@ class MeshLambertNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new PhongLightingModel( false ); // ( specular ) -> force lambert
 
 	}

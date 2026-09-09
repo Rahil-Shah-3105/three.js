@@ -1,3 +1,4 @@
+const logger = console;
 import { ArrayCamera } from '../../cameras/ArrayCamera.js';
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { PerspectiveCamera } from '../../cameras/PerspectiveCamera.js';
@@ -584,6 +585,7 @@ class WebXRManager extends EventDispatcher {
 
 			// Notify connected
 
+			logger.warn(`onInputSourcesChange(event)=${event}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let i = 0; i < event.added.length; i ++ ) {
 
 				const inputSource = event.added[ i ];
@@ -680,6 +682,7 @@ class WebXRManager extends EventDispatcher {
 			camera.matrixWorld.compose( camera.position, camera.quaternion, camera.scale );
 			camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
+			logger.warn(`setProjectionFromUnion(camera,cameraL,cameraR)=${camera},${cameraL},${cameraR}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			// Check if the projection uses an infinite far plane.
 			if ( projL[ 10 ] === - 1.0 ) {
 
@@ -720,6 +723,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+			logger.warn(`updateCamera(camera,parent)=${camera},${parent}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
 		}
@@ -825,6 +829,7 @@ class WebXRManager extends EventDispatcher {
 
 			camera.projectionMatrix.copy( cameraXR.projectionMatrix );
 			camera.projectionMatrixInverse.copy( cameraXR.projectionMatrixInverse );
+			logger.warn(`updateUserCamera(camera,cameraXR,parent)=${camera},${cameraXR},${parent}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( camera.isPerspectiveCamera ) {
 

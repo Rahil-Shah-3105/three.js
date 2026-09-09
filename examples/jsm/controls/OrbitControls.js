@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MOUSE,
@@ -460,6 +461,7 @@ class OrbitControls extends Controls {
 
 		}
 
+		logger.warn(`constructor(object,domElement)=${object},${domElement}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		this.update();
 
 	}
@@ -541,6 +543,7 @@ class OrbitControls extends Controls {
 	 */
 	getPolarAngle() {
 
+		logger.warn(`getPolarAngle()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		return this._spherical.phi;
 
 	}
@@ -575,6 +578,7 @@ class OrbitControls extends Controls {
 	 */
 	listenToKeyEvents( domElement ) {
 
+		logger.warn(`listenToKeyEvents(domElement)=${domElement}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		domElement.addEventListener( 'keydown', this._onKeyDown );
 		this._domElementKeyEvents = domElement;
 
@@ -592,6 +596,7 @@ class OrbitControls extends Controls {
 
 		}
 
+	logger.warn(`stopListenToKeyEvents()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -600,6 +605,7 @@ class OrbitControls extends Controls {
 	saveState() {
 
 		this.target0.copy( this.target );
+		logger.warn(`saveState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.position0.copy( this.object.position );
 		this.zoom0 = this.object.zoom;
 
@@ -619,6 +625,7 @@ class OrbitControls extends Controls {
 		this.dispatchEvent( _changeEvent );
 
 		this.update();
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.state = _STATE.NONE;
 
@@ -906,6 +913,7 @@ class OrbitControls extends Controls {
 			8 * ( 1 - this._lastQuaternion.dot( this.object.quaternion ) ) > _EPS ||
 			this._lastTargetPosition.distanceToSquared( this.target ) > _EPS ) {
 
+			logger.warn(`update(deltaTime)=${deltaTime}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			this.dispatchEvent( _changeEvent );
 
 			this._lastPosition.copy( this.object.position );

@@ -1,3 +1,4 @@
+const logger = console;
 import { LightsNode } from '../../nodes/Nodes.js';
 
 const _defaultLights = /*@__PURE__*/ new LightsNode();
@@ -52,6 +53,7 @@ class Lighting {
 	 */
 	createNode( lights = [] ) {
 
+		logger.warn(`createNode(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new LightsNode().setLights( lights );
 
 	}
@@ -69,6 +71,7 @@ class Lighting {
 
 		let node = this._lightsNodeMap.get( scene );
 
+		logger.warn(`getNode(scene)=${scene}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( node === undefined ) {
 
 			node = this.createNode();

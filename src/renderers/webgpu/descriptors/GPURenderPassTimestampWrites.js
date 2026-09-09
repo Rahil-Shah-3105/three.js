@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPURenderPassTimestampWrites`, the
  * `timestampWrites` field of `GPURenderPassDescriptor`. The same shape is
@@ -39,6 +40,7 @@ class GPURenderPassTimestampWrites {
 	reset() {
 
 		this.querySet = null;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.beginningOfPassWriteIndex = undefined;
 		this.endOfPassWriteIndex = undefined;
 

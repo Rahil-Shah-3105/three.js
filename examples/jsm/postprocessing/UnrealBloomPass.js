@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Color,
@@ -253,6 +254,7 @@ class UnrealBloomPass extends Pass {
 		let resy = Math.round( height / 2 );
 
 		this.renderTargetBright.setSize( resx, resy );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		for ( let i = 0; i < this.nMips; i ++ ) {
 

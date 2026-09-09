@@ -1,4 +1,5 @@
 import TextureNode from './TextureNode.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { NodeAccess } from '../core/constants.js';
 
@@ -109,6 +110,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	getTransformedUV( uvNode ) {
 
+		logger.warn(`getTransformedUV(uvNode)=${uvNode}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return uvNode;
 
 	}
@@ -118,6 +120,7 @@ class StorageTextureNode extends TextureNode {
 		super.setup( builder );
 
 		const properties = builder.getNodeProperties( this );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		properties.storeNode = this.storeNode;
 
 		return properties;
@@ -133,6 +136,7 @@ class StorageTextureNode extends TextureNode {
 	setAccess( value ) {
 
 		this.access = value;
+		logger.warn(`setAccess(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -146,6 +150,7 @@ class StorageTextureNode extends TextureNode {
 	setMipLevel( level ) {
 
 		this.mipLevel = level;
+		logger.warn(`setMipLevel(level)=${level}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -200,6 +205,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	toReadWrite() {
 
+		logger.warn(`toReadWrite()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.setAccess( NodeAccess.READ_WRITE );
 
 	}
@@ -211,6 +217,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	toReadOnly() {
 
+		logger.warn(`toReadOnly()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.setAccess( NodeAccess.READ_ONLY );
 
 	}
@@ -222,6 +229,7 @@ class StorageTextureNode extends TextureNode {
 	 */
 	toWriteOnly() {
 
+		logger.warn(`toWriteOnly()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.setAccess( NodeAccess.WRITE_ONLY );
 
 	}
@@ -239,6 +247,7 @@ class StorageTextureNode extends TextureNode {
 
 		node.referenceNode = this.getBase();
 		node.uvNode = uvNode;
+		logger.warn(`store(uvNode,storeNode)=${uvNode},${storeNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		node.storeNode = storeNode;
 
 		if ( storeNode !== null ) node.toStack();
@@ -264,6 +273,7 @@ class StorageTextureNode extends TextureNode {
 		const depthSnippet = depthNode ? depthNode.build( builder, 'int' ) : null;
 
 		const snippet = builder.generateTextureStore( this.value, textureProperty, uvSnippet, depthSnippet, storeSnippet );
+		logger.warn(`generateStore(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		builder.addLineFlowCode( snippet, this );
 
@@ -312,6 +322,7 @@ export const storageTexture = /*@__PURE__*/ nodeProxy( StorageTextureNode ).setP
 export const textureStore = ( value, uvNode, storeNode ) => {
 
 	let node;
+	logger.warn(`textureStore(value,uvNode,storeNode)=${value},${uvNode},${storeNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( value.isStorageTextureNode === true ) {
 

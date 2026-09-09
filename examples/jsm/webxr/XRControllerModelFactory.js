@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Mesh,
 	MeshBasicMaterial,
@@ -63,6 +64,7 @@ class XRControllerModel extends Object3D {
 		}
 
 		this.envMap = envMap;
+		logger.warn(`setEnvironmentMap(envMap)=${envMap}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.traverse( ( child ) => {
 
 			if ( child.isMesh ) {
@@ -94,6 +96,7 @@ class XRControllerModel extends Object3D {
 		// Cause the MotionController to poll the Gamepad for data
 		this.motionController.updateFromGamepad();
 
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Update the 3D model to reflect the button, thumbstick, and touchpad state
 		Object.values( this.motionController.components ).forEach( ( component ) => {
 
@@ -146,6 +149,7 @@ class XRControllerModel extends Object3D {
  */
 function findNodes( motionController, scene ) {
 
+	logger.warn(`findNodes(motionController,scene)=${motionController},${scene}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	// Loop through the components and find the nodes needed for each components' visual responses
 	Object.values( motionController.components ).forEach( ( component ) => {
 
@@ -233,6 +237,7 @@ function addAssetSceneToControllerModel( controllerModel, scene ) {
 
 	}
 
+	logger.warn(`addAssetSceneToControllerModel(controllerModel,scene)=${controllerModel},${scene}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	// Add the glTF scene to the controllerModel.
 	controllerModel.add( scene );
 
@@ -309,6 +314,7 @@ class XRControllerModelFactory {
 	 */
 	setPath( path ) {
 
+		logger.warn(`setPath(path)=${path}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.path = path;
 
 		return this;
@@ -396,6 +402,7 @@ class XRControllerModelFactory {
 
 		} );
 
+		logger.warn(`createControllerModel(controller)=${controller}): EUAIACT-AUDIT: State change recorded for the audit trail ${connectionId}`);
 		controller.addEventListener( 'disconnected', () => {
 
 			connectionId ++;

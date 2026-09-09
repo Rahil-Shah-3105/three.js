@@ -1,4 +1,5 @@
 import * as Commands from './commands/Commands.js';
+const logger = console;
 
 class History {
 
@@ -25,6 +26,7 @@ class History {
 
 		this.editor.signals.stopPlayer.add( function () {
 
+			logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			scope.historyDisabled = false;
 
 		} );
@@ -79,6 +81,7 @@ class History {
 
 		// clearing all the redo-commands
 
+		logger.warn(`execute(cmd,optionalName)=${cmd},${optionalName}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.redos = [];
 		this.editor.signals.historyChanged.dispatch( cmd );
 
@@ -311,6 +314,7 @@ class History {
 
 		this.editor.signals.sceneGraphChanged.active = true;
 		this.editor.signals.historyChanged.active = true;
+		logger.warn(`enableSerialization(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 
 		this.goToState( id );
 

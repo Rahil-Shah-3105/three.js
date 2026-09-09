@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CanvasTexture,
 	LinearFilter,
@@ -101,6 +102,7 @@ class HTMLTexture extends CanvasTexture {
 
 			}
 
+		logger.warn(`scheduleUpdate()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		};
 
 		// Create an observer on the DOM, and run html2canvas update in the next loop
@@ -130,12 +132,14 @@ class HTMLTexture extends CanvasTexture {
 
 		}
 
+	logger.warn(`dispatchDOMEvent(event)=${event}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	update() {
 
 		this.image = html2canvas( this.dom );
 		this.needsUpdate = true;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.scheduleUpdate = null;
 
@@ -220,6 +224,7 @@ function html2canvas( element ) {
 
 			remove: function () {
 
+				logger.warn(`remove()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				clips.pop();
 				doClip();
 

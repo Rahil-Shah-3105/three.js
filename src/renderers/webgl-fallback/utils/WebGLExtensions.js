@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A WebGL 2 backend utility module for managing extensions.
  *
@@ -54,6 +55,7 @@ class WebGLExtensions {
 
 		let extension = this.extensions[ name ];
 
+		logger.warn(`get(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( extension === undefined ) {
 
 			extension = this.gl.getExtension( name );

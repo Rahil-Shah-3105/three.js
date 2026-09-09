@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AmbientLight,
 	AnimationClip,
@@ -121,6 +122,7 @@ class ColladaComposer {
 
 		data.build = builder( data );
 
+		logger.warn(`getBuild(data,builder)=${data},${builder}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return data.build;
 
 	}
@@ -251,6 +253,7 @@ class ColladaComposer {
 
 	getAnimation( id ) {
 
+		logger.warn(`getAnimation(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.animations[ id ], this.buildAnimation.bind( this ) );
 
 	}
@@ -540,6 +543,7 @@ class ColladaComposer {
 	getTimesForAllAxes( channelData ) {
 
 		let times = [];
+		logger.warn(`getTimesForAllAxes(channelData)=${channelData}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( channelData.X ) times = times.concat( Array.from( channelData.X.times ) );
 		if ( channelData.Y ) times = times.concat( Array.from( channelData.Y.times ) );
@@ -561,6 +565,7 @@ class ColladaComposer {
 		const values = componentData.values;
 		const interpolation = componentData.interpolation;
 
+		logger.warn(`getValueAtTime(componentData,time,defaultValue)=${componentData},${time},${defaultValue}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < times.length; i ++ ) {
 
 			if ( times[ i ] === time ) {
@@ -677,6 +682,7 @@ class ColladaComposer {
 		let interpolationType = null;
 		let isUniform = true;
 
+		logger.warn(`getInterpolationInfo(channelData)=${channelData}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const comp of components ) {
 
 			const data = channelData[ comp ];
@@ -731,6 +737,7 @@ class ColladaComposer {
 
 		}
 
+	logger.warn(`applyInterpolation(track,interpolationInfo,channelData)=${track},${interpolationInfo},${channelData}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	prepareAnimationData( data, defaultMatrix ) {
@@ -770,6 +777,7 @@ class ColladaComposer {
 		const scale = this.scale;
 		const matrix = this.matrix;
 
+		logger.warn(`createKeyframeTracks(animation,tracks)=${animation},${tracks}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = keyframes.length; i < l; i ++ ) {
 
 			const keyframe = keyframes[ i ];
@@ -845,6 +853,7 @@ class ColladaComposer {
 	createMissingKeyframes( keyframes, property ) {
 
 		let prev, next;
+		logger.warn(`createMissingKeyframes(keyframes,property)=${keyframes},${property}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0, l = keyframes.length; i < l; i ++ ) {
 
@@ -879,6 +888,7 @@ class ColladaComposer {
 
 	getPrev( keyframes, i, property ) {
 
+		logger.warn(`getPrev(keyframes,i,property)=${keyframes},${i},${property}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( i >= 0 ) {
 
 			const keyframe = keyframes[ i ];
@@ -895,6 +905,7 @@ class ColladaComposer {
 
 	getNext( keyframes, i, property ) {
 
+		logger.warn(`getNext(keyframes,i,property)=${keyframes},${i},${property}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( i < keyframes.length ) {
 
 			const keyframe = keyframes[ i ];
@@ -949,6 +960,7 @@ class ColladaComposer {
 
 	getAnimationClip( id ) {
 
+		logger.warn(`getAnimationClip(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.clips[ id ], this.buildAnimationClip.bind( this ) );
 
 	}
@@ -1093,6 +1105,7 @@ class ColladaComposer {
 
 	getController( id ) {
 
+		logger.warn(`getController(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.controllers[ id ], this.buildController.bind( this ) );
 
 	}
@@ -1116,6 +1129,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getImage(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		console.warn( 'THREE.ColladaLoader: Couldn\'t find image with ID:', id );
 
 		return null;
@@ -1131,6 +1145,7 @@ class ColladaComposer {
 
 	getEffect( id ) {
 
+		logger.warn(`getEffect(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.effects[ id ], this.buildEffect.bind( this ) );
 
 	}
@@ -1147,6 +1162,7 @@ class ColladaComposer {
 
 			case 'tga':
 				loader = this.tgaLoader;
+				logger.warn(`getTextureLoader(image)=${image}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				break;
 
 			default:
@@ -1207,6 +1223,7 @@ class ColladaComposer {
 
 			// create texture if image is available
 
+			logger.warn(`getTexture(textureObject,colorSpace)=${textureObject},${colorSpace}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( image !== null ) {
 
 				const loader = self.getTextureLoader( image );
@@ -1398,6 +1415,7 @@ class ColladaComposer {
 
 	getMaterial( id ) {
 
+		logger.warn(`getMaterial(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.materials[ id ], this.buildMaterial.bind( this ) );
 
 	}
@@ -1458,6 +1476,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getCamera(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		console.warn( 'THREE.ColladaLoader: Couldn\'t find camera with ID:', id );
 
 		return null;
@@ -1507,6 +1526,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getLight(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		console.warn( 'THREE.ColladaLoader: Couldn\'t find light with ID:', id );
 
 		return null;
@@ -1979,6 +1999,7 @@ class ColladaComposer {
 
 	getGeometry( id ) {
 
+		logger.warn(`getGeometry(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.geometries[ id ], this.buildGeometry.bind( this ) );
 
 	}
@@ -1994,6 +2015,7 @@ class ColladaComposer {
 
 	getKinematicsModel( id ) {
 
+		logger.warn(`getKinematicsModel(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.kinematicsModels[ id ], this.buildKinematicsModel.bind( this ) );
 
 	}
@@ -2008,6 +2030,7 @@ class ColladaComposer {
 
 	getKinematicsScene( id ) {
 
+		logger.warn(`getKinematicsScene(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.kinematicsScenes[ id ], this.buildKinematicsScene.bind( this ) );
 
 	}
@@ -2028,6 +2051,7 @@ class ColladaComposer {
 		const jointMap = {};
 
 		const collada = this.collada;
+		logger.warn(`setupKinematics()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${kinematicsModelId}`);
 		const self = this;
 
 		for ( let i = 0, l = bindJointAxis.length; i < l; i ++ ) {
@@ -2085,6 +2109,7 @@ class ColladaComposer {
 			getJointValue: function ( jointIndex ) {
 
 				const jointData = jointMap[ jointIndex ];
+				logger.warn(`getJointValue(jointIndex)=${jointIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 				if ( jointData ) {
 
@@ -2199,6 +2224,7 @@ class ColladaComposer {
 
 		const xml = this.collada.querySelector( '[id="' + node.id + '"]' );
 
+		logger.warn(`buildTransformList(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < xml.childNodes.length; i ++ ) {
 
 			const child = xml.childNodes[ i ];
@@ -2752,6 +2778,7 @@ class ColladaComposer {
 
 	getNode( id ) {
 
+		logger.warn(`getNode(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.nodes[ id ], this.buildNode.bind( this ) );
 
 	}
@@ -2784,6 +2811,7 @@ class ColladaComposer {
 
 	getVisualScene( id ) {
 
+		logger.warn(`getVisualScene(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.visualScenes[ id ], this.buildVisualScene.bind( this ) );
 
 	}
@@ -2805,6 +2833,7 @@ class ColladaComposer {
 	setupAnimations() {
 
 		const clips = this.library.clips;
+		logger.warn(`setupAnimations()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.isEmpty( clips ) === true ) {
 

@@ -1,3 +1,4 @@
+const logger = console;
 // https://github.com/mbostock/shapefile Version 0.6.6. Copyright 2017 Mike Bostock.
 (function (global, factory) {
 	typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
@@ -13,6 +14,7 @@ var array_cancel = function() {
 var array_read = function() {
   var array = this._array;
   this._array = null;
+logger.warn(`read()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
   return Promise.resolve(array ? {done: false, value: array} : {done: true, value: undefined});
 };
 
@@ -29,6 +31,7 @@ ArraySource.prototype.cancel = array_cancel;
 
 var fetchPath = function(url) {
   return fetch(url).then(function(response) {
+logger.warn(`fetchPath(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return response.body && response.body.getReader
         ? response.body.getReader()
         : response.arrayBuffer().then(array);
@@ -75,6 +78,7 @@ var slice_read = function() {
   return that._source.read().then(function(result) {
     that._array = empty;
     that._index = 0;
+	logger.warn(`slice_read()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return result.done ? (array.length > 0
         ? {done: false, value: array}
         : {done: true, value: undefined})
@@ -142,6 +146,7 @@ var dbf_cancel = function() {
 };
 
 var readBoolean = function(value) {
+logger.warn(`readBoolean(value)=${value}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
   return /^[nf]$/i.test(value) ? false
       : /^[yt]$/i.test(value) ? true
       : null;
@@ -180,6 +185,7 @@ var dbf_read = function() {
 };
 
 var view = function(array) {
+logger.warn(`view(array)=${array}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
   return new DataView(array.buffer, array.byteOffset, array.byteLength);
 };
 
@@ -318,6 +324,7 @@ var shp_read = function() {
   ++that._index;
   return that._source.slice(12).then(function(array) {
     if (array == null) return {done: true, value: undefined};
+	logger.warn(`shp_read()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     var header = view(array);
 
     // If the record starts with an invalid shape type (see #36), scan ahead in
@@ -406,6 +413,7 @@ var shapefile_read = function() {
       }
     };
   });
+logger.warn(`shapefile_read()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 };
 
 var shapefile = function(shpSource, dbfSource, decoder) {

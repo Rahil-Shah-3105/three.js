@@ -1,3 +1,4 @@
+const logger = console;
 import { Frustum, Matrix4, RenderTarget, Vector2, RendererUtils, QuadMesh, TempNode, NodeMaterial, NodeUpdateType, Vector3, Plane } from 'three/webgpu';
 import { cubeTexture, clamp, viewZToPerspectiveDepth, logarithmicDepthToViewZ, float, Loop, max, Fn, passTexture, uv, dot, uniformArray, If, getViewPosition, uniform, vec4, add, interleavedGradientNoise, screenCoordinate, round, mul, uint, mix, exp, vec3, distance, pow, reference, lightPosition, vec2, bool, texture, perspectiveDepthToViewZ, lightShadowMatrix, context } from 'three/tsl';
 
@@ -257,6 +258,7 @@ class GodraysNode extends TempNode {
 
 		width = Math.round( this.resolutionScale * width );
 		height = Math.round( this.resolutionScale * height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._godraysRenderTarget.setSize( width, height );
 
@@ -298,6 +300,7 @@ class GodraysNode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -581,6 +584,7 @@ class GodraysNode extends TempNode {
 
 		this._material.contextNode = context( builder.getSharedContext() );
 		this._material.fragmentNode = godrays();
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._material.needsUpdate = true;
 
 		return this._textureNode;

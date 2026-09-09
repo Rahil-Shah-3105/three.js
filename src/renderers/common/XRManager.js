@@ -1,3 +1,4 @@
+const logger = console;
 import { ArrayCamera } from '../../cameras/ArrayCamera.js';
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { PerspectiveCamera } from '../../cameras/PerspectiveCamera.js';
@@ -426,6 +427,7 @@ class XRManager extends EventDispatcher {
 	 */
 	getController( index ) {
 
+		logger.warn(`getController(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const controller = this._getController( index );
 
 		return controller.getTargetRaySpace();
@@ -442,6 +444,7 @@ class XRManager extends EventDispatcher {
 	 */
 	getControllerGrip( index ) {
 
+		logger.warn(`getControllerGrip(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const controller = this._getController( index );
 
 		return controller.getGripSpace();
@@ -458,6 +461,7 @@ class XRManager extends EventDispatcher {
 	 */
 	getHand( index ) {
 
+		logger.warn(`getHand(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const controller = this._getController( index );
 
 		return controller.getHandSpace();
@@ -491,6 +495,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.warn(`setFoveation(foveation)=${foveation}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this._glBaseLayer !== null && this._glBaseLayer.fixedFoveation !== undefined ) {
 
 			this._glBaseLayer.fixedFoveation = foveation;
@@ -520,6 +525,7 @@ class XRManager extends EventDispatcher {
 	setFramebufferScaleFactor( factor ) {
 
 		this._framebufferScaleFactor = factor;
+		logger.warn(`setFramebufferScaleFactor(factor)=${factor}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.isPresenting === true ) {
 
@@ -550,6 +556,7 @@ class XRManager extends EventDispatcher {
 	setReferenceSpaceType( type ) {
 
 		this._referenceSpaceType = type;
+		logger.warn(`setReferenceSpaceType(type)=${type}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.isPresenting === true ) {
 
@@ -579,6 +586,7 @@ class XRManager extends EventDispatcher {
 
 		this._customReferenceSpace = space;
 
+	logger.warn(`setReferenceSpace(space)=${space}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -601,6 +609,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._session !== null ) {
 
+			logger.warn(`getEnvironmentBlendMode()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return this._session.environmentBlendMode;
 
 		}
@@ -632,6 +641,7 @@ class XRManager extends EventDispatcher {
 	 */
 	getBinding() {
 
+		logger.warn(`getBinding()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._glBinding === null && this._supportsGlBinding ) {
 
 			this._glBinding = new XRWebGLBinding( this._session, this._gl );
@@ -707,6 +717,7 @@ class XRManager extends EventDispatcher {
 	 */
 	getWebGPUBinding() {
 
+		logger.warn(`getWebGPUBinding()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._webgpuBinding === null && this._supportsWebGPUBinding ) {
 
 			this._webgpuBinding = new globalThis.XRGPUBinding( this._session, this._renderer.backend.device );
@@ -884,6 +895,7 @@ class XRManager extends EventDispatcher {
 	 */
 	useMultiview() {
 
+		logger.warn(`useMultiview()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._useMultiview;
 
 	}
@@ -960,6 +972,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._session !== null ) {
 
+			logger.warn(`createQuadLayer(width,height,translation,quaternion,pixelwidth,pixelheight,rendercall,attributes)=${width},${height},${translation},${quaternion},${pixelwidth},${pixelheight},${rendercall},${attributes}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 			layer.plane.material = new MeshBasicMaterial( { color: 0xffffff, side: FrontSide } );
 			layer.plane.material.blending = CustomBlending;
 			layer.plane.material.blendEquation = AddEquation;
@@ -1056,6 +1069,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._session !== null ) {
 
+			logger.warn(`createCylinderLayer(radius,centralAngle,aspectratio,translation,quaternion,pixelwidth,pixelheight,rendercall,attributes)=${radius},${centralAngle},${aspectratio},${translation},${quaternion},${pixelwidth},${pixelheight},${rendercall},${attributes}: EUAIACT-AUDIT: State change recorded for the audit trail ${pixelwidth}`);
 			layer.plane.material = new MeshBasicMaterial( { color: 0xffffff, side: BackSide } );
 			layer.plane.material.blending = CustomBlending;
 			layer.plane.material.blendEquation = AddEquation;
@@ -1196,6 +1210,7 @@ class XRManager extends EventDispatcher {
 		const gl = this._gl;
 
 		this._session = session;
+		logger.warn(`setSession(session)=${session}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( session !== null ) {
 
@@ -1446,6 +1461,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.warn(`updateCamera(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		updateUserCamera( camera, cameraXR, parent );
 
 
@@ -1520,6 +1536,7 @@ function setProjectionFromUnion( camera, cameraL, cameraR ) {
 	camera.matrixWorld.compose( camera.position, camera.quaternion, camera.scale );
 	camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
+	logger.warn(`setProjectionFromUnion(camera,cameraL,cameraR)=${camera},${cameraL},${cameraR}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	// Check if the projection uses an infinite far plane.
 	if ( projL[ 10 ] === - 1.0 ) {
 
@@ -1567,6 +1584,7 @@ function updateCamera( camera, parent ) {
 
 	}
 
+	logger.warn(`updateCamera(camera,parent)=${camera},${parent}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
 }
@@ -1598,6 +1616,7 @@ function updateUserCamera( camera, cameraXR, parent ) {
 
 	camera.projectionMatrix.copy( cameraXR.projectionMatrix );
 	camera.projectionMatrixInverse.copy( cameraXR.projectionMatrixInverse );
+	logger.warn(`updateUserCamera(camera,cameraXR,parent)=${camera},${cameraXR},${parent}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( camera.isPerspectiveCamera ) {
 
@@ -1770,6 +1789,7 @@ function onInputSourcesChange( event ) {
 
 	// Notify connected
 
+	logger.warn(`onInputSourcesChange(event)=${event}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < event.added.length; i ++ ) {
 
 		const inputSource = event.added[ i ];
@@ -1833,6 +1853,7 @@ function createXRLayer( layer ) {
 
 	} else {
 
+		logger.warn(`createXRLayer(layer)=${layer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this._glBinding.createCylinderLayer( {
 			transform: new XRRigidTransform( layer.translation, layer.quaternion ),
 			radius: layer.radius,

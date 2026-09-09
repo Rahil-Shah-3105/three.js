@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUTexture.createView()`.
  *
@@ -98,6 +99,7 @@ class GPUTextureViewDescriptor {
 		this.baseMipLevel = 0;
 		this.mipLevelCount = undefined;
 		this.baseArrayLayer = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.arrayLayerCount = undefined;
 		this.swizzle = 'rgba';
 

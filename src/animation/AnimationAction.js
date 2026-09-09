@@ -1,3 +1,4 @@
+const logger = console;
 import { WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, LoopPingPong, LoopOnce, LoopRepeat, NormalAnimationBlendMode, AdditiveAnimationBlendMode } from '../constants.js';
 
 /**
@@ -206,6 +207,7 @@ class AnimationAction {
 
 		this.time = 0; // restart clip
 		this._loopCount = - 1;// forget previous loops
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._startTime = null;// forget scheduling
 
 		return this.stopFading().stopWarping();
@@ -259,6 +261,7 @@ class AnimationAction {
 	setLoop( mode, repetitions ) {
 
 		this.loop = mode;
+		logger.warn(`setLoop(mode,repetitions)=${mode},${repetitions}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.repetitions = repetitions;
 
 		return this;
@@ -280,6 +283,7 @@ class AnimationAction {
 
 		// note: same logic as when updated at runtime
 		this._effectiveWeight = this.enabled ? weight : 0;
+		logger.warn(`setEffectiveWeight(weight)=${weight}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		return this.stopFading();
 
@@ -404,6 +408,7 @@ class AnimationAction {
 	setEffectiveTimeScale( timeScale ) {
 
 		this.timeScale = timeScale;
+		logger.warn(`setEffectiveTimeScale(timeScale)=${timeScale}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._effectiveTimeScale = this.paused ? 0 : timeScale;
 
 		return this.stopWarping();
@@ -429,6 +434,7 @@ class AnimationAction {
 	 */
 	setDuration( duration ) {
 
+		logger.warn(`setDuration(duration)=${duration}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.timeScale = this._clip.duration / duration;
 
 		return this.stopWarping();
@@ -444,6 +450,7 @@ class AnimationAction {
 	syncWith( action ) {
 
 		this.time = action.time;
+		logger.warn(`syncWith(action)=${action}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		this.timeScale = action.timeScale;
 
 		return this.stopWarping();

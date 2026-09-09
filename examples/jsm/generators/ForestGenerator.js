@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	Group,
@@ -150,6 +151,7 @@ class ForestGenerator {
 
 		this._cameraPosition.value.copy( position );
 
+	logger.warn(`setCameraPosition(position)=${position}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	dispose() {
@@ -184,6 +186,7 @@ ForestGenerator.defaults = {
 // deterministic PRNG ( mulberry32 ), matching the other generators
 function createRandom( seed ) {
 
+	logger.warn(`createRandom(seed)=${seed}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
@@ -339,6 +342,7 @@ function createForestMaterial( from, to, camPos ) {
 
 	// clumps catch the light ( clump is 0 far away, so the bump flattens there )
 	material.normalNode = bumpNormal( clump.mul( 0.22 ) );
+	logger.warn(`createForestMaterial(from,to,camPos)=${from},${to},${camPos}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	return material;
 

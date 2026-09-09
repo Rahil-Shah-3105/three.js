@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { Ray } from '../math/Ray.js';
 import { Layers } from './Layers.js';
@@ -105,6 +106,7 @@ class Raycaster {
 
 		// direction is assumed to be normalized (for accurate distance calculations)
 
+		logger.warn(`set(origin,direction)=${origin},${direction}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.ray.set( origin, direction );
 
 	}
@@ -136,6 +138,7 @@ class Raycaster {
 
 		}
 
+	logger.warn(`setFromCamera(coords,camera)=${coords},${camera}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -149,6 +152,7 @@ class Raycaster {
 		_matrix.identity().extractRotation( controller.matrixWorld );
 
 		this.ray.origin.setFromMatrixPosition( controller.matrixWorld );
+		logger.warn(`setFromXRController(controller)=${controller}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.ray.direction.set( 0, 0, - 1 ).applyMatrix4( _matrix );
 
 		return this;

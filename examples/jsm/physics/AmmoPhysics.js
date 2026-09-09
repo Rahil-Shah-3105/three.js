@@ -1,3 +1,4 @@
+const logger = console;
 const AMMO_PATH = 'https://cdn.jsdelivr.net/gh/kripken/ammo.js@79190a1f03845794b1bba1777f30037349967658/builds/ammo.wasm.js';
 
 /**
@@ -73,6 +74,7 @@ async function AmmoPhysics() {
 
 		}
 
+		logger.warn(`getShape(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		console.error( 'AmmoPhysics: Unsupported geometry type:', geometry.type );
 
 		return null;
@@ -100,11 +102,13 @@ async function AmmoPhysics() {
 
 		} );
 
+	logger.warn(`addScene(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addMesh( mesh, mass = 0, restitution = 0 ) {
 
 		const shape = getShape( mesh.geometry );
+		logger.warn(`addMesh(mesh,mass,restitution)=${mesh},${mass},${restitution}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( shape !== null ) {
 
@@ -221,6 +225,7 @@ async function AmmoPhysics() {
 
 		}
 
+	logger.warn(`setMeshPosition(mesh,position,index)=${mesh},${position},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

@@ -1,4 +1,5 @@
 import ShadowNode from './ShadowNode.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { float, vec3, If, Fn } from '../tsl/TSLBase.js';
 import { reference } from '../accessors/ReferenceNode.js';
@@ -176,6 +177,7 @@ class PointShadowNode extends ShadowNode {
 	 */
 	getShadowFilterFn( type ) {
 
+		logger.warn(`getShadowFilterFn(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return type === BasicShadowMap ? BasicPointShadowFilter : PointShadowFilter;
 
 	}
@@ -189,6 +191,7 @@ class PointShadowNode extends ShadowNode {
 	 */
 	setupShadowCoord( builder, shadowPosition ) {
 
+		logger.warn(`setupShadowCoord(builder,shadowPosition)=${builder},${shadowPosition}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return shadowPosition;
 
 	}
@@ -207,6 +210,7 @@ class PointShadowNode extends ShadowNode {
 	 */
 	setupShadowFilter( builder, { filterFn, depthTexture, shadowCoord, shadow } ) {
 
+		logger.warn(`setupShadowFilter(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return pointShadowFilter( { filterFn, depthTexture, shadowCoord, shadow } );
 
 	}
@@ -226,6 +230,7 @@ class PointShadowNode extends ShadowNode {
 
 		const shadowMap = builder.createCubeRenderTarget( shadow.mapSize.width );
 		shadowMap.texture.name = 'PointShadowMap';
+		logger.warn(`setupRenderTarget(shadow,builder)=${shadow},${builder}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		shadowMap.depthTexture = depthTexture;
 
 		return { shadowMap, depthTexture };

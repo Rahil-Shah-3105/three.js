@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class AddScriptCommand extends Command {
@@ -29,6 +30,7 @@ class AddScriptCommand extends Command {
 		}
 
 		this.editor.scripts[ this.object.uuid ].push( this.script );
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.editor.signals.scriptAdded.dispatch( this.script );
 

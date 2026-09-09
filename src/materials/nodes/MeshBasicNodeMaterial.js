@@ -3,6 +3,7 @@ import { materialLightMap } from '../../nodes/accessors/MaterialNode.js';
 import BasicEnvironmentNode from '../../nodes/lighting/BasicEnvironmentNode.js';
 import BasicLightMapNode from '../../nodes/lighting/BasicLightMapNode.js';
 import BasicLightingModel from '../../nodes/functions/BasicLightingModel.js';
+const logger = console;
 import { normalViewGeometry } from '../../nodes/accessors/Normal.js';
 import { diffuseColor } from '../../nodes/core/PropertyNode.js';
 import { negateOnBackSide } from '../../nodes/display/FrontFacingNode.js';
@@ -66,6 +67,7 @@ class MeshBasicNodeMaterial extends NodeMaterial {
 	 */
 	setupNormal() {
 
+		logger.warn(`setupNormal()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return negateOnBackSide( normalViewGeometry ); // see #28839
 
 	}
@@ -79,6 +81,7 @@ class MeshBasicNodeMaterial extends NodeMaterial {
 	 */
 	setupEnvironment( builder ) {
 
+		logger.warn(`setupEnvironment(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const envNode = super.setupEnvironment( builder );
 
 		return envNode ? new BasicEnvironmentNode( envNode ) : null;
@@ -96,6 +99,7 @@ class MeshBasicNodeMaterial extends NodeMaterial {
 
 		let node = null;
 
+		logger.warn(`setupLightMap(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( builder.material.lightMap ) {
 
 			node = new BasicLightMapNode( materialLightMap );
@@ -114,6 +118,7 @@ class MeshBasicNodeMaterial extends NodeMaterial {
 	 */
 	setupOutgoingLight() {
 
+		logger.warn(`setupOutgoingLight()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return diffuseColor.rgb;
 
 	}
@@ -125,6 +130,7 @@ class MeshBasicNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel() {
 
+		logger.warn(`setupLightingModel()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new BasicLightingModel();
 
 	}

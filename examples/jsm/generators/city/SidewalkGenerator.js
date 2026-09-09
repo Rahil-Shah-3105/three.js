@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ExtrudeGeometry,
 	Group,
@@ -219,6 +220,7 @@ function createSidewalkMaterial() {
 	const material = new MeshStandardNodeMaterial();
 	material.colorNode = concrete.mul( joints.mul( 0.45 ).oneMinus() );
 	material.roughnessNode = float( 0.92 ).sub( panelHash.mul( 0.05 ) );
+	logger.warn(`createSidewalkMaterial()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	material.normalNode = bumpNormal( grain.sub( joints.mul( 0.012 ) ).mul( detail ) ); // world units: ~3 mm grain, ~12 mm scored joints
 
 	return material;
@@ -244,6 +246,7 @@ function createCurbMaterial() {
 	const material = new MeshStandardNodeMaterial();
 	material.colorNode = dressed;
 	material.roughnessNode = float( 0.7 ).add( tone.mul( 0.1 ) ); // flamed granite: matte, a touch smoother than the concrete sidewalk
+	logger.warn(`createCurbMaterial()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	material.normalNode = bumpNormal( detailNoise( p, detail, 4, 0.002 ).mul( detail ) ); // fine granite grain
 
 	return material;

@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { texture } from '../accessors/TextureNode.js';
 import { uniform } from '../core/UniformNode.js';
 import { lightViewPosition } from '../accessors/Lights.js';
@@ -81,6 +82,7 @@ class RectAreaLightNode extends AnalyticLightNode {
 		this.halfWidth.value.set( light.width * 0.5, 0.0, 0.0 );
 		this.halfHeight.value.set( 0.0, light.height * 0.5, 0.0 );
 
+		logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.halfWidth.value.applyMatrix4( _matrix42 );
 		this.halfHeight.value.applyMatrix4( _matrix42 );
 
@@ -104,6 +106,7 @@ class RectAreaLightNode extends AnalyticLightNode {
 
 		const { colorNode, light } = this;
 
+		logger.warn(`setupDirectRectArea(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const lightPosition = lightViewPosition( light );
 
 		return {
@@ -126,6 +129,7 @@ class RectAreaLightNode extends AnalyticLightNode {
 
 		_ltcLib = ltc;
 
+	logger.warn(`setLTC(ltc)=${ltc}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

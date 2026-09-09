@@ -2,6 +2,7 @@ import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
 import ChainMap from '../../renderers/common/ChainMap.js';
 import ShadowBaseNode, { shadowPositionWorld } from './ShadowBaseNode.js';
+const logger = console;
 import { float, vec2, vec3, vec4, int, Fn } from '../tsl/TSLCore.js';
 import { reference } from '../accessors/ReferenceNode.js';
 import { texture } from '../accessors/TextureNode.js';
@@ -77,6 +78,7 @@ export const getShadowRenderObjectFunction = ( renderer, shadow, shadowType, use
 	}
 
 	_shadowRenderObjectKeys[ 0 ] = null;
+	logger.warn(`getShadowRenderObjectFunction(renderer,shadow,shadowType,useVelocity)=${renderer},${shadow},${shadowType},${useVelocity}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	_shadowRenderObjectKeys[ 1 ] = null;
 
 	return renderObjectFunction;
@@ -325,6 +327,7 @@ class ShadowNode extends ShadowBaseNode {
 			.and( shadowCoord.y.lessThanEqual( 1 ) )
 			.and( shadowCoord.z.lessThanEqual( 1 ) );
 
+		logger.warn(`setupShadowFilter(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const shadowNode = filterFn( { depthTexture, shadowCoord, shadow, depthLayer } );
 
 		return frustumTest.select( shadowNode, float( 1 ) );
@@ -375,6 +378,7 @@ class ShadowNode extends ShadowBaseNode {
 			renderer.reversedDepthBuffer ? coordZ.sub( bias ) : coordZ.add( bias )
 		);
 
+		logger.warn(`setupShadowCoord(builder,shadowPosition)=${builder},${shadowPosition}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		return shadowCoord;
 
 	}
@@ -387,6 +391,7 @@ class ShadowNode extends ShadowBaseNode {
 	 */
 	getShadowFilterFn( type ) {
 
+		logger.warn(`getShadowFilterFn(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return _shadowFilterLib[ type ];
 
 	}
@@ -401,6 +406,7 @@ class ShadowNode extends ShadowBaseNode {
 		const shadowMap = builder.createRenderTarget( shadow.mapSize.width, shadow.mapSize.height );
 		shadowMap.texture.name = 'ShadowMap';
 		shadowMap.texture.type = shadow.mapType;
+		logger.warn(`setupRenderTarget(shadow,builder)=${shadow},${builder}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		shadowMap.depthTexture = depthTexture;
 
 		return { shadowMap, depthTexture };
@@ -593,6 +599,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		const inspectName = `${ this.light.type } Shadow [ ${ this.light.name || 'ID: ' + this.light.id } ]`;
 
+		logger.warn(`setupShadow(builder)=${builder}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		if ( shadowColor ) {
 
 			shadowOutput.toInspector( `${ inspectName } / Color`, () => {
@@ -662,6 +669,7 @@ class ShadowNode extends ShadowBaseNode {
 			const currentShadowType = builder.renderer.shadowMap.type;
 
 			if ( this._currentShadowType !== currentShadowType ) {
+			logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				this._reset();
 				this._node = null;
@@ -769,6 +777,7 @@ class ShadowNode extends ShadowBaseNode {
 		}
 
 		shadow.camera.layers.mask = _shadowCameraLayer;
+		logger.warn(`updateShadow(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		restoreRendererAndSceneState( renderer, scene, _rendererState );
 
@@ -875,6 +884,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		}
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( needsUpdate ) {
 
 			this.updateShadow( frame );

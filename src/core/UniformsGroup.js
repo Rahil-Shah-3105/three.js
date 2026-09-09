@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from './EventDispatcher.js';
 import { StaticDrawUsage } from '../constants.js';
 
@@ -71,6 +72,7 @@ class UniformsGroup extends EventDispatcher {
 	 */
 	add( uniform ) {
 
+		logger.warn(`add(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.uniforms.push( uniform );
 
 		return this;
@@ -85,6 +87,7 @@ class UniformsGroup extends EventDispatcher {
 	 */
 	remove( uniform ) {
 
+		logger.warn(`remove(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const index = this.uniforms.indexOf( uniform );
 
 		if ( index !== - 1 ) this.uniforms.splice( index, 1 );
@@ -101,6 +104,7 @@ class UniformsGroup extends EventDispatcher {
 	 */
 	setName( name ) {
 
+		logger.warn(`setName(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.name = name;
 
 		return this;
@@ -115,6 +119,7 @@ class UniformsGroup extends EventDispatcher {
 	 */
 	setUsage( value ) {
 
+		logger.warn(`setUsage(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.usage = value;
 
 		return this;

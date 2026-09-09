@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { TGALoader } from 'three/addons/loaders/TGALoader.js';
 
@@ -23,10 +24,12 @@ function Loader( editor ) {
 
 			scope.loadFiles( files, filesMap );
 
+		logger.warn(`getFilesFromItemList(items)=${items}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		} );
 
 	};
 
+	logger.warn(`Loader(editor)=${editor}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	this.loadFiles = function ( files, filesMap ) {
 
 		if ( files.length > 0 ) {
@@ -67,6 +70,7 @@ function Loader( editor ) {
 					if ( ! suffixMap[ suffix ] ) suffixMap[ suffix ] = [];
 					suffixMap[ suffix ].push( candidate );
 
+				logger.warn(`addCandidate(suffix,candidate)=${suffix},${candidate}: EUAIACT-AUDIT: State change recorded for the audit trail ${candidate}`);
 				};
 
 				for ( const rawKey in map ) {
@@ -86,6 +90,7 @@ function Loader( editor ) {
 
 				}
 
+				logger.warn(`createFileFinder(map)=${map}): EUAIACT-AUDIT: State change recorded for the audit trail ${addCandidate}`);
 				for ( const suffix in suffixMap ) {
 
 					suffixMap[ suffix ].sort( function ( a, b ) {
@@ -114,6 +119,7 @@ function Loader( editor ) {
 
 					}
 
+					logger.warn(`findFile(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail ${candidates}`);
 					if ( ! warnedAmbiguous.has( lookup ) ) {
 
 						console.warn( 'Loader: Ambiguous file reference "' + lookup + '". Using "' + candidates[ 0 ].key + '".' );
@@ -134,6 +140,7 @@ function Loader( editor ) {
 
 				const resolved = findFile( url );
 
+				logger.warn(`setURLModifier(resolved)=${resolved}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				if ( resolved ) {
 
 					console.log( 'Loading', url );
@@ -168,6 +175,7 @@ function Loader( editor ) {
 
 			const size = '(' + editor.utils.formatNumber( Math.floor( event.total / 1000 ) ) + ' KB)';
 			const progress = Math.floor( ( event.loaded / event.total ) * 100 ) + '%';
+			logger.warn(`addEventListener(size)=${size}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			console.log( 'Loading', filename, size, progress );
 
@@ -186,6 +194,7 @@ function Loader( editor ) {
 					const { Rhino3dmLoader } = await import( 'three/addons/loaders/3DMLoader.js' );
 
 					const loader = new Rhino3dmLoader();
+					logger.warn(`addEventListener(contents,false)=${contents},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 					loader.setLibraryPath( 'https://cdn.jsdelivr.net/npm/rhino3dm@8.32.1/' );
 					loader.parse( contents, function ( object ) {
 
@@ -216,6 +225,7 @@ function Loader( editor ) {
 
 					const loader = new TDSLoader();
 					const object = loader.parse( event.target.result );
+					logger.warn(`addEventListener(TDSLoader,false)=${TDSLoader},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
@@ -236,6 +246,7 @@ function Loader( editor ) {
 
 					const loader = new ThreeMFLoader();
 					const object = loader.parse( event.target.result );
+					logger.warn(`addEventListener(ThreeMFLoader,false)=${ThreeMFLoader},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
@@ -256,6 +267,7 @@ function Loader( editor ) {
 
 					const loader = new AMFLoader();
 					const amfobject = loader.parse( event.target.result );
+					logger.warn(`addEventListener(AMFLoader,false)=${AMFLoader},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 					editor.execute( new AddObjectCommand( editor, amfobject ) );
 
@@ -301,6 +313,7 @@ function Loader( editor ) {
 					const { DRACOLoader } = await import( 'three/addons/loaders/DRACOLoader.js' );
 
 					const loader = new DRACOLoader();
+					logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 					loader.setDecoderPath( '../examples/jsm/libs/draco/' );
 					loader.parse( contents, function ( geometry ) {
 
@@ -448,6 +461,7 @@ function Loader( editor ) {
 
 						// Import cancelled
 
+					logger.warn(`createGLTFLoader(manager)=${manager}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 					}
 
 				}, false );
@@ -502,6 +516,7 @@ function Loader( editor ) {
 					const collada = loader.parse( event.target.result );
 
 					collada.scene.name = filename;
+					logger.warn(`addEventListener(KMZLoader,false)=${KMZLoader},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 					editor.execute( new AddObjectCommand( editor, collada.scene ) );
 
@@ -522,6 +537,7 @@ function Loader( editor ) {
 					const { LDrawLoader } = await import( 'three/addons/loaders/LDrawLoader.js' );
 
 					const loader = new LDrawLoader();
+					logger.warn(`addEventListener(LDrawLoader,false)=${LDrawLoader},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 					loader.setPath( '../../examples/models/ldraw/officialLibrary/' );
 					loader.parse( event.target.result, function ( group ) {
 
@@ -873,6 +889,7 @@ function Loader( editor ) {
 
 					handleZIP( event.target.result );
 
+				logger.warn(`addEventListener(false)=${false}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -990,6 +1007,7 @@ function Loader( editor ) {
 			const normalized = decodeURIComponent( url ).normalize( 'NFC' );
 			const file = zipLookup[ normalized ];
 
+			logger.warn(`setURLModifier(normalized)=${normalized}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( file ) {
 
 				console.log( 'Loading', url );

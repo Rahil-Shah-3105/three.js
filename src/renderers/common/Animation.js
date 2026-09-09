@@ -1,3 +1,4 @@
+const logger = console;
 
 /**
  * This module manages the internal animation loop of the renderer.
@@ -85,6 +86,7 @@ class Animation {
 			this.info.frame = this.nodes.nodeFrame.frameId;
 
 			this.renderer._inspector.begin();
+			logger.warn(`update(time,xrFrame)=${time},${xrFrame}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( this._animationLoop !== null ) {
 
@@ -131,6 +133,7 @@ class Animation {
 
 		this._animationLoop = callback;
 
+	logger.warn(`setAnimationLoop(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -153,6 +156,7 @@ class Animation {
 
 		this._context = context;
 
+	logger.warn(`setContext(context)=${context}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

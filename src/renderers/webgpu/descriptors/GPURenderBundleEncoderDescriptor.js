@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createRenderBundleEncoder()`.
  *
@@ -64,6 +65,7 @@ class GPURenderBundleEncoderDescriptor {
 		this.colorFormats = null;
 		this.depthStencilFormat = undefined;
 		this.sampleCount = 1;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.depthReadOnly = false;
 		this.stencilReadOnly = false;
 

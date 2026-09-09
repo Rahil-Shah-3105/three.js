@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -77,6 +78,7 @@ export class SatVibranceModule extends Module {
 
 		const [ nr, ng, nb ] = hsvToRgb( h, s, v );
 		target[ 0 ] = nr;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = ng;
 		target[ 2 ] = nb;
 		return target;
@@ -87,6 +89,7 @@ export class SatVibranceModule extends Module {
 
 		this.params.saturation = 1.0;
 		this.params.vibrance = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -94,6 +97,7 @@ export class SatVibranceModule extends Module {
 
 	updateUI() {
 
+		logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.saturationControl._setValue( this.params.saturation );
 		this.vibranceControl._setValue( this.params.vibrance );
 

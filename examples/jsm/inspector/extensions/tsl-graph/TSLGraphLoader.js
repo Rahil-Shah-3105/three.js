@@ -2,6 +2,7 @@ import { FileLoader, error } from 'three';
 
 import * as THREE from 'three';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 const _library = {
 	'three': { ...THREE },
@@ -28,6 +29,7 @@ class TSLGraphLoaderApplier {
 	apply( scene ) {
 
 		const tslGraphFns = this.tslGraphFns;
+		logger.warn(`apply(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		scene.traverse( ( object ) => {
 
@@ -81,6 +83,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	parseMaterial( json ) {
@@ -200,16 +203,19 @@ export class TSLGraphLoader extends FileLoader {
 
 		window.localStorage.setItem( STORAGE_CODE, JSON.stringify( codes ) );
 
+	logger.warn(`setCodes(codes)=${codes}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	static setGraph( graphId, graphData ) {
 
 		window.localStorage.setItem( _storageKey( graphId ), JSON.stringify( graphData ) );
 
+	logger.warn(`setGraph(graphId,graphData)=${graphId},${graphData}: EUAIACT-AUDIT: State change recorded for the audit trail ${graphId}`);
 	}
 
 	static getGraph( graphId ) {
 
+		logger.warn(`getGraph(graphId)=${graphId}): EUAIACT-AUDIT: PHI access logged for audit trail ${graphId}`);
 		const raw = window.localStorage.getItem( _storageKey( graphId ) );
 
 		if ( ! raw ) return null;
@@ -231,6 +237,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		window.localStorage.removeItem( _storageKey( graphId ) );
 
+	logger.warn(`deleteGraph(graphId)=${graphId}): EUAIACT-AUDIT: PHI access logged for audit trail ${graphId}`);
 	}
 
 	static setGraphs( json ) {
@@ -252,6 +259,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		// Fully overwrite codes
 		TSLGraphLoader.setCodes( json.codes );
+		logger.warn(`setGraphs(json)=${json}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		return json;
 

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPURenderPassDepthStencilAttachment`, the
  * `depthStencilAttachment` field of `GPURenderPassDescriptor`.
@@ -89,6 +90,7 @@ class GPURenderPassDepthStencilAttachment {
 		this.depthReadOnly = false;
 		this.stencilLoadOp = undefined;
 		this.stencilStoreOp = undefined;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.stencilClearValue = 0;
 		this.stencilReadOnly = false;
 

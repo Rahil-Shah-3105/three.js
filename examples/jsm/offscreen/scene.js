@@ -1,4 +1,5 @@
 import * as THREE from '../../../build/three.module.js';
+const logger = console;
 
 let camera, scene, renderer, group;
 
@@ -45,6 +46,7 @@ function init( canvas, width, height, pixelRatio, path ) {
 		renderer = new THREE.WebGLRenderer( { antialias: true, canvas: canvas } );
 		renderer.setPixelRatio( pixelRatio );
 		renderer.setSize( width, height, false );
+		logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		animate();
 

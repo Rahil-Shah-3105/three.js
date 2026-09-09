@@ -1,3 +1,4 @@
+const logger = console;
 import { StereoCamera, Vector2, PassNode, RendererUtils } from 'three/webgpu';
 
 const _size = /*@__PURE__*/ new Vector2();
@@ -99,6 +100,7 @@ class StereoPassNode extends PassNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}

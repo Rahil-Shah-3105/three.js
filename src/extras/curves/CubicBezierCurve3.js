@@ -1,3 +1,4 @@
+const logger = console;
 import { Curve } from '../core/Curve.js';
 import { CubicBezier } from '../core/Interpolations.js';
 import { Vector3 } from '../../math/Vector3.js';
@@ -81,6 +82,7 @@ class CubicBezierCurve3 extends Curve {
 			CubicBezier( t, v0.z, v1.z, v2.z, v3.z )
 		);
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return point;
 
 	}

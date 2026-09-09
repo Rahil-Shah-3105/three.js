@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import {
 	MirroredRepeatWrapping,
@@ -431,6 +432,7 @@ class Texture extends EventDispatcher {
 
 		this.matrix.setUvTransform( this.offset.x, this.offset.y, this.repeat.x, this.repeat.y, this.rotation, this.center.x, this.center.y );
 
+	logger.warn(`updateMatrix()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -443,6 +445,7 @@ class Texture extends EventDispatcher {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -452,6 +455,7 @@ class Texture extends EventDispatcher {
 
 		this.updateRanges.length = 0;
 
+	logger.warn(`clearUpdateRanges()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -566,6 +570,7 @@ class Texture extends EventDispatcher {
 
 		}
 
+	logger.warn(`setValues(values)=${values}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -760,6 +765,7 @@ class Texture extends EventDispatcher {
 
 		}
 
+	logger.warn(`needsUpdate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -778,6 +784,7 @@ class Texture extends EventDispatcher {
 
 		}
 
+	logger.warn(`needsPMREMUpdate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

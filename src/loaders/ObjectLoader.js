@@ -61,6 +61,7 @@ import { BufferGeometryLoader } from './BufferGeometryLoader.js';
 import { Loader } from './Loader.js';
 import { FileLoader } from './FileLoader.js';
 import * as Geometries from '../geometries/Geometries.js';
+const logger = console;
 import { getTypedArray, error, warn } from '../utils.js';
 import { Box3 } from '../math/Box3.js';
 import { Sphere } from '../math/Sphere.js';
@@ -115,6 +116,7 @@ class ObjectLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
 		loader.setRequestHeader( this.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( text ) {
 
@@ -145,10 +147,12 @@ class ObjectLoader extends Loader {
 
 			}
 
+			logger.warn(`load(url,json)=${url},${json}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			scope.parse( json, onLoad );
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,undefined)=${url},${undefined}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -187,6 +191,7 @@ class ObjectLoader extends Loader {
 
 		const metadata = json.metadata;
 
+		logger.warn(`loadAsync(url,onProgress)=${url},${onProgress}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		if ( metadata === undefined || metadata.type === undefined || metadata.type.toLowerCase() === 'geometry' ) {
 
 			throw new Error( 'THREE.ObjectLoader: Can\'t load ' + url );
@@ -272,6 +277,7 @@ class ObjectLoader extends Loader {
 		const skeletons = this.parseSkeletons( json.skeletons, object );
 
 		this.bindSkeletons( object, skeletons );
+		logger.warn(`parseAsync(json)=${json}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		this.bindLightTargets( object );
 
 		return object;
@@ -290,6 +296,7 @@ class ObjectLoader extends Loader {
 
 		_customGeometries[ type ] = geometryClass;
 
+	logger.warn(`registerGeometry(type,geometryClass)=${type},${geometryClass}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// internals
@@ -462,6 +469,7 @@ class ObjectLoader extends Loader {
 
 			url = scope.manager.resolveURL( url );
 
+			logger.warn(`loadImage(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			scope.manager.itemStart( url );
 
 			return loader.load( url, function () {
@@ -572,6 +580,7 @@ class ObjectLoader extends Loader {
 	async parseImagesAsync( json ) {
 
 		const scope = this;
+		logger.warn(`parseImagesAsync(json)=${json}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		const images = {};
 
 		let loader;
@@ -679,6 +688,7 @@ class ObjectLoader extends Loader {
 
 		const textures = {};
 
+		logger.warn(`parseTextures(json,images)=${json},${images}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( json !== undefined ) {
 
 			for ( let i = 0, l = json.length; i < l; i ++ ) {
@@ -780,6 +790,7 @@ class ObjectLoader extends Loader {
 
 		function getGeometry( name ) {
 
+			logger.warn(`getGeometry(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( geometries[ name ] === undefined ) {
 
 				warn( 'ObjectLoader: Undefined geometry', name );
@@ -816,6 +827,7 @@ class ObjectLoader extends Loader {
 
 			}
 
+			logger.warn(`getMaterial(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( materials[ name ] === undefined ) {
 
 				warn( 'ObjectLoader: Undefined material', name );
@@ -828,6 +840,7 @@ class ObjectLoader extends Loader {
 
 		function getTexture( uuid ) {
 
+			logger.warn(`getTexture(uuid)=${uuid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			if ( textures[ uuid ] === undefined ) {
 
 				warn( 'ObjectLoader: Undefined texture', uuid );
@@ -1285,6 +1298,7 @@ class ObjectLoader extends Loader {
 
 		} );
 
+	logger.warn(`bindLightTargets(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

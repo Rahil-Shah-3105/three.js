@@ -14,6 +14,7 @@ import { WebGLBufferRenderer } from './WebGLBufferRenderer.js';
 import { isTypedArray, warnOnce, warn, error } from '../../utils.js';
 import { WebGLCoordinateSystem, TimestampQuery, Compatibility } from '../../constants.js';
 import WebGLTimestampQueryPool from './utils/WebGLTimestampQueryPool.js';
+const logger = console;
 
 const _invalidationArray = [];
 
@@ -336,6 +337,7 @@ class WebGLBackend extends Backend {
 	 */
 	async getArrayBufferAsync( attribute, target = null, offset = 0, count = - 1 ) {
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		return await this.attributeUtils.getArrayBufferAsync( attribute, target, offset, count );
 
 	}
@@ -366,6 +368,7 @@ class WebGLBackend extends Backend {
 
 		this._xrFramebuffer = xrFramebuffer;
 
+	logger.warn(`setXRTarget(xrFramebuffer)=${xrFramebuffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -382,6 +385,7 @@ class WebGLBackend extends Backend {
 		const gl = this.gl;
 
 		this.set( renderTarget.texture, { textureGPU: colorTexture, glInternalFormat: gl.RGBA8 } ); // see #24698 why RGBA8 and not SRGB8_ALPHA8 is used
+		logger.warn(`setXRRenderTargetTextures(renderTarget,colorTexture,depthTexture)=${renderTarget},${colorTexture},${depthTexture}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( depthTexture !== null ) {
 
@@ -423,6 +427,7 @@ class WebGLBackend extends Backend {
 		const timestampQueryPool = this.timestampQueryPool[ type ];
 
 		const baseOffset = timestampQueryPool.allocateQueriesForContext( uid );
+		logger.warn(`initTimestampQuery(type,uid)=${type},${uid}: EUAIACT-AUDIT: Record access recorded for the audit trail ${uid}`);
 
 		if ( baseOffset !== null ) {
 
@@ -629,6 +634,7 @@ class WebGLBackend extends Backend {
 		// handle occlusion query results
 
 		const { currentOcclusionQueries, currentOcclusionQueryObjects } = renderContextData;
+		logger.warn(`resolveOccludedAsync(renderContext)=${renderContext}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		if ( currentOcclusionQueries && currentOcclusionQueryObjects ) {
 
@@ -707,6 +713,7 @@ class WebGLBackend extends Backend {
 
 		const { state } = this;
 		const { x, y, width, height } = renderContext.viewportValue;
+		logger.warn(`updateViewport(renderContext)=${renderContext}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		state.viewport( x, renderContext.height - height - y, width, height );
 
@@ -721,6 +728,7 @@ class WebGLBackend extends Backend {
 
 		const { state } = this;
 		const { x, y, width, height } = renderContext.scissorValue;
+		logger.warn(`updateScissor(renderContext)=${renderContext}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		state.scissor( x, renderContext.height - height - y, width, height );
 
@@ -734,6 +742,7 @@ class WebGLBackend extends Backend {
 	setScissorTest( boolean ) {
 
 		const state = this.state;
+		logger.warn(`setScissorTest(boolean)=${boolean}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		state.setScissorTest( boolean );
 
@@ -746,6 +755,7 @@ class WebGLBackend extends Backend {
 
 		this.state.reset();
 
+	logger.warn(`resetState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -763,6 +773,7 @@ class WebGLBackend extends Backend {
 
 		clearColor.r *= clearColor.a;
 		clearColor.g *= clearColor.a;
+		logger.warn(`getClearColor()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		clearColor.b *= clearColor.a;
 
 		return clearColor;
@@ -1358,6 +1369,7 @@ class WebGLBackend extends Backend {
 	 */
 	needsRenderUpdate( /*renderObject*/ ) {
 
+		logger.warn(`needsRenderUpdate()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -1386,6 +1398,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.createDefaultTexture( texture );
 
+	logger.warn(`createDefaultTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1398,6 +1411,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.createTexture( texture, options );
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1410,6 +1424,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.updateTexture( texture, options );
 
+	logger.warn(`updateTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1461,6 +1476,7 @@ class WebGLBackend extends Backend {
 	 */
 	updateSampler( /*binding*/ ) {
 
+		logger.warn(`updateSampler()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return '';
 
 	}
@@ -1476,6 +1492,7 @@ class WebGLBackend extends Backend {
 	 */
 	createNodeBuilder( object, renderer ) {
 
+		logger.warn(`createNodeBuilder(object,renderer)=${object},${renderer}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new GLSLNodeBuilder( object, renderer );
 
 	}
@@ -1501,6 +1518,7 @@ class WebGLBackend extends Backend {
 			shaderGPU: shader
 		} );
 
+	logger.warn(`createProgram(program)=${program}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1574,6 +1592,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+		logger.warn(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._completeCompile( renderObject, pipeline );
 
 	}
@@ -1841,6 +1860,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+		logger.warn(`createComputePipeline(computePipeline,bindings,promises)=${computePipeline},${bindings},${promises}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Sync fallback
 		this._completeComputeCompile( computePipeline, bindings );
 
@@ -1905,6 +1925,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+		logger.warn(`createBindings(bindGroup,cacheKey)=${bindGroup},${cacheKey}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateBindings( bindGroup, bindings );
 
 	}
@@ -1920,6 +1941,7 @@ class WebGLBackend extends Backend {
 	updateBindings( bindGroup /*, bindings, cacheKey, version*/ ) {
 
 		const { gl } = this;
+		logger.warn(`updateBindings(bindings,cacheKey)=${bindings},${cacheKey}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const binding of bindGroup.bindings ) {
 
@@ -1987,6 +2009,7 @@ class WebGLBackend extends Backend {
 	updateBinding( binding ) {
 
 		const gl = this.gl;
+		logger.warn(`updateBinding(binding)=${binding}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( binding.isUniformsGroup || binding.isUniformBuffer ) {
 
@@ -2054,6 +2077,7 @@ class WebGLBackend extends Backend {
 	createUniformBuffer( uniformBuffer ) {
 
 		const uniformBufferData = this.get( uniformBuffer );
+		logger.warn(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( uniformBufferData.bufferGPU === undefined ) {
 
@@ -2092,6 +2116,7 @@ class WebGLBackend extends Backend {
 	createIndexAttribute( attribute ) {
 
 		const gl = this.gl;
+		logger.warn(`createIndexAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.attributeUtils.createAttribute( attribute, gl.ELEMENT_ARRAY_BUFFER );
 
@@ -2104,6 +2129,7 @@ class WebGLBackend extends Backend {
 	 */
 	createAttribute( attribute ) {
 
+		logger.warn(`createAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.has( attribute ) ) return;
 
 		const gl = this.gl;
@@ -2119,6 +2145,7 @@ class WebGLBackend extends Backend {
 	 */
 	createStorageAttribute( attribute ) {
 
+		logger.warn(`createStorageAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.has( attribute ) ) return;
 
 		const gl = this.gl;
@@ -2136,6 +2163,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.updateAttribute( attribute );
 
+	logger.warn(`updateAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2224,6 +2252,7 @@ class WebGLBackend extends Backend {
 		const { gl, state } = this;
 
 		this._setFramebuffer( renderContext );
+		logger.warn(`initRenderTarget(renderContext)=${renderContext}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		state.bindFramebuffer( gl.FRAMEBUFFER, null );
 

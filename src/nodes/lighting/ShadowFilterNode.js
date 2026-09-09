@@ -5,6 +5,7 @@ import { step, max, clamp } from '../math/MathNode.js';
 import { add, sub } from '../math/OperatorNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { screenCoordinate } from '../display/ScreenNode.js';
 import { interleavedGradientNoise, vogelDiskSample } from '../utils/PostProcessingUtils.js';
 import { NoBlending } from '../../constants.js';
@@ -149,6 +150,7 @@ export const getShadowMaterial = ( light ) => {
 
 	let material = shadowMaterialLib.get( light );
 
+	logger.warn(`getShadowMaterial(light)=${light}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( material === undefined ) {
 
 		material = new NodeMaterial();

@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 
 /**
@@ -66,6 +67,7 @@ class InspectorBase extends EventDispatcher {
 	 */
 	setRenderer( renderer ) {
 
+		logger.warn(`setRenderer(renderer)=${renderer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._renderer = renderer;
 
 		return this;

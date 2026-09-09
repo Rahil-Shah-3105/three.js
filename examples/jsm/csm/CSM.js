@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -369,6 +370,7 @@ export class CSM {
 		// for each frustum we need to find its min-max box aligned with the light orientation
 		// the position in _lightOrientationMatrix does not matter, as we transform there and back
 		_lightOrientationMatrix.lookAt( _origin, this.lightDirection, _up );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_lightOrientationMatrixInverse.copy( _lightOrientationMatrix ).invert();
 
 		for ( let i = 0; i < frustums.length; i ++ ) {
@@ -440,6 +442,7 @@ export class CSM {
 		const scope = this;
 		const shaders = this.shaders;
 
+		logger.warn(`setupMaterial(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		material.onBeforeCompile = function ( shader ) {
 
 			const far = Math.min( scope.camera.far, scope.maxFar );
@@ -527,6 +530,7 @@ export class CSM {
 	updateFrustums() {
 
 		this._getBreaks();
+		logger.warn(`updateFrustums()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._initCascades();
 		this._updateShadowBounds();
 		this._updateUniforms();
@@ -545,6 +549,7 @@ export class CSM {
 
 		}
 
+	logger.warn(`remove()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

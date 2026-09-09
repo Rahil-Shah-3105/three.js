@@ -1,3 +1,4 @@
+const logger = console;
 import { error, warn } from '../../utils.js';
 
 function WebGLUniformsGroups( gl, info, capabilities, state ) {
@@ -38,6 +39,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 		// update UBO once per frame
 
 		const frame = info.render.frame;
+		logger.warn(`update(uniformsGroup,program)=${uniformsGroup},${program}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( updateList[ uniformsGroup.id ] !== frame ) {
 
@@ -63,6 +65,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 		gl.bindBuffer( gl.UNIFORM_BUFFER, buffer );
 		gl.bufferData( gl.UNIFORM_BUFFER, size, usage );
 		gl.bindBuffer( gl.UNIFORM_BUFFER, null );
+		logger.warn(`createBuffer(uniformsGroup)=${uniformsGroup}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		gl.bindBufferBase( gl.UNIFORM_BUFFER, bindingPointIndex, buffer );
 
 		return buffer;
@@ -116,6 +119,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+		logger.warn(`updateBufferData(uniformsGroup)=${uniformsGroup}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		gl.bindBuffer( gl.UNIFORM_BUFFER, null );
 
 	}
@@ -157,10 +161,12 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		}
 
+	logger.warn(`updateUniform(uniform,index,indexArray,cache)=${uniform},${index},${indexArray},${cache}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function writeUniformValue( value, data, offset ) {
 
+		logger.warn(`writeUniformValue(value,data,offset)=${value},${data},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// TODO add integer and struct support
 		if ( typeof value === 'number' || typeof value === 'boolean' ) {
 
@@ -201,6 +207,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 		const value = uniform.value;
 		const indexString = index + '_' + indexArray;
 
+		logger.warn(`hasUniformChanged(uniform,index,indexArray,cache)=${uniform},${index},${indexArray},${cache}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( cache[ indexString ] === undefined ) {
 
 			// cache entry does not exist so far
@@ -335,6 +342,7 @@ function WebGLUniformsGroups( gl, info, capabilities, state ) {
 
 		// determine sizes according to STD140
 
+		logger.warn(`getUniformSize(value)=${value}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( typeof value === 'number' || typeof value === 'boolean' ) {
 
 			// float/int/bool

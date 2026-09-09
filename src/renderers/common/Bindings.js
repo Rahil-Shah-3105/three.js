@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 /**
@@ -81,6 +82,7 @@ class Bindings extends DataMap {
 
 		const renderObjectData = this.get( renderObject );
 
+		logger.warn(`getForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderObjectData.initialized !== true ) {
 
 			// bind groups are created once per object
@@ -106,6 +108,7 @@ class Bindings extends DataMap {
 		const bindings = this.nodes.getForCompute( computeNode ).bindings;
 		const computeNodeData = this.get( computeNode );
 
+		logger.warn(`getForCompute(computeNode)=${computeNode}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( computeNodeData.initialized !== true || computeNodeData.bindings !== bindings ) {
 
 			// bind groups are created once per compute node version
@@ -136,6 +139,7 @@ class Bindings extends DataMap {
 
 		this._updateBindings( this.getForCompute( computeNode ) );
 
+	logger.warn(`updateForCompute(computeNode)=${computeNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -147,6 +151,7 @@ class Bindings extends DataMap {
 
 		this._updateBindings( this.getForRender( renderObject ) );
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -157,6 +162,7 @@ class Bindings extends DataMap {
 	updateSharedForRender( renderObject ) {
 
 		const bindings = this.getForRender( renderObject );
+		logger.warn(`updateSharedForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const bindGroup of bindings ) {
 
@@ -197,6 +203,7 @@ class Bindings extends DataMap {
 		const bindings = computeNodeData.bindings || this.nodes.getForCompute( computeNode ).bindings;
 
 		this._destroyBindings( bindings );
+		logger.warn(`deleteForCompute(computeNode)=${computeNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.delete( computeNode );
 
@@ -212,6 +219,7 @@ class Bindings extends DataMap {
 		const bindings = renderObject.getBindings();
 
 		this._destroyBindings( bindings );
+		logger.warn(`deleteForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.delete( renderObject );
 

@@ -1,4 +1,5 @@
 import ReferenceBaseNode from './ReferenceBaseNode.js';
+const logger = console;
 import { renderGroup } from '../core/UniformGroupNode.js';
 
 /**
@@ -54,6 +55,7 @@ class RendererReferenceNode extends ReferenceBaseNode {
 	 */
 	updateReference( state ) {
 
+		logger.warn(`updateReference(state)=${state}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.reference = this.renderer !== null ? this.renderer : state.renderer;
 
 		return this.reference;

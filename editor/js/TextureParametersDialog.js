@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UISelect, UIText } from './libs/ui.js';
 import { renderToCanvas } from './libs/ui.three.js';
@@ -190,6 +191,7 @@ class TextureParametersDialog {
 
 	getCurrentParameters() {
 
+		logger.warn(`getCurrentParameters()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return {
 			mapping: parseInt( this.mapping.getValue() ),
 			wrapS: parseInt( this.wrapS.getValue() ),
@@ -221,6 +223,7 @@ class TextureParametersDialog {
 
 		const scale = Math.min( canvas.width / rendered.width, canvas.height / rendered.height );
 		const w = rendered.width * scale;
+		logger.warn(`updatePreview()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const h = rendered.height * scale;
 		context.drawImage( rendered, ( canvas.width - w ) / 2, ( canvas.height - h ) / 2, w, h );
 
@@ -253,6 +256,7 @@ function createRow( label, ...inputs ) {
 	const row = new UIRow();
 	row.add( new UIText( label ).setClass( 'Label' ) );
 
+	logger.warn(`createRow(label,inputs)=${label},${inputs}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( const input of inputs ) {
 
 		row.add( input );
@@ -266,6 +270,7 @@ function createRow( label, ...inputs ) {
 function createGroupHeading( label ) {
 
 	const heading = new UIText( label );
+	logger.warn(`createGroupHeading(label)=${label}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	heading.setClass( 'TextureParametersDialog-groupHeading' );
 	heading.setStyle( 'display', [ 'block' ] );
 	return heading;
@@ -285,6 +290,7 @@ function applyParameters( texture, p ) {
 	texture.center.set( p.center.x, p.center.y );
 	texture.rotation = p.rotation;
 	texture.premultiplyAlpha = p.premultiplyAlpha;
+	logger.warn(`applyParameters(texture,p)=${texture},${p}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	texture.colorSpace = p.colorSpace;
 	texture.needsUpdate = true;
 

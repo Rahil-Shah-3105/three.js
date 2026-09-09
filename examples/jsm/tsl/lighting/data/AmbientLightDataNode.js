@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node } from 'three/webgpu';
 import { NodeUpdateType, renderGroup, uniform } from 'three/tsl';
 
@@ -28,6 +29,7 @@ class AmbientLightDataNode extends Node {
 
 	setLights( lights ) {
 
+		logger.warn(`setLights(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._lights = lights;
 
 		return this;
@@ -37,6 +39,7 @@ class AmbientLightDataNode extends Node {
 	update() {
 
 		this._color.setScalar( 0 );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0; i < this._lights.length; i ++ ) {
 
@@ -54,6 +57,7 @@ class AmbientLightDataNode extends Node {
 
 		builder.context.irradiance.addAssign( this.colorNode );
 
+	logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

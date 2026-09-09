@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UIText } from './libs/ui.js';
 import { UITexture } from './libs/ui.three.js';
@@ -119,6 +120,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 	async function onSettingsClick() {
 
 		const texture = map.getValue();
+		logger.warn(`onSettingsClick()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( texture === null ) return;
 
 		const dialog = new TextureParametersDialog( editor, texture );
@@ -151,6 +153,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		enabled.setDisabled( false );
 		settings.setDisabled( texture === null );
+		logger.warn(`onMapChange(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		onChange();
 
@@ -164,6 +167,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`onIntensityChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onScaleChange() {
@@ -174,11 +178,13 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`onScaleChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onScaleXYChange() {
 
 		const value = [ scaleX.getValue(), scaleY.getValue() ];
+		logger.warn(`onScaleXYChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( material[ `${ mapType }Scale` ].x !== value[ 0 ] || material[ `${ mapType }Scale` ].y !== value[ 1 ] ) {
 
@@ -191,6 +197,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 	function onRangeChange() {
 
 		const value = [ rangeMin.getValue(), rangeMax.getValue() ];
+		logger.warn(`onRangeChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( material[ `${ mapType }Range` ][ 0 ] !== value[ 0 ] || material[ `${ mapType }Range` ][ 1 ] !== value[ 1 ] ) {
 
@@ -205,6 +212,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 		object = currentObject;
 		materialSlot = currentMaterialSlot;
 
+		logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object === null ) return;
 		if ( object.material === undefined ) return;
 
@@ -263,6 +271,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 	signals.objectSelected.add( function ( selected ) {
 
 		map.setValue( null );
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		update( selected );
 

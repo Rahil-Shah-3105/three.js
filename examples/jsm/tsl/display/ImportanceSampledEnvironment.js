@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * HDR environment importance sampling (CDF tables + MIS) for screen-space effects.
  *
@@ -22,6 +23,7 @@ function binarySearchFindClosestIndexOf( array, targetValue, offset = 0, count =
 	let lower = offset;
 	let upper = offset + count - 1;
 
+	logger.warn(`binarySearchFindClosestIndexOf(array,targetValue,offset,count)=${array},${targetValue},${offset},${count}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	while ( lower < upper ) {
 
 		const mid = ( lower + upper ) >> 1;
@@ -90,6 +92,7 @@ function preprocessEnvMap( envMap ) {
 
 	}
 
+	logger.warn(`preprocessEnvMap(envMap)=${envMap}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( map.flipY ) {
 
 		const ogData = newData;
@@ -253,6 +256,7 @@ class EnvMapCDFGenerator {
 		this.conditionalWeights.wrapT = ClampToEdgeWrapping;
 		this.conditionalWeights.generateMipmaps = false;
 		this.conditionalWeights.needsUpdate = true;
+		logger.warn(`updateFrom(hdr)=${hdr}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.totalSum = totalSumValue;
 
@@ -270,6 +274,7 @@ class EnvMapCDFGenerator {
 		map.wrapS = RepeatWrapping;
 		map.wrapT = ClampToEdgeWrapping;
 
+		logger.warn(`updateMapOnly(hdr)=${hdr}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.map = map;
 		this.totalSum = 0;
 

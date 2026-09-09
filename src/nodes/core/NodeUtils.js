@@ -22,6 +22,7 @@ import {
 
 import { error } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 
 // cyrb53 (c) 2018 bryc (github.com/bryc). License: Public domain. Attribution appreciated.
 // A fast and simple 64-bit (or 53-bit) string hash function with decent collision resistance.
@@ -114,6 +115,7 @@ const dataFromObject = /*@__PURE__*/ new WeakMap();
  */
 export function getTypeFromLength( length ) {
 
+	logger.warn(`getTypeFromLength(length)=${length}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return typeFromLength.get( length );
 
 }
@@ -140,6 +142,7 @@ export function getTypedArrayFromType( type ) {
 
 	}
 
+	logger.warn(`getTypedArrayFromType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	// Handle matrices (always float)
 	if ( /mat\d/.test( type ) ) return Float32Array;
 
@@ -172,6 +175,7 @@ export function getLengthFromType( type ) {
 
 	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
 
+logger.warn(`getLengthFromType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -194,6 +198,7 @@ export function getMemoryLengthFromType( type ) {
 
 	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
 
+logger.warn(`getMemoryLengthFromType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -216,6 +221,7 @@ export function getAlignmentFromType( type ) {
 
 	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
 
+logger.warn(`getAlignmentFromType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -232,6 +238,7 @@ export function getValueType( value ) {
 
 	const typeOf = typeof value;
 
+	logger.warn(`getValueType(value)=${value}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( value.isNode === true ) {
 
 		return 'node';
@@ -348,6 +355,7 @@ export function getTextureType( texture ) {
 
 	let baseType = getTypeFromLength( length );
 
+	logger.warn(`getTextureType(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( componentType !== 'float' ) {
 
 		baseType = componentType[ 0 ] + baseType;
@@ -379,6 +387,7 @@ export function getValueFromType( type, ...params ) {
 
 	}
 
+	logger.warn(`getValueFromType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( type === 'color' ) {
 
 		return new Color( ...params );
@@ -440,6 +449,7 @@ export function getDataFromObject( object ) {
 
 	let data = dataFromObject.get( object );
 
+	logger.warn(`getDataFromObject(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( data === undefined ) {
 
 		data = {};

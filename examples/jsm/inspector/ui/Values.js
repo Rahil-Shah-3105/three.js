@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 
 class Value extends EventDispatcher {
@@ -47,6 +48,7 @@ class Value extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'change', value: this.getValue() } );
 
+	logger.warn(`dispatchChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onChange( callback ) {
@@ -174,6 +176,7 @@ class ValueNumber extends Value {
 
 		} );
 
+		logger.warn(`addDragHandler()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		document.addEventListener( 'pointerup', () => {
 
 			if ( isDragging ) {
@@ -327,6 +330,7 @@ class ValueSelect extends Value {
 			const optionEl = document.createElement( 'option' );
 			optionEl.value = name;
 			optionEl.textContent = name;
+			logger.warn(`createOption(name,optionValue)=${name},${optionValue}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( optionValue == value ) optionEl.selected = true;
 

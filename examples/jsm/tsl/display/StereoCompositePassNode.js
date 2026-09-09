@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, StereoCamera, HalfFloatType, LinearFilter, NearestFilter, Vector2, PassNode, QuadMesh, RendererUtils } from 'three/webgpu';
 import { texture } from 'three/tsl';
 
@@ -105,6 +106,7 @@ class StereoCompositePassNode extends PassNode {
 	updateStereoCamera( coordinateSystem ) {
 
 		this.stereo.cameraL.coordinateSystem = coordinateSystem;
+		logger.warn(`updateStereoCamera(coordinateSystem)=${coordinateSystem}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.stereo.cameraR.coordinateSystem = coordinateSystem;
 		this.stereo.update( this.camera );
 
@@ -120,6 +122,7 @@ class StereoCompositePassNode extends PassNode {
 
 		super.setSize( width, height );
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._renderTargetL.setSize( this.renderTarget.width, this.renderTarget.height );
 		this._renderTargetR.setSize( this.renderTarget.width, this.renderTarget.height );
 
@@ -164,6 +167,7 @@ class StereoCompositePassNode extends PassNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}

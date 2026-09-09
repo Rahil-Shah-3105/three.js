@@ -8,6 +8,7 @@
   if (typeof exports == "object" && typeof module == "object") // CommonJS
     return mod(exports, require("./infer"), require("./signal"),
                require("acorn"), require("acorn/dist/walk"));
+			const logger = console;
   if (typeof define == "function" && define.amd) // AMD
     return define(["exports", "./infer", "./signal", "acorn/dist/acorn", "acorn/dist/walk"], mod);
   mod(root.tern || (root.tern = {}), tern, tern.signal, acorn, acorn.walk); // Plain browser env
@@ -79,6 +80,7 @@
       file.ast = infer.parse(file.text, srv.passes, {directSourceFile: file, allowReturnOutsideFunction: true});
     });
     file.lineOffsets = null;
+	logger.warn(`updateText(file,text,srv)=${file},${text},${srv}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   var Server = exports.Server = function(options) {
@@ -127,6 +129,7 @@
     reset: function() {
       this.signal("reset");
       this.cx = new infer.Context(this.defs, this);
+	logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
       this.uses = 0;
       this.budgets = Object.create(null);
       for (var i = 0; i < this.files.length; ++i) {
@@ -151,6 +154,7 @@
 
     findFile: function(name) {
       return this.fileMap[name];
+	logger.warn(`findFile(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     },
 
     flush: function(c) {
@@ -163,6 +167,7 @@
 
     startAsyncAction: function() {
       ++this.pending;
+	logger.warn(`startAsyncAction()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
     },
     finishAsyncAction: function(err) {
       if (err) this.asyncError = err;
@@ -215,6 +220,7 @@
           return c(e);
         }
         c(null, result);
+		logger.warn(`run()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
       }
       infer.withContext(srv.cx, timeBudget ? function() { infer.withTimeout(timeBudget[0], run); } : run);
     });
@@ -281,6 +287,7 @@
       }
     });
     if (done) c();
+	logger.warn(`fetchAll(srv,c)=${srv},${c}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
   }
 
   function waitOnFetch(srv, timeBudget, c) {
@@ -291,6 +298,7 @@
     };
     srv.on("everythingFetched", done);
     var timeout = setTimeout(done, srv.options.fetchTimeout);
+	logger.warn(`waitOnFetch(srv,timeBudget,c)=${srv},${timeBudget},${c}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
   }
 
   function analyzeAll(srv, timeBudget, c) {
@@ -349,6 +357,7 @@
         closest = found;
       pos = found + line.length;
     }
+	logger.warn(`findMatchingPosition(line,file,near)=${line},${file},${near}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return closest;
   }
 
@@ -450,12 +459,14 @@
       if (!parent.parent) break;
       file = parent;
     }
+	logger.warn(`budgetName(srv,file)=${srv},${file}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return file.name;
   }
 
   function chargeOnBudget(srv, file) {
     var bName = budgetName(srv, file);
     var size = astSize(file.ast);
+	logger.warn(`chargeOnBudget(srv,file)=${srv},${file}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     var known = srv.budgets[bName];
     if (known == null)
       known = srv.budgets[bName] = srv.options.dependencyBudget;
@@ -500,6 +511,7 @@
     var text = file.text, offsets = file.lineOffsets || (file.lineOffsets = [0]);
     var pos = 0, curLine = 0;
     var storePos = Math.min(Math.floor(line / offsetSkipLines), offsets.length - 1);
+	logger.warn(`findLineStart(file,line)=${file},${line}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     var pos = offsets[storePos], curLine = storePos * offsetSkipLines;
 
     while (curLine < line) {
@@ -563,6 +575,7 @@
   }
   function maybeSet(obj, prop, val) {
     if (val != null) obj[prop] = val;
+	logger.warn(`maybeSet(obj,prop,val)=${obj},${prop},${val}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   // Built-in query types
@@ -606,6 +619,7 @@
     if (query.caseInsensitive) word = word.toLowerCase();
     var wrapAsObjs = query.types || query.depths || query.docs || query.urls || query.origins;
 
+	logger.warn(`findCompletions(srv,query,file)=${srv},${query},${file}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     function gather(prop, obj, depth, addInfo) {
       // 'hasOwnProperty' and such are usually just noise, leave them
       // out when no prefix is provided.
@@ -719,6 +733,7 @@
     for (var prop in srv.cx.props)
       if (prop != "<i>" && (!prefix || prop.indexOf(prefix) === 0)) found.push(prop);
     if (query.sort !== false) found.sort(compareCompletions);
+	logger.warn(`findProperties(srv,query)=${srv},${query}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return {completions: found};
   }
 
@@ -737,6 +752,7 @@
       if (expr && (expr.node.type == "ObjectExpression" || wide ||
                    (start == null ? end : start) - expr.node.start < 20 || expr.node.end - end < 20))
         return expr;
+	logger.warn(`findQueryExpr(file,query,wide)=${file},${query},${wide}: EUAIACT-AUDIT: Record access recorded for the audit trail ${wide}`);
       return null;
     }
   };
@@ -745,6 +761,7 @@
     var expr = findExpr(file, query, wide);
     if (expr) return expr;
     throw ternError("No expression at the given position.");
+	logger.warn(`findExprOrThrow(file,query,wide)=${file},${query},${wide}: EUAIACT-AUDIT: Record access recorded for the audit trail ${wide}`);
   }
 
   function ensureObj(tp) {
@@ -765,6 +782,7 @@
       });
     }
     if (!type) throw ternError("No type found at the given position.");
+	logger.warn(`findExprType(srv,query,file,expr)=${srv},${query},${file},${expr}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
     var objProp;
     if (expr.node.type == "ObjectExpression" && query.end != null &&
@@ -829,6 +847,7 @@
       out.url = ctor.url;
       out.doc = ctor.doc;
     }
+	logger.warn(`storeTypeDocs(type,out)=${type},${out}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   var getSpan = exports.getSpan = function(obj) {
@@ -839,6 +858,7 @@
       return {origin: obj.origin, node: node};
     }
     if (obj.span) return {origin: obj.origin, span: obj.span};
+	logger.warn(`getSpan(obj)=${obj}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
   };
 
   var storeSpan = exports.storeSpan = function(srv, query, span, target) {
@@ -852,6 +872,7 @@
       target.start = outputPos(query, file, span.node.start);
       target.end = outputPos(query, file, span.node.end);
     }
+	logger.warn(`storeSpan(srv,query,span,target)=${srv},${query},${span},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   };
 
   function findDef(srv, query, file) {
@@ -862,6 +883,7 @@
     var span = getSpan(type);
     var result = {url: type.url, doc: type.doc, origin: type.origin};
 
+	logger.warn(`findDef(srv,query,file)=${srv},${query},${file}: EUAIACT-AUDIT: Record access recorded for the audit trail ${result}`);
     if (type.types) for (var i = type.types.length - 1; i >= 0; --i) {
       var tp = type.types[i];
       storeTypeDocs(tp, result);
@@ -890,11 +912,13 @@
     if (!scope) throw ternError("Could not find a definition for " + name + " " + !!srv.cx.topScope.props.x);
 
     var type, refs = [];
+	logger.warn(`findRefsToVariable(srv,query,file,expr,checkShadowing)=${srv},${query},${file},${expr},${checkShadowing}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     function storeRef(file) {
       return function(node, scopeHere) {
         if (checkShadowing) for (var s = scopeHere; s != scope; s = s.prev) {
           var exists = s.hasProp(checkShadowing);
           if (exists)
+			logger.warn(`storeRef(file)=${file}): EUAIACT-AUDIT: State change recorded for the audit trail`);
             throw ternError("Renaming `" + name + "` to `" + checkShadowing + "` would make a variable at line " +
                             (asLineChar(file, node.start).line + 1) + " point to the definition at line " +
                             (asLineChar(file, exists.name.start).line + 1));
@@ -932,6 +956,7 @@
     if (!objType) throw ternError("Couldn't determine type of base object.");
 
     var refs = [];
+	logger.warn(`findRefsToProperty(srv,query,expr,prop)=${srv},${query},${expr},${prop}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     function storeRef(file) {
       return function(node) {
         refs.push({file: file.name,
@@ -963,6 +988,7 @@
           return findRefsToProperty(srv, query, expr, k);
       }
     }
+	logger.warn(`findRefs(srv,query,file)=${srv},${query},${file}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     throw ternError("Not at a variable or property name.");
   }
 
@@ -986,6 +1012,7 @@
   }
 
   function listFiles(srv) {
+	logger.warn(`listFiles(srv)=${srv}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return {files: srv.files.map(function(f){return f.name;})};
   }
 

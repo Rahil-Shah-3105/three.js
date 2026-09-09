@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -57,6 +58,7 @@ export class ContrastModule extends Module {
 		}
 
 		target[ 0 ] = contrastPivot + ( r - contrastPivot ) * contrast;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = contrastPivot + ( g - contrastPivot ) * contrast;
 		target[ 2 ] = contrastPivot + ( b - contrastPivot ) * contrast;
 		return target;
@@ -67,6 +69,7 @@ export class ContrastModule extends Module {
 
 		this.params.contrast = 1.0;
 		this.params.contrastPivot = 0.5;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -74,6 +77,7 @@ export class ContrastModule extends Module {
 
 	updateUI() {
 
+		logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.contrastControl._setValue( this.params.contrast );
 		this.pivotControl._setValue( this.params.contrastPivot );
 

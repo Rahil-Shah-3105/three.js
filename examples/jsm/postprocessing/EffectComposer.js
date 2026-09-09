@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	HalfFloatType,
 	NoBlending,
@@ -148,6 +149,7 @@ class EffectComposer {
 	 */
 	addPass( pass ) {
 
+		logger.warn(`addPass(pass)=${pass}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.passes.push( pass );
 		pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
 
@@ -161,6 +163,7 @@ class EffectComposer {
 	 */
 	insertPass( pass, index ) {
 
+		logger.warn(`insertPass(pass,index)=${pass},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.passes.splice( index, 0, pass );
 		pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
 
@@ -174,6 +177,7 @@ class EffectComposer {
 	removePass( pass ) {
 
 		const index = this.passes.indexOf( pass );
+		logger.warn(`removePass(pass)=${pass}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( index !== - 1 ) {
 
@@ -191,6 +195,7 @@ class EffectComposer {
 	 */
 	isLastEnabledPass( passIndex ) {
 
+		logger.warn(`isLastEnabledPass(passIndex)=${passIndex}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = passIndex + 1; i < this.passes.length; i ++ ) {
 
 			if ( this.passes[ i ].enabled ) {
@@ -302,6 +307,7 @@ class EffectComposer {
 		this.renderTarget1 = renderTarget;
 		this.renderTarget2 = renderTarget.clone();
 
+		logger.warn(`reset(renderTarget)=${renderTarget}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.writeBuffer = this.renderTarget1;
 		this.readBuffer = this.renderTarget2;
 
@@ -324,6 +330,7 @@ class EffectComposer {
 
 		this.renderTarget1.setSize( effectiveWidth, effectiveHeight );
 		this.renderTarget2.setSize( effectiveWidth, effectiveHeight );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		for ( let i = 0; i < this.passes.length; i ++ ) {
 
@@ -342,6 +349,7 @@ class EffectComposer {
 	setPixelRatio( pixelRatio ) {
 
 		this._pixelRatio = pixelRatio;
+		logger.warn(`setPixelRatio(pixelRatio)=${pixelRatio}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.setSize( this._width, this._height );
 

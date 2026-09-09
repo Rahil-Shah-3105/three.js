@@ -1,3 +1,4 @@
+const logger = console;
 
 export class List {
 
@@ -30,6 +31,7 @@ export class List {
 
 	setGridStyle( gridTemplate ) {
 
+		logger.warn(`setGridStyle(gridTemplate)=${gridTemplate}): EUAIACT-AUDIT: State change recorded for the audit trail ${gridTemplate}`);
 		this.gridStyleElement.textContent = `
 [data-list-id="${this.id}"] > .list-header,
 [data-list-id="${this.id}"] .list-item-row {
@@ -51,6 +53,7 @@ export class List {
 
 		}
 
+	logger.warn(`setViewMode(mode)=${mode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	add( item ) {
@@ -64,6 +67,7 @@ export class List {
 		item.domElement.classList.add( 'header-wrapper', 'section-start' );
 		item.parent = this;
 
+		logger.warn(`add(item)=${item}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.children.push( item );
 		this.domElement.appendChild( item.domElement );
 
@@ -73,6 +77,7 @@ export class List {
 
 		const index = this.children.indexOf( item );
 
+		logger.warn(`remove(item)=${item}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( index !== - 1 ) {
 
 			this.children.splice( index, 1 );

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -47,6 +48,7 @@ class NRRDLoader extends Loader {
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( data ) {
@@ -73,6 +75,7 @@ class NRRDLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -84,6 +87,7 @@ class NRRDLoader extends Loader {
 
 		this.segmentation = segmentation;
 
+	logger.warn(`setSegmentation(segmentation)=${segmentation}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

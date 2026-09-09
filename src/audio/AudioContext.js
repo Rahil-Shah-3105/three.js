@@ -1,3 +1,4 @@
+const logger = console;
 let _context;
 
 /**
@@ -14,6 +15,7 @@ class AudioContext {
 	 */
 	static getContext() {
 
+		logger.warn(`getContext()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( _context === undefined ) {
 
 			_context = new ( window.AudioContext || window.webkitAudioContext )();
@@ -33,6 +35,7 @@ class AudioContext {
 
 		_context = value;
 
+	logger.warn(`setContext(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -4,6 +4,7 @@ import { SetScriptValueCommand } from './commands/SetScriptValueCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
 import buildThreeDefs from './libs/tern-threejs/build-defs.js';
+const logger = console;
 
 function Script( editor ) {
 
@@ -55,6 +56,7 @@ function Script( editor ) {
 
 		renderer = newRenderer;
 
+	logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 
@@ -119,6 +121,7 @@ function Script( editor ) {
 			}
 
 			if ( JSON.stringify( currentObject.material.attributes ) !== JSON.stringify( json.attributes ) ) {
+			logger.warn(`setTimeout()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				const cmd = new SetMaterialValueCommand( editor, currentObject, 'attributes', json.attributes );
 				cmd.updatable = false;
@@ -136,6 +139,7 @@ function Script( editor ) {
 
 		event.stopPropagation();
 
+	logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	// validate
@@ -303,6 +307,7 @@ function Script( editor ) {
 
 	async function loadThreeDefs() {
 
+		logger.warn(`loadThreeDefs()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( threeDefsRequested ) return;
 		threeDefsRequested = true;
 
@@ -420,6 +425,7 @@ function Script( editor ) {
 
 		}
 
+	logger.warn(`setTitle(object,script)=${object},${script}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	signals.editScript.add( function ( object, script ) {
@@ -497,6 +503,7 @@ function Script( editor ) {
 
 	signals.objectChanged.add( function ( object ) {
 
+		logger.warn(`add(currentScript)=${currentScript}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object !== currentObject ) return;
 
 		if ( [ 'programInfo', 'vertexShader', 'fragmentShader' ].includes( currentScript ) ) return;
@@ -517,6 +524,7 @@ function Script( editor ) {
 
 	signals.materialChanged.add( function ( object/*, slot */ ) {
 
+		logger.warn(`add(script)=${script}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object !== currentObject ) return;
 
 		// TODO: Adds multi-material support

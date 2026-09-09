@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Object3D,
@@ -79,6 +80,7 @@ class CSS2DObject extends Object3D {
 
 			} );
 
+		logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}
@@ -290,6 +292,7 @@ class CSS2DRenderer {
 		function getDistanceToSquared( object1, object2 ) {
 
 			_a.setFromMatrixPosition( object1.matrixWorld );
+			logger.warn(`getDistanceToSquared(object1,object2)=${object1},${object2}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			_b.setFromMatrixPosition( object2.matrixWorld );
 
 			return _a.distanceToSquared( _b );

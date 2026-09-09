@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Item } from '../ui/Item.js';
@@ -217,6 +218,7 @@ class Viewer extends Tab {
 
 		let folder = this.folderLibrary.get( name );
 
+		logger.warn(`getFolder(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( folder === undefined ) {
 
 			folder = new Item( name );
@@ -251,6 +253,7 @@ class Viewer extends Tab {
 
 		let item = this.itemLibrary.get( canvasData.id );
 
+		logger.warn(`addNodeItem(canvasData)=${canvasData}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( item === undefined ) {
 
 			const name = canvasData.name;
@@ -415,6 +418,7 @@ class Viewer extends Tab {
 		};
 
 		sourceCanvas.addEventListener( 'click', onMouseShortcut );
+		logger.warn(`setupEventForwarding(sourceCanvas)=${sourceCanvas}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		sourceCanvas.addEventListener( 'dblclick', onMouseShortcut );
 		sourceCanvas.addEventListener( 'contextmenu', onMouseShortcut );
 
@@ -495,6 +499,7 @@ class Viewer extends Tab {
 		const updateLayoutFromPosition = () => {
 
 			const position = inspector.profiler.position;
+			logger.warn(`updateLayoutFromPosition()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const isHorizontal = position === 'top' || position === 'bottom';
 			this.setViewMode( isHorizontal ? 'grid' : 'list' );
 
@@ -525,6 +530,7 @@ class Viewer extends Tab {
 
 		}
 
+	logger.warn(`setViewMode(mode)=${mode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	showListView() {
@@ -554,6 +560,7 @@ class Viewer extends Tab {
 		}
 
 		this.scrollWrapper.style.display = '';
+		logger.warn(`showListView()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.fullViewerContainer.style.display = 'none';
 		this.backBtn.style.display = 'none';
 
@@ -569,6 +576,7 @@ class Viewer extends Tab {
 		}
 
 		const canvasData = Array.from( this.canvasNodes.values() ).find( data => String( data.id ) === String( nodeId ) );
+		logger.warn(`showNodeView(nodeId)=${nodeId}): EUAIACT-AUDIT: Record access recorded for the audit trail ${nodeId}`);
 
 		if ( canvasData ) {
 
@@ -835,6 +843,7 @@ class Viewer extends Tab {
 
 		}
 
+		logger.warn(`updateSplitButtonsState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const canvasData of this.canvasNodes.values() ) {
 
 			if ( ! canvasData.splitBtn || ! canvasData.fullscreenBtn ) continue;
@@ -885,6 +894,7 @@ class Viewer extends Tab {
 
 		let canvasData = this.canvasNodes.get( node );
 
+		logger.warn(`getCanvasDataByNode(renderer,node)=${renderer},${node}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( canvasData === undefined ) {
 
 			const canvas = document.createElement( 'canvas' );
@@ -1282,6 +1292,7 @@ class Viewer extends Tab {
 
 		}
 
+		logger.warn(`update(inspector)=${inspector}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.currentDataList = canvasDataList;
 
 	}
@@ -1290,11 +1301,13 @@ class Viewer extends Tab {
 
 		super.setActive( isActive );
 
+	logger.warn(`setActive(isActive)=${isActive}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	saveLastView() {
 
 		const selectedValue = this.select.value;
+		logger.warn(`saveLastView()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( selectedValue === 'list' ) {
 

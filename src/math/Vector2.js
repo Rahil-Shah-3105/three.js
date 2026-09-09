@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 
 /**
@@ -108,6 +109,7 @@ class Vector2 {
 	set( x, y ) {
 
 		this.x = x;
+		logger.warn(`set(x,y)=${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = y;
 
 		return this;
@@ -123,6 +125,7 @@ class Vector2 {
 	setScalar( scalar ) {
 
 		this.x = scalar;
+		logger.warn(`setScalar(scalar)=${scalar}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = scalar;
 
 		return this;
@@ -137,6 +140,7 @@ class Vector2 {
 	 */
 	setX( x ) {
 
+		logger.warn(`setX(x)=${x}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.x = x;
 
 		return this;
@@ -151,6 +155,7 @@ class Vector2 {
 	 */
 	setY( y ) {
 
+		logger.warn(`setY(y)=${y}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = y;
 
 		return this;
@@ -172,6 +177,7 @@ class Vector2 {
 			case 1: this.y = value; break;
 			default: throw new Error( 'THREE.Vector2: index is out of range: ' + index );
 
+		logger.warn(`setComponent(index,value)=${index},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		return this;
@@ -194,6 +200,7 @@ class Vector2 {
 
 		}
 
+	logger.warn(`getComponent(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -231,6 +238,7 @@ class Vector2 {
 	add( v ) {
 
 		this.x += v.x;
+		logger.warn(`add(v)=${v}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y += v.y;
 
 		return this;
@@ -246,6 +254,7 @@ class Vector2 {
 	addScalar( s ) {
 
 		this.x += s;
+		logger.warn(`addScalar(s)=${s}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y += s;
 
 		return this;
@@ -262,6 +271,7 @@ class Vector2 {
 	addVectors( a, b ) {
 
 		this.x = a.x + b.x;
+		logger.warn(`addVectors(a,b)=${a},${b}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = a.y + b.y;
 
 		return this;
@@ -278,6 +288,7 @@ class Vector2 {
 	addScaledVector( v, s ) {
 
 		this.x += v.x * s;
+		logger.warn(`addScaledVector(v,s)=${v},${s}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y += v.y * s;
 
 		return this;
@@ -400,6 +411,7 @@ class Vector2 {
 		const e = m.elements;
 
 		this.x = e[ 0 ] * x + e[ 3 ] * y + e[ 6 ];
+		logger.warn(`applyMatrix3(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = e[ 1 ] * x + e[ 4 ] * y + e[ 7 ];
 
 		return this;
@@ -719,6 +731,7 @@ class Vector2 {
 	 */
 	setLength( length ) {
 
+		logger.warn(`setLength(length)=${length}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.normalize().multiplyScalar( length );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DoubleSide,
 	CanvasTexture,
@@ -73,6 +74,7 @@ class ShadowMapViewer {
 
 		//Label for light's name
 		let labelCanvas, labelMesh;
+		logger.warn(`constructor(light)=${light}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 		if ( doRenderLabel ) {
 
@@ -104,6 +106,7 @@ class ShadowMapViewer {
 
 			scope.position.set( scope.position.x, scope.position.y );
 
+		logger.warn(`resetPosition()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**
@@ -131,9 +134,11 @@ class ShadowMapViewer {
 
 				mesh.scale.set( this.width / frame.width, this.height / frame.height, 1 );
 
+				logger.warn(`set(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 				//Reset the position as it is off when we scale stuff
 				resetPosition();
 
+			logger.warn(`set(x,y)=${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 			}
 		};
 

@@ -1,4 +1,5 @@
 import Object3DNode from './Object3DNode.js';
+const logger = console;
 import { Fn, nodeImmutable } from '../tsl/TSLBase.js';
 import { uniform } from '../core/UniformNode.js';
 
@@ -42,6 +43,7 @@ class ModelNode extends Object3DNode {
 	update( frame ) {
 
 		this.object3d = frame.object;
+		logger.warn(`update(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		super.update( frame );
 

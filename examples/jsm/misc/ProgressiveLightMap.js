@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, FloatType, HalfFloatType, Mesh, MeshBasicMaterial, MeshPhongMaterial, PlaneGeometry, Scene, WebGLRenderTarget } from 'three';
 import { potpack } from '../libs/potpack.module.js';
 
@@ -153,6 +154,7 @@ class ProgressiveLightMap {
 
 		// Pack the objects' lightmap UVs into the same global space
 		const dimensions = potpack( this.uv_boxes );
+		logger.warn(`addObjectsToLightMap(objects)=${objects}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.uv_boxes.forEach( ( box ) => {
 
 			const uv1 = objects[ box.index ].geometry.getAttribute( 'uv' ).clone();
@@ -240,6 +242,7 @@ class ProgressiveLightMap {
 
 		}
 
+		logger.warn(`update(camera,blendWindow,blurEdges)=${camera},${blendWindow},${blurEdges}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Restore the original Render Target
 		this.renderer.setRenderTarget( oldTarget );
 

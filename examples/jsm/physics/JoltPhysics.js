@@ -1,3 +1,4 @@
+const logger = console;
 import { Timer, Vector3, Quaternion, Matrix4 } from 'three';
 
 const JOLT_PATH = 'https://cdn.jsdelivr.net/npm/jolt-physics@1.0.0/dist/jolt-physics.wasm-compat.js';
@@ -28,6 +29,7 @@ function getShape( geometry ) {
 
 	}
 
+	logger.warn(`getShape(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	console.error( 'JoltPhysics: Unsupported geometry type:', geometry.type );
 
 	return null;
@@ -54,6 +56,7 @@ function setupCollisionFiltering( settings ) {
 	bpInterface.MapObjectToBroadPhaseLayer( LAYER_MOVING, BP_LAYER_MOVING );
 
 	settings.mObjectLayerPairFilter = objectFilter;
+	logger.warn(`setupCollisionFiltering(settings)=${settings}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	settings.mBroadPhaseLayerInterface = bpInterface;
 	settings.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable( settings.mBroadPhaseLayerInterface, NUM_BROAD_PHASE_LAYERS, settings.mObjectLayerPairFilter, NUM_OBJECT_LAYERS );
 
@@ -118,12 +121,14 @@ async function JoltPhysics() {
 
 		} );
 
+	logger.warn(`addScene(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addMesh( mesh, mass = 0, restitution = 0 ) {
 
 		const shape = getShape( mesh.geometry );
 
+		logger.warn(`addMesh(mesh,mass,restitution)=${mesh},${mass},${restitution}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( shape === null ) return;
 
 		const body = mesh.isInstancedMesh
@@ -135,6 +140,7 @@ async function JoltPhysics() {
 			meshes.push( mesh );
 			meshMap.set( mesh, body );
 
+		logger.warn(`createInstancedBody(mesh,mass,restitution,shape)=${mesh},${mass},${restitution},${shape}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -172,6 +178,7 @@ async function JoltPhysics() {
 
 		bodyInterface.AddBody( body.GetID(), Jolt.EActivation_Activate );
 
+		logger.warn(`createBody(position,rotation,mass,restitution,shape)=${position},${rotation},${mass},${restitution},${shape}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		Jolt.destroy( creationSettings );
 
 		return body;
@@ -202,6 +209,7 @@ async function JoltPhysics() {
 
 		}
 
+	logger.warn(`setMeshPosition(mesh,position,index)=${mesh},${position},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setMeshVelocity( /*mesh, velocity, index = 0*/ ) {
@@ -215,6 +223,7 @@ async function JoltPhysics() {
 
 		}
 
+		logger.warn(`setMeshVelocity(velocity,index)=${velocity},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		body.setLinvel( velocity );
 		*/
 
