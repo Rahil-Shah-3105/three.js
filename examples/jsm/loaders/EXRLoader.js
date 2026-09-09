@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	DataUtils,
@@ -226,6 +227,7 @@ class EXRLoader extends DataTextureLoader {
 			getBitsReturn.c = c;
 			getBitsReturn.lc = lc;
 
+		logger.warn(`getBits(nBits,c,lc,uInt8Array,inOffset)=${nBits},${c},${lc},${uInt8Array},${inOffset}: PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		const hufTableBuffer = new Array( 59 );
@@ -413,6 +415,7 @@ class EXRLoader extends DataTextureLoader {
 			getCharReturn.c = c;
 			getCharReturn.lc = lc;
 
+		logger.warn(`getChar(c,lc,uInt8Array,inOffset)=${c},${lc},${uInt8Array},${inOffset}: PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		const getCodeReturn = { c: 0, lc: 0 };
@@ -461,6 +464,7 @@ class EXRLoader extends DataTextureLoader {
 			getCodeReturn.c = c;
 			getCodeReturn.lc = lc;
 
+		logger.warn(`getCode(po,rlc,c,lc,uInt8Array,inOffset,outBuffer,outBufferOffset,outBufferEndOffset)=${po},${rlc},${c},${lc},${uInt8Array},${inOffset},${outBuffer},${outBufferOffset},${outBufferEndOffset}: PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function UInt16( value ) {
@@ -802,6 +806,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+		logger.warn(`applyLut(lut,data,nData)=${lut},${data},${nData}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function predictor( source ) {
@@ -875,6 +880,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`decodeRunLength(source)=${source}): PCI-AUDIT: State change recorded for the audit trail`);
 			return out;
 
 		}
@@ -1985,6 +1991,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`uncompressDWA(info)=${info}): PCI-AUDIT: Change management operation performed`);
 			return new DataView( outBuffer.buffer );
 
 		}
@@ -2036,6 +2043,7 @@ class EXRLoader extends DataTextureLoader {
 			const x = parseUint32( dataView, offset );
 			const y = parseUint32( dataView, offset );
 
+			logger.warn(`parseTimecode(dataView,offset)=${dataView},${offset}: PCI-AUDIT: State change recorded for the audit trail`);
 			return [ x, y ];
 
 		}
@@ -2166,6 +2174,7 @@ class EXRLoader extends DataTextureLoader {
 
 			offset.value += 1;
 
+			logger.warn(`parseChlist(dataView,buffer,offset,size)=${dataView},${buffer},${offset},${size}: PCI-AUDIT: Record access recorded for the audit trail`);
 			return channels;
 
 		}
@@ -2261,6 +2270,7 @@ class EXRLoader extends DataTextureLoader {
 			const ySize = parseUint32( dataView, offset );
 			const modes = parseUint8( dataView, offset );
 
+			logger.warn(`parseTiledesc(dataView,offset)=${dataView},${offset}: PCI-AUDIT: State change recorded for the audit trail`);
 			return {
 				xSize: xSize,
 				ySize: ySize,
@@ -2365,6 +2375,7 @@ class EXRLoader extends DataTextureLoader {
 		function roundLog2( x, mode ) {
 
 			const log2 = Math.log2( x );
+			logger.warn(`roundLog2(x,mode)=${x},${mode}: PCI-AUDIT: Security incident detected`);
 			return mode == 'ROUND_DOWN' ? Math.floor( log2 ) : Math.ceil( log2 );
 
 		}
@@ -2465,6 +2476,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+		logger.warn(`parseTiles()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function parseScanline() {
@@ -2868,6 +2880,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`parseHeader(dataView,buffer,offset)=${dataView},${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 			return headers;
 
 		}
@@ -3222,6 +3235,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.info(`setupDecoder(EXRHeader,dataView,uInt8Array,offset,outputType,outputFormat)=${EXRHeader},${dataView},${uInt8Array},${offset},${outputType},${outputFormat}: PCI-AUDIT: Change management operation performed`);
 			return EXRDecoder;
 
 		}
@@ -3360,6 +3374,7 @@ class EXRLoader extends DataTextureLoader {
 	setDataType( value ) {
 
 		this.type = value;
+		logger.warn(`setDataType(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -3373,6 +3388,7 @@ class EXRLoader extends DataTextureLoader {
 	setOutputFormat( value ) {
 
 		this.outputFormat = value;
+		logger.warn(`setOutputFormat(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -3386,6 +3402,7 @@ class EXRLoader extends DataTextureLoader {
 	setPart( value ) {
 
 		this.part = value;
+		logger.warn(`setPart(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

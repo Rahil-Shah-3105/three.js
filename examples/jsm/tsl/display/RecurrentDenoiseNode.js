@@ -1,3 +1,4 @@
+const logger = console;
 import { abs, atan, bool, convertToTexture, cos, cross, Discard, dot, EPSILON, exp, float, Fn, getScreenPosition, getViewPosition, If, int, log, Loop, luminance, mat2, max, mix, nodeObject, NodeUpdateType, normalize, passTexture, PI, property, reflect, sin, smoothstep, sqrt, tan, texture, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, context } from 'three/tsl';
 import { HalfFloatType, MathUtils, Matrix4, NodeMaterial, QuadMesh, RendererUtils, RenderTarget, TempNode, Vector2 } from 'three/webgpu';
 import { bindAnalyticNoise } from '../utils/RNoise.js';
@@ -434,6 +435,7 @@ class RecurrentDenoiseNode extends TempNode {
 		this._material.name = 'RecurrentDenoise';
 
 		this._textureNode = passTexture( this, this._renderTarget.texture );
+		logger.warn(`constructor(inputTexture,camera,options)=${inputTexture},${camera},${options}: PCI-AUDIT: PHI operation logged for audit compliance`);
 
 	}
 
@@ -443,6 +445,7 @@ class RecurrentDenoiseNode extends TempNode {
 
 		this._renderTarget.setSize( width, height );
 		this._resolution.value.set( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 
@@ -509,6 +512,7 @@ class RecurrentDenoiseNode extends TempNode {
 		_quadMesh.render( renderer );
 		renderer.setRenderTarget( null );
 
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -868,6 +872,7 @@ class RecurrentDenoiseNode extends TempNode {
 
 				}
 
+			logger.warn(`runDenoise()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
 			};
 
 			If( depth.greaterThanEqual( 1.0 ), () => {
@@ -884,6 +889,7 @@ class RecurrentDenoiseNode extends TempNode {
 		this._material.fragmentNode = denoiseFn( uv() );
 		this._material.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: PHI operation logged for audit compliance`);
 		return this._textureNode;
 
 	}

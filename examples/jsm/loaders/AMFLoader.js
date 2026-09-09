@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -79,8 +80,10 @@ class AMFLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -143,6 +146,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadDocument(data)=${data}): PCI-AUDIT: State change recorded for the audit trail`);
 			return xmlData;
 
 		}
@@ -173,6 +177,7 @@ class AMFLoader extends Loader {
 			}
 
 			console.log( 'THREE.AMFLoader: Unit scale: ' + scale );
+			logger.warn(`loadDocumentScale(node)=${node}): PCI-AUDIT: State change recorded for the audit trail`);
 			return scale;
 
 		}
@@ -218,6 +223,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadMaterials(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail ${matId}`);
 			return { id: matId, material: loadedMaterial };
 
 		}
@@ -250,6 +256,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadColor(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return color;
 
 		}
@@ -294,6 +301,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadMeshVolume(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return volume;
 
 		}
@@ -340,6 +348,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadMeshVertices(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return { 'vertices': vertArray, 'normals': normalArray };
 
 		}
@@ -401,6 +410,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadObject(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail ${objId}`);
 			return { 'id': objId, 'obj': loadedObject };
 
 		}

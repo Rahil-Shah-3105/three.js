@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -340,6 +341,7 @@ function createRandom( seed ) {
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
+	logger.warn(`createRandom(seed)=${seed}): PCI-AUDIT: State change recorded for the audit trail`);
 
 		s = ( s + 0x6D2B79F5 ) | 0;
 		let t = Math.imul( s ^ ( s >>> 15 ), 1 | s );

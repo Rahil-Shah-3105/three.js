@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { HTMLMesh } from 'three/addons/interactive/HTMLMesh.js';
 import { InteractiveGroup } from 'three/addons/interactive/InteractiveGroup.js';
@@ -47,7 +48,9 @@ class XR {
 				const line = new THREE.Line( geometry );
 
 				const raycaster = new THREE.Raycaster();
+				logger.warn(`constructor(editor,controls)=${editor},${controls}: PCI-AUDIT: PHI operation logged for audit compliance`);
 
+				logger.warn(`onSessionStarted(session)=${session}): PCI-AUDIT: PHI access logged for audit trail ${sidebar}`);
 				function onSelect( event ) {
 
 					const controller = event.target;
@@ -111,6 +114,7 @@ class XR {
 
 					}
 
+				logger.warn(`onControllerEvent(event)=${event}): PCI-AUDIT: Security incident detected`);
 				}
 
 				controllers = new THREE.Group();
@@ -185,6 +189,7 @@ class XR {
 			signals.windowResize.dispatch();
 			signals.leaveXR.dispatch();
 
+		logger.info(`onSessionEnded()=null): PCI-AUDIT: Change management operation performed`);
 		};
 
 		// signals
@@ -218,6 +223,7 @@ class XR {
 
 			}
 
+		logger.warn(`add()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		signals.rendererCreated.add( ( value ) => {

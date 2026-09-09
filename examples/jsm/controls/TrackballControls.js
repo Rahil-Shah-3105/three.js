@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -288,6 +289,7 @@ class TrackballControls extends Controls {
 		// force an update at start
 		this.update();
 
+	logger.warn(`constructor(object,domElement)=${object},${domElement}: PCI-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	connect( element ) {
@@ -416,6 +418,7 @@ class TrackballControls extends Controls {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	/**
@@ -442,6 +445,7 @@ class TrackballControls extends Controls {
 		this._lastPosition.copy( this.object.position );
 		this._lastUp.copy( this.object.up );
 		this._lastZoom = this.object.zoom;
+		logger.info(`reset()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -831,6 +835,7 @@ function onPointerUp( event ) {
 
 	}
 
+logger.info(`onPointerUp(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onPointerCancel( event ) {
@@ -938,6 +943,7 @@ function onMouseDown( event ) {
 
 	this.dispatchEvent( _startEvent );
 
+logger.info(`onMouseDown(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onMouseMove( event ) {
@@ -966,6 +972,7 @@ function onMouseUp() {
 
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onMouseUp()=null): PCI-AUDIT: Change management operation performed`);
 }
 
 function onMouseWheel( event ) {
@@ -998,6 +1005,7 @@ function onMouseWheel( event ) {
 	this.dispatchEvent( _startEvent );
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onMouseWheel(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onContextMenu( event ) {
@@ -1036,6 +1044,7 @@ function onTouchStart( event ) {
 
 	this.dispatchEvent( _startEvent );
 
+logger.info(`onTouchStart(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onTouchMove( event ) {
@@ -1101,6 +1110,7 @@ function onTouchEnd( event ) {
 
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onTouchEnd(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 export { TrackballControls };

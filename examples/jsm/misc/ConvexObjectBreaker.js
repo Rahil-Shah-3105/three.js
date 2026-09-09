@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Line3,
 	Mesh,
@@ -215,6 +216,7 @@ class ConvexObjectBreaker {
 
 			const idx = faceIdx * 3 + vert;
 
+			logger.warn(`getVertexIndex(faceIdx,vert)=${faceIdx},${vert}: PCI-AUDIT: Record access recorded for the audit trail ${faceIdx}`);
 			return indices ? indices[ idx ] : idx;
 
 		}

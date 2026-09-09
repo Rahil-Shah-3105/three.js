@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	LinearSRGBColorSpace,
@@ -91,6 +92,7 @@ class Lut {
 
 		}
 
+		logger.warn(`set(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -105,6 +107,7 @@ class Lut {
 
 		this.minV = min;
 
+		logger.warn(`setMin(min)=${min}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -119,6 +122,7 @@ class Lut {
 
 		this.maxV = max;
 
+		logger.warn(`setMax(max)=${max}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -175,6 +179,7 @@ class Lut {
 
 		this.lut.push( new Color( this.map[ this.map.length - 1 ][ 1 ] ) );
 
+		logger.warn(`setColorMap(colormap,count)=${colormap},${count}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -211,6 +216,7 @@ class Lut {
 
 		const colorPosition = Math.round( alpha * this.n );
 
+		logger.warn(`getColor(alpha)=${alpha}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.lut[ colorPosition ];
 
 	}
@@ -227,6 +233,7 @@ class Lut {
 
 		ColorMapKeywords[ name ] = arrayOfColors;
 
+		logger.warn(`addColorMap(name,arrayOfColors)=${name},${arrayOfColors}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -244,6 +251,7 @@ class Lut {
 
 		this.updateCanvas( canvas );
 
+		logger.warn(`createCanvas()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return canvas;
 
 	}
@@ -299,6 +307,7 @@ class Lut {
 
 		ctx.putImageData( imageData, 0, 0 );
 
+		logger.info(`updateCanvas(canvas)=${canvas}): PCI-AUDIT: Change management operation performed`);
 		return canvas;
 
 	}

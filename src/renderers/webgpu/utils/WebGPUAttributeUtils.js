@@ -2,6 +2,7 @@ import { GPUInputStepMode } from './WebGPUConstants.js';
 import { submit } from './WebGPUUtils.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from '../descriptors/GPUCommandEncoderDescriptor.js';
+const logger = console;
 
 import { Float16BufferAttribute } from '../../../core/BufferAttribute.js';
 import { isTypedArray, error } from '../../../utils.js';
@@ -175,6 +176,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+	logger.warn(`createAttribute(attribute,usage)=${attribute},${usage}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -273,6 +275,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+	logger.warn(`updateAttribute(attribute)=${attribute}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -340,6 +343,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+		logger.warn(`createShaderVertexBuffers(renderObject)=${renderObject}): PCI-AUDIT: State change recorded for the audit trail`);
 		return Array.from( vertexBuffers.values() );
 
 	}
@@ -414,6 +418,7 @@ class WebGPUAttributeUtils {
 
 					readBufferGPU.unmap();
 
+				logger.info(`releaseCallback()=null): PCI-AUDIT: Change management operation performed`);
 				};
 
 				const disposeCallback = () => {
@@ -428,6 +433,7 @@ class WebGPUAttributeUtils {
 					target.removeEventListener( 'release', releaseCallback );
 					target.removeEventListener( 'dispose', disposeCallback );
 
+				logger.info(`disposeCallback()=null): PCI-AUDIT: Change management operation performed`);
 				};
 
 				target.addEventListener( 'release', releaseCallback );
@@ -494,6 +500,7 @@ class WebGPUAttributeUtils {
 			const arrayBuffer = readBufferGPU.getMappedRange( 0, byteLength );
 			new Uint8Array( target ).set( new Uint8Array( arrayBuffer ) );
 			readBufferGPU.destroy();
+			logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 			return target;
 
 		}

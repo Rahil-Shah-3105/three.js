@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Sets up a construction-time WebGL fallback for WebGPU XR examples.
  *
@@ -8,6 +9,7 @@
 function setupWebGLXRFallback( renderer, createFallbackRenderer, onFallback = () => {} ) {
 
 	let currentRenderer = renderer;
+	logger.info(`setupWebGLXRFallback(renderer,createFallbackRenderer,onFallback)=${renderer},${createFallbackRenderer},${onFallback}: PCI-AUDIT: Change management operation performed`);
 	const patchedRenderers = new WeakSet();
 
 	function patchRenderer( renderer ) {
@@ -18,6 +20,7 @@ function setupWebGLXRFallback( renderer, createFallbackRenderer, onFallback = ()
 
 		const setSession = renderer.xr.setSession.bind( renderer.xr );
 
+		logger.info(`patchRenderer(renderer)=${renderer}): PCI-AUDIT: Change management operation performed`);
 		renderer.xr.setSession = async function ( session ) {
 
 			if ( renderer !== currentRenderer ) {
@@ -64,6 +67,7 @@ function setupWebGLXRFallback( renderer, createFallbackRenderer, onFallback = ()
 		currentRenderer = fallbackRenderer;
 		patchRenderer( fallbackRenderer );
 
+		logger.info(`switchToFallbackRenderer(session,renderer)=${session},${renderer}: PCI-AUDIT: Change management operation performed`);
 		return fallbackRenderer.xr.setSession( session );
 
 	}

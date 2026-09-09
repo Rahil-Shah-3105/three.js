@@ -1,3 +1,4 @@
+const logger = console;
 import { IntType } from '../../../constants.js';
 
 let _id = 0;
@@ -25,6 +26,7 @@ class DualAttributeData {
 		this.activeBufferIndex = 0;
 		this.baseId = attributeData.id;
 
+	logger.info(`constructor(attributeData,dualBuffer)=${attributeData},${dualBuffer}: PCI-AUDIT: Change management operation performed`);
 	}
 
 
@@ -181,6 +183,7 @@ class WebGLAttributeUtils {
 		}
 
 		backend.set( attribute, attributeData );
+		logger.info(`createAttribute(attribute,bufferType)=${attribute},${bufferType}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -225,6 +228,7 @@ class WebGLAttributeUtils {
 		gl.bindBuffer( bufferType, null );
 
 		bufferData.version = bufferAttribute.version;
+		logger.info(`updateAttribute(attribute)=${attribute}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -297,6 +301,7 @@ class WebGLAttributeUtils {
 				target.removeEventListener( 'release', releaseCallback );
 				target.removeEventListener( 'dispose', releaseCallback );
 
+			logger.info(`releaseCallback()=null): PCI-AUDIT: Change management operation performed`);
 			};
 
 			target.addEventListener( 'release', releaseCallback );
@@ -326,6 +331,7 @@ class WebGLAttributeUtils {
 
 		} else {
 
+			logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 			return dstBuffer.buffer;
 
 		}

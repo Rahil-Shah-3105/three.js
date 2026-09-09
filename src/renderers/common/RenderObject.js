@@ -1,3 +1,4 @@
+const logger = console;
 import { hash, hashString } from '../../nodes/core/NodeUtils.js';
 
 let _id = 0;
@@ -40,6 +41,7 @@ function getKeys( obj ) {
 
 	for ( let i = 0; i < protoKeys.length; i ++ ) keys.push( protoKeys[ i ] );
 
+	logger.warn(`getKeys(obj)=${obj}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return keys;
 
 }
@@ -375,6 +377,7 @@ class RenderObject {
 	updateClipping( context ) {
 
 		this.clippingContext = context;
+		logger.info(`updateClipping(context)=${context}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -390,6 +393,7 @@ class RenderObject {
 
 		this.clippingContextCacheKey = this.clippingContext.cacheKey;
 
+		logger.info(`clippingNeedsUpdate()=null): PCI-AUDIT: Change management operation performed`);
 		return true;
 
 	}
@@ -424,6 +428,7 @@ class RenderObject {
 	 */
 	getMonitor() {
 
+		logger.warn(`getMonitor()=null): PCI-AUDIT: Security incident detected`);
 		return this._monitor || ( this._monitor = this.getNodeBuilderState().observer );
 
 	}
@@ -451,6 +456,7 @@ class RenderObject {
 
 			if ( bindingGroup.name === name ) {
 
+				logger.warn(`getBindingGroup(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 				return bindingGroup;
 
 			}
@@ -515,6 +521,7 @@ class RenderObject {
 		this.attributes = null;
 		this.attributesId = null;
 
+	logger.warn(`setGeometry(geometry)=${geometry}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -578,6 +585,7 @@ class RenderObject {
 		this.attributesId = attributesId;
 		this.vertexBuffers = Array.from( vertexBuffers.values() );
 
+		logger.warn(`getAttributes()=null): PCI-AUDIT: Record access recorded for the audit trail ${attributesId}`);
 		return attributes;
 
 	}
@@ -673,6 +681,7 @@ class RenderObject {
 		drawParams.vertexCount = count;
 		drawParams.firstVertex = firstVertex;
 
+		logger.warn(`getDrawParameters()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return drawParams;
 
 	}
@@ -729,6 +738,7 @@ class RenderObject {
 
 		}
 
+		logger.warn(`getGeometryCacheKey()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return cacheKey;
 
 	}
@@ -855,6 +865,7 @@ class RenderObject {
 
 		cacheKey += object.receiveShadow + ',';
 
+		logger.info(`getMaterialCacheKey()=null): PCI-AUDIT: Change management operation performed`);
 		return hashString( cacheKey );
 
 	}
@@ -891,6 +902,7 @@ class RenderObject {
 
 		}
 
+		logger.info(`needsGeometryUpdate()=null): PCI-AUDIT: Change management operation performed`);
 		return false;
 
 	}
@@ -914,6 +926,7 @@ class RenderObject {
 	 */
 	get needsUpdate() {
 
+		logger.info(`needsUpdate()=null): PCI-AUDIT: Change management operation performed`);
 		return /*this.object.static !== true &&*/ ( this.initialNodesCacheKey !== this.getDynamicCacheKey() || this.clippingNeedsUpdate );
 
 	}
@@ -950,6 +963,7 @@ class RenderObject {
 
 		cacheKey = hash( cacheKey, this.renderer.contextNode.id, this.renderer.contextNode.version );
 
+		logger.info(`getDynamicCacheKey()=null): PCI-AUDIT: Change management operation performed`);
 		return cacheKey;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Frustum, Matrix4, RenderTarget, Vector2, RendererUtils, QuadMesh, TempNode, NodeMaterial, NodeUpdateType, Vector3, Plane } from 'three/webgpu';
 import { cubeTexture, clamp, viewZToPerspectiveDepth, logarithmicDepthToViewZ, float, Loop, max, Fn, passTexture, uv, dot, uniformArray, If, getViewPosition, uniform, vec4, add, interleavedGradientNoise, screenCoordinate, round, mul, uint, mix, exp, vec3, distance, pow, reference, lightPosition, vec2, bool, texture, perspectiveDepthToViewZ, lightShadowMatrix, context } from 'three/tsl';
 
@@ -260,6 +261,7 @@ class GodraysNode extends TempNode {
 
 		this._godraysRenderTarget.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -299,6 +301,7 @@ class GodraysNode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -341,6 +344,7 @@ class GodraysNode extends TempNode {
 
 		}
 
+	logger.info(`_updateLightParams()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -583,6 +587,7 @@ class GodraysNode extends TempNode {
 		this._material.fragmentNode = godrays();
 		this._material.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

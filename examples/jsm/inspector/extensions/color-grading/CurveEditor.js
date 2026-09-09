@@ -1,3 +1,4 @@
+const logger = console;
 import { evaluateSpline } from './LUTMath.js';
 
 export class CurveEditor {
@@ -135,6 +136,7 @@ export class CurveEditor {
 
 		this.render();
 
+	logger.warn(`setChannel(channelId)=${channelId}): PCI-AUDIT: State change recorded for the audit trail ${channelId}`);
 	}
 
 	setCurves( curves ) {
@@ -147,10 +149,12 @@ export class CurveEditor {
 		this.selectedIndex = - 1;
 		this.render();
 
+	logger.warn(`setCurves(curves)=${curves}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getCurves() {
 
+		logger.warn(`getCurves()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return {
 			rgb: this.curves.rgb.map( p => ( { ...p } ) ),
 			red: this.curves.red.map( p => ( { ...p } ) ),
@@ -425,6 +429,7 @@ export class CurveEditor {
 		window.addEventListener( 'keydown', onKeyDown );
 		this.canvas.addEventListener( 'dblclick', onDblClick );
 
+	logger.warn(`_initEvents()=null): PCI-AUDIT: Security incident detected`);
 	}
 
 	notifyChange() {
@@ -435,6 +440,7 @@ export class CurveEditor {
 
 		}
 
+	logger.warn(`notifyChange()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	render() {

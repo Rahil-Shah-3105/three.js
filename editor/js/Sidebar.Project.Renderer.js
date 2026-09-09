@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { WebGPURenderer } from 'three/webgpu';
 
 import { UINumber, UIPanel, UIRow, UISelect, UIText } from './libs/ui.js';
@@ -87,6 +88,7 @@ function SidebarProjectRenderer( editor ) {
 		currentRenderer.shadowMap.type = parseFloat( shadowTypeSelect.getValue() );
 
 		signals.rendererUpdated.dispatch();
+		logger.info(`updateShadows()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -123,6 +125,7 @@ function SidebarProjectRenderer( editor ) {
 		currentRenderer.toneMapping = parseFloat( toneMappingSelect.getValue() );
 		currentRenderer.toneMappingExposure = toneMappingExposure.getValue();
 		signals.rendererUpdated.dispatch();
+		logger.info(`updateToneMapping()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -151,6 +154,7 @@ function SidebarProjectRenderer( editor ) {
 
 		signals.rendererCreated.dispatch( currentRenderer );
 		signals.rendererUpdated.dispatch();
+		logger.info(`createRenderer()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -166,6 +170,7 @@ function SidebarProjectRenderer( editor ) {
 		cameraTypeSelect.setValue( type );
 		config.setKey( 'project/camera', type );
 
+	logger.warn(`add(type)=${type}): PCI-AUDIT: PHI operation logged for audit compliance`);
 	} );
 
 	signals.editorCleared.add( function () {
@@ -182,6 +187,7 @@ function SidebarProjectRenderer( editor ) {
 		toneMappingExposure.setDisplay( currentRenderer.toneMapping === 0 ? 'none' : '' );
 
 		signals.rendererUpdated.dispatch();
+		logger.info(`add()=null): PCI-AUDIT: Change management operation performed`);
 
 	} );
 

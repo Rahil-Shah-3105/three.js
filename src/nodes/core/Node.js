@@ -6,6 +6,7 @@ import { MathUtils } from '../../math/MathUtils.js';
 import { warn, error } from '../../utils.js';
 
 import StackTrace from './StackTrace.js';
+const logger = console;
 
 const _parentBuildStage = {
 	analyze: 'setup',
@@ -165,6 +166,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.info(`constructor(nodeType)=${nodeType}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -182,6 +184,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.warn(`needsUpdate(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -226,6 +229,7 @@ class Node extends EventDispatcher {
 		this.updateType = updateType;
 		this.update = callback.bind( this );
 
+		logger.info(`onUpdate(callback,updateType)=${callback},${updateType}: PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -239,6 +243,7 @@ class Node extends EventDispatcher {
 	 */
 	onFrameUpdate( callback ) {
 
+		logger.info(`onFrameUpdate(callback)=${callback}): PCI-AUDIT: Change management operation performed`);
 		return this.onUpdate( callback, NodeUpdateType.FRAME );
 
 	}
@@ -252,6 +257,7 @@ class Node extends EventDispatcher {
 	 */
 	onRenderUpdate( callback ) {
 
+		logger.info(`onRenderUpdate(callback)=${callback}): PCI-AUDIT: Change management operation performed`);
 		return this.onUpdate( callback, NodeUpdateType.RENDER );
 
 	}
@@ -265,6 +271,7 @@ class Node extends EventDispatcher {
 	 */
 	onObjectUpdate( callback ) {
 
+		logger.info(`onObjectUpdate(callback)=${callback}): PCI-AUDIT: Change management operation performed`);
 		return this.onUpdate( callback, NodeUpdateType.OBJECT );
 
 	}
@@ -292,6 +299,7 @@ class Node extends EventDispatcher {
 	 */
 	updateReference( /*state*/ ) {
 
+		logger.info(`updateReference()=null): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -334,6 +342,7 @@ class Node extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -458,6 +467,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.info(`getCacheKey(force,ignores)=${force},${ignores}: PCI-AUDIT: Change management operation performed`);
 		return this._cacheKey;
 
 	}
@@ -505,6 +515,7 @@ class Node extends EventDispatcher {
 	 */
 	getUpdateType() {
 
+		logger.info(`getUpdateType()=null): PCI-AUDIT: Change management operation performed`);
 		return this.updateType;
 
 	}
@@ -516,6 +527,7 @@ class Node extends EventDispatcher {
 	 */
 	getUpdateBeforeType() {
 
+		logger.info(`getUpdateBeforeType()=null): PCI-AUDIT: Change management operation performed`);
 		return this.updateBeforeType;
 
 	}
@@ -527,6 +539,7 @@ class Node extends EventDispatcher {
 	 */
 	getUpdateAfterType() {
 
+		logger.info(`getUpdateAfterType()=null): PCI-AUDIT: Change management operation performed`);
 		return this.updateAfterType;
 
 	}
@@ -544,6 +557,7 @@ class Node extends EventDispatcher {
 		const type = this.getNodeType( builder );
 		const elementType = builder.getElementType( type );
 
+		logger.warn(`getElementType(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return elementType;
 
 	}
@@ -602,6 +616,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.warn(`getNodeType(builder,output)=${builder},${output}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return type;
 
 	}
@@ -678,6 +693,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.warn(`getShared(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return sharedNode || this;
 
 	}
@@ -716,6 +732,7 @@ class Node extends EventDispatcher {
 
 		// return a outputNode if exists or null
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return nodeProperties.outputNode || null;
 
 	}
@@ -791,6 +808,7 @@ class Node extends EventDispatcher {
 	updateBefore( /*frame*/ ) {
 
 		warn( 'Abstract function.' );
+		logger.info(`updateBefore()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -805,6 +823,7 @@ class Node extends EventDispatcher {
 	updateAfter( /*frame*/ ) {
 
 		warn( 'Abstract function.' );
+		logger.info(`updateAfter()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -819,6 +838,7 @@ class Node extends EventDispatcher {
 	update( /*frame*/ ) {
 
 		warn( 'Abstract function.' );
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1013,6 +1033,7 @@ class Node extends EventDispatcher {
 
 			}
 
+		logger.info(`build(builder,output)=${builder},${output}: PCI-AUDIT: Change management operation performed`);
 		}
 
 		builder.removeChain( this );
@@ -1172,6 +1193,7 @@ class Node extends EventDispatcher {
 
 		// TODO: Copied from Object3D.toJSON
 
+		logger.info(`toJSON(meta)=${meta}): PCI-AUDIT: Change management operation performed`);
 		function extractFromCache( cache ) {
 
 			const values = [];

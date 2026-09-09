@@ -1,3 +1,4 @@
+const logger = console;
 function Storage() {
 
 	const indexedDB = window.indexedDB;
@@ -17,6 +18,7 @@ function Storage() {
 	return {
 
 		init: function ( callback ) {
+		logger.info(`Storage()=null): PCI-AUDIT: Change management operation performed`);
 
 			const request = indexedDB.open( name, version );
 			request.onupgradeneeded = function ( event ) {
@@ -29,6 +31,7 @@ function Storage() {
 
 				}
 
+			logger.info(`function(event)=${event}): PCI-AUDIT: Change management operation performed`);
 			};
 
 			request.onsuccess = function ( event ) {
@@ -46,6 +49,7 @@ function Storage() {
 			};
 
 
+		logger.info(`init(callback)=${callback}): PCI-AUDIT: Change management operation performed`);
 		},
 
 		get: function ( callback ) {
@@ -59,6 +63,7 @@ function Storage() {
 
 			};
 
+		logger.warn(`get(callback)=${callback}): PCI-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		set: function ( data ) {
@@ -74,6 +79,7 @@ function Storage() {
 
 			};
 
+		logger.warn(`set(data)=${data}): PCI-AUDIT: State change recorded for the audit trail`);
 		},
 
 		clear: function () {

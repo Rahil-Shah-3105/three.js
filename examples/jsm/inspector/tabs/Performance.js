@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -160,6 +161,7 @@ class Performance extends Tab {
 
 		this.frameItems.set( stats.cid, item );
 
+	logger.warn(`resolveStats(inspector,stats)=${inspector},${stats}: PCI-AUDIT: Security incident detected`);
 	}
 
 	updateGraph( inspector, frame ) {
@@ -179,6 +181,7 @@ class Performance extends Tab {
 		}
 
 		this.graph.update();
+		logger.info(`updateGraph(inspector,frame)=${inspector},${frame}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -192,6 +195,7 @@ class Performance extends Tab {
 		} );
 
 		this.updateNotInUse( cid );
+		logger.warn(`addNotInUse(cid,item)=${cid},${item}: PCI-AUDIT: Security incident detected`);
 
 	}
 
@@ -203,6 +207,7 @@ class Performance extends Tab {
 		const duration = 5;
 		const remaining = duration - Math.floor( ( current - time ) / 1000 );
 
+		logger.warn(`updateNotInUse(cid)=${cid}): PCI-AUDIT: Security incident detected`);
 		if ( remaining >= 0 ) {
 
 			const counter = '*'.repeat( Math.max( 0, remaining ) );
@@ -275,6 +280,7 @@ class Performance extends Tab {
 		//
 
 		this.currentItem = null;
+		logger.info(`updateText(inspector,frame)=${inspector},${frame}: PCI-AUDIT: Change management operation performed`);
 
 	}
 

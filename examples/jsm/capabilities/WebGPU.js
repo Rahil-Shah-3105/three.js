@@ -1,3 +1,4 @@
+const logger = console;
 let isAvailable = ( typeof navigator !== 'undefined' && navigator.gpu !== undefined );
 
 if ( typeof window !== 'undefined' && isAvailable ) {
@@ -49,6 +50,7 @@ class WebGPU {
 
 		element.innerHTML = message;
 
+		logger.warn(`getErrorMessage()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return element;
 
 	}

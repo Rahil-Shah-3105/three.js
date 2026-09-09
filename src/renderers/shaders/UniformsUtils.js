@@ -1,3 +1,4 @@
+const logger = console;
 import { ColorManagement } from '../../math/ColorManagement.js';
 import { warn } from '../../utils.js';
 
@@ -143,6 +144,7 @@ export function getUnlitUniformColorSpace( renderer ) {
 
 	}
 
+	logger.warn(`getUnlitUniformColorSpace(renderer)=${renderer}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return ColorManagement.workingColorSpace;
 
 }

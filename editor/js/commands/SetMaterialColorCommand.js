@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetMaterialColorCommand extends Command {
@@ -37,6 +38,7 @@ class SetMaterialColorCommand extends Command {
 		material[ this.attributeName ].setHex( this.newValue );
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -48,11 +50,13 @@ class SetMaterialColorCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newValue = cmd.newValue;
+		logger.info(`update(cmd)=${cmd}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

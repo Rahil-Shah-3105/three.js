@@ -1,4 +1,5 @@
-﻿import { IntType } from '../../constants.js';
+﻿const logger = console;
+import { IntType } from '../../constants.js';
 
 function WebGLBindingStates( gl, attributes ) {
 
@@ -47,10 +48,12 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.warn(`setup(object,material,program,geometry,index)=${object},${material},${program},${geometry},${index}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function createVertexArrayObject() {
 
+		logger.warn(`createVertexArrayObject()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return gl.createVertexArray();
 
 	}
@@ -63,6 +66,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 	function deleteVertexArrayObject( vao ) {
 
+		logger.warn(`deleteVertexArrayObject(vao)=${vao}): PCI-AUDIT: State change recorded for the audit trail`);
 		return gl.deleteVertexArray( vao );
 
 	}
@@ -110,6 +114,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.warn(`getBindingState(object,geometry,program,material)=${object},${geometry},${program},${material}: PCI-AUDIT: Record access recorded for the audit trail ${objectId}`);
 		return state;
 
 	}
@@ -128,6 +133,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.warn(`createBindingState(vao)=${vao}): PCI-AUDIT: State change recorded for the audit trail`);
 		return {
 
 			// for backward compatibility on non-VAO support browser
@@ -183,6 +189,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.info(`needsUpdate(object,geometry,program,index)=${object},${geometry},${program},${index}: PCI-AUDIT: Change management operation performed`);
 		if ( currentState.attributesNum !== attributesNum ) return true;
 
 		if ( currentState.index !== index ) return true;
@@ -236,6 +243,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		currentState.index = index;
 
+	logger.warn(`saveCache(object,geometry,program,index)=${object},${geometry},${program},${index}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function initAttributes() {
@@ -254,6 +262,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		enableAttributeAndDivisor( attribute, 0 );
 
+	logger.warn(`enableAttribute(attribute)=${attribute}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function enableAttributeAndDivisor( attribute, meshPerAttribute ) {
@@ -278,6 +287,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.warn(`enableAttributeAndDivisor(attribute,meshPerAttribute)=${attribute},${meshPerAttribute}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function disableUnusedAttributes() {
@@ -296,6 +306,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.warn(`disableUnusedAttributes()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function vertexAttribPointer( index, size, type, normalized, stride, offset, integer ) {
@@ -481,6 +492,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		disableUnusedAttributes();
 
+	logger.warn(`setupVertexAttributes(object,material,program,geometry)=${object},${material},${program},${geometry}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function dispose() {
@@ -549,6 +561,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		delete bindingStates[ geometry.id ];
 
+	logger.info(`releaseStatesOfGeometry(geometry)=${geometry}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	function releaseStatesOfProgram( program ) {
@@ -579,6 +592,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.info(`releaseStatesOfProgram(program)=${program}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	function releaseStatesOfObject( object ) {
@@ -619,6 +633,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.info(`releaseStatesOfObject(object)=${object}): PCI-AUDIT: Change management operation performed`);
 	}
 
 
@@ -632,6 +647,7 @@ function WebGLBindingStates( gl, attributes ) {
 		currentState = defaultState;
 		bindVertexArrayObject( currentState.object );
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// for backward-compatibility
@@ -642,6 +658,7 @@ function WebGLBindingStates( gl, attributes ) {
 		defaultState.program = null;
 		defaultState.wireframe = false;
 
+	logger.warn(`resetDefaultState()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return {

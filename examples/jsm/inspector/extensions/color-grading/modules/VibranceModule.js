@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -55,6 +56,7 @@ export class VibranceModule extends Module {
 		target[ 0 ] = nr;
 		target[ 1 ] = ng;
 		target[ 2 ] = nb;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: PCI-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -65,11 +67,13 @@ export class VibranceModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.vibranceControl._setValue( this.params.vibrance );
+		logger.info(`updateUI()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

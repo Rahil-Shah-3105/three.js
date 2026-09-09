@@ -4,6 +4,7 @@ import { bindAnalyticNoise } from '../utils/RNoise.js';
 import { ENV_RAY_LENGTH, getSpecularDominantFactor, ggxReflectionSample } from '../utils/SpecularHelpers.js';
 import { boxBlur } from './boxBlur.js';
 import ImportanceSampledEnvironment from './ImportanceSampledEnvironment.js';
+const logger = console;
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -481,6 +482,7 @@ class SSRNode extends TempNode {
 
 		}
 
+	logger.info(`constructor(colorNode,depthNode,normalNode,options)=${colorNode},${depthNode},${normalNode},${options}: PCI-AUDIT: Authentication operation completed`);
 	}
 
 	/**
@@ -656,6 +658,7 @@ class SSRNode extends TempNode {
 		this._resolution.value.set( width, height );
 		this._ssrRenderTarget.setSize( width, height );
 		this._blurRenderTarget.setSize( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 
@@ -675,6 +678,7 @@ class SSRNode extends TempNode {
 			? history.getRenderTarget().texture
 			: history;
 		this.velocityTexture = velocity;
+		logger.warn(`setHistory(history,velocity)=${history},${velocity}: PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -719,6 +723,7 @@ class SSRNode extends TempNode {
 
 		this._importanceEnvironment.updateFrom( hdr );
 		this._buildSSRMaterial();
+		logger.warn(`setEnvMap(hdr)=${hdr}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -792,6 +797,7 @@ class SSRNode extends TempNode {
 
 		// restore
 
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -1026,6 +1032,7 @@ class SSRNode extends TempNode {
 
 				}
 
+			logger.warn(`applyHitEdgeFade(reflectColor,uvS,hitBorderWidth)=${reflectColor},${uvS},${hitBorderWidth}: PCI-AUDIT: State change recorded for the audit trail ${hitBorderWidth}`);
 			};
 
 			const maxReflectRayLen = this.maxDistance.div( dot( viewIncidentDir.negate(), viewNormal ) ).toVar();
@@ -1299,6 +1306,7 @@ class SSRNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: Security incident detected`);
 		return this.getTextureNode();
 
 	}

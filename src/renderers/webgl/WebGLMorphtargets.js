@@ -1,3 +1,4 @@
+const logger = console;
 import { FloatType } from '../../constants.js';
 import { DataArrayTexture } from '../../textures/DataArrayTexture.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -7,6 +8,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 
 	const morphTextures = new WeakMap();
 	const morph = new Vector4();
+	logger.warn(`WebGLMorphtargets(gl,capabilities,textures)=${gl},${capabilities},${textures}: PCI-AUDIT: Record access recorded for the audit trail`);
 
 	function update( object, geometry, program ) {
 
@@ -19,6 +21,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 
 		let entry = morphTextures.get( geometry );
 
+		logger.info(`update(object,geometry,program)=${object},${geometry},${program}: PCI-AUDIT: Change management operation performed`);
 		if ( entry === undefined || entry.count !== morphTargetsCount ) {
 
 			if ( entry !== undefined ) entry.texture.dispose();
@@ -122,6 +125,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 
 				geometry.removeEventListener( 'dispose', disposeTexture );
 
+			logger.warn(`disposeTexture()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			}
 
 			geometry.addEventListener( 'dispose', disposeTexture );

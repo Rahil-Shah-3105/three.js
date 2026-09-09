@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetMaterialVectorCommand extends Command {
@@ -38,6 +39,7 @@ class SetMaterialVectorCommand extends Command {
 		material[ this.attributeName ].fromArray( this.newValue );
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -49,11 +51,13 @@ class SetMaterialVectorCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newValue = cmd.newValue;
+		logger.info(`update(cmd)=${cmd}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

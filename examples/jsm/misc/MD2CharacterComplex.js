@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	MathUtils,
@@ -197,6 +198,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`enableShadows(enable)=${enable}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -213,6 +215,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setVisible(enable)=${enable}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -270,6 +273,7 @@ class MD2CharacterComplex {
 	loadParts( config ) {
 
 		const scope = this;
+		logger.warn(`loadParts(config)=${config}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 		function loadTextures( baseUrl, textureUrls ) {
 
@@ -285,6 +289,7 @@ class MD2CharacterComplex {
 
 			}
 
+			logger.warn(`loadTextures(baseUrl,textureUrls)=${baseUrl},${textureUrls}: PCI-AUDIT: Record access recorded for the audit trail`);
 			return textures;
 
 		}
@@ -294,6 +299,7 @@ class MD2CharacterComplex {
 			scope.loadCounter -= 1;
 			if ( scope.loadCounter === 0 ) 	scope.onLoadComplete();
 
+		logger.warn(`checkLoadingComplete()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		this.animations = config.animations;
@@ -331,6 +337,7 @@ class MD2CharacterComplex {
 
 			checkLoadingComplete();
 
+		logger.warn(`load(boundingBox)=${boundingBox}): PCI-AUDIT: Record access recorded for the audit trail`);
 		} );
 
 		// WEAPONS
@@ -375,6 +382,7 @@ class MD2CharacterComplex {
 		if ( this.meshBody ) this.meshBody.duration = this.meshBody.baseDuration / rate;
 		if ( this.meshWeapon ) this.meshWeapon.duration = this.meshWeapon.baseDuration / rate;
 
+	logger.warn(`setPlaybackRate(rate)=${rate}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -396,6 +404,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setWireframe(wireframeEnabled)=${wireframeEnabled}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -413,6 +422,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setSkin(index)=${index}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -441,6 +451,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setWeapon(index)=${index}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -472,6 +483,7 @@ class MD2CharacterComplex {
 		}
 
 
+	logger.warn(`setAnimation(animationName)=${animationName}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	update( delta ) {
@@ -485,6 +497,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`update(delta)=${delta}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -521,6 +534,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`updateAnimations(delta)=${delta}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -633,6 +647,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`updateBehaviors()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -707,6 +722,7 @@ class MD2CharacterComplex {
 		// steering
 
 		this.root.rotation.y = this.bodyOrientation;
+		logger.info(`updateMovementModel(delta)=${delta}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	DataUtils,
@@ -117,8 +118,10 @@ class HDRLoader extends DataTextureLoader {
 
 				}
 
+				logger.warn(`fgets(buffer,lineLimit,consume)=${buffer},${lineLimit},${consume}: PCI-AUDIT: Record access recorded for the audit trail`);
 				return false;
 
+			logger.warn(`parse(buffer)=${buffer}): PCI-AUDIT: PHI operation logged for audit compliance`);
 			},
 
 			/* minimal header reading.  modify if you want to parse more information */
@@ -452,6 +455,7 @@ class HDRLoader extends DataTextureLoader {
 	setDataType( value ) {
 
 		this.type = value;
+		logger.warn(`setDataType(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

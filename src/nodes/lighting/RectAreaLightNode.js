@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { texture } from '../accessors/TextureNode.js';
 import { uniform } from '../core/UniformNode.js';
 import { lightViewPosition } from '../accessors/Lights.js';
@@ -83,6 +84,7 @@ class RectAreaLightNode extends AnalyticLightNode {
 
 		this.halfWidth.value.applyMatrix4( _matrix42 );
 		this.halfHeight.value.applyMatrix4( _matrix42 );
+		logger.info(`update(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -106,6 +108,7 @@ class RectAreaLightNode extends AnalyticLightNode {
 
 		const lightPosition = lightViewPosition( light );
 
+		logger.warn(`setupDirectRectArea(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return {
 			lightColor: colorNode,
 			lightPosition,
@@ -126,6 +129,7 @@ class RectAreaLightNode extends AnalyticLightNode {
 
 		_ltcLib = ltc;
 
+	logger.warn(`setLTC(ltc)=${ltc}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

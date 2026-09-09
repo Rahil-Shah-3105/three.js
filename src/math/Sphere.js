@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3 } from './Box3.js';
 import { Vector3 } from './Vector3.js';
 
@@ -56,6 +57,7 @@ class Sphere {
 		this.center.copy( center );
 		this.radius = radius;
 
+		logger.warn(`set(center,radius)=${center},${radius}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -94,6 +96,7 @@ class Sphere {
 
 		this.radius = Math.sqrt( maxRadiusSq );
 
+		logger.warn(`setFromPoints(points,optionalCenter)=${points},${optionalCenter}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -251,6 +254,7 @@ class Sphere {
 		target.set( this.center, this.center );
 		target.expandByScalar( this.radius );
 
+		logger.warn(`getBoundingBox(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -266,6 +270,7 @@ class Sphere {
 		this.center.applyMatrix4( matrix );
 		this.radius = this.radius * matrix.getMaxScaleOnAxis();
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

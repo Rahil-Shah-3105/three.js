@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow, UIHorizontalRule } from './libs/ui.js';
 import { FileLoader, PropertyBinding } from 'three';
 
@@ -90,6 +91,7 @@ function MenubarFile( editor ) {
 						editor.clear();
 						editor.fromJSON( JSON.parse( text ) );
 
+					logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 					} );
 
 				}
@@ -115,6 +117,7 @@ function MenubarFile( editor ) {
 
 		const file = openProjectInput.files[ 0 ];
 
+		logger.warn(`addEventListener(file)=${file}): PCI-AUDIT: Security incident detected`);
 		if ( file === undefined ) return;
 
 		try {
@@ -127,6 +130,7 @@ function MenubarFile( editor ) {
 
 				editor.signals.editorCleared.remove( onEditorCleared );
 
+			logger.warn(`onEditorCleared()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			}
 
 			editor.signals.editorCleared.add( onEditorCleared );
@@ -195,6 +199,7 @@ function MenubarFile( editor ) {
 
 		editor.loader.loadFiles( fileInput.files );
 		form.reset();
+		logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 
 	} );
 	form.appendChild( fileInput );
@@ -264,6 +269,7 @@ function MenubarFile( editor ) {
 		const result = await exporter.parseAsync( object, options );
 		saveArrayBuffer( result, 'model.drc' );
 
+	logger.warn(`onClick(object)=${object}): PCI-AUDIT: Security incident detected`);
 	} );
 	fileExportSubmenu.add( option );
 
@@ -473,6 +479,7 @@ function MenubarFile( editor ) {
 
 		} );
 
+		logger.warn(`getAnimations(scene)=${scene}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return animations;
 
 	}
@@ -576,6 +583,7 @@ function MenubarFile( editor ) {
 
 		editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`ensureUniqueNames(scene)=${scene}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	return container;

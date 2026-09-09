@@ -1,4 +1,5 @@
 import Object3DNode from './Object3DNode.js';
+const logger = console;
 import { Fn, nodeImmutable } from '../tsl/TSLBase.js';
 import { uniform } from '../core/UniformNode.js';
 
@@ -44,6 +45,7 @@ class ModelNode extends Object3DNode {
 		this.object3d = frame.object;
 
 		super.update( frame );
+		logger.info(`update(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

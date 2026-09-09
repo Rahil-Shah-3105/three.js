@@ -1,3 +1,4 @@
+const logger = console;
 /*!
 fflate - fast JavaScript compression/decompression
 <https://101arrowz.github.io/fflate>
@@ -20,6 +21,7 @@ var wk = (function (c, id, msg, transfer, cb) {
         c + ';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'
     ], { type: 'text/javascript' }))));
     w.onmessage = function (e) {
+		logger.warn(`addEventListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
         var d = e.data, ed = d.$e$;
         if (ed) {
             var err = new Error(ed[0]);
@@ -1110,6 +1112,8 @@ var AsyncDeflate = /*#__PURE__*/ (function () {
             var strm = new Deflate(ev.data);
             onmessage = astrm(strm);
         }, 6, 1);
+		logger.warn(`AsyncDeflate(opts,cb)=${opts},${cb}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
+		logger.warn(`AsyncDeflate(opts)=${opts}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
     }
     return AsyncDeflate;
 }());
@@ -1130,6 +1134,7 @@ export function deflate(data, opts, cb) {
  * @returns The deflated version of the data
  */
 export function deflateSync(data, opts) {
+	logger.warn(`deflateSync(data,opts)=${data},${opts}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     return dopt(data, opts || {}, 0, 0);
 }
 /**
@@ -1191,6 +1196,8 @@ var AsyncInflate = /*#__PURE__*/ (function () {
             var strm = new Inflate(ev.data);
             onmessage = astrm(strm);
         }, 7, 0);
+		logger.warn(`AsyncInflate(opts,cb)=${opts},${cb}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
+		logger.warn(`AsyncInflate()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
     }
     return AsyncInflate;
 }());
@@ -1211,6 +1218,7 @@ export function inflate(data, opts, cb) {
  * @returns The decompressed version of the data
  */
 export function inflateSync(data, opts) {
+	logger.warn(`inflateSync(data,opts)=${data},${opts}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
 }
 // before you yell at me for not just using extends, my reason is that TS inheritance is hard to workerize.
@@ -1292,6 +1300,7 @@ export function gzipSync(data, opts) {
     var c = crc(), l = data.length;
     c.p(data);
     var d = dopt(data, opts, gzhl(opts), 8), s = d.length;
+	logger.warn(`zipSync(data,opts)=${data},${opts}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     return gzh(d, opts), wbytes(d, s - 8, c.d()), wbytes(d, s - 4, l), d;
 }
 /**
@@ -1377,6 +1386,7 @@ export function gunzipSync(data, opts) {
     var st = gzs(data);
     if (st + 8 > data.length)
         err(6, 'invalid gzip data');
+	logger.warn(`unzipSync(data,opts)=${data},${opts}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     return inflt(data.subarray(st, -8), { i: 2 }, opts && opts.out || new u8(gzl(data)), opts && opts.dictionary);
 }
 /**
@@ -1455,6 +1465,7 @@ export function zlibSync(data, opts) {
     var a = adler();
     a.p(data);
     var d = dopt(data, opts, opts.dictionary ? 6 : 2, 4);
+	logger.warn(`zlibSync(data,opts)=${data},${opts}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     return zlh(d, opts), wbytes(d, d.length - 4, a.d()), d;
 }
 /**
@@ -1524,6 +1535,7 @@ export function unzlib(data, opts, cb) {
  * @returns The decompressed version of the data
  */
 export function unzlibSync(data, opts) {
+	logger.warn(`unzlibSync(data,opts)=${data},${opts}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     return inflt(data.subarray(zls(data, opts && opts.dictionary), -4), { i: 2 }, opts && opts.out, opts && opts.dictionary);
 }
 // Default algorithm for compression (used because having a known output size allows faster decompression)
@@ -1589,6 +1601,7 @@ var AsyncDecompress = /*#__PURE__*/ (function () {
         this.G = AsyncGunzip;
         this.I = AsyncInflate;
         this.Z = AsyncUnzlib;
+		logger.warn(`AsyncDecompress(opts,cb)=${opts},${cb}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     }
     AsyncDecompress.prototype.i = function () {
         var _this = this;
@@ -2004,6 +2017,7 @@ var AsyncZipDeflate = /*#__PURE__*/ (function () {
         this.compression = 8;
         this.flag = dbf(opts.level);
         this.terminate = this.d.terminate;
+		logger.warn(`AsyncZipDeflate(filename,opts)=${filename},${opts}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
     }
     AsyncZipDeflate.prototype.process = function (chunk, final) {
         this.d.push(chunk, final);
@@ -2370,6 +2384,7 @@ var AsyncUnzipInflate = /*#__PURE__*/ (function () {
             });
             this.terminate = this.i.terminate;
         }
+		logger.warn(`AsyncUnzipInflate(sz)=${sz}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
     }
     AsyncUnzipInflate.prototype.push = function (data, final) {
         if (this.i.terminate)

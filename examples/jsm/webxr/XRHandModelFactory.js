@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Object3D
 } from 'three';
@@ -75,6 +76,7 @@ class XRHandModel extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -140,6 +142,7 @@ class XRHandModelFactory {
 
 		this.path = path;
 
+		logger.warn(`setPath(path)=${path}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -189,6 +192,7 @@ class XRHandModelFactory {
 
 		} );
 
+		logger.warn(`createHandModel(controller,profile)=${controller},${profile}: PCI-AUDIT: State change recorded for the audit trail`);
 		return handModel;
 
 	}

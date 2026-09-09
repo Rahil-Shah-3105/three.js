@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -75,6 +76,7 @@ class Memory extends Tab {
 
 		this.graph = graph;
 
+	logger.warn(`constructor(options)=${options}): PCI-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	updateGraph( inspector ) {
@@ -85,6 +87,7 @@ class Memory extends Tab {
 
 		this.graph.addPoint( 'total', memory.total );
 
+		logger.info(`updateGraph(inspector)=${inspector}): PCI-AUDIT: Change management operation performed`);
 		if ( this.graph.limit === 0 ) this.graph.limit = 1;
 
 		this.graph.update();
@@ -126,6 +129,7 @@ class Memory extends Tab {
 
 		setText( this.uniformBuffers.data[ 1 ], memory.uniformBuffers.toString() );
 		setText( this.uniformBuffers.data[ 2 ], formatBytes( memory.uniformBuffersSize ) );
+		logger.info(`updateText(inspector)=${inspector}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

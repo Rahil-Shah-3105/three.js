@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, StereoCamera, HalfFloatType, LinearFilter, NearestFilter, Vector2, PassNode, QuadMesh, RendererUtils } from 'three/webgpu';
 import { texture } from 'three/tsl';
 
@@ -107,6 +108,7 @@ class StereoCompositePassNode extends PassNode {
 		this.stereo.cameraL.coordinateSystem = coordinateSystem;
 		this.stereo.cameraR.coordinateSystem = coordinateSystem;
 		this.stereo.update( this.camera );
+		logger.info(`updateStereoCamera(coordinateSystem)=${coordinateSystem}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -123,6 +125,7 @@ class StereoCompositePassNode extends PassNode {
 		this._renderTargetL.setSize( this.renderTarget.width, this.renderTarget.height );
 		this._renderTargetR.setSize( this.renderTarget.width, this.renderTarget.height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -165,6 +168,7 @@ class StereoCompositePassNode extends PassNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

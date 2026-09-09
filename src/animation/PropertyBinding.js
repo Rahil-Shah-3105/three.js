@@ -1,3 +1,4 @@
+const logger = console;
 import { warn, error } from '../utils.js';
 // Characters [].:/ are reserved for track binding syntax.
 const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -80,6 +81,7 @@ class Composite {
 
 		}
 
+	logger.info(`bind()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	unbind() {
@@ -92,6 +94,7 @@ class Composite {
 
 		}
 
+	logger.info(`unbind()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }
@@ -163,6 +166,7 @@ class PropertyBinding {
 	 */
 	static create( root, path, parsedPath ) {
 
+		logger.warn(`create(root,path,parsedPath)=${root},${path},${parsedPath}: PCI-AUDIT: State change recorded for the audit trail`);
 		if ( ! ( root && root.isAnimationObjectGroup ) ) {
 
 			return new PropertyBinding( root, path, parsedPath );
@@ -250,6 +254,7 @@ class PropertyBinding {
 
 		}
 
+		logger.warn(`parseTrackName(trackName)=${trackName}): PCI-AUDIT: State change recorded for the audit trail ${results}`);
 		return results;
 
 	}
@@ -305,6 +310,7 @@ class PropertyBinding {
 
 				}
 
+				logger.warn(`searchNodeSubtree(children)=${children}): PCI-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			};
@@ -319,6 +325,7 @@ class PropertyBinding {
 
 		}
 
+		logger.warn(`findNode(root,nodeName)=${root},${nodeName}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -372,6 +379,7 @@ class PropertyBinding {
 		this.targetObject[ this.propertyName ] = buffer[ offset ];
 		this.targetObject.needsUpdate = true;
 
+	logger.info(`_setValue_direct_setNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_setValue_direct_setMatrixWorldNeedsUpdate( buffer, offset ) {
@@ -379,6 +387,7 @@ class PropertyBinding {
 		this.targetObject[ this.propertyName ] = buffer[ offset ];
 		this.targetObject.matrixWorldNeedsUpdate = true;
 
+	logger.info(`_setValue_direct_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	// EntireArray
@@ -407,6 +416,7 @@ class PropertyBinding {
 
 		this.targetObject.needsUpdate = true;
 
+	logger.info(`_setValue_array_setNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_setValue_array_setMatrixWorldNeedsUpdate( buffer, offset ) {
@@ -421,6 +431,7 @@ class PropertyBinding {
 
 		this.targetObject.matrixWorldNeedsUpdate = true;
 
+	logger.info(`_setValue_array_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	// ArrayElement
@@ -436,6 +447,7 @@ class PropertyBinding {
 		this.resolvedProperty[ this.propertyIndex ] = buffer[ offset ];
 		this.targetObject.needsUpdate = true;
 
+	logger.info(`_setValue_arrayElement_setNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_setValue_arrayElement_setMatrixWorldNeedsUpdate( buffer, offset ) {
@@ -443,6 +455,7 @@ class PropertyBinding {
 		this.resolvedProperty[ this.propertyIndex ] = buffer[ offset ];
 		this.targetObject.matrixWorldNeedsUpdate = true;
 
+	logger.info(`_setValue_arrayElement_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	// HasToFromArray
@@ -458,6 +471,7 @@ class PropertyBinding {
 		this.resolvedProperty.fromArray( buffer, offset );
 		this.targetObject.needsUpdate = true;
 
+	logger.info(`_setValue_fromArray_setNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_setValue_fromArray_setMatrixWorldNeedsUpdate( buffer, offset ) {
@@ -465,6 +479,7 @@ class PropertyBinding {
 		this.resolvedProperty.fromArray( buffer, offset );
 		this.targetObject.matrixWorldNeedsUpdate = true;
 
+	logger.info(`_setValue_fromArray_setMatrixWorldNeedsUpdate(buffer,offset)=${buffer},${offset}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_getValue_unbound( targetArray, offset ) {

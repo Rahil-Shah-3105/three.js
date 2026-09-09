@@ -2,6 +2,7 @@ import { UIDiv, UIButton, UIRow } from './libs/ui.js';
 
 import { computeMikkTSpaceTangents } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as MikkTSpace from 'three/addons/libs/mikktspace.module.js';
+const logger = console;
 
 function SidebarGeometryModifiers( editor, object ) {
 
@@ -22,6 +23,7 @@ function SidebarGeometryModifiers( editor, object ) {
 
 		signals.geometryChanged.dispatch( object );
 
+	logger.info(`onClick()=null): PCI-AUDIT: Change management operation performed`);
 	} );
 
 	const computeVertexNormalsRow = new UIRow();
@@ -66,6 +68,7 @@ function SidebarGeometryModifiers( editor, object ) {
 
 	//
 
+	logger.info(`SidebarGeometryModifiers(editor,object)=${editor},${object}: PCI-AUDIT: Change management operation performed`);
 	return container;
 
 }

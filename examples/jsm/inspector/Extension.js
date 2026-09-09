@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from 'three/addons/inspector/ui/Tab.js';
 import { getItem, setItem } from './Inspector.js';
 
@@ -77,6 +78,7 @@ export class Extension extends Tab {
 
 		}
 
+	logger.warn(`save()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	dispose() {

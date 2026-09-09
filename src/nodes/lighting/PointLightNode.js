@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { getDistanceAttenuation } from './LightUtils.js';
 import { uniform } from '../core/UniformNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
@@ -72,6 +73,7 @@ class PointLightNode extends AnalyticLightNode {
 
 		this.cutoffDistanceNode.value = light.distance;
 		this.decayExponentNode.value = light.decay;
+		logger.info(`update(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -82,12 +84,14 @@ class PointLightNode extends AnalyticLightNode {
 	 */
 	setupShadowNode() {
 
+		logger.warn(`setupShadowNode()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return pointShadow( this.light );
 
 	}
 
 	setupDirect( builder ) {
 
+		logger.warn(`setupDirect(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return directPointLight( {
 			color: this.colorNode,
 			lightVector: this.getLightVector( builder ),

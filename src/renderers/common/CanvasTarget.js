@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { Vector4 } from '../../math/Vector4.js';
 import { FramebufferTexture } from '../../textures/FramebufferTexture.js';
@@ -112,6 +113,7 @@ class CanvasTarget extends EventDispatcher {
 	 */
 	getDrawingBufferSize( target ) {
 
+		logger.warn(`getDrawingBufferSize(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.set( this._width * this._pixelRatio, this._height * this._pixelRatio ).floor();
 
 	}
@@ -124,6 +126,7 @@ class CanvasTarget extends EventDispatcher {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.set( this._width, this._height );
 
 	}
@@ -141,6 +144,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this.setSize( this._width, this._height, false );
 
+	logger.warn(`setPixelRatio(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -172,6 +176,7 @@ class CanvasTarget extends EventDispatcher {
 		this.setViewport( 0, 0, width, height );
 
 		this._dispatchResize();
+		logger.info(`setDrawingBufferSize(width,height,pixelRatio)=${width},${height},${pixelRatio}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -203,6 +208,7 @@ class CanvasTarget extends EventDispatcher {
 		this.setViewport( 0, 0, width, height );
 
 		this._dispatchResize();
+		logger.info(`setSize(width,height,updateStyle)=${width},${height},${updateStyle}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -221,6 +227,7 @@ class CanvasTarget extends EventDispatcher {
 		target.width = scissor.width;
 		target.height = scissor.height;
 
+		logger.warn(`getScissor(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -248,6 +255,7 @@ class CanvasTarget extends EventDispatcher {
 
 		}
 
+	logger.warn(`setScissor(x,y,width,height)=${x},${y},${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -270,6 +278,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this._scissorTest = boolean;
 
+	logger.warn(`setScissorTest(boolean)=${boolean}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -280,6 +289,7 @@ class CanvasTarget extends EventDispatcher {
 	 */
 	getViewport( target ) {
 
+		logger.warn(`getViewport(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this._viewport );
 
 	}
@@ -311,6 +321,7 @@ class CanvasTarget extends EventDispatcher {
 		viewport.minDepth = minDepth;
 		viewport.maxDepth = maxDepth;
 
+	logger.warn(`setViewport(x,y,width,height,minDepth,maxDepth)=${x},${y},${width},${height},${minDepth},${maxDepth}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -322,6 +333,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'resize' } );
 
+	logger.info(`_dispatchResize()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -334,6 +346,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

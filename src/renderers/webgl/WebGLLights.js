@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -73,6 +74,7 @@ function UniformsCache() {
 
 			lights[ light.id ] = uniforms;
 
+			logger.warn(`get(light)=${light}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return uniforms;
 
 		}
@@ -217,6 +219,7 @@ function WebGLLights( extensions ) {
 	const vector3 = new Vector3();
 	const matrix4 = new Matrix4();
 	const matrix42 = new Matrix4();
+	logger.info(`WebGLLights(extensions)=${extensions}): PCI-AUDIT: Change management operation performed`);
 
 	function setup( lights ) {
 
@@ -544,6 +547,7 @@ function WebGLLights( extensions ) {
 
 		}
 
+	logger.warn(`setup(lights)=${lights}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setupView( lights, camera ) {
@@ -638,6 +642,7 @@ function WebGLLights( extensions ) {
 
 		}
 
+	logger.warn(`setupView(lights,camera)=${lights},${camera}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return {

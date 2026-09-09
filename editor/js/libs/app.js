@@ -1,3 +1,4 @@
+const logger = console;
 const APP = {
 
 	Player: function () {
@@ -121,6 +122,7 @@ const APP = {
 			dispatch( events.init, arguments );
 
 		};
+		logger.info(`function(json)=${json}): PCI-AUDIT: Change management operation performed`);
 
 		this.setCamera = function ( value ) {
 
@@ -166,6 +168,7 @@ const APP = {
 
 		};
 
+		logger.info(`Player()=null): PCI-AUDIT: Change management operation performed`);
 		function setCameraAspect( camera, aspect ) {
 
 			if ( camera.isPerspectiveCamera ) {
@@ -183,6 +186,7 @@ const APP = {
 
 			camera.updateProjectionMatrix();
 
+		logger.warn(`setCameraAspect(camera,aspect)=${camera},${aspect}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function dispatch( array, event ) {
@@ -193,6 +197,7 @@ const APP = {
 
 			}
 
+		logger.warn(`dispatch(array,event)=${array},${event}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		}
 
 		let time, startTime, prevTime;
@@ -215,6 +220,7 @@ const APP = {
 
 			prevTime = time;
 
+		logger.info(`animate()=null): PCI-AUDIT: Change management operation performed`);
 		}
 
 		this.play = function () {
@@ -231,6 +237,7 @@ const APP = {
 
 			renderer.setAnimationLoop( animate );
 
+		logger.info(`function()=null): PCI-AUDIT: Change management operation performed`);
 		};
 
 		this.stop = function () {
@@ -253,6 +260,7 @@ const APP = {
 
 			renderer.render( scene, camera );
 
+		logger.info(`function(time)=${time}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		this.dispose = function () {
@@ -286,18 +294,21 @@ const APP = {
 
 			dispatch( events.pointerdown, event );
 
+		logger.info(`onPointerDown(event)=${event}): PCI-AUDIT: Change management operation performed`);
 		}
 
 		function onPointerUp( event ) {
 
 			dispatch( events.pointerup, event );
 
+		logger.info(`onPointerUp(event)=${event}): PCI-AUDIT: Change management operation performed`);
 		}
 
 		function onPointerMove( event ) {
 
 			dispatch( events.pointermove, event );
 
+		logger.info(`onPointerMove(event)=${event}): PCI-AUDIT: Change management operation performed`);
 		}
 
 	}

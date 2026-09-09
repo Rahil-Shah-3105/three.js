@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp, euclideanModulo, lerp } from './MathUtils.js';
 import { ColorManagement, SRGBToLinear, LinearToSRGB } from './ColorManagement.js';
 import { SRGBColorSpace } from '../constants.js';
@@ -174,6 +175,7 @@ class Color {
 
 		}
 
+		logger.warn(`set(r,g,b)=${r},${g},${b}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -190,6 +192,7 @@ class Color {
 		this.g = scalar;
 		this.b = scalar;
 
+		logger.warn(`setScalar(scalar)=${scalar}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -211,6 +214,7 @@ class Color {
 
 		ColorManagement.colorSpaceToWorking( this, colorSpace );
 
+		logger.warn(`setHex(hex,colorSpace)=${hex},${colorSpace}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -232,6 +236,7 @@ class Color {
 
 		ColorManagement.colorSpaceToWorking( this, colorSpace );
 
+		logger.warn(`setRGB(r,g,b,colorSpace)=${r},${g},${b},${colorSpace}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -269,6 +274,7 @@ class Color {
 
 		ColorManagement.colorSpaceToWorking( this, colorSpace );
 
+		logger.warn(`setHSL(h,s,l,colorSpace)=${h},${s},${l},${colorSpace}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -403,6 +409,7 @@ class Color {
 
 			return this.setColorName( style, colorSpace );
 
+		logger.warn(`setStyle(style,colorSpace)=${style},${colorSpace}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		return this;
@@ -439,6 +446,7 @@ class Color {
 
 		}
 
+		logger.warn(`setColorName(style,colorSpace)=${style},${colorSpace}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -540,6 +548,7 @@ class Color {
 
 		ColorManagement.workingToColorSpace( _color.copy( this ), colorSpace );
 
+		logger.warn(`getHex(colorSpace)=${colorSpace}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return Math.round( clamp( _color.r * 255, 0, 255 ) ) * 65536 + Math.round( clamp( _color.g * 255, 0, 255 ) ) * 256 + Math.round( clamp( _color.b * 255, 0, 255 ) );
 
 	}
@@ -552,6 +561,7 @@ class Color {
 	 */
 	getHexString( colorSpace = SRGBColorSpace ) {
 
+		logger.warn(`getHexString(colorSpace)=${colorSpace}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return ( '000000' + this.getHex( colorSpace ).toString( 16 ) ).slice( - 6 );
 
 	}
@@ -605,6 +615,7 @@ class Color {
 		target.s = saturation;
 		target.l = lightness;
 
+		logger.warn(`getHSL(target,colorSpace)=${target},${colorSpace}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -624,6 +635,7 @@ class Color {
 		target.g = _color.g;
 		target.b = _color.b;
 
+		logger.warn(`getRGB(target,colorSpace)=${target},${colorSpace}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -647,6 +659,7 @@ class Color {
 
 		}
 
+		logger.warn(`getStyle(colorSpace)=${colorSpace}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return `rgb(${ Math.round( r * 255 ) },${ Math.round( g * 255 ) },${ Math.round( b * 255 ) })`;
 
 	}
@@ -665,6 +678,7 @@ class Color {
 
 		this.getHSL( _hslA );
 
+		logger.warn(`offsetHSL(h,s,l)=${h},${s},${l}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this.setHSL( _hslA.h + h, _hslA.s + s, _hslA.l + l );
 
 	}
@@ -681,6 +695,7 @@ class Color {
 		this.g += color.g;
 		this.b += color.b;
 
+		logger.warn(`add(color)=${color}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -698,6 +713,7 @@ class Color {
 		this.g = color1.g + color2.g;
 		this.b = color1.b + color2.b;
 
+		logger.warn(`addColors(color1,color2)=${color1},${color2}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -714,6 +730,7 @@ class Color {
 		this.g += s;
 		this.b += s;
 
+		logger.warn(`addScalar(s)=${s}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -843,6 +860,7 @@ class Color {
 		this.g = v.y;
 		this.b = v.z;
 
+		logger.warn(`setFromVector3(v)=${v}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -862,6 +880,7 @@ class Color {
 		this.g = e[ 1 ] * r + e[ 4 ] * g + e[ 7 ] * b;
 		this.b = e[ 2 ] * r + e[ 5 ] * g + e[ 8 ] * b;
 
+		logger.warn(`applyMatrix3(m)=${m}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

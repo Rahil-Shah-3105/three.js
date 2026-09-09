@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -59,6 +60,7 @@ export class ContrastModule extends Module {
 		target[ 0 ] = contrastPivot + ( r - contrastPivot ) * contrast;
 		target[ 1 ] = contrastPivot + ( g - contrastPivot ) * contrast;
 		target[ 2 ] = contrastPivot + ( b - contrastPivot ) * contrast;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: PCI-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -70,12 +72,14 @@ export class ContrastModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.contrastControl._setValue( this.params.contrast );
 		this.pivotControl._setValue( this.params.contrastPivot );
+		logger.info(`updateUI()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

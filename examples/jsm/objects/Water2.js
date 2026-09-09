@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Timer,
 	Color,
@@ -175,6 +176,7 @@ class Water extends Mesh {
 			textureMatrix.multiply( camera.projectionMatrix );
 			textureMatrix.multiply( camera.matrixWorldInverse );
 			textureMatrix.multiply( scope.matrixWorld );
+			logger.info(`updateTextureMatrix(camera)=${camera}): PCI-AUDIT: Change management operation performed`);
 
 		}
 
@@ -201,6 +203,7 @@ class Water extends Mesh {
 
 			}
 
+		logger.warn(`updateFlow()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		//

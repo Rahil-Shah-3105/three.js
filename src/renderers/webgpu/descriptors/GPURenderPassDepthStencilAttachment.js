@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPURenderPassDepthStencilAttachment`, the
  * `depthStencilAttachment` field of `GPURenderPassDescriptor`.
@@ -92,6 +93,7 @@ class GPURenderPassDepthStencilAttachment {
 		this.stencilClearValue = 0;
 		this.stencilReadOnly = false;
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

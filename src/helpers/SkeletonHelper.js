@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments } from '../objects/LineSegments.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -128,6 +129,7 @@ class SkeletonHelper extends LineSegments {
 		geometry.getAttribute( 'position' ).needsUpdate = true;
 
 		super.updateMatrixWorld( force );
+		logger.info(`updateMatrixWorld(force)=${force}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -152,6 +154,7 @@ class SkeletonHelper extends LineSegments {
 
 		colorAttribute.needsUpdate = true;
 
+		logger.warn(`setColors(color1,color2)=${color1},${color2}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -188,6 +191,7 @@ function getBoneList( object ) {
 
 	}
 
+	logger.warn(`getBoneList(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return boneList;
 
 }

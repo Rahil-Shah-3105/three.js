@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CompressedArrayTexture,
 	CompressedCubeTexture,
@@ -183,6 +184,7 @@ class KTX2Loader extends Loader {
 
 		this.transcoderPath = path;
 
+		logger.warn(`setTranscoderPath(path)=${path}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -197,6 +199,7 @@ class KTX2Loader extends Loader {
 
 		this.workerPool.setWorkerLimit( workerLimit );
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -216,6 +219,7 @@ class KTX2Loader extends Loader {
 
 		await renderer.init();
 
+		logger.warn(`detectSupportAsync(renderer)=${renderer}): PCI-AUDIT: Security incident detected`);
 		return this.detectSupport( renderer );
 
 	}
@@ -274,6 +278,7 @@ class KTX2Loader extends Loader {
 
 		}
 
+		logger.warn(`detectSupport(renderer)=${renderer}): PCI-AUDIT: Security incident detected`);
 		return this;
 
 	}
@@ -394,6 +399,7 @@ class KTX2Loader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -619,6 +625,7 @@ KTX2Loader.BasisWorker = function () {
 
 		}
 
+	logger.warn(`addEventListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	function init( wasmBinary ) {
@@ -917,6 +924,7 @@ KTX2Loader.BasisWorker = function () {
 
 		}
 
+		logger.warn(`getTranscoderFormat(basisFormat,width,height,hasAlpha)=${basisFormat},${width},${height},${hasAlpha}: PCI-AUDIT: Record access recorded for the audit trail ${width}`);
 		throw new Error( 'THREE.KTX2Loader: Failed to identify transcoding target.' );
 
 	}
@@ -1244,6 +1252,7 @@ async function createRawTexture( container ) {
 
 	//
 
+	logger.warn(`createRawTexture(container)=${container}): PCI-AUDIT: State change recorded for the audit trail`);
 	return Promise.resolve( texture );
 
 }

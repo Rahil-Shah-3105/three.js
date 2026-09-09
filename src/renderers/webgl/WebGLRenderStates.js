@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLLights } from './WebGLLights.js';
 
 function WebGLRenderState( extensions ) {
@@ -40,12 +41,14 @@ function WebGLRenderState( extensions ) {
 
 		lights.setup( lightsArray );
 
+	logger.warn(`setupLights()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setupLightsView( camera ) {
 
 		lights.setupView( lightsArray, camera );
 
+	logger.warn(`setupLightsView(camera)=${camera}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const state = {
@@ -103,6 +106,7 @@ function WebGLRenderStates( extensions ) {
 
 		}
 
+		logger.warn(`get(scene,renderCallDepth)=${scene},${renderCallDepth}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return renderState;
 
 	}

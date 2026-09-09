@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	REVISION,
 	BackSide,
@@ -149,6 +150,7 @@ class WebGLRenderer {
 
 		/**
 		 * A canvas where the renderer draws its output. This is automatically created by the renderer
+		logger.info(`constructor(parameters)=${parameters}): PCI-AUDIT: Change management operation performed`);
 		 * in the constructor (if not provided already); you just need to add it to your page like so:
 		 * ```js
 		 * document.body.appendChild( renderer.domElement );
@@ -371,6 +373,7 @@ class WebGLRenderer {
 
 		function getContext( contextName, contextAttributes ) {
 
+			logger.warn(`getContext(contextName,contextAttributes)=${contextName},${contextAttributes}: PCI-AUDIT: Record access recorded for the audit trail`);
 			return canvas.getContext( contextName, contextAttributes );
 
 		}
@@ -558,6 +561,7 @@ class WebGLRenderer {
 			 */
 			_this.info = info;
 
+		logger.warn(`initGLContext()=null): PCI-AUDIT: Security incident detected`);
 		}
 
 		// initialize internal render target for non-UnsignedByteType color buffer
@@ -770,6 +774,7 @@ class WebGLRenderer {
 
 			output.setEffects( effects || [] );
 
+		logger.info(`function(effects)=${effects}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		/**
@@ -1140,6 +1145,7 @@ class WebGLRenderer {
 			shadowMap.needsUpdate = shadowMapNeedsUpdate;
 			shadowMap.type = shadowMapType;
 
+		logger.warn(`onContextRestore()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function onContextCreationError( event ) {
@@ -1166,6 +1172,7 @@ class WebGLRenderer {
 
 			properties.remove( material );
 
+		logger.info(`deallocateMaterial(material)=${material}): PCI-AUDIT: Change management operation performed`);
 		}
 
 
@@ -1179,6 +1186,7 @@ class WebGLRenderer {
 
 					programCache.releaseProgram( program );
 
+				logger.info(`forEach()=null): PCI-AUDIT: Change management operation performed`);
 				} );
 
 				if ( material.isShaderMaterial ) {
@@ -1189,6 +1197,7 @@ class WebGLRenderer {
 
 			}
 
+		logger.info(`releaseMaterialProgramReferences(material)=${material}): PCI-AUDIT: Change management operation performed`);
 		}
 
 		// Buffer rendering
@@ -1543,6 +1552,7 @@ class WebGLRenderer {
 
 					setTimeout( checkMaterialsReady, 10 );
 
+				logger.warn(`checkMaterialsReady()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 				}
 
 				if ( extensions.get( 'KHR_parallel_shader_compile' ) !== null ) {
@@ -2296,6 +2306,7 @@ class WebGLRenderer {
 			materialProperties.currentProgram = program;
 			materialProperties.uniformsList = null;
 
+			logger.info(`getProgram(material,scene,object)=${material},${scene},${object}: PCI-AUDIT: Change management operation performed`);
 			return program;
 
 		}
@@ -2309,6 +2320,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.warn(`getUniformList(materialProperties)=${materialProperties}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return materialProperties.uniformsList;
 
 		}
@@ -2333,6 +2345,7 @@ class WebGLRenderer {
 			materialProperties.vertexAlphas = parameters.vertexAlphas;
 			materialProperties.vertexTangents = parameters.vertexTangents;
 			materialProperties.toneMapping = parameters.toneMapping;
+			logger.info(`updateCommonMaterialProperties(material,parameters)=${material},${parameters}: PCI-AUDIT: Change management operation performed`);
 
 		}
 
@@ -2356,6 +2369,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.warn(`findLightProbeGrid(volumes,object)=${volumes},${object}: PCI-AUDIT: Record access recorded for the audit trail`);
 			return null;
 
 		}
@@ -2821,6 +2835,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.info(`setProgram(camera,scene,geometry,material,object)=${camera},${scene},${geometry},${material},${object}: PCI-AUDIT: Change management operation performed`);
 			return program;
 
 		}
@@ -2842,6 +2857,7 @@ class WebGLRenderer {
 			uniforms.spotLightShadows.needsUpdate = value;
 			uniforms.rectAreaLights.needsUpdate = value;
 			uniforms.hemisphereLights.needsUpdate = value;
+			logger.info(`markUniformsLightsNeedsUpdate(uniforms,value)=${uniforms},${value}: PCI-AUDIT: Change management operation performed`);
 
 		}
 
@@ -3106,6 +3122,7 @@ class WebGLRenderer {
 
 			}
 
+			logger.warn(`getReadableState(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return textureProperties;
 
 		}

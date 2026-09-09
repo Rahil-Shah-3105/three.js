@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Vector3 } from 'three';
 
@@ -40,6 +41,7 @@ class SetScaleCommand extends Command {
 		this.object.scale.copy( this.newScale );
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -49,11 +51,13 @@ class SetScaleCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( command ) {
 
 		this.newScale.copy( command.newScale );
+		logger.info(`update(command)=${command}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 const VECTOR_KEYS = [ 'offset', 'repeat', 'center' ];
@@ -28,6 +29,7 @@ class SetTextureParametersCommand extends Command {
 
 		applyParameters( this.texture, this.newParameters );
 		this.editor.signals.sceneGraphChanged.dispatch();
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -36,6 +38,7 @@ class SetTextureParametersCommand extends Command {
 		applyParameters( this.texture, this.oldParameters );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	toJSON() {
@@ -106,6 +109,7 @@ function applyParameters( texture, parameters ) {
 
 	texture.needsUpdate = true;
 
+logger.warn(`applyParameters(texture,parameters)=${texture},${parameters}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function findTextureByUuid( editor, uuid ) {
@@ -136,6 +140,7 @@ function findTextureByUuid( editor, uuid ) {
 
 	} );
 
+	logger.warn(`findTextureByUuid(editor,uuid)=${editor},${uuid}: PCI-AUDIT: Record access recorded for the audit trail ${uuid}`);
 	return result;
 
 }

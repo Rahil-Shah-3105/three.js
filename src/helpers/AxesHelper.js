@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
@@ -75,6 +76,7 @@ class AxesHelper extends LineSegments {
 
 		this.geometry.attributes.color.needsUpdate = true;
 
+		logger.warn(`setColors(xAxisColor,yAxisColor,zAxisColor)=${xAxisColor},${yAxisColor},${zAxisColor}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

@@ -1,5 +1,6 @@
 import { nodeProxy } from '../tsl/TSLBase.js';
 import ArrayElementNode from './ArrayElementNode.js';
+const logger = console;
 
 /**
  * This class enables element access on instances of {@link StorageBufferNode}.
@@ -69,6 +70,7 @@ class StorageArrayElementNode extends ArrayElementNode {
 
 		}
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return 'void';
 
 	}
@@ -85,6 +87,7 @@ class StorageArrayElementNode extends ArrayElementNode {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}

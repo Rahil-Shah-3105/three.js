@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3,
 	Object3D,
@@ -94,6 +95,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		this.tiles = this.generateTiles( this.config.tilesX, this.config.tilesY );
 
+	logger.info(`constructor(light,options)=${light},${options}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -136,6 +138,7 @@ class TileShadowNode extends ShadowBaseNode {
 			this.originalLight.target.getWorldPosition( new Vector3() ),
 			this.originalLight.getWorldPosition( new Vector3() )
 		).normalize();
+		logger.info(`updateLightDirection()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -259,6 +262,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 	}
 
 	/**
@@ -324,6 +328,7 @@ class TileShadowNode extends ShadowBaseNode {
 		}
 
 		_cameraLayers.length = 0;
+		logger.info(`updateShadow(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -363,6 +368,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.warn(`updateBefore(frame)=${frame}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -387,6 +393,7 @@ class TileShadowNode extends ShadowBaseNode {
 		lwLight.target.updateMatrix();
 		lwLight.target.updateMatrixWorld( true );
 
+	logger.warn(`syncLightTransformation(lwLight,sourceLight)=${lwLight},${sourceLight}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -409,6 +416,7 @@ class TileShadowNode extends ShadowBaseNode {
 			return min( ...this._shadowNodes ).toVar( 'shadowValue' );
 
 		} )();
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 

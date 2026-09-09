@@ -21,6 +21,7 @@ import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
 
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 
 import { Scene } from '../../scenes/Scene.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -773,6 +774,7 @@ class Renderer {
 			}
 		};
 
+	logger.info(`constructor(backend,parameters)=${backend},${parameters}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -1106,6 +1108,7 @@ class Renderer {
 
 		}
 
+	logger.warn(`compileAsync(scene,camera,targetScene,onProgress)=${scene},${camera},${targetScene},${onProgress}: PCI-AUDIT: Outbound notification recorded for the audit trail ${previousRenderId}`);
 	}
 
 	/**
@@ -1190,6 +1193,7 @@ class Renderer {
 
 		}
 
+	logger.warn(`compileComputeAsync(computeNodes,onProgress)=${computeNodes},${onProgress}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -1209,6 +1213,7 @@ class Renderer {
 
 		this.render( scene, camera );
 
+	logger.warn(`renderAsync(scene,camera)=${scene},${camera}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -1302,6 +1307,7 @@ class Renderer {
 
 		this._mrt = mrt;
 
+		logger.warn(`setMRT(mrt)=${mrt}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1395,6 +1401,7 @@ class Renderer {
 	 */
 	_bundleNeedsUpdate( bundleGroup, renderBundleData ) {
 
+		logger.info(`_bundleNeedsUpdate(bundleGroup,renderBundleData)=${bundleGroup},${renderBundleData}: PCI-AUDIT: Change management operation performed`);
 		return renderBundleData.bundleGPU === undefined || bundleGroup.version !== renderBundleData.version;
 
 	}
@@ -1479,6 +1486,7 @@ class Renderer {
 
 		this.backend.addBundle( renderContext, renderBundle );
 
+	logger.info(`_renderBundle(bundle,sceneRef,lightsNode)=${bundle},${sceneRef},${lightsNode}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -2073,6 +2081,7 @@ class Renderer {
 
 		this._animation.setAnimationLoop( callback );
 
+	logger.warn(`setAnimationLoop(callback)=${callback}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2126,6 +2135,7 @@ class Renderer {
 
 		}
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return await this.backend.getArrayBufferAsync( attribute, target, offset, count );
 
 	}
@@ -2160,6 +2170,7 @@ class Renderer {
 	 */
 	getDrawingBufferSize( target ) {
 
+		logger.warn(`getDrawingBufferSize(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getDrawingBufferSize( target );
 
 	}
@@ -2172,6 +2183,7 @@ class Renderer {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getSize( target );
 
 	}
@@ -2185,6 +2197,7 @@ class Renderer {
 
 		this._canvasTarget.setPixelRatio( value );
 
+	logger.warn(`setPixelRatio(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2207,6 +2220,7 @@ class Renderer {
 
 		this._canvasTarget.setDrawingBufferSize( width, height, pixelRatio );
 
+	logger.warn(`setDrawingBufferSize(width,height,pixelRatio)=${width},${height},${pixelRatio}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2223,6 +2237,7 @@ class Renderer {
 
 		this._canvasTarget.setSize( width, height, updateStyle );
 
+	logger.warn(`setSize(width,height,updateStyle)=${width},${height},${updateStyle}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2235,6 +2250,7 @@ class Renderer {
 
 		this._opaqueSort = method;
 
+	logger.warn(`setOpaqueSort(method)=${method}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2247,6 +2263,7 @@ class Renderer {
 
 		this._transparentSort = method;
 
+	logger.warn(`setTransparentSort(method)=${method}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2257,6 +2274,7 @@ class Renderer {
 	 */
 	getScissor( target ) {
 
+		logger.warn(`getScissor(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getScissor( target );
 
 	}
@@ -2274,6 +2292,7 @@ class Renderer {
 
 		this._canvasTarget.setScissor( x, y, width, height );
 
+	logger.warn(`setScissor(x,y,width,height)=${x},${y},${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2300,6 +2319,7 @@ class Renderer {
 
 		this.backend.setScissorTest( boolean );
 
+	logger.warn(`setScissorTest(boolean)=${boolean}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2316,6 +2336,7 @@ class Renderer {
 
 		this.backend.resetState();
 
+	logger.warn(`resetState()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2326,6 +2347,7 @@ class Renderer {
 	 */
 	getViewport( target ) {
 
+		logger.warn(`getViewport(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._canvasTarget.getViewport( target );
 
 	}
@@ -2344,6 +2366,7 @@ class Renderer {
 
 		this._canvasTarget.setViewport( x, y, width, height, minDepth, maxDepth );
 
+	logger.warn(`setViewport(x,y,width,height,minDepth,maxDepth)=${x},${y},${width},${height},${minDepth},${maxDepth}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -2354,6 +2377,7 @@ class Renderer {
 	 */
 	getClearColor( target ) {
 
+		logger.warn(`getClearColor(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this._clearColor );
 
 	}
@@ -2369,6 +2393,7 @@ class Renderer {
 		this._clearColor.set( color );
 		this._clearColor.a = alpha;
 
+	logger.warn(`setClearColor(color,alpha)=${color},${alpha}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2391,6 +2416,7 @@ class Renderer {
 
 		this._clearColor.a = alpha;
 
+	logger.warn(`setClearAlpha(alpha)=${alpha}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2413,6 +2439,7 @@ class Renderer {
 
 		this._clearDepth = depth;
 
+	logger.warn(`setClearDepth(depth)=${depth}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2435,6 +2462,7 @@ class Renderer {
 
 		this._clearStencil = stencil;
 
+	logger.warn(`setClearStencil(stencil)=${stencil}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2556,6 +2584,7 @@ class Renderer {
 
 		this.clear( color, depth, stencil );
 
+	logger.warn(`clearAsync(color,depth,stencil)=${color},${depth},${stencil}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -2571,6 +2600,7 @@ class Renderer {
 
 		this.clear( true, false, false );
 
+	logger.warn(`clearColorAsync()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -2586,6 +2616,7 @@ class Renderer {
 
 		this.clear( false, true, false );
 
+	logger.warn(`clearDepthAsync()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -2601,6 +2632,7 @@ class Renderer {
 
 		this.clear( false, false, true );
 
+	logger.warn(`clearStencilAsync()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -2614,6 +2646,7 @@ class Renderer {
 		const useToneMapping = this.currentToneMapping !== NoToneMapping;
 		const useColorSpace = this.currentColorSpace !== ColorManagement.workingColorSpace;
 
+		logger.warn(`needsFrameBufferTarget()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return useToneMapping || useColorSpace;
 
 	}
@@ -2747,6 +2780,7 @@ class Renderer {
 		this._activeCubeFace = activeCubeFace;
 		this._activeMipmapLevel = activeMipmapLevel;
 
+	logger.warn(`setRenderTarget(renderTarget,activeCubeFace,activeMipmapLevel)=${renderTarget},${activeCubeFace},${activeMipmapLevel}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2769,6 +2803,7 @@ class Renderer {
 
 		this._outputRenderTarget = renderTarget;
 
+	logger.warn(`setOutputRenderTarget(renderTarget)=${renderTarget}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2795,6 +2830,7 @@ class Renderer {
 		this._canvasTarget = canvasTarget;
 		this._canvasTarget.addEventListener( 'resize', this._onCanvasTargetResize );
 
+	logger.warn(`setCanvasTarget(canvasTarget)=${canvasTarget}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2857,6 +2893,7 @@ class Renderer {
 
 		this._renderObjectFunction = renderObjectFunction;
 
+	logger.warn(`setRenderObjectFunction(renderObjectFunction)=${renderObjectFunction}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2980,6 +3017,7 @@ class Renderer {
 
 		this.inspector.finishCompute( this.backend.getTimestampUID( computeNodes ) );
 
+	logger.info(`compute(computeNodes,dispatchSize)=${computeNodes},${dispatchSize}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -2995,6 +3033,7 @@ class Renderer {
 	 */
 	async computeAsync( computeNodes, dispatchSize = null ) {
 
+		logger.info(`computeAsync(computeNodes,dispatchSize)=${computeNodes},${dispatchSize}: PCI-AUDIT: Change management operation performed`);
 		if ( this._initialized === false ) await this.init();
 
 		this.compute( computeNodes, dispatchSize );
@@ -3015,6 +3054,7 @@ class Renderer {
 
 		await this.init();
 
+		logger.warn(`hasFeatureAsync(name)=${name}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return this.hasFeature( name );
 
 	}
@@ -3023,6 +3063,7 @@ class Renderer {
 
 		if ( this._initialized === false ) await this.init();
 
+		logger.warn(`resolveTimestampsAsync(type)=${type}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return this.backend.resolveTimestampsAsync( type );
 
 	}
@@ -3074,6 +3115,7 @@ class Renderer {
 
 		this.initTexture( texture );
 
+	logger.warn(`initTextureAsync(texture)=${texture}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -3125,6 +3167,7 @@ class Renderer {
 
 		this.backend.initRenderTarget( renderContext );
 
+	logger.warn(`initRenderTarget(renderTarget)=${renderTarget}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -3228,6 +3271,7 @@ class Renderer {
 	 */
 	async readRenderTargetPixelsAsync( renderTarget, x, y, width, height, textureIndex = 0, faceIndex = 0 ) {
 
+		logger.warn(`readRenderTargetPixelsAsync(renderTarget,x,y,width,height,textureIndex,faceIndex)=${renderTarget},${x},${y},${width},${height},${textureIndex},${faceIndex}: PCI-AUDIT: Outbound notification recorded for the audit trail ${width}`);
 		return this.backend.copyTextureToBuffer( renderTarget.textures[ textureIndex ], x, y, width, height, faceIndex );
 
 	}
@@ -3596,6 +3640,7 @@ class Renderer {
 
 		}
 
+		logger.info(`_getShadowNodes(material)=${material}): PCI-AUDIT: Change management operation performed`);
 		return cache;
 
 	}
@@ -3689,6 +3734,7 @@ class Renderer {
 
 		}
 
+		logger.info(`_updateCamera(camera,useXRCamera)=${camera},${useXRCamera}: PCI-AUDIT: Change management operation performed`);
 		return camera;
 
 	}

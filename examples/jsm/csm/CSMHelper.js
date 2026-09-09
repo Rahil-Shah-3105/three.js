@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Mesh,
@@ -101,6 +102,7 @@ class CSMHelper extends Group {
 		}
 
 		frustumLines.visible = displayFrustum;
+		logger.info(`updateVisibility()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -201,6 +203,7 @@ class CSMHelper extends Group {
 		frustumLinePositions.setXYZ( 6, nearVerts[ 2 ].x, nearVerts[ 2 ].y, nearVerts[ 2 ].z );
 		frustumLinePositions.setXYZ( 7, nearVerts[ 1 ].x, nearVerts[ 1 ].y, nearVerts[ 1 ].z );
 		frustumLinePositions.needsUpdate = true;
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

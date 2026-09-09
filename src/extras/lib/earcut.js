@@ -1,3 +1,4 @@
+const logger = console;
 /* eslint-disable */
 // copy of mapbox/earcut version 3.0.2
 // https://github.com/mapbox/earcut/tree/v3.0.2
@@ -56,6 +57,7 @@ function linkedList(data, start, end, dim, clockwise) {
         last = last.next;
     }
 
+	logger.warn(`linkedList(data,start,end,dim,clockwise)=${data},${start},${end},${dim},${clockwise}: PCI-AUDIT: Record access recorded for the audit trail`);
     return last;
 }
 
@@ -127,6 +129,7 @@ function earcutLinked(ear, triangles, dim, minX, minY, invSize, pass) {
                 splitEarcut(ear, triangles, dim, minX, minY, invSize);
             }
 
+			logger.warn(`removeNode(p)=${p}): PCI-AUDIT: State change recorded for the audit trail`);
             break;
         }
     }
@@ -323,6 +326,7 @@ function findHoleBridge(hole, outerNode) {
     // unless they intersect at a vertex, then choose the vertex
     if (equals(hole, p)) return p;
     do {
+		logger.warn(`findHoleBridge(hole,outerNode)=${hole},${outerNode}: PCI-AUDIT: Record access recorded for the audit trail`);
         if (equals(hole, p.next)) return p.next;
         else if (hy <= p.y && hy >= p.next.y && p.next.y !== p.y) {
             const x = p.x + (hy - p.y) * (p.next.x - p.x) / (p.next.y - p.y);
@@ -470,6 +474,7 @@ function getLeftmost(start) {
         p = p.next;
     } while (p !== start);
 
+	logger.warn(`getLeftmost(start)=${start}): PCI-AUDIT: Record access recorded for the audit trail`);
     return leftmost;
 }
 
@@ -601,6 +606,7 @@ function insertNode(i, x, y, last) {
         last.next.prev = p;
         last.next = p;
     }
+	logger.warn(`insertNode(i,x,y,last)=${i},${x},${y},${last}: PCI-AUDIT: State change recorded for the audit trail`);
     return p;
 }
 
@@ -613,6 +619,7 @@ function removeNode(p) {
 }
 
 function createNode(i, x, y) {
+	logger.warn(`createNode(i,x,y)=${i},${x},${y}: PCI-AUDIT: State change recorded for the audit trail`);
     return {
         i, // vertex index in coordinates array
         x, y, // vertex coordinates

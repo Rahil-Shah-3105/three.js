@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Vector2 } from './Vector2.js';
 import { Vector3 } from './Vector3.js';
@@ -60,6 +61,7 @@ class Frustum {
 		planes[ 4 ].copy( p4 );
 		planes[ 5 ].copy( p5 );
 
+		logger.warn(`set(p0,p1,p2,p3,p4,p5)=${p0},${p1},${p2},${p3},${p4},${p5}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -131,6 +133,7 @@ class Frustum {
 
 		}
 
+		logger.warn(`setFromProjectionMatrix(m,coordinateSystem,reversedDepth)=${m},${coordinateSystem},${reversedDepth}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

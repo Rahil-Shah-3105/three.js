@@ -1,3 +1,4 @@
+const logger = console;
 import { UIElement } from './libs/ui.js';
 
 function Resizer( editor ) {
@@ -54,6 +55,7 @@ function Resizer( editor ) {
 
 		signals.windowResize.dispatch();
 
+	logger.info(`onPointerMove(event)=${event}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	dom.addEventListener( 'pointerdown', onPointerDown );

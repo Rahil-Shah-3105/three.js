@@ -1,3 +1,4 @@
+const logger = console;
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
 import { UIDiv, UIRow, UIText, UINumber, UIInteger, UIInput, UICheckbox } from './libs/ui.js';
@@ -126,6 +127,7 @@ function GeometryParametersPanel( editor, object ) {
 		const geometry = new TextGeometry( options.text, options );
 
 		editor.execute( new SetGeometryCommand( editor, object, geometry ) );
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

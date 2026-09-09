@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -31,6 +32,7 @@ class SetGeometryCommand extends Command {
 
 		this.editor.signals.geometryChanged.dispatch( this.object );
 		this.editor.signals.sceneGraphChanged.dispatch();
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -43,11 +45,13 @@ class SetGeometryCommand extends Command {
 		this.editor.signals.geometryChanged.dispatch( this.object );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newGeometry = cmd.newGeometry;
+		logger.info(`update(cmd)=${cmd}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

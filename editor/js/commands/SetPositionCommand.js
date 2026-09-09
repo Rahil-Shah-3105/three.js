@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Vector3 } from 'three';
 
@@ -40,6 +41,7 @@ class SetPositionCommand extends Command {
 		this.object.position.copy( this.newPosition );
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -49,11 +51,13 @@ class SetPositionCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( command ) {
 
 		this.newPosition.copy( command.newPosition );
+		logger.info(`update(command)=${command}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

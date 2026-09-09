@@ -1,3 +1,4 @@
+const logger = console;
 import { DataTexture, RenderTarget, RepeatWrapping, Vector2, Vector3, TempNode, QuadMesh, NodeMaterial, RendererUtils, RedFormat } from 'three/webgpu';
 import { reference, logarithmicDepthToViewZ, viewZToPerspectiveDepth, getNormalFromDepth, getViewPosition, getScreenPositionFromClip, nodeObject, Fn, float, NodeUpdateType, uv, uniform, Loop, vec2, vec3, vec4, int, dot, max, min, pow, abs, If, textureSize, sin, cos, PI, texture, passTexture, mat3, normalize, cross, mix, acos, clamp, interleavedGradientNoise, screenCoordinate, rand, context } from 'three/tsl';
 
@@ -315,6 +316,7 @@ class GTAONode extends TempNode {
 		this._resolution.value.set( width, height );
 		this._aoRenderTarget.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -376,6 +378,7 @@ class GTAONode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -578,6 +581,7 @@ class GTAONode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

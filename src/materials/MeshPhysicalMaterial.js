@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2 } from '../math/Vector2.js';
 import { MeshStandardMaterial } from './MeshStandardMaterial.js';
 import { Color } from '../math/Color.js';
@@ -168,6 +169,7 @@ class MeshPhysicalMaterial extends MeshStandardMaterial {
 
 				this.ior = ( 1 + 0.4 * reflectivity ) / ( 1 - 0.4 * reflectivity );
 
+			logger.warn(`set(reflectivity)=${reflectivity}): PCI-AUDIT: State change recorded for the audit trail`);
 			}
 		} );
 

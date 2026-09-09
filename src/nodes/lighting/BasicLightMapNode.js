@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { float } from '../tsl/TSLBase.js';
 
 /**
@@ -42,6 +43,7 @@ class BasicLightMapNode extends LightingNode {
 
 		builder.context.irradianceLightMap = this.lightMapNode.mul( RECIPROCAL_PI );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

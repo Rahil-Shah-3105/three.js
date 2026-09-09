@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from './EventDispatcher.js';
 import { Texture } from '../textures/Texture.js';
 import { LinearFilter } from '../constants.js';
@@ -395,6 +396,7 @@ class RenderTarget extends EventDispatcher {
 		this.viewport.set( 0, 0, width, height );
 		this.scissor.set( 0, 0, width, height );
 
+	logger.warn(`setSize(width,height,depth)=${width},${height},${depth}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -488,6 +490,7 @@ class RenderTarget extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

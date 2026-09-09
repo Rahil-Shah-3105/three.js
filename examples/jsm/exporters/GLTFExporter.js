@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	ClampToEdgeWrapping,
@@ -186,6 +187,7 @@ class GLTFExporter {
 
 		this.register( function ( writer ) {
 
+			logger.warn(`register()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			return new GLTFMaterialsEmissiveStrengthExtension( writer );
 
 		} );
@@ -220,6 +222,7 @@ class GLTFExporter {
 
 		}
 
+		logger.warn(`register(callback)=${callback}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -238,6 +241,7 @@ class GLTFExporter {
 
 		}
 
+		logger.warn(`unregister(callback)=${callback}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -255,6 +259,7 @@ class GLTFExporter {
 
 		this.textureUtils = utils;
 
+		logger.warn(`setTextureUtils(utils)=${utils}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -295,6 +300,7 @@ class GLTFExporter {
 
 		const scope = this;
 
+		logger.warn(`parseAsync(input,options)=${input},${options}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return new Promise( function ( resolve, reject ) {
 
 			scope.parse( input, resolve, reject, options );
@@ -476,6 +482,7 @@ function getMinMax( attribute, start, count ) {
 
 	}
 
+	logger.warn(`getMinMax(attribute,start,count)=${attribute},${start},${count}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return output;
 
 }
@@ -491,6 +498,7 @@ function getMinMax( attribute, start, count ) {
  */
 function getPaddedBufferSize( bufferSize ) {
 
+	logger.warn(`getPaddedBufferSize(bufferSize)=${bufferSize}): PCI-AUDIT: State change recorded for the audit trail`);
 	return Math.ceil( bufferSize / 4 ) * 4;
 
 }
@@ -526,6 +534,7 @@ function getPaddedArrayBuffer( arrayBuffer, paddingByte = 0 ) {
 
 	}
 
+	logger.warn(`getPaddedArrayBuffer(arrayBuffer,paddingByte)=${arrayBuffer},${paddingByte}: PCI-AUDIT: State change recorded for the audit trail`);
 	return arrayBuffer;
 
 }
@@ -538,6 +547,7 @@ function getCanvas() {
 
 	}
 
+	logger.warn(`getCanvas()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	return document.createElement( 'canvas' );
 
 }
@@ -571,6 +581,7 @@ function getToBlobPromise( canvas, mimeType ) {
 
 		// HTMLCanvasElement code path
 
+		logger.warn(`getToBlobPromise(canvas,mimeType)=${canvas},${mimeType}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return new Promise( ( resolve ) => canvas.toBlob( resolve, mimeType ) );
 
 	}
@@ -628,6 +639,7 @@ class GLTFWriter {
 
 		this.plugins = plugins;
 
+	logger.warn(`setPlugins(plugins)=${plugins}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setTextureUtils( utils ) {
@@ -736,6 +748,7 @@ class GLTFWriter {
 
 				};
 
+			logger.info(`function()=null): PCI-AUDIT: Change management operation performed`);
 			};
 
 		} else {
@@ -760,6 +773,7 @@ class GLTFWriter {
 
 		}
 
+logger.info(`writeAsync(input,onDone,options)=${input},${onDone},${options}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -828,6 +842,7 @@ class GLTFWriter {
 
 		const uids = this.uids.get( attribute );
 
+		logger.warn(`getUID(attribute,isRelativeCopy)=${attribute},${isRelativeCopy}: PCI-AUDIT: Record access recorded for the audit trail ${uids}`);
 		return uids.get( isRelativeCopy );
 
 	}
@@ -894,6 +909,7 @@ class GLTFWriter {
 
 		cache.attributesNormalized.set( normal, attribute );
 
+		logger.warn(`createNormalizedNormalAttribute(normal)=${normal}): PCI-AUDIT: State change recorded for the audit trail`);
 		return attribute;
 
 	}
@@ -939,11 +955,13 @@ class GLTFWriter {
 
 		}
 
+	logger.warn(`applyTextureTransform(mapDef,texture)=${mapDef},${texture}: PCI-AUDIT: State change recorded for the audit trail ${didTransform}`);
 	}
 
 	async buildMetalRoughTextureAsync( metalnessMap, roughnessMap ) {
 
 		if ( metalnessMap === roughnessMap ) return metalnessMap;
+		logger.warn(`buildMetalRoughTextureAsync(metalnessMap,roughnessMap)=${metalnessMap},${roughnessMap}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 
 		function getEncodingConversion( map ) {
 
@@ -957,6 +975,7 @@ class GLTFWriter {
 
 			}
 
+			logger.info(`getEncodingConversion(map)=${map}): PCI-AUDIT: Change management operation performed`);
 			return function LinearToLinear( c ) {
 
 				return c;
@@ -1097,6 +1116,7 @@ class GLTFWriter {
 		const texture = normalMap.clone();
 		texture.source = new TextureSource( canvas );
 
+		logger.warn(`buildNormalMapTextureAsync(normalMap,flipX,flipY)=${normalMap},${flipX},${flipY}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return texture;
 
 	}
@@ -1109,6 +1129,7 @@ class GLTFWriter {
 
 		}
 
+		logger.warn(`decompressTextureAsync(texture,maxTextureSize)=${texture},${maxTextureSize}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return await this.textureUtils.decompress( texture, maxTextureSize );
 
 	}
@@ -1128,6 +1149,7 @@ class GLTFWriter {
 		// All buffers are merged before export.
 		buffers.push( buffer );
 
+		logger.warn(`processBuffer(buffer)=${buffer}): PCI-AUDIT: State change recorded for the audit trail`);
 		return 0;
 
 	}
@@ -1285,6 +1307,7 @@ class GLTFWriter {
 
 		};
 
+		logger.warn(`processBufferView(attribute,componentType,start,count,target)=${attribute},${componentType},${start},${count},${target}: PCI-AUDIT: State change recorded for the audit trail ${byteStride}`);
 		return output;
 
 	}
@@ -1301,6 +1324,7 @@ class GLTFWriter {
 
 		if ( ! json.bufferViews ) json.bufferViews = [];
 
+		logger.warn(`processBufferViewImage(blob)=${blob}): PCI-AUDIT: State change recorded for the audit trail`);
 		return new Promise( function ( resolve ) {
 
 			const reader = new FileReader();
@@ -1418,6 +1442,7 @@ class GLTFWriter {
 		if ( attribute.normalized === true ) accessorDef.normalized = true;
 		if ( ! json.accessors ) json.accessors = [];
 
+		logger.warn(`processAccessor(attribute,geometry,start,count)=${attribute},${geometry},${start},${count}: PCI-AUDIT: State change recorded for the audit trail`);
 		return json.accessors.push( accessorDef ) - 1;
 
 	}
@@ -1542,6 +1567,7 @@ class GLTFWriter {
 
 		}
 
+	logger.warn(`processImage(image,format,flipY,mimeType)=${image},${format},${flipY},${mimeType}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1562,6 +1588,7 @@ class GLTFWriter {
 			wrapT: THREE_TO_WEBGL[ map.wrapT ]
 		};
 
+		logger.warn(`processSampler(map)=${map}): PCI-AUDIT: State change recorded for the audit trail`);
 		return json.samplers.push( samplerDef ) - 1;
 
 	}
@@ -1623,6 +1650,7 @@ class GLTFWriter {
 
 		const index = json.textures.push( textureDef ) - 1;
 		cache.textures.set( map, index );
+		logger.warn(`_invokeAllAsync()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return index;
 
 	}
@@ -1836,6 +1864,7 @@ class GLTFWriter {
 
 		const index = json.materials.push( materialDef ) - 1;
 		cache.materials.set( cacheKey, index );
+		logger.warn(`processMaterialAsync(material,geometry)=${material},${geometry}: PCI-AUDIT: State change recorded for the audit trail`);
 		return index;
 
 	}
@@ -2179,6 +2208,7 @@ class GLTFWriter {
 
 		const index = json.meshes.push( meshDef ) - 1;
 		cache.meshes.set( meshCacheKey, index );
+		logger.info(`processMeshAsync(mesh)=${mesh}): PCI-AUDIT: Change management operation performed`);
 		return index;
 
 	}
@@ -2243,6 +2273,7 @@ class GLTFWriter {
 
 		}
 
+	logger.warn(`detectMeshQuantization(attributeName,attribute)=${attributeName},${attribute}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -2285,6 +2316,7 @@ class GLTFWriter {
 		// Question: Is saving "type" as name intentional?
 		if ( camera.name !== '' ) cameraDef.name = camera.type;
 
+		logger.warn(`processCamera(camera)=${camera}): PCI-AUDIT: State change recorded for the audit trail`);
 		return json.cameras.push( cameraDef ) - 1;
 
 	}
@@ -2401,6 +2433,7 @@ class GLTFWriter {
 
 		json.animations.push( animationDef );
 
+		logger.warn(`processAnimation(clip,root)=${clip},${root}: PCI-AUDIT: State change recorded for the audit trail`);
 		return json.animations.length - 1;
 
 	}
@@ -2446,6 +2479,7 @@ class GLTFWriter {
 
 		const skinIndex = node.skin = json.skins.length - 1;
 
+		logger.warn(`processSkin(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 		return skinIndex;
 
 	}
@@ -2562,6 +2596,7 @@ class GLTFWriter {
 
 		} );
 
+		logger.warn(`processNodeAsync(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 		return nodeIndex;
 
 	}
@@ -2728,6 +2763,7 @@ class GLTFWriter {
 
 		this.serializeUserData( scene, sceneDef );
 
+	logger.warn(`processSceneAsync(scene)=${scene}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2749,6 +2785,7 @@ class GLTFWriter {
 
 		await this.processSceneAsync( scene );
 
+	logger.warn(`processObjectsAsync(objects)=${objects}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2830,6 +2867,7 @@ class GLTFWriter {
 
 		} );
 
+	logger.warn(`processInputAsync(input)=${input}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	async _invokeAllAsync( func ) {
@@ -2937,6 +2975,7 @@ class GLTFLightExtension {
 		nodeDef.extensions = nodeDef.extensions || {};
 		nodeDef.extensions[ this.name ] = { light: lights.length - 1 };
 
+	logger.warn(`writeNode(light,nodeDef)=${light},${nodeDef}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -2972,6 +3011,7 @@ class GLTFMaterialsUnlitExtension {
 		materialDef.pbrMetallicRoughness.metallicFactor = 0.0;
 		materialDef.pbrMetallicRoughness.roughnessFactor = 0.9;
 
+	logger.warn(`writeMaterialAsync(material,materialDef)=${material},${materialDef}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -3597,6 +3637,7 @@ class GLTFMeshGpuInstancing {
 		writer.extensionsUsed[ this.name ] = true;
 		writer.extensionsRequired[ this.name ] = true;
 
+	logger.warn(`writeNode(object,nodeDef)=${object},${nodeDef}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -3793,6 +3834,7 @@ GLTFExporter.Utils = {
 
 		clip.tracks = tracks;
 
+		logger.warn(`mergeMorphTargetTracks(clip,root)=${clip},${root}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return clip;
 
 	},

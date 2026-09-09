@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem } from '../constants.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { Object3D } from '../core/Object3D.js';
@@ -105,6 +106,7 @@ class Camera extends Object3D {
 	 */
 	getWorldDirection( target ) {
 
+		logger.warn(`getWorldDirection(target)=${target}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return super.getWorldDirection( target ).negate();
 
 	}
@@ -127,6 +129,7 @@ class Camera extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateWorldMatrix( updateParents, updateChildren, force = false ) {
@@ -147,6 +150,7 @@ class Camera extends Object3D {
 
 		}
 
+	logger.warn(`updateWorldMatrix(updateParents,updateChildren,force)=${updateParents},${updateChildren},${force}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	clone() {

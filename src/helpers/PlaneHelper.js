@@ -1,3 +1,4 @@
+const logger = console;
 import { Line } from '../objects/Line.js';
 import { Mesh } from '../objects/Mesh.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -75,6 +76,7 @@ class PlaneHelper extends Line {
 		this.translateZ( - this.plane.constant );
 
 		super.updateMatrixWorld( force );
+		logger.info(`updateMatrixWorld(force)=${force}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

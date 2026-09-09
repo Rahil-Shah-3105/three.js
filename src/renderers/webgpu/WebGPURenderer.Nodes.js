@@ -2,6 +2,7 @@ import Renderer from '../common/Renderer.js';
 import WebGLBackend from '../webgl-fallback/WebGLBackend.js';
 import WebGPUBackend from './WebGPUBackend.js';
 import BasicNodeLibrary from './nodes/BasicNodeLibrary.js';
+const logger = console;
 import { warn } from '../../utils.js';
 
 /**
@@ -62,6 +63,7 @@ class WebGPURenderer extends Renderer {
 		 */
 		this.isWebGPURenderer = true;
 
+	logger.info(`constructor(parameters)=${parameters}): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

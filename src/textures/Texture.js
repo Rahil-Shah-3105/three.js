@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import {
 	MirroredRepeatWrapping,
@@ -430,6 +431,7 @@ class Texture extends EventDispatcher {
 	updateMatrix() {
 
 		this.matrix.setUvTransform( this.offset.x, this.offset.y, this.repeat.x, this.repeat.y, this.rotation, this.center.x, this.center.y );
+		logger.info(`updateMatrix()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -442,6 +444,7 @@ class Texture extends EventDispatcher {
 	addUpdateRange( start, count ) {
 
 		this.updateRanges.push( { start, count } );
+		logger.info(`addUpdateRange(start,count)=${start},${count}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -451,6 +454,7 @@ class Texture extends EventDispatcher {
 	clearUpdateRanges() {
 
 		this.updateRanges.length = 0;
+		logger.info(`clearUpdateRanges()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -566,6 +570,7 @@ class Texture extends EventDispatcher {
 
 		}
 
+	logger.warn(`setValues(values)=${values}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -634,6 +639,7 @@ class Texture extends EventDispatcher {
 
 		}
 
+		logger.info(`toJSON(meta)=${meta}): PCI-AUDIT: Change management operation performed`);
 		return output;
 
 	}
@@ -654,6 +660,7 @@ class Texture extends EventDispatcher {
 		 */
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -760,6 +767,7 @@ class Texture extends EventDispatcher {
 
 		}
 
+	logger.warn(`needsUpdate(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -778,6 +786,7 @@ class Texture extends EventDispatcher {
 
 		}
 
+	logger.warn(`needsPMREMUpdate(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

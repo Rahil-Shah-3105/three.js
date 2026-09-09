@@ -1,3 +1,4 @@
+const logger = console;
 import { UIBreak, UIPanel, UIRow, UIText, UIListbox, UIButton } from './libs/ui.js';
 
 import { SetMaterialCommand } from './commands/SetMaterialCommand.js';
@@ -49,11 +50,13 @@ function SidebarProjectMaterials( editor ) {
 
 		}
 
+	logger.info(`onClick()=null): PCI-AUDIT: Authentication operation completed`);
 	} );
 	buttonsRow.add( assignMaterial );
 
 	// Signals
 
+	logger.info(`SidebarProjectMaterials(editor)=${editor}): PCI-AUDIT: Authentication operation completed`);
 	function refreshMaterialBrowserUI() {
 
 		listbox.setItems( Object.values( editor.materials ) );
@@ -69,6 +72,7 @@ function SidebarProjectMaterials( editor ) {
 
 		}
 
+	logger.warn(`add()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.materialAdded.add( refreshMaterialBrowserUI );

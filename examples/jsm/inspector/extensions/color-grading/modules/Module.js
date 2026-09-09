@@ -1,3 +1,4 @@
+const logger = console;
 const _tempRgb = [ 0, 0, 0 ];
 
 /**
@@ -39,6 +40,7 @@ export class Module {
 
 		}
 
+		logger.warn(`apply(buffer)=${buffer}): PCI-AUDIT: State change recorded for the audit trail`);
 		return buffer;
 
 	}
@@ -52,6 +54,7 @@ export class Module {
 		target[ 0 ] = r;
 		target[ 1 ] = g;
 		target[ 2 ] = b;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: PCI-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -128,6 +131,7 @@ export class Module {
 
 		}
 
+		logger.warn(`createCardHeader(titleText,onReset,onRemove)=${titleText},${onReset},${onRemove}: PCI-AUDIT: State change recorded for the audit trail`);
 		return header;
 
 	}
@@ -170,6 +174,7 @@ export class Module {
 			this.params[ key ] = clamped;
 			slider.value = clamped;
 			numInput.value = clamped.toFixed( step < 0.1 ? 2 : 1 );
+			logger.info(`updateVal(val)=${val}): PCI-AUDIT: Change management operation performed`);
 			this.onParamChange();
 
 		};
@@ -224,6 +229,7 @@ export class Module {
 
 			}
 
+		logger.info(`stopDrag(e)=${e}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		numInput.onpointerup = stopDrag;
@@ -242,6 +248,7 @@ export class Module {
 
 		};
 
+		logger.info(`createSliderControl(key,label,min,max,step,def)=${key},${label},${min},${max},${step},${def}: PCI-AUDIT: Change management operation performed`);
 		return paramBox;
 
 	}
@@ -249,17 +256,20 @@ export class Module {
 	onParamChange() {
 
 		if ( this.onChange ) this.onChange( this );
+		logger.warn(`onParamChange()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	reset() {
 
 		this.onParamChange();
+		logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	updateUI() {
 
+	logger.warn(`updateUI()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

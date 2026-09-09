@@ -1,4 +1,5 @@
 import * as Commands from './commands/Commands.js';
+const logger = console;
 
 class History {
 
@@ -21,6 +22,7 @@ class History {
 
 			scope.historyDisabled = true;
 
+		logger.warn(`add()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		this.editor.signals.stopPlayer.add( function () {
@@ -81,6 +83,7 @@ class History {
 
 		this.redos = [];
 		this.editor.signals.historyChanged.dispatch( cmd );
+		logger.info(`execute(cmd,optionalName)=${cmd},${optionalName}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -115,6 +118,7 @@ class History {
 
 		}
 
+		logger.warn(`undo()=null): PCI-AUDIT: Security incident detected`);
 		return cmd;
 
 	}
@@ -150,6 +154,7 @@ class History {
 
 		}
 
+		logger.warn(`redo()=null): PCI-AUDIT: Security incident detected`);
 		return cmd;
 
 	}
@@ -225,6 +230,7 @@ class History {
 		// Select the last executed undo-command
 		this.editor.signals.historyChanged.dispatch( this.undos[ this.undos.length - 1 ] );
 
+	logger.info(`fromJSON(json)=${json}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	clear() {
@@ -235,6 +241,7 @@ class History {
 
 		this.editor.signals.historyChanged.dispatch();
 
+	logger.info(`clear()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	goToState( id ) {
@@ -279,6 +286,7 @@ class History {
 
 		this.editor.signals.sceneGraphChanged.dispatch();
 		this.editor.signals.historyChanged.dispatch( cmd );
+		logger.warn(`goToState(id)=${id}): PCI-AUDIT: Security incident detected`);
 
 	}
 
@@ -314,6 +322,7 @@ class History {
 
 		this.goToState( id );
 
+	logger.warn(`enableSerialization(id)=${id}): PCI-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 }

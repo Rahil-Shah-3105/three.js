@@ -3,6 +3,7 @@ import { ColorManagement } from '../../math/ColorManagement.js';
 import { vec4, renderOutput, context } from '../../nodes/TSL.js';
 import { NoToneMapping } from '../../constants.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
+const logger = console;
 import { warnOnce } from '../../utils.js';
 
 /**
@@ -120,6 +121,7 @@ class RenderPipeline {
 		this._outputColorSpace = renderer.outputColorSpace;
 
 
+	logger.info(`constructor(renderer,outputNode)=${renderer},${outputNode}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -206,6 +208,7 @@ class RenderPipeline {
 		this._quadMesh.material.fragmentNode = outputNode;
 		this._quadMesh.material.needsUpdate = true;
 
+	logger.info(`_updateContext()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -237,6 +240,7 @@ class RenderPipeline {
 
 		}
 
+	logger.info(`_update()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -256,6 +260,7 @@ class RenderPipeline {
 
 		this.render();
 
+	logger.warn(`renderAsync()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 }

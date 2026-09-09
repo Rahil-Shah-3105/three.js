@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -71,8 +72,10 @@ class NRRDLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -84,6 +87,7 @@ class NRRDLoader extends Loader {
 
 		this.segmentation = segmentation;
 
+	logger.warn(`setSegmentation(segmentation)=${segmentation}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

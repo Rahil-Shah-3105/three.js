@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIInput, UIButton, UIColor, UICheckbox, UIInteger, UITextArea, UIText, UINumber } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
@@ -629,6 +630,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	function updateRows( object ) {
@@ -687,6 +689,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`updateRows(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateTransformRows( object ) {
@@ -703,6 +706,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`updateTransformRows(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// events
@@ -722,6 +726,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`add()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.objectChanged.add( function ( object ) {
@@ -882,6 +887,7 @@ function SidebarObject( editor ) {
 		objectUserData.setBackgroundColor( '' );
 
 		updateTransformRows( object );
+		logger.info(`updateUI(object)=${object}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

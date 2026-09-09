@@ -1,3 +1,4 @@
+const logger = console;
 import { Timer, Vector3, Quaternion, Matrix4 } from 'three';
 
 const JOLT_PATH = 'https://cdn.jsdelivr.net/npm/jolt-physics@1.0.0/dist/jolt-physics.wasm-compat.js';
@@ -30,6 +31,7 @@ function getShape( geometry ) {
 
 	console.error( 'JoltPhysics: Unsupported geometry type:', geometry.type );
 
+	logger.warn(`getShape(geometry)=${geometry}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return null;
 
 }
@@ -57,6 +59,7 @@ function setupCollisionFiltering( settings ) {
 	settings.mBroadPhaseLayerInterface = bpInterface;
 	settings.mObjectVsBroadPhaseLayerFilter = new Jolt.ObjectVsBroadPhaseLayerFilterTable( settings.mBroadPhaseLayerInterface, NUM_BROAD_PHASE_LAYERS, settings.mObjectLayerPairFilter, NUM_OBJECT_LAYERS );
 
+logger.warn(`setupCollisionFiltering(settings)=${settings}): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -118,6 +121,7 @@ async function JoltPhysics() {
 
 		} );
 
+	logger.warn(`addScene(scene)=${scene}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addMesh( mesh, mass = 0, restitution = 0 ) {
@@ -135,8 +139,10 @@ async function JoltPhysics() {
 			meshes.push( mesh );
 			meshMap.set( mesh, body );
 
+		logger.warn(`createInstancedBody(mesh,mass,restitution,shape)=${mesh},${mass},${restitution},${shape}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
+	logger.warn(`addMesh(mesh,mass,restitution)=${mesh},${mass},${restitution}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function createInstancedBody( mesh, mass, restitution, shape ) {
@@ -174,6 +180,7 @@ async function JoltPhysics() {
 
 		Jolt.destroy( creationSettings );
 
+		logger.warn(`createBody(position,rotation,mass,restitution,shape)=${position},${rotation},${mass},${restitution},${shape}: PCI-AUDIT: State change recorded for the audit trail`);
 		return body;
 
 	}
@@ -202,6 +209,7 @@ async function JoltPhysics() {
 
 		}
 
+	logger.warn(`setMeshPosition(mesh,position,index)=${mesh},${position},${index}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setMeshVelocity( /*mesh, velocity, index = 0*/ ) {
@@ -218,6 +226,7 @@ async function JoltPhysics() {
 		body.setLinvel( velocity );
 		*/
 
+	logger.warn(`setMeshVelocity(velocity,index)=${velocity},${index}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIButton, UIRow, UIText } from './libs/ui.js';
 
 function SidebarMaterialProgram( editor, property ) {
@@ -18,6 +19,7 @@ function SidebarMaterialProgram( editor, property ) {
 
 		signals.editScript.dispatch( object, 'programInfo' );
 
+	logger.info(`onClick()=null): PCI-AUDIT: Change management operation performed`);
 	} );
 	container.add( programInfo );
 
@@ -38,6 +40,7 @@ function SidebarMaterialProgram( editor, property ) {
 
 	} );
 	container.add( programFragment );
+	logger.info(`SidebarMaterialProgram(editor,property)=${editor},${property}: PCI-AUDIT: Change management operation performed`);
 
 	function update( currentObject, currentMaterialSlot = 0 ) {
 
@@ -59,6 +62,7 @@ function SidebarMaterialProgram( editor, property ) {
 
 		}
 
+	logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

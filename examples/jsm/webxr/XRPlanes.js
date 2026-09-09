@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	Matrix4,
@@ -111,6 +112,7 @@ class XRPlanes extends Object3D {
 
 		} );
 
+	logger.info(`constructor(renderer)=${renderer}): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

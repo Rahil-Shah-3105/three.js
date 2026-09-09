@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { sample3DLUT } from '../LUTMath.js';
 
@@ -68,6 +69,7 @@ export class ImportedCubeModule extends Module {
 		target[ 0 ] = r * ( 1 - weight ) + lr * weight;
 		target[ 1 ] = g * ( 1 - weight ) + lg * weight;
 		target[ 2 ] = b * ( 1 - weight ) + lb * weight;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: PCI-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -78,11 +80,13 @@ export class ImportedCubeModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.weightControl._setValue( this.params.weight );
+		logger.info(`updateUI()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

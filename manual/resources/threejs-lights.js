@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
@@ -77,6 +78,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				update() {
 
 					controls.update();
+					logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 				},
 			};
@@ -106,6 +108,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				}
 
+				logger.warn(`create(props)=${props}): PCI-AUDIT: State change recorded for the audit trail ${result}`);
 				return result;
 
 			},

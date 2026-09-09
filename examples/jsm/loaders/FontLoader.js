@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -53,8 +54,10 @@ class FontLoader extends Loader {
 
 			if ( onLoad ) onLoad( font );
 
+		logger.warn(`load(url,font,onProgress,onError)=${url},${font},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -175,6 +178,7 @@ function createPaths( text, size, data, direction ) {
 
 	}
 
+	logger.warn(`createPaths(text,size,data,direction)=${text},${size},${data},${direction}: PCI-AUDIT: State change recorded for the audit trail`);
 	return paths;
 
 }
@@ -253,6 +257,7 @@ function createPath( char, scale, offsetX, offsetY, data ) {
 
 	}
 
+	logger.warn(`createPath(char,scale,offsetX,offsetY,data)=${char},${scale},${offsetX},${offsetY},${data}: PCI-AUDIT: State change recorded for the audit trail`);
 	return { offsetX: glyph.ha * scale, path: path };
 
 }

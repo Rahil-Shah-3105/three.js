@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive VR sessions based on WebXR. The button can be created
@@ -22,6 +23,7 @@ class VRButton {
 	static createButton( renderer, sessionInit = {} ) {
 
 		const button = document.createElement( 'button' );
+		logger.warn(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: PCI-AUDIT: State change recorded for the audit trail`);
 
 		function showEnterVR( /*device*/ ) {
 
@@ -140,6 +142,7 @@ class VRButton {
 
 			button.onclick = null;
 
+		logger.warn(`disableButton()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function showWebXRNotFound() {
@@ -247,6 +250,7 @@ class VRButton {
 
 		}
 
+	logger.warn(`registerSessionGrantedListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

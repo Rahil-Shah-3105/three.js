@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../../math/Vector3.js';
 import { Group } from '../../objects/Group.js';
 
@@ -66,6 +67,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`getHandSpace()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._hand;
 
 	}
@@ -89,6 +91,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`getTargetRaySpace()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._targetRay;
 
 	}
@@ -113,6 +116,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`getGripSpace()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._grip;
 
 	}
@@ -144,6 +148,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`dispatchEvent(event)=${event}): PCI-AUDIT: Security incident detected`);
 		return this;
 
 	}
@@ -175,6 +180,7 @@ class WebXRController {
 
 		this.dispatchEvent( { type: 'connected', data: inputSource } );
 
+		logger.info(`connect(inputSource)=${inputSource}): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -207,6 +213,7 @@ class WebXRController {
 
 		}
 
+		logger.info(`disconnect(inputSource)=${inputSource}): PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -405,6 +412,7 @@ class WebXRController {
 
 		}
 
+		logger.info(`update(inputSource,frame,referenceSpace)=${inputSource},${frame},${referenceSpace}: PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { denormalize, normalize } from '../math/MathUtils.js';
@@ -136,6 +137,7 @@ class BufferAttribute extends EventDispatcher {
 		 */
 		this.version = 0;
 
+	logger.info(`constructor(array,itemSize,normalized)=${array},${itemSize},${normalized}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -154,6 +156,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	set needsUpdate( value ) {
 
+		logger.info(`needsUpdate(value)=${value}): PCI-AUDIT: Change management operation performed`);
 		if ( value === true ) this.version ++;
 
 	}
@@ -168,6 +171,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -181,6 +185,7 @@ class BufferAttribute extends EventDispatcher {
 	addUpdateRange( start, count ) {
 
 		this.updateRanges.push( { start, count } );
+		logger.info(`addUpdateRange(start,count)=${start},${count}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -190,6 +195,7 @@ class BufferAttribute extends EventDispatcher {
 	clearUpdateRanges() {
 
 		this.updateRanges.length = 0;
+		logger.info(`clearUpdateRanges()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -286,6 +292,7 @@ class BufferAttribute extends EventDispatcher {
 
 		}
 
+		logger.warn(`applyMatrix3(m)=${m}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -309,6 +316,7 @@ class BufferAttribute extends EventDispatcher {
 
 		}
 
+		logger.warn(`applyMatrix4(m)=${m}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -332,6 +340,7 @@ class BufferAttribute extends EventDispatcher {
 
 		}
 
+		logger.warn(`applyNormalMatrix(m)=${m}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -371,6 +380,7 @@ class BufferAttribute extends EventDispatcher {
 		// Matching BufferAttribute constructor, do not normalize the array.
 		this.array.set( value, offset );
 
+		logger.warn(`set(value,offset)=${value},${offset}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -388,6 +398,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) value = denormalize( value, this.array );
 
+		logger.warn(`getComponent(index,component)=${index},${component}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -406,6 +417,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + component ] = value;
 
+		logger.warn(`setComponent(index,component,value)=${index},${component},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -422,6 +434,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) x = denormalize( x, this.array );
 
+		logger.warn(`getX(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return x;
 
 	}
@@ -439,6 +452,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize ] = x;
 
+		logger.warn(`setX(index,x)=${index},${x}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -455,6 +469,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) y = denormalize( y, this.array );
 
+		logger.warn(`getY(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return y;
 
 	}
@@ -472,6 +487,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 1 ] = y;
 
+		logger.warn(`setY(index,y)=${index},${y}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -488,6 +504,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) z = denormalize( z, this.array );
 
+		logger.warn(`getZ(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return z;
 
 	}
@@ -505,6 +522,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 2 ] = z;
 
+		logger.warn(`setZ(index,z)=${index},${z}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -521,6 +539,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) w = denormalize( w, this.array );
 
+		logger.warn(`getW(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return w;
 
 	}
@@ -538,6 +557,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 3 ] = w;
 
+		logger.warn(`setW(index,w)=${index},${w}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -564,6 +584,7 @@ class BufferAttribute extends EventDispatcher {
 		this.array[ index + 0 ] = x;
 		this.array[ index + 1 ] = y;
 
+		logger.warn(`setXY(index,x,y)=${index},${x},${y}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -593,6 +614,7 @@ class BufferAttribute extends EventDispatcher {
 		this.array[ index + 1 ] = y;
 		this.array[ index + 2 ] = z;
 
+		logger.warn(`setXYZ(index,x,y,z)=${index},${x},${y},${z}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -625,6 +647,7 @@ class BufferAttribute extends EventDispatcher {
 		this.array[ index + 2 ] = z;
 		this.array[ index + 3 ] = w;
 
+		logger.warn(`setXYZW(index,x,y,z,w)=${index},${x},${y},${z},${w}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -641,6 +664,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.onUploadCallback = callback;
 
+		logger.warn(`onUpload(callback)=${callback}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this;
 
 	}
@@ -685,6 +709,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

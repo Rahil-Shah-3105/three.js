@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { CurveEditor } from '../CurveEditor.js';
 import { evaluateSpline } from '../LUTMath.js';
@@ -78,6 +79,7 @@ export class CurvesModule extends Module {
 		target[ 0 ] = Math.max( 0, Math.min( 1, cr ) );
 		target[ 1 ] = Math.max( 0, Math.min( 1, cg ) );
 		target[ 2 ] = Math.max( 0, Math.min( 1, cb ) );
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: PCI-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -98,11 +100,13 @@ export class CurvesModule extends Module {
 
 		this.onParamChange();
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.curveEditor.setCurves( this.params.curves );
+		logger.info(`updateUI()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

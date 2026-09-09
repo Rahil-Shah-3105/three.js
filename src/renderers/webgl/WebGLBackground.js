@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide, FrontSide, CubeUVReflectionMapping, SRGBTransfer } from '../../constants.js';
 import { BoxGeometry } from '../../geometries/BoxGeometry.js';
 import { PlaneGeometry } from '../../geometries/PlaneGeometry.js';
@@ -27,6 +28,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 	let currentBackground = null;
 	let currentBackgroundVersion = 0;
 	let currentTonemapping = null;
+	logger.info(`WebGLBackground(renderer,environments,state,objects,alpha,premultipliedAlpha)=${renderer},${environments},${state},${objects},${alpha},${premultipliedAlpha}: PCI-AUDIT: Change management operation performed`);
 
 	function getBackground( scene ) {
 
@@ -39,6 +41,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 
 		}
 
+		logger.warn(`getBackground(scene)=${scene}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return background;
 
 	}
@@ -234,6 +237,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 
 		}
 
+	logger.warn(`addToRenderList(renderList,scene)=${renderList},${scene}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setClear( color, alpha ) {
@@ -242,6 +246,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 
 		state.buffers.color.setClear( _rgb.r, _rgb.g, _rgb.b, alpha, premultipliedAlpha );
 
+	logger.warn(`setClear(color,alpha)=${color},${alpha}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function dispose() {
@@ -279,6 +284,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 			clearAlpha = alpha;
 			setClear( clearColor, clearAlpha );
 
+		logger.warn(`setClearColor(color,alpha)=${color},${alpha}: PCI-AUDIT: State change recorded for the audit trail`);
 		},
 		getClearAlpha: function () {
 
@@ -290,6 +296,7 @@ function WebGLBackground( renderer, environments, state, objects, alpha, premult
 			clearAlpha = alpha;
 			setClear( clearColor, clearAlpha );
 
+		logger.warn(`setClearAlpha(alpha)=${alpha}): PCI-AUDIT: State change recorded for the audit trail`);
 		},
 		render: render,
 		addToRenderList: addToRenderList,

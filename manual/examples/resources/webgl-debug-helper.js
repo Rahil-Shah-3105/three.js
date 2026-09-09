@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2012, Gregg Tavares.
  * All rights reserved.
@@ -118,6 +119,7 @@
 
 		}
 
+	logger.warn(`addEnumsForContext(ctx,type)=${ctx},${type}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function enumArrayToString( enums ) {
@@ -484,6 +486,7 @@
 	function makePropertyWrapper( wrapper, original, propertyName ) {
 
     wrapper.__defineGetter__(propertyName, function() {  // eslint-disable-line
+			logger.warn(`__defineGetter__(propertyName)=${propertyName}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return original[ propertyName ];
 
 		} );
@@ -492,6 +495,7 @@
     wrapper.__defineSetter__(propertyName, function(value) {  // eslint-disable-line
 			original[ propertyName ] = value;
 
+		logger.warn(`__defineSetter__(propertyName)=${propertyName}): PCI-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}
@@ -554,6 +558,7 @@
 
 			} );
 
+		logger.warn(`removeChecks()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function checkMaxDrawCalls() {
@@ -602,6 +607,7 @@
 		function makeGetExtensionWrapper( ctx, wrapped ) {
 
 			return function () {
+			logger.warn(`makeGetExtensionWrapper(ctx,wrapped)=${ctx},${wrapped}: PCI-AUDIT: Record access recorded for the audit trail`);
 
 				const extensionName = arguments[ 0 ];
 				let ext = sharedState.wrappers[ extensionName ];

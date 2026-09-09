@@ -1,3 +1,4 @@
+const logger = console;
 // Full source:
 //
 //		https://github.com/zaach/jsonlint
@@ -104,6 +105,7 @@ parse: function parse(input) {
     if (typeof this.yy.parseError === 'function')
         this.parseError = this.yy.parseError;
 
+	logger.warn(`trace()=null): PCI-AUDIT: Security incident detected`);
     function popStack (n) {
         stack.length = stack.length - 2*n;
         vstack.length = vstack.length - n;

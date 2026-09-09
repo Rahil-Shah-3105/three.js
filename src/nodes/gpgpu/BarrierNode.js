@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLCore.js';
 
 /**
@@ -30,6 +31,7 @@ class BarrierNode extends Node {
 		builder.allowEarlyReturns = false;
 		builder.allowGlobalVariables = false;
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	generate( builder ) {

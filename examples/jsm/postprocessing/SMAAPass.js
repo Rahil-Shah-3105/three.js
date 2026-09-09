@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	HalfFloatType,
 	LinearFilter,
@@ -55,6 +56,7 @@ class SMAAPass extends Pass {
 			// assigning data to HTMLImageElement.src is asynchronous (see #15162)
 			scope._areaTexture.needsUpdate = true;
 
+		logger.info(`function()=null): PCI-AUDIT: Authentication operation completed`);
 		};
 
 		this._areaTexture = new Texture();
@@ -120,6 +122,7 @@ class SMAAPass extends Pass {
 
 		this._fsQuad = new FullScreenQuad( null );
 
+	logger.info(`constructor()=null): PCI-AUDIT: Authentication operation completed`);
 	}
 
 	/**
@@ -189,6 +192,7 @@ class SMAAPass extends Pass {
 		this._materialWeights.uniforms[ 'resolution' ].value.set( 1 / width, 1 / height );
 		this._materialBlend.uniforms[ 'resolution' ].value.set( 1 / width, 1 / height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

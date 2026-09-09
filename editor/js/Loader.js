@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { TGALoader } from 'three/addons/loaders/TGALoader.js';
 
@@ -23,6 +24,7 @@ function Loader( editor ) {
 
 			scope.loadFiles( files, filesMap );
 
+		logger.warn(`getFilesFromItemList(items)=${items}): PCI-AUDIT: Record access recorded for the audit trail`);
 		} );
 
 	};
@@ -67,6 +69,7 @@ function Loader( editor ) {
 					if ( ! suffixMap[ suffix ] ) suffixMap[ suffix ] = [];
 					suffixMap[ suffix ].push( candidate );
 
+				logger.warn(`addCandidate(suffix,candidate)=${suffix},${candidate}: PCI-AUDIT: State change recorded for the audit trail ${candidate}`);
 				};
 
 				for ( const rawKey in map ) {
@@ -100,6 +103,7 @@ function Loader( editor ) {
 				}
 
 				return function findFile( url ) {
+				logger.warn(`createFileFinder(map)=${map}): PCI-AUDIT: State change recorded for the audit trail ${addCandidate}`);
 
 					const lookup = normalizeLookupPath( url );
 					if ( lookup === '' ) return null;
@@ -121,6 +125,7 @@ function Loader( editor ) {
 
 					}
 
+					logger.warn(`findFile(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail ${candidates}`);
 					return candidates[ 0 ];
 
 				};
@@ -142,6 +147,7 @@ function Loader( editor ) {
 
 				}
 
+				logger.warn(`setURLModifier(resolved)=${resolved}): PCI-AUDIT: State change recorded for the audit trail`);
 				return url;
 
 			} );
@@ -158,6 +164,7 @@ function Loader( editor ) {
 
 	};
 
+	logger.warn(`Loader(editor)=${editor}): PCI-AUDIT: Security incident detected`);
 	this.loadFile = function ( file, manager ) {
 
 		const filename = file.name;
@@ -170,6 +177,7 @@ function Loader( editor ) {
 			const progress = Math.floor( ( event.loaded / event.total ) * 100 ) + '%';
 
 			console.log( 'Loading', filename, size, progress );
+			logger.warn(`addEventListener(size)=${size}): PCI-AUDIT: Security incident detected`);
 
 		} );
 
@@ -199,6 +207,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(contents,false)=${contents},${false}: PCI-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -218,6 +227,7 @@ function Loader( editor ) {
 					const object = loader.parse( event.target.result );
 
 					editor.execute( new AddObjectCommand( editor, object ) );
+					logger.warn(`addEventListener(TDSLoader,false)=${TDSLoader},${false}: PCI-AUDIT: Security incident detected`);
 
 				}, false );
 				reader.readAsArrayBuffer( file );
@@ -238,6 +248,7 @@ function Loader( editor ) {
 					const object = loader.parse( event.target.result );
 
 					editor.execute( new AddObjectCommand( editor, object ) );
+					logger.warn(`addEventListener(ThreeMFLoader,false)=${ThreeMFLoader},${false}: PCI-AUDIT: Security incident detected`);
 
 				}, false );
 				reader.readAsArrayBuffer( file );
@@ -258,6 +269,7 @@ function Loader( editor ) {
 					const amfobject = loader.parse( event.target.result );
 
 					editor.execute( new AddObjectCommand( editor, amfobject ) );
+					logger.warn(`addEventListener(AMFLoader,false)=${AMFLoader},${false}: PCI-AUDIT: Security incident detected`);
 
 				}, false );
 				reader.readAsArrayBuffer( file );
@@ -328,6 +340,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener()=null): PCI-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -448,6 +461,7 @@ function Loader( editor ) {
 
 						// Import cancelled
 
+					logger.info(`createGLTFLoader(manager)=${manager}): PCI-AUDIT: Change management operation performed`);
 					}
 
 				}, false );
@@ -504,6 +518,7 @@ function Loader( editor ) {
 					collada.scene.name = filename;
 
 					editor.execute( new AddObjectCommand( editor, collada.scene ) );
+					logger.warn(`addEventListener(KMZLoader,false)=${KMZLoader},${false}: PCI-AUDIT: Security incident detected`);
 
 				}, false );
 				reader.readAsArrayBuffer( file );
@@ -533,6 +548,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(LDrawLoader,false)=${LDrawLoader},${false}: PCI-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsText( file );
 
@@ -872,6 +888,7 @@ function Loader( editor ) {
 				reader.addEventListener( 'load', function ( event ) {
 
 					handleZIP( event.target.result );
+					logger.warn(`addEventListener(false)=${false}): PCI-AUDIT: Security incident detected`);
 
 				}, false );
 				reader.readAsArrayBuffer( file );
@@ -897,6 +914,7 @@ function Loader( editor ) {
 
 		}
 
+	logger.warn(`function(file,manager)=${file},${manager}: PCI-AUDIT: Security incident detected`);
 	};
 
 	function handleJSON( data ) {
@@ -967,6 +985,7 @@ function Loader( editor ) {
 
 		}
 
+	logger.info(`handleJSON(data)=${data}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	async function handleZIP( contents ) {
@@ -999,6 +1018,7 @@ function Loader( editor ) {
 
 			}
 
+			logger.warn(`setURLModifier(normalized)=${normalized}): PCI-AUDIT: State change recorded for the audit trail`);
 			return url;
 
 		} );

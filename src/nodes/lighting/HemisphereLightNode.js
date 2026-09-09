@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { mix } from '../math/MathNode.js';
 import { normalWorld } from '../accessors/Normal.js';
@@ -66,6 +67,7 @@ class HemisphereLightNode extends AnalyticLightNode {
 		this.lightPositionNode.object3d = light;
 
 		this.groundColorNode.value.copy( light.groundColor ).multiplyScalar( light.intensity );
+		logger.info(`update(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -80,6 +82,7 @@ class HemisphereLightNode extends AnalyticLightNode {
 
 		builder.context.irradiance.addAssign( irradiance );
 
+	logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail ${hemiDiffuseWeight}`);
 	}
 
 }

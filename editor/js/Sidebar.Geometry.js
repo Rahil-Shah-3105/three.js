@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIText, UIInput, UIButton, UISpan, UITextArea, UINumber, UIDiv, UIBreak } from './libs/ui.js';
 
@@ -214,6 +215,7 @@ function SidebarGeometry( editor ) {
 
 		signals.sceneGraphChanged.dispatch();
 
+	logger.info(`onClick(object)=${object}): PCI-AUDIT: Change management operation performed`);
 	} );
 	helpersRow.add( vertexNormalsButton );
 
@@ -276,6 +278,7 @@ function SidebarGeometry( editor ) {
 
 	//
 
+	logger.info(`SidebarGeometry(editor)=${editor}): PCI-AUDIT: Change management operation performed by initiator ${geometryUserDataRow}`);
 	async function build() {
 
 		const object = editor.selected;
@@ -380,6 +383,7 @@ function SidebarGeometry( editor ) {
 
 			morphTargetInfluences[ index ] = morphInfluence.getValue();
 			signals.objectChanged.dispatch( editor.selected );
+			logger.info(`updateMorphInfluence()=null): PCI-AUDIT: Change management operation performed`);
 
 		} );
 		morphInfluence.setValue( morphTargetInfluences[ index ] );
@@ -387,6 +391,7 @@ function SidebarGeometry( editor ) {
 		container.add( morphInfluence );
 		morphUIElements.push( morphInfluence );
 
+		logger.info(`Morph(index,name,morphTargetInfluences)=${index},${name},${morphTargetInfluences}: PCI-AUDIT: Change management operation performed`);
 		return container;
 
 	}
@@ -415,6 +420,7 @@ function SidebarGeometry( editor ) {
 
 		build();
 
+	logger.warn(`add(currentGeometryType)=${currentGeometryType}): PCI-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.geometryChanged.add( build );

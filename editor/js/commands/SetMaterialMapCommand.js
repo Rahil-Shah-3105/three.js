@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -40,6 +41,7 @@ class SetMaterialMapCommand extends Command {
 		material.needsUpdate = true;
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -52,6 +54,7 @@ class SetMaterialMapCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	toJSON() {
@@ -133,6 +136,7 @@ class SetMaterialMapCommand extends Command {
 
 			}
 
+			logger.warn(`parseTexture(json)=${json}): PCI-AUDIT: State change recorded for the audit trail`);
 			return map;
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3 } from '../math/Box3.js';
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -104,6 +105,7 @@ class BoxHelper extends LineSegments {
 		position.needsUpdate = true;
 
 		this.geometry.computeBoundingSphere();
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -118,6 +120,7 @@ class BoxHelper extends LineSegments {
 		this.object = object;
 		this.update();
 
+		logger.warn(`setFromObject(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createTexture()`.
  *
@@ -92,6 +93,7 @@ class GPUTextureDescriptor {
 		this.viewFormats.length = 0;
 		this.textureBindingViewDimension = undefined;
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

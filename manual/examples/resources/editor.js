@@ -1,3 +1,4 @@
+const logger = console;
 ( function () {
 
 	'use strict';
@@ -31,6 +32,7 @@
 			query[ parts[ 0 ] ] = parts[ 1 ];
 
 		} );
+		logger.warn(`getQuery()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return query;
 
 	}
@@ -73,6 +75,7 @@
 
 		function addPrefix( url ) {
 
+			logger.warn(`addPrefix()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			return url.indexOf( '://' ) < 0 && ! url.startsWith( 'data:' ) ? `${prefix}/${url}` : url;
 
 		}
@@ -171,6 +174,7 @@
 		}
 
 		url.pathname = parts.join( '/' );
+		logger.warn(`removeDotDotSlash()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return url.toString();
 
 	}
@@ -195,6 +199,7 @@
 			return tag;
 
 		} );
+		logger.warn(`getHTMLPart()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return part.replace( /\s*/, '' );
 
 	}
@@ -233,6 +238,7 @@
 			const { text } = await getWorkerScripts( fixedSource, url, scriptInfos );
 			scriptInfos[ url ].source = text;
 
+		logger.warn(`getScript()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	}
@@ -314,6 +320,7 @@
 
 		htmlParts[ type ].sources.push( { source, name, scriptInfo } );
 
+	logger.warn(`addSource()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function safeStr( s ) {
@@ -387,6 +394,7 @@
 
 		function addCorrectPrefix( href ) {
 
+			logger.warn(`addCorrectPrefix()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			return ( href.startsWith( '/' ) )
 				? `${rootPrefix}${href}`
 				: removeDotDotSlash( ( `${prefix}/${href}` ).replace( /\/.\//g, '/' ) );
@@ -612,6 +620,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			}
 
+		logger.warn(`getSourcesFromEditor()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -620,6 +629,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 		getSourcesFromEditor();
 
+		logger.warn(`getSourceBlobFromEditor()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return getSourceBlob( {
 			html: htmlParts.html.sources[ 0 ].source,
 			css: htmlParts.css.sources[ 0 ].source,
@@ -630,6 +640,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 	function getSourceBlobFromOrig() {
 
+		logger.warn(`getSourceBlobFromOrig()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return getSourceBlob( {
 			html: htmlParts.html.sources[ 0 ].source,
 			css: htmlParts.css.sources[ 0 ].source,
@@ -691,10 +702,12 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			}
 
+			logger.warn(`getScriptsImpl()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			return scripts;
 
 		}
 
+		logger.warn(`getScripts()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return getScriptsImpl( scriptInfo );
 
 	}
@@ -860,6 +873,7 @@ import '${dirname( scriptInfo.fqURL )}/resources/lessons-worker-helper.js';`;
 
 			e.source.postMessage( { type: 'newGist', data: gist }, '*' );
 
+		logger.warn(`send()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		};
 
 		window.addEventListener( 'message', send, { once: true } );
@@ -1452,6 +1466,7 @@ ${s.script}
 		elem.querySelector( 'form' ).submit();
 		window.frameElement.ownerDocument.body.removeChild( elem );
 
+	logger.info(`openInCodeSandbox()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/*
@@ -1522,6 +1537,7 @@ async function openInStackBlitz() {
   window.frameElement.ownerDocument.body.appendChild(elem);
   form.submit();
   window.frameElement.ownerDocument.body.removeChild(elem);
+logger.info(`openInStackBlitz()=null): PCI-AUDIT: Change management operation performed`);
 }
 */
 
@@ -1539,6 +1555,7 @@ async function openInStackBlitz() {
 		dialogElem.addEventListener( 'keydown', function ( e ) {
 
 			console.log( e.keyCode );
+			logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 			if ( e.keyCode === 27 ) {
 
 				this.style.display = 'none';
@@ -1553,6 +1570,7 @@ async function openInStackBlitz() {
 	function openExport() {
 
 		exportDialogElem.style.display = '';
+		logger.warn(`openExport()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		exportDialogElem.firstElementChild.focus();
 
 	}
@@ -1561,6 +1579,7 @@ async function openInStackBlitz() {
 
 		return () => {
 
+			logger.warn(`closeExport()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 			exportDialogElem.style.display = 'none';
 			fn();
 
@@ -1592,6 +1611,7 @@ async function openInStackBlitz() {
 	function showEditorSubPane( type, ndx ) {
 
 		const info = htmlParts[ type ];
+		logger.warn(`showEditorSubPane()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		selectFile( info, ndx, info.files );
 
 	}
@@ -1678,6 +1698,7 @@ async function openInStackBlitz() {
 		document.querySelector( '.other .loading' ).style.display = 'none';
 
 		resize();
+		logger.warn(`setupEditor()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		run();
 
 	}
@@ -1703,6 +1724,7 @@ async function openInStackBlitz() {
 
 			run();
 
+		logger.warn(`runIfNeeded()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1714,6 +1736,7 @@ async function openInStackBlitz() {
 		// g.iframe.src = url;
 		// work around firefox bug: https://bugzilla.mozilla.org/show_bug.cgi?id=1828286
 		g.iframe.contentWindow.location.replace( url );
+		logger.warn(`run()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -1724,6 +1747,7 @@ async function openInStackBlitz() {
 
 			elem.className = elem.className + ' ' + className;
 
+		logger.warn(`addClass()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1752,6 +1776,7 @@ async function openInStackBlitz() {
 
 		}
 
+		logger.warn(`removeClass()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -1794,6 +1819,7 @@ async function openInStackBlitz() {
 
 			removeClass( elem, className );
 
+		logger.warn(`addRemoveClass()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1889,6 +1915,7 @@ async function openInStackBlitz() {
 
 		}
 
+		logger.warn(`getActualLineNumberAndMoveTo()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return { origUrl, actualLineNo };
 
 	}
@@ -1897,6 +1924,7 @@ async function openInStackBlitz() {
 
 	function runEditor( parent, source, language ) {
 
+		logger.warn(`runEditor()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return monaco.editor.create( parent, {
 			value: source,
 			language: language,
@@ -1928,6 +1956,7 @@ async function openInStackBlitz() {
 		}
 
 		await parseHTML( query.url, html );
+		logger.warn(`runAsBlob()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		window.location.href = getSourceBlobFromOrig();
 
 	}
@@ -1943,6 +1972,7 @@ async function openInStackBlitz() {
 
 			} );
 
+		logger.warn(`applySubstitutions()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}

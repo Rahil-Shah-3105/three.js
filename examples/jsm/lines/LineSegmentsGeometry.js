@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Float32BufferAttribute,
@@ -83,6 +84,7 @@ class LineSegmentsGeometry extends InstancedBufferGeometry {
 
 		}
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -120,6 +122,7 @@ class LineSegmentsGeometry extends InstancedBufferGeometry {
 		this.computeBoundingBox();
 		this.computeBoundingSphere();
 
+		logger.warn(`setPositions(array)=${array}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -150,6 +153,7 @@ class LineSegmentsGeometry extends InstancedBufferGeometry {
 		this.setAttribute( 'instanceColorStart', new InterleavedBufferAttribute( instanceColorBuffer, 3, 0 ) ); // rgb
 		this.setAttribute( 'instanceColorEnd', new InterleavedBufferAttribute( instanceColorBuffer, 3, 3 ) ); // rgb
 
+		logger.warn(`setColors(array)=${array}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

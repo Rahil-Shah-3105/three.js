@@ -1,3 +1,4 @@
+const logger = console;
 
 import { float, Fn, ivec2, int, If, uniform } from '../tsl/TSLBase.js';
 import { Loop } from '../utils/LoopNode.js';
@@ -155,6 +156,7 @@ function getEntry( geometry ) {
 		};
 
 		_morphTextures.set( geometry, entry );
+		logger.warn(`getEntry(geometry)=${geometry}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 		function disposeTexture() {
 
@@ -164,6 +166,7 @@ function getEntry( geometry ) {
 
 			geometry.removeEventListener( 'dispose', disposeTexture );
 
+		logger.warn(`disposeTexture()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		geometry.addEventListener( 'dispose', disposeTexture );

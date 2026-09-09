@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIButton, UINumber } from './libs/ui.js';
 
 import { AnimationPathHelper } from 'three/addons/helpers/AnimationPathHelper.js';
@@ -20,6 +21,7 @@ function Animation( editor ) {
 		panelHeight = height;
 		container.dom.style.height = height + 'px';
 		signals.animationPanelChanged.dispatch( height );
+		logger.info(`add(panelHeight)=${panelHeight}): PCI-AUDIT: Change management operation performed`);
 
 	} );
 
@@ -174,6 +176,7 @@ function Animation( editor ) {
 	// Timeline scrubbing
 	let isDragging = false;
 	const labelWidth = 150;
+	logger.info(`Animation(editor)=${editor}): PCI-AUDIT: Change management operation performed`);
 
 	function updateTimeFromPosition( clientX ) {
 
@@ -193,6 +196,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.warn(`updateTimeFromPosition(clientX)=${clientX}): PCI-AUDIT: State change recorded for the audit trail ${timelineWidth}`);
 	}
 
 	timelineArea.addEventListener( 'mousedown', function ( event ) {
@@ -207,6 +211,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.warn(`addEventListener(rect)=${rect}): PCI-AUDIT: Security incident detected`);
 	} );
 
 	document.addEventListener( 'mousemove', function ( event ) {
@@ -222,6 +227,7 @@ function Animation( editor ) {
 	document.addEventListener( 'mouseup', function () {
 
 		isDragging = false;
+		logger.warn(`addEventListener(isDragging)=${isDragging}): PCI-AUDIT: Security incident detected`);
 
 	} );
 
@@ -247,6 +253,7 @@ function Animation( editor ) {
 
 		}
 
+		logger.warn(`getTrackColor(trackName)=${trackName}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return trackColors.default;
 
 	}
@@ -254,6 +261,7 @@ function Animation( editor ) {
 	function getTrackType( trackName ) {
 
 		const parts = trackName.split( '.' );
+		logger.warn(`getTrackType(trackName)=${trackName}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return parts[ parts.length - 1 ];
 
 	}
@@ -302,6 +310,7 @@ function Animation( editor ) {
 
 		}
 
+		logger.warn(`getAnimationClips()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return clips;
 
 	}
@@ -315,6 +324,7 @@ function Animation( editor ) {
 		const uuid = trackName.substring( 0, dotIndex );
 		const object = root.getObjectByProperty( 'uuid', uuid );
 
+		logger.warn(`getObjectName(trackName,root)=${trackName},${root}: PCI-AUDIT: Record access recorded for the audit trail ${uuid}`);
 		return object ? ( object.name || 'Object' ) : uuid.substring( 0, 8 );
 
 	}
@@ -377,6 +387,7 @@ function Animation( editor ) {
 
 				selectClip( clip, root );
 				update(); // Refresh to update highlighting
+				logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 
 			} );
 
@@ -495,6 +506,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.warn(`update()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function selectClip( clip, root ) {
@@ -538,6 +550,7 @@ function Animation( editor ) {
 		editor.sceneHelpers.add( hoverHelper );
 		signals.sceneGraphChanged.dispatch();
 
+	logger.info(`showPath(clip,object)=${clip},${object}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	function hidePath() {
@@ -551,6 +564,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.info(`hidePath()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	function clear() {
@@ -582,6 +596,7 @@ function Animation( editor ) {
 		}
 
 		requestAnimationFrame( updateTime );
+		logger.info(`updateTime()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { ArrayCamera } from '../../cameras/ArrayCamera.js';
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { PerspectiveCamera } from '../../cameras/PerspectiveCamera.js';
@@ -209,6 +210,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.info(`onSessionEvent(event)=${event}): PCI-AUDIT: Change management operation performed`);
 		}
 
 		function onSessionEnd() {
@@ -277,6 +279,7 @@ class WebXRManager extends EventDispatcher {
 
 			scope.dispatchEvent( { type: 'sessionend' } );
 
+		logger.info(`onSessionEnd()=null): PCI-AUDIT: Change management operation performed`);
 		}
 
 		/**
@@ -534,6 +537,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.info(`function(value)=${value}): PCI-AUDIT: Change management operation performed`);
 		};
 
 		/**
@@ -628,6 +632,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.warn(`onInputSourcesChange(event)=${event}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		//
@@ -706,6 +711,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.warn(`setProjectionFromUnion(camera,cameraL,cameraR)=${camera},${cameraL},${cameraR}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function updateCamera( camera, parent ) {
@@ -721,6 +727,7 @@ class WebXRManager extends EventDispatcher {
 			}
 
 			camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
+			logger.info(`updateCamera(camera,parent)=${camera},${parent}: PCI-AUDIT: Change management operation performed`);
 
 		}
 
@@ -833,6 +840,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.warn(`updateUserCamera(camera,cameraXR,parent)=${camera},${cameraXR},${parent}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**
@@ -1105,6 +1113,7 @@ class WebXRManager extends EventDispatcher {
 
 			xrFrame = null;
 
+		logger.info(`onAnimationFrame(time,frame)=${time},${frame}: PCI-AUDIT: Change management operation performed`);
 		}
 
 		const animation = new WebGLAnimation();

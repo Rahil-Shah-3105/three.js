@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Group,
@@ -73,8 +74,10 @@ class KMZLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -91,6 +94,7 @@ class KMZLoader extends Loader {
 
 				if ( path.slice( - url.length ) === url ) {
 
+					logger.warn(`findFile(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail`);
 					return zip[ path ];
 
 				}
@@ -113,6 +117,7 @@ class KMZLoader extends Loader {
 
 			}
 
+			logger.warn(`setURLModifier(image)=${image}): PCI-AUDIT: State change recorded for the audit trail`);
 			return url;
 
 		} );

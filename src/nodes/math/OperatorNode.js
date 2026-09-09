@@ -1,5 +1,6 @@
 import { WebGLCoordinateSystem } from '../../constants.js';
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, Fn, int, nodeProxyIntent } from '../tsl/TSLCore.js';
 
 const _vectorOperators = {
@@ -94,6 +95,7 @@ class OperatorNode extends TempNode {
 	 */
 	getOperatorMethod( builder, output ) {
 
+		logger.warn(`getOperatorMethod(builder,output)=${builder},${output}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return builder.getMethod( _vectorOperators[ this.op ], output );
 
 	}

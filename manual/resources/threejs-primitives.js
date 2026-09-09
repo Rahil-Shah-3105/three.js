@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 import { FontLoader } from '../../examples/jsm/loaders/FontLoader.js';
 import { ParametricGeometry } from '../../examples/jsm/geometries/ParametricGeometry.js';
@@ -36,6 +37,7 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			},
 			create( width = 8, height = 8, depth = 8 ) {
 
+				logger.warn(`create()=null): PCI-AUDIT: State change recorded for the audit trail`);
 				return new THREE.BoxGeometry( width, height, depth );
 
 			},
@@ -225,6 +227,7 @@ const geometry = THREE.ExtrudeGeometry(shape, extrudeSettings);
 				};
 
 				const geometry = new THREE.ExtrudeGeometry( outline, extrudeSettings );
+				logger.warn(`create2()=null): PCI-AUDIT: State change recorded for the audit trail`);
 				return geometry;
 
 			},
@@ -642,6 +645,7 @@ loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font
 						const tx = t * 3 - 1.5;
 						const ty = Math.sin( 2 * Math.PI * t );
 						const tz = 0;
+						logger.warn(`getPoint()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 						return new THREE.Vector3( tx, ty, tz ).multiplyScalar( this.scale );
 
 					}
@@ -835,6 +839,7 @@ const geometry = new THREE.WireframeGeometry(
 		code.textContent = name;
 		a.appendChild( code );
 		parent.appendChild( a );
+		logger.warn(`addLink()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return a;
 
 	}
@@ -846,6 +851,7 @@ const geometry = new THREE.WireframeGeometry(
 		a.textContent = name;
 		a.className = 'deep-link';
 		parent.appendChild( a );
+		logger.warn(`addDeepLink()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return a;
 
 	}
@@ -861,12 +867,14 @@ const geometry = new THREE.WireframeGeometry(
 		}
 
 		parent.appendChild( elem );
+		logger.warn(`addElem()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return elem;
 
 	}
 
 	function addDiv( parent, className ) {
 
+		logger.warn(`addDiv()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return addElem( parent, 'div', className );
 
 	}
@@ -947,6 +955,7 @@ const geometry = new THREE.WireframeGeometry(
 
 			}
 
+		logger.warn(`createPrimitiveDOM()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -961,6 +970,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		}
 
+		logger.warn(`createDiagram()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		createLiveImage( base, info, name );
 
 	}
@@ -1022,6 +1032,7 @@ const geometry = new THREE.WireframeGeometry(
 			lineMesh.position.copy( centerOffset );
 			root.add( lineMesh );
 
+		logger.warn(`addGeometry()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -1030,6 +1041,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		const oldChildren = root.children.slice();
 		await addGeometry( root, info, Object.values( params ) );
+		logger.info(`updateGeometry()=null): PCI-AUDIT: Change management operation performed`);
 		oldChildren.forEach( ( child ) => {
 
 			root.remove( child );
@@ -1052,6 +1064,7 @@ const geometry = new THREE.WireframeGeometry(
 		} );
 
 		await addGeometry( root, info );
+		logger.warn(`createLiveImage()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		threejsLessonUtils.addDiagram( elem, { create: () => root } );
 
 	}

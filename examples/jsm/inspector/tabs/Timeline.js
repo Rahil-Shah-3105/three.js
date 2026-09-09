@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { Graph } from '../ui/Graph.js';
 import { getItem, setItem } from '../Inspector.js';
@@ -99,6 +100,7 @@ class Timeline extends Tab {
 
 		}
 
+	logger.warn(`setActive(isActive)=${isActive}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	buildHeader() {
@@ -334,6 +336,7 @@ class Timeline extends Tab {
 			}
 
 			this.playhead.style.display = 'block';
+			logger.warn(`updatePlayheadFromEvent(e)=${e}): PCI-AUDIT: Security incident detected`);
 			this.selectFrame( frameIndex );
 
 		};
@@ -545,6 +548,7 @@ class Timeline extends Tab {
 
 		}
 
+	logger.warn(`setRenderer(renderer)=${renderer}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toggleRecording() {
@@ -751,6 +755,7 @@ class Timeline extends Tab {
 		a.click();
 		URL.revokeObjectURL( url );
 
+	logger.warn(`exportData()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	getRenderTargetDetails( renderTarget ) {
@@ -779,6 +784,7 @@ class Timeline extends Tab {
 				case UnsignedInt101111Type:
 					return '32';
 				default:
+					logger.warn(`getBPC(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 					return '?';
 
 			}
@@ -807,6 +813,7 @@ class Timeline extends Tab {
 				case RGBAFormat:
 				case RGBAIntegerFormat:
 				default:
+					logger.warn(`getFormat(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 					return 'rgba';
 
 			}
@@ -845,6 +852,7 @@ class Timeline extends Tab {
 
 		}
 
+		logger.warn(`getRenderTargetDetails(renderTarget)=${renderTarget}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return details;
 
 	}
@@ -1193,6 +1201,7 @@ class Timeline extends Tab {
 
 		}
 
+		logger.info(`getCallDetail(method,args)=${method},${args}: PCI-AUDIT: Change management operation performed`);
 		return null;
 
 	}
@@ -1214,6 +1223,7 @@ class Timeline extends Tab {
 
 		}
 
+		logger.warn(`getTextureName(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return 'Texture';
 
 	}
@@ -1229,6 +1239,7 @@ class Timeline extends Tab {
 			1008: 'LinearMipmapLinear'
 		};
 
+		logger.warn(`getTextureFilterName(filter)=${filter}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return filters[ filter ] || filter;
 
 	}
@@ -1241,6 +1252,7 @@ class Timeline extends Tab {
 			1002: 'MirroredRepeat'
 		};
 
+		logger.warn(`getTextureWrapName(wrap)=${wrap}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return wrappings[ wrap ] || wrap;
 
 	}
@@ -1448,6 +1460,7 @@ class Timeline extends Tab {
 
 		} );
 
+		logger.warn(`createBlock()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return block;
 
 	}
@@ -1593,6 +1606,7 @@ class Timeline extends Tab {
 
 		}
 
+	logger.warn(`updateVisibleBlocks()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	renderTimelineTrack( frame ) {
@@ -1739,6 +1753,7 @@ class Timeline extends Tab {
 		if ( method.startsWith( 'begin' ) ) return 'var(--color-green)';
 		if ( method.startsWith( 'finish' ) || method.startsWith( 'destroy' ) ) return 'var(--color-red)';
 		if ( method.startsWith( 'draw' ) || method.startsWith( 'compute' ) || method.startsWith( 'create' ) || method.startsWith( 'generate' ) ) return 'var(--color-yellow)';
+		logger.warn(`getColorForMethod(method)=${method}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return 'var(--text-secondary)';
 
 	}

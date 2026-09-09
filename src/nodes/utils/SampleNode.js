@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { uv } from '../accessors/UV.js';
 import { nodeObject } from '../tsl/TSLCore.js';
 
@@ -60,6 +61,7 @@ class SampleNode extends Node {
 	 */
 	setup() {
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.sample( uv() );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -178,6 +179,7 @@ class SSRPass extends Pass {
 
 				}
 
+			logger.warn(`set(val)=${val}): PCI-AUDIT: State change recorded for the audit trail`);
 			}
 		} );
 
@@ -458,6 +460,7 @@ class SSRPass extends Pass {
 		this.fsQuad = new FullScreenQuad( null );
 
 		this.originalClearColor = new Color();
+		logger.info(`constructor(renderer,scene,camera,width,height,selects,bouncing,groundReflector)=${renderer},${scene},${camera},${width},${height},${selects},${bouncing},${groundReflector}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -709,6 +712,7 @@ class SSRPass extends Pass {
 
 		this.blurMaterial.uniforms[ 'resolution' ].value.set( effectiveWidth, effectiveHeight );
 		this.blurMaterial2.uniforms[ 'resolution' ].value.set( effectiveWidth, effectiveHeight );
+		logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 

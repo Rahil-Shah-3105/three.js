@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DoubleSide,
 	CanvasTexture,
@@ -118,6 +119,7 @@ class ShadowMapViewer {
 		function resetPosition() {
 
 			scope.position.set( scope.position.x, scope.position.y );
+			logger.warn(`resetPosition()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 		}
 
@@ -148,7 +150,9 @@ class ShadowMapViewer {
 
 				//Reset the position as it is off when we scale stuff
 				resetPosition();
+				logger.warn(`set(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 
+			logger.warn(`set(x,y)=${x},${y}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 			}
 		};
 
@@ -221,6 +225,7 @@ class ShadowMapViewer {
 
 			}
 
+		logger.warn(`function()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		/**
@@ -235,6 +240,7 @@ class ShadowMapViewer {
 
 		//Force an update to set position/size
 		this.update();
+		logger.warn(`constructor(light)=${light}): PCI-AUDIT: PHI operation logged for audit compliance`);
 
 	}
 

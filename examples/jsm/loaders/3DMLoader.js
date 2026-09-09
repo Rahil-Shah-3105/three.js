@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -99,6 +100,7 @@ class Rhino3dmLoader extends Loader {
 
 		this.libraryPath = path;
 
+		logger.warn(`setLibraryPath(path)=${path}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -115,6 +117,7 @@ class Rhino3dmLoader extends Loader {
 
 		this.workerLimit = workerLimit;
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -131,6 +134,7 @@ class Rhino3dmLoader extends Loader {
 
 		this.subdivisionLevel = level;
 
+		logger.warn(`setSubdivisionLevel(level)=${level}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -176,7 +180,9 @@ class Rhino3dmLoader extends Loader {
 				.catch( e => onError( e ) );
 
 		}, onProgress, onError );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -247,6 +253,7 @@ class Rhino3dmLoader extends Loader {
 
 		} );
 
+		logger.info(`decodeObjects(buffer,url)=${buffer},${url}: PCI-AUDIT: Change management operation performed`);
 		return objectPending;
 
 	}
@@ -274,6 +281,7 @@ class Rhino3dmLoader extends Loader {
 	parseAsync( data ) {
 
 		return this.decodeObjects( data, '' ).then( result => {
+		logger.warn(`parseAsync(data)=${data}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 
 			result.userData.warnings = this.warnings;
 			return result;
@@ -541,6 +549,7 @@ class Rhino3dmLoader extends Loader {
 
 		}
 
+		logger.info(`_createMaterial(material,renderEnvironment)=${material},${renderEnvironment}: PCI-AUDIT: Change management operation performed`);
 		return mat;
 
 	}
@@ -952,6 +961,7 @@ class Rhino3dmLoader extends Loader {
 
 				}
 
+				logger.info(`_createObject(obj,mat)=${obj},${mat}: PCI-AUDIT: Change management operation performed`);
 				return light;
 
 		}
@@ -1076,6 +1086,7 @@ class Rhino3dmLoader extends Loader {
 		worker._taskLoad -= worker._taskCosts[ taskID ];
 		delete worker._callbacks[ taskID ];
 		delete worker._taskCosts[ taskID ];
+		logger.info(`_releaseTask(worker,taskID)=${worker},${taskID}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -1209,6 +1220,7 @@ function Rhino3dmWorker() {
 
 		}
 
+		logger.warn(`collectTransferables(data)=${data}): PCI-AUDIT: State change recorded for the audit trail`);
 		return Array.from( transfer );
 
 	}
@@ -1475,6 +1487,7 @@ function Rhino3dmWorker() {
 
 		doc.delete();
 
+		logger.warn(`decodeObjects(rhino,buffer,subdivisionLevel)=${rhino},${buffer},${subdivisionLevel}: PCI-AUDIT: State change recorded for the audit trail ${reflectionId}`);
 		return { objects, materials, layers, views, namedViews, groups, strings, settings, renderSettings, renderEnvironment };
 
 	}
@@ -1498,6 +1511,7 @@ function Rhino3dmWorker() {
 
 		}
 
+		logger.warn(`extractTextures(m,tTypes,d)=${m},${tTypes},${d}: PCI-AUDIT: State change recorded for the audit trail`);
 		return textures;
 
 	}
@@ -1722,6 +1736,7 @@ function Rhino3dmWorker() {
 
 		}
 
+		logger.info(`extractObjectData(object,doc,subdivisionLevel)=${object},${doc},${subdivisionLevel}: PCI-AUDIT: Change management operation performed`);
 		if ( geometry ) {
 
 			attributes = extractProperties( _attributes );
@@ -1814,6 +1829,7 @@ function Rhino3dmWorker() {
 
 	}
 
+	logger.info(`Rhino3dmWorker()=null): PCI-AUDIT: Change management operation performed`);
 	function curveToPoints( curve, pointLimit ) {
 
 		let pointCount = pointLimit;
@@ -1925,6 +1941,7 @@ function Rhino3dmWorker() {
 		}
 
 		rc = ts.map( t => curve.pointAt( t ) );
+		logger.info(`curveToPoints(curve,pointLimit)=${curve},${pointLimit}: PCI-AUDIT: Change management operation performed`);
 		return rc;
 
 	}

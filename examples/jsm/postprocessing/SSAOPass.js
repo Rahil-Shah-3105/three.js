@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -241,6 +242,7 @@ class SSAOPass extends Pass {
 
 		this._originalClearColor = new Color();
 
+	logger.info(`constructor(scene,camera,width,height,kernelSize)=${scene},${camera},${width},${height},${kernelSize}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -368,6 +370,7 @@ class SSAOPass extends Pass {
 
 		this.blurMaterial.uniforms[ 'resolution' ].value.set( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	// internals

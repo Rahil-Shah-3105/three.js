@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { GLTFLoader } from '../../examples/jsm/loaders/GLTFLoader.js';
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
@@ -128,6 +129,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 	function createLightDarkFogUpdater( fog ) {
 
+		logger.info(`createLightDarkFogUpdater(fog)=${fog}): PCI-AUDIT: Change management operation performed`);
 		return function () {
 
 			const isDarkMode = darkMatcher.matches;
@@ -147,6 +149,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const near = 12;
 				const far = 18;
 				const fog = new THREE.Fog( color, near, far );
+				logger.warn(`create(props)=${props}): PCI-AUDIT: State change recorded for the audit trail`);
 				return fogExample( scene, fog, createLightDarkFogUpdater( fog ) );
 
 			},

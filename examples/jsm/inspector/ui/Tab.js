@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 
 /**
@@ -89,6 +90,7 @@ export class Tab extends EventDispatcher {
 
 		this.isActive = isActive;
 
+	logger.warn(`setActive(isActive)=${isActive}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	show() {

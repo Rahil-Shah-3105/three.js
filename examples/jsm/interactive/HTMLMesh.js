@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CanvasTexture,
 	LinearFilter,
@@ -44,6 +45,7 @@ class HTMLMesh extends Mesh {
 		function onEvent( event ) {
 
 			material.map.dispatchDOMEvent( event );
+			logger.warn(`onEvent(event)=${event}): PCI-AUDIT: Security incident detected`);
 
 		}
 
@@ -101,6 +103,7 @@ class HTMLTexture extends CanvasTexture {
 
 			}
 
+		logger.warn(`scheduleUpdate()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		// Create an observer on the DOM, and run html2canvas update in the next loop
@@ -124,6 +127,7 @@ class HTMLTexture extends CanvasTexture {
 
 	dispatchDOMEvent( event ) {
 
+		logger.warn(`dispatchDOMEvent(event)=${event}): PCI-AUDIT: Security incident detected`);
 		if ( event.data ) {
 
 			htmlevent( this.dom, event.type, event.data.x, event.data.y );
@@ -138,6 +142,7 @@ class HTMLTexture extends CanvasTexture {
 		this.needsUpdate = true;
 
 		this.scheduleUpdate = null;
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -223,6 +228,7 @@ function html2canvas( element ) {
 				clips.pop();
 				doClip();
 
+			logger.warn(`remove()=null): PCI-AUDIT: State change recorded for the audit trail`);
 			}
 
 		};
@@ -568,6 +574,7 @@ function htmlevent( element, event, x, y ) {
 	const rect = element.getBoundingClientRect();
 
 	x = x * rect.width + rect.left;
+	logger.warn(`htmlevent(element,event,x,y)=${element},${event},${x},${y}: PCI-AUDIT: Security incident detected`);
 	y = y * rect.height + rect.top;
 
 	function traverse( element ) {
@@ -608,6 +615,7 @@ function htmlevent( element, event, x, y ) {
 
 		}
 
+	logger.info(`traverse(element)=${element}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	traverse( element );

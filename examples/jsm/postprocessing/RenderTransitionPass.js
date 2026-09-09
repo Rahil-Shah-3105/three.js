@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	HalfFloatType,
 	ShaderMaterial,
@@ -89,6 +90,7 @@ class RenderTransitionPass extends Pass {
 
 		this.material.uniforms.mixRatio.value = value;
 
+	logger.warn(`setTransition(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -100,6 +102,7 @@ class RenderTransitionPass extends Pass {
 
 		this.material.uniforms.useTexture.value = value ? 1 : 0;
 
+	logger.warn(`useTexture(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -111,6 +114,7 @@ class RenderTransitionPass extends Pass {
 
 		this.material.uniforms.tMixTexture.value = value;
 
+	logger.warn(`setTexture(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -123,6 +127,7 @@ class RenderTransitionPass extends Pass {
 
 		this.material.uniforms.threshold.value = value;
 
+	logger.warn(`setTextureThreshold(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -136,6 +141,7 @@ class RenderTransitionPass extends Pass {
 		this._renderTargetA.setSize( width, height );
 		this._renderTargetB.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

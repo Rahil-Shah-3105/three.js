@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Quaternion,
@@ -161,6 +162,7 @@ class FlyControls extends Controls {
 
 		}
 
+	logger.warn(`update(delta)=${delta}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// private
@@ -175,6 +177,7 @@ class FlyControls extends Controls {
 
 		//console.log( 'move:', [ this._moveVector.x, this._moveVector.y, this._moveVector.z ] );
 
+	logger.info(`_updateMovementVector()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_updateRotationVector() {
@@ -185,6 +188,7 @@ class FlyControls extends Controls {
 
 		//console.log( 'rotate:', [ this._rotationVector.x, this._rotationVector.y, this._rotationVector.z ] );
 
+	logger.info(`_updateRotationVector()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_getContainerDimensions() {

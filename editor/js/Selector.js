@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 const mouse = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
@@ -80,6 +81,7 @@ class Selector {
 
 		} );
 
+		logger.warn(`getIntersects(raycaster)=${raycaster}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return raycaster.intersectObjects( objects, false );
 
 	}
@@ -90,6 +92,7 @@ class Selector {
 
 		raycaster.setFromCamera( mouse, camera );
 
+		logger.warn(`getPointerIntersects(point,camera)=${point},${camera}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.getIntersects( raycaster );
 
 	}
@@ -111,6 +114,7 @@ class Selector {
 
 		this.signals.objectSelected.dispatch( object );
 
+	logger.info(`select(object)=${object}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	deselect() {

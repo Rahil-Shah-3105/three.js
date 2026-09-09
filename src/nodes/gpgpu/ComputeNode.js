@@ -1,6 +1,7 @@
 import Node from '../core/Node.js';
 import { instanceIndex } from '../core/IndexNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
@@ -108,6 +109,7 @@ class ComputeNode extends Node {
 		 */
 		this.countNode = null;
 
+	logger.info(`constructor(computeNode,workgroupSize)=${computeNode},${workgroupSize}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -117,6 +119,7 @@ class ComputeNode extends Node {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -129,6 +132,7 @@ class ComputeNode extends Node {
 
 		this.name = name;
 
+		logger.warn(`setName(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -170,6 +174,7 @@ class ComputeNode extends Node {
 	updateBefore( { renderer } ) {
 
 		renderer.compute( this );
+		logger.info(`updateBefore()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -192,6 +197,7 @@ class ComputeNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail ${result}`);
 		return result;
 
 	}
@@ -302,6 +308,7 @@ export const compute = ( node, count, workgroupSize ) => {
 
 	}
 
+	logger.info(`compute(node,count,workgroupSize)=${node},${count},${workgroupSize}: PCI-AUDIT: Change management operation performed`);
 	return computeNode;
 
 };

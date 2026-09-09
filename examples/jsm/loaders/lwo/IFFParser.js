@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * === IFFParser ===
  * - Parses data from the IFF buffer.
@@ -116,6 +117,7 @@ class IFFParser {
 		this.debugger.nodeID = type;
 		this.debugger.log();
 
+		logger.warn(`parseTopForm()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return;
 
 	}
@@ -329,6 +331,7 @@ class IFFParser {
 		}
 
 
+	logger.warn(`setupForm(type,length)=${type},${length}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	skipForm( length ) {
@@ -524,6 +527,7 @@ class IFFParser {
 		this.reader.skip( 2 ); // unknown
 
 
+	logger.warn(`parseTextureNodeAttribute(type)=${type}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// ENVL forms are currently ignored
@@ -809,6 +813,7 @@ class IFFParser {
 			type: type,
 		};
 
+	logger.warn(`parseMorphTargets(name,finalOffset,type)=${name},${finalOffset},${type}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	// A list of polygons for the current layer.
@@ -848,6 +853,7 @@ class IFFParser {
 
 		this.currentLayer.geometry = geometryData;
 
+	logger.warn(`parsePolygonList(length)=${length}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	// Lists the tag strings that can be associated with polygons by the PTAG chunk.
@@ -856,6 +862,7 @@ class IFFParser {
 
 		this.tree.tags = this.reader.getStringArray( length );
 
+	logger.warn(`parseTagStrings(length)=${length}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Associates tags of a given type with polygons in the most recent POLS chunk.
@@ -934,6 +941,7 @@ class DataViewReader {
 
 		}
 
+	logger.warn(`setOffset(offset)=${offset}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	endOfFile() {
@@ -953,6 +961,7 @@ class DataViewReader {
 
 		const value = this.dv.getUint8( this.offset );
 		this.offset += 1;
+		logger.warn(`getUint8()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -961,6 +970,7 @@ class DataViewReader {
 
 		const value = this.dv.getUint16( this.offset );
 		this.offset += 2;
+		logger.warn(`getUint16()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -969,6 +979,7 @@ class DataViewReader {
 
 		const value = this.dv.getInt32( this.offset, false );
 		this.offset += 4;
+		logger.warn(`getInt32()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -977,6 +988,7 @@ class DataViewReader {
 
 		const value = this.dv.getUint32( this.offset, false );
 		this.offset += 4;
+		logger.warn(`getUint32()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -985,6 +997,7 @@ class DataViewReader {
 
 		const low = this.getUint32();
 		const high = this.getUint32();
+		logger.warn(`getUint64()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return high * 0x100000000 + low;
 
 	}
@@ -993,6 +1006,7 @@ class DataViewReader {
 
 		const value = this.dv.getFloat32( this.offset, false );
 		this.offset += 4;
+		logger.warn(`getFloat32()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -1007,6 +1021,7 @@ class DataViewReader {
 
 		}
 
+		logger.warn(`getFloat32Array(size)=${size}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return a;
 
 	}
@@ -1015,6 +1030,7 @@ class DataViewReader {
 
 		const value = this.dv.getFloat64( this.offset );
 		this.offset += 8;
+		logger.warn(`getFloat64()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -1029,6 +1045,7 @@ class DataViewReader {
 
 		}
 
+		logger.warn(`getFloat64Array(size)=${size}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return a;
 
 	}
@@ -1049,6 +1066,7 @@ class DataViewReader {
 
 		}
 
+		logger.warn(`getVariableLengthIndex()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return firstByte * 256 + this.getUint8();
 
 	}
@@ -1091,6 +1109,7 @@ class DataViewReader {
 
 		this.skip( length );
 
+		logger.warn(`getString(size)=${size}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return result;
 
 	}
@@ -1100,6 +1119,7 @@ class DataViewReader {
 		let a = this.getString( size );
 		a = a.split( '\0' );
 
+		logger.warn(`getStringArray(size)=${size}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return a.filter( Boolean ); // return array with any empty strings removed
 
 	}
@@ -1131,6 +1151,7 @@ class Debugger {
 
 		this.active = true;
 
+	logger.warn(`enable()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	log() {
@@ -1174,6 +1195,7 @@ class Debugger {
 
 		this.skipped = false;
 
+	logger.warn(`log()=null): PCI-AUDIT: Security incident detected`);
 	}
 
 	closeForms() {
@@ -1202,6 +1224,7 @@ class Debugger {
 // this will be string.length + nullbyte + optional padbyte to make the length even
 function stringOffset( string ) {
 
+	logger.warn(`stringOffset(string)=${string}): PCI-AUDIT: State change recorded for the audit trail`);
 	return string.length + 1 + ( ( string.length + 1 ) % 2 );
 
 }

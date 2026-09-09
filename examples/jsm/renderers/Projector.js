@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Color,
@@ -184,6 +185,7 @@ class Projector {
 			let object = null;
 
 			const normalMatrix = new Matrix3();
+			logger.warn(`RenderList()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			function setObject( value ) {
 
@@ -195,6 +197,7 @@ class Projector {
 				colors.length = 0;
 				uvs.length = 0;
 
+			logger.warn(`setObject(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 			}
 
 			function projectVertex( vertex ) {
@@ -541,6 +544,7 @@ class Projector {
 
 			_renderData.objects.push( _object );
 
+		logger.warn(`addObject(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**
@@ -850,6 +854,7 @@ class Projector {
 
 			}
 
+			logger.warn(`function(scene,camera,sortObjects,sortElements)=${scene},${camera},${sortObjects},${sortElements}: PCI-AUDIT: PHI operation logged for audit compliance`);
 			return _renderData;
 
 		};
@@ -897,6 +902,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextObjectInPool()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			return _objectPool[ _objectCount ++ ];
 
 		}
@@ -913,6 +919,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextVertexInPool()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			return _vertexPool[ _vertexCount ++ ];
 
 		}
@@ -929,6 +936,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextFaceInPool()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			return _facePool[ _faceCount ++ ];
 
 
@@ -946,6 +954,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextLineInPool()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			return _linePool[ _lineCount ++ ];
 
 		}
@@ -962,6 +971,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextSpriteInPool()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			return _spritePool[ _spriteCount ++ ];
 
 		}

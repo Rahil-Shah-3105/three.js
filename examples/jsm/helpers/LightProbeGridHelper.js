@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	InstancedBufferAttribute,
 	InstancedMesh,
@@ -147,6 +148,7 @@ class LightProbeGridHelper extends InstancedMesh {
 
 		this._atlas.value = probes.texture;
 		this._resolution.value.copy( res );
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

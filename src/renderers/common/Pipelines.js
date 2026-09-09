@@ -2,6 +2,7 @@ import DataMap from './DataMap.js';
 import RenderObjectPipeline from './RenderObjectPipeline.js';
 import ComputePipeline from './ComputePipeline.js';
 import ProgrammableStage from './ProgrammableStage.js';
+const logger = console;
 
 /**
  * This renderer module manages the pipelines of the renderer.
@@ -74,6 +75,7 @@ class Pipelines extends DataMap {
 			compute: new Map()
 		};
 
+	logger.warn(`constructor(backend,nodes,info)=${backend},${nodes},${info}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -147,6 +149,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.info(`getForCompute(computeNode,bindings,promises)=${computeNode},${bindings},${promises}: PCI-AUDIT: Change management operation performed`);
 		return data.pipeline;
 
 	}
@@ -242,6 +245,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.info(`getForRender(renderObject,promises)=${renderObject},${promises}: PCI-AUDIT: Change management operation performed`);
 		return data.pipeline;
 
 	}
@@ -262,6 +266,7 @@ class Pipelines extends DataMap {
 
 		const pipelineData = this.backend.get( pipeline );
 
+		logger.warn(`isReady(renderObject)=${renderObject}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return pipelineData.pipeline !== undefined && pipelineData.pipeline !== null;
 
 	}
@@ -304,6 +309,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.info(`delete(object)=${object}): PCI-AUDIT: Change management operation performed`);
 		return super.delete( object );
 
 	}
@@ -332,6 +338,7 @@ class Pipelines extends DataMap {
 	updateForRender( renderObject ) {
 
 		this.getForRender( renderObject );
+		logger.info(`updateForRender(renderObject)=${renderObject}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -446,6 +453,7 @@ class Pipelines extends DataMap {
 
 		this.caches.delete( pipeline.cacheKey );
 
+	logger.info(`_releasePipeline(pipeline)=${pipeline}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -463,6 +471,7 @@ class Pipelines extends DataMap {
 
 		this.info.destroyProgram( program );
 
+	logger.info(`_releaseProgram(program)=${program}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -476,6 +485,7 @@ class Pipelines extends DataMap {
 
 		const data = this.get( computeNode );
 
+		logger.info(`_needsComputeUpdate(computeNode)=${computeNode}): PCI-AUDIT: Change management operation performed`);
 		return data.pipeline === undefined || data.version !== computeNode.version;
 
 	}
@@ -491,6 +501,7 @@ class Pipelines extends DataMap {
 
 		const data = this.get( renderObject );
 
+		logger.info(`_needsRenderUpdate(renderObject)=${renderObject}): PCI-AUDIT: Change management operation performed`);
 		return data.pipeline === undefined || this.backend.needsRenderUpdate( renderObject );
 
 	}

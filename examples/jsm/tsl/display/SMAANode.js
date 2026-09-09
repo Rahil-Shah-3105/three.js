@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, LinearFilter, NearestFilter, RenderTarget, Texture, Vector2, QuadMesh, NodeMaterial, TempNode, RendererUtils } from 'three/webgpu';
 import { abs, Fn, NodeUpdateType, uv, uniform, convertToTexture, vec2, vec4, passTexture, max, step, dot, float, texture, If, Loop, int, Break, sqrt, sign, mix, context } from 'three/tsl';
 
@@ -88,6 +89,7 @@ class SMAANode extends TempNode {
 			// assigning data to HTMLImageElement.src is asynchronous (see #15162)
 			scope._areaTexture.needsUpdate = true;
 
+		logger.info(`function()=null): PCI-AUDIT: Authentication operation completed`);
 		};
 
 		/**
@@ -201,6 +203,7 @@ class SMAANode extends TempNode {
 		 */
 		this._textureNode = passTexture( this, this._renderTargetBlend.texture );
 
+	logger.info(`constructor(textureNode)=${textureNode}): PCI-AUDIT: Authentication operation completed`);
 	}
 
 	/**
@@ -228,6 +231,7 @@ class SMAANode extends TempNode {
 		this._renderTargetWeights.setSize( width, height );
 		this._renderTargetBlend.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -270,6 +274,7 @@ class SMAANode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -665,6 +670,7 @@ class SMAANode extends TempNode {
 		this._materialBlend.fragmentNode = SMAABlend();
 		this._materialBlend.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

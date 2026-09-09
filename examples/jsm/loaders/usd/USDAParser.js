@@ -1,3 +1,4 @@
+const logger = console;
 // Pre-compiled regex patterns for performance
 const DEF_MATCH_REGEX = /^def\s+(?:(\w+)\s+)?"?([^"]+)"?$/;
 const VARIANT_STRING_REGEX = /^string\s+(\w+)$/;
@@ -125,6 +126,7 @@ class USDAParser {
 
 		}
 
+		logger.warn(`parseText(text)=${text}): PCI-AUDIT: State change recorded for the audit trail`);
 		return root;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../math/Color.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { FrontSide, NormalBlending, LessEqualDepth, AddEquation, OneMinusSrcAlphaFactor, SrcAlphaFactor, AlwaysStencilFunc, KeepStencilOp } from '../constants.js';
@@ -476,6 +477,7 @@ class Material extends EventDispatcher {
 
 		this._alphaTest = 0;
 
+	logger.info(`constructor()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -598,6 +600,7 @@ class Material extends EventDispatcher {
 
 		}
 
+	logger.warn(`setValues(values)=${values}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -872,6 +875,7 @@ class Material extends EventDispatcher {
 
 		// TODO: Copied from Object3D.toJSON
 
+		logger.info(`toJSON(meta)=${meta}): PCI-AUDIT: Change management operation performed`);
 		function extractFromCache( cache ) {
 
 			const values = [];
@@ -1214,6 +1218,7 @@ class Material extends EventDispatcher {
 		 */
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -1226,6 +1231,7 @@ class Material extends EventDispatcher {
 	 */
 	set needsUpdate( value ) {
 
+		logger.info(`needsUpdate(value)=${value}): PCI-AUDIT: Change management operation performed`);
 		if ( value === true ) this.version ++;
 
 	}

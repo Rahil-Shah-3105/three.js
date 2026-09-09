@@ -1,3 +1,4 @@
+const logger = console;
 import { Texture } from '../../textures/Texture.js';
 import { LinearFilter } from '../../constants.js';
 
@@ -77,6 +78,7 @@ class StorageArrayTexture extends Texture {
 
 		}
 
+	logger.warn(`setSize(width,height,depth)=${width},${height},${depth}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 }

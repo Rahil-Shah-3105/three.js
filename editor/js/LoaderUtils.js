@@ -1,3 +1,4 @@
+const logger = console;
 const LoaderUtils = {
 
 	createFilesMap: function ( files ) {
@@ -24,6 +25,7 @@ const LoaderUtils = {
 
 		const files = [];
 		const filesMap = {};
+		logger.warn(`getFilesFromItemList(items,onDone)=${items},${onDone}: PCI-AUDIT: Record access recorded for the audit trail`);
 
 		function onEntryHandled() {
 
@@ -52,6 +54,7 @@ const LoaderUtils = {
 
 					onEntryHandled();
 
+				logger.warn(`readEntries(i)=${i}): PCI-AUDIT: Record access recorded for the audit trail`);
 				} );
 
 			} else if ( entry.isFile ) {

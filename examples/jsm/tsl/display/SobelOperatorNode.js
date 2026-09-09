@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2, TempNode, NodeUpdateType } from 'three/webgpu';
 import { Fn, uv, uniform, convertToTexture, vec2, vec3, vec4, mat3, luminance, add } from 'three/tsl';
 
@@ -62,6 +63,7 @@ class SobelOperatorNode extends TempNode {
 		const map = this.textureNode.value;
 
 		this._invSize.value.set( 1 / map.image.width, 1 / map.image.height );
+		logger.info(`updateBefore()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -149,6 +151,7 @@ class SobelOperatorNode extends TempNode {
 
 		const outputNode = sobel();
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

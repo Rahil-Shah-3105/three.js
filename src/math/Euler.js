@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from './Quaternion.js';
 import { Matrix4 } from './Matrix4.js';
 import { clamp } from './MathUtils.js';
@@ -144,6 +145,7 @@ class Euler {
 
 		this._onChangeCallback();
 
+		logger.warn(`set(x,y,z,order)=${x},${y},${z},${order}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -313,6 +315,7 @@ class Euler {
 
 		if ( update === true ) this._onChangeCallback();
 
+		logger.warn(`setFromRotationMatrix(m,order,update)=${m},${order},${update}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -329,6 +332,7 @@ class Euler {
 
 		_matrix.makeRotationFromQuaternion( q );
 
+		logger.warn(`setFromQuaternion(q,order,update)=${q},${order},${update}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this.setFromRotationMatrix( _matrix, order, update );
 
 	}
@@ -342,6 +346,7 @@ class Euler {
 	 */
 	setFromVector3( v, order = this._order ) {
 
+		logger.warn(`setFromVector3(v,order)=${v},${order}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this.set( v.x, v.y, v.z, order );
 
 	}

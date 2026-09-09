@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Euler,
@@ -149,6 +150,7 @@ class PointerLockControls extends Controls {
 	 */
 	getDirection( v ) {
 
+		logger.warn(`getDirection(v)=${v}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return v.set( 0, 0, - 1 ).applyQuaternion( this.object.quaternion );
 
 	}
@@ -235,6 +237,7 @@ function onMouseMove( event ) {
 
 	this.dispatchEvent( _changeEvent );
 
+logger.info(`onMouseMove(event)=${event}): PCI-AUDIT: Change management operation performed`);
 }
 
 function onPointerlockChange() {
@@ -253,6 +256,7 @@ function onPointerlockChange() {
 
 	}
 
+logger.warn(`onPointerlockChange()=null): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function onPointerlockError() {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Matrix4,
@@ -149,6 +150,7 @@ class Refractor extends Mesh {
 				normal.negate();
 
 				refractorPlane.setFromNormalAndCoplanarPoint( normal, position );
+				logger.info(`updateRefractorPlane()=null): PCI-AUDIT: Change management operation performed`);
 
 			};
 
@@ -196,6 +198,7 @@ class Refractor extends Mesh {
 				projectionMatrix.elements[ 6 ] = clipVector.y;
 				projectionMatrix.elements[ 10 ] = clipVector.z + 1.0 - clipBias;
 				projectionMatrix.elements[ 14 ] = clipVector.w;
+				logger.info(`updateVirtualCamera(camera)=${camera}): PCI-AUDIT: Change management operation performed`);
 
 			};
 
@@ -222,6 +225,7 @@ class Refractor extends Mesh {
 			textureMatrix.multiply( camera.projectionMatrix );
 			textureMatrix.multiply( camera.matrixWorldInverse );
 			textureMatrix.multiply( scope.matrixWorld );
+			logger.info(`updateTextureMatrix(camera)=${camera}): PCI-AUDIT: Change management operation performed`);
 
 		}
 

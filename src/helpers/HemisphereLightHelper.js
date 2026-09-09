@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Color } from '../math/Color.js';
 import { Object3D } from '../core/Object3D.js';
@@ -125,6 +126,7 @@ class HemisphereLightHelper extends Object3D {
 		this.light.updateWorldMatrix( true, false );
 
 		mesh.lookAt( _vector.setFromMatrixPosition( this.light.matrixWorld ).negate() );
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

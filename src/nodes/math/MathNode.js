@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { sub, mul, div, mod } from './OperatorNode.js';
 import { addMethodChaining, nodeObject, nodeProxyIntent, float, vec2, vec3, vec4, Fn } from '../tsl/TSLCore.js';
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../../constants.js';
@@ -123,6 +124,7 @@ class MathNode extends TempNode {
 
 		}
 
+		logger.warn(`getInputType(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return aType;
 
 	}
@@ -201,6 +203,7 @@ class MathNode extends TempNode {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		if ( outputNode !== null ) {
 
 			return outputNode;

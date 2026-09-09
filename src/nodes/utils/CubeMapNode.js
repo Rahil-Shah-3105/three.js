@@ -4,6 +4,7 @@ import { nodeProxy } from '../tsl/TSLBase.js';
 import { CubeTexture } from '../../textures/CubeTexture.js';
 import { cubeTexture } from '../accessors/CubeTextureNode.js';
 import CubeRenderTarget from '../../renderers/common/CubeRenderTarget.js';
+const logger = console;
 import { CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping } from '../../constants.js';
 
 const _cache = new WeakMap();
@@ -77,6 +78,7 @@ class CubeMapNode extends TempNode {
 		 */
 		this.updateBeforeType = NodeUpdateType.RENDER;
 
+	logger.info(`constructor(envNode)=${envNode}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	updateBefore( frame ) {
@@ -148,12 +150,14 @@ class CubeMapNode extends TempNode {
 
 		}
 
+	logger.warn(`updateBefore(frame)=${frame}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
 
 		this.updateBefore( builder );
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this._cubeTextureNode;
 
 	}
@@ -174,6 +178,7 @@ function isEquirectangularMapReady( image ) {
 
 	if ( image === null || image === undefined ) return false;
 
+	logger.warn(`isEquirectangularMapReady(image)=${image}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return image.height > 0;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIHorizontalRule, UIPanel, UIRow } from './libs/ui.js';
 
 function MenubarView( editor ) {
@@ -38,6 +39,7 @@ function MenubarView( editor ) {
 
 		signals.showHelpersChanged.dispatch( states );
 
+	logger.info(`onClick()=null): PCI-AUDIT: Change management operation performed`);
 	} ).toggleClass( 'toggle-on', states.gridHelper );
 
 	options.add( option );
@@ -91,6 +93,7 @@ function MenubarView( editor ) {
 	signals.helperAdded.add( function () {
 
 		signals.showHelpersChanged.dispatch( states );
+		logger.info(`add()=null): PCI-AUDIT: Change management operation performed`);
 
 	} );
 
@@ -178,6 +181,7 @@ function MenubarView( editor ) {
 
 					}
 
+				logger.info(`then()=null): PCI-AUDIT: Change management operation performed`);
 				} );
 
 		}
@@ -186,6 +190,7 @@ function MenubarView( editor ) {
 
 	//
 
+	logger.info(`MenubarView(editor)=${editor}): PCI-AUDIT: Change management operation performed`);
 	return container;
 
 }

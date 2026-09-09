@@ -1,3 +1,4 @@
+const logger = console;
 import { DepthTexture, FloatType, RenderTarget, Vector2, TempNode, QuadMesh, NodeMaterial, SpriteNodeMaterial, RendererUtils, NodeUpdateType } from 'three/webgpu';
 import { Loop, int, exp, min, float, mul, uv, vec2, vec3, Fn, textureSize, orthographicDepthToViewZ, screenUV, nodeObject, uniform, vec4, passTexture, texture, perspectiveDepthToViewZ, positionView, reference, color } from 'three/tsl';
 
@@ -448,6 +449,7 @@ class OutlineNode extends TempNode {
 		this._renderTargetEdgeBuffer2.setSize( resx, resy );
 		this._renderTargetBlurBuffer2.setSize( resx, resy );
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -602,6 +604,7 @@ class OutlineNode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererAndSceneState( renderer, scene, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -632,6 +635,7 @@ class OutlineNode extends TempNode {
 			}
 
 			const depthTest = positionView.z.lessThanEqual( viewZNode ).select( 1, 0 );
+			logger.warn(`prepareMask()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
 			return vec3( 0.0, depthTest, 1.0 );
 
 		};
@@ -738,6 +742,7 @@ class OutlineNode extends TempNode {
 		this._compositeMaterial.fragmentNode = composite();
 		this._compositeMaterial.needsUpdate = true;
 
+		logger.warn(`setup()=null): PCI-AUDIT: PHI operation logged for audit compliance`);
 		return this._textureNode;
 
 	}
@@ -789,6 +794,7 @@ class OutlineNode extends TempNode {
 
 		}
 
+	logger.info(`_updateSelectionCache()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	AnimationMixer,
@@ -50,6 +51,7 @@ class MorphAnimMesh extends Mesh {
 
 		this.mixer.timeScale = 1.0;
 
+	logger.warn(`setDirectionForward()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -59,6 +61,7 @@ class MorphAnimMesh extends Mesh {
 
 		this.mixer.timeScale = - 1.0;
 
+	logger.warn(`setDirectionBackward()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -101,6 +104,7 @@ class MorphAnimMesh extends Mesh {
 	updateAnimation( delta ) {
 
 		this.mixer.update( delta );
+		logger.info(`updateAnimation(delta)=${delta}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

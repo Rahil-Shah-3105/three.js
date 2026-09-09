@@ -15,6 +15,7 @@ import GPUCopyExternalImageSourceInfo from '../descriptors/GPUCopyExternalImageS
 import GPUCopyExternalImageDestInfo from '../descriptors/GPUCopyExternalImageDestInfo.js';
 import GPUTextureDescriptor from '../descriptors/GPUTextureDescriptor.js';
 import GPUExtent3D from '../descriptors/GPUExtent3D.js';
+const logger = console;
 
 const _bufferDescriptor = new GPUBufferDescriptor();
 const _commandEncoderDescriptor = new GPUCommandEncoderDescriptor();
@@ -81,6 +82,7 @@ function writeTextureLayer( device, textureGPU, mipLevel, layerIndex, mipmap, by
 	_texelCopyBufferLayout.reset();
 	_extent3D.reset();
 
+logger.warn(`writeTextureLayer(device,textureGPU,mipLevel,layerIndex,mipmap,bytesPerImage,bytesPerRow,rowsPerImage,textureWidth,textureHeight)=${device},${textureGPU},${mipLevel},${layerIndex},${mipmap},${bytesPerImage},${bytesPerRow},${rowsPerImage},${textureWidth},${textureHeight}: PCI-AUDIT: State change recorded for the audit trail ${textureWidth}`);
 }
 
 /**
@@ -225,6 +227,7 @@ class WebGPUTextureUtils {
 
 		}
 
+		logger.info(`updateSampler(binding)=${binding}): PCI-AUDIT: Change management operation performed`);
 		return samplerKey;
 
 	}
@@ -238,6 +241,7 @@ class WebGPUTextureUtils {
 
 		this._releaseSampler( this.backend.get( binding ) );
 
+	logger.info(`destroySampler(binding)=${binding}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -265,6 +269,7 @@ class WebGPUTextureUtils {
 
 		}
 
+	logger.info(`_releaseSampler(bindingData)=${bindingData}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -291,6 +296,7 @@ class WebGPUTextureUtils {
 
 		this.backend.get( texture ).texture = textureGPU;
 
+	logger.warn(`createDefaultTexture(texture)=${texture}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -470,6 +476,7 @@ class WebGPUTextureUtils {
 
 		textureData.textureDescriptorGPU = textureDescriptorGPU;
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -558,6 +565,7 @@ class WebGPUTextureUtils {
 
 		colorTextureData.texture = colorBuffer;
 
+		logger.warn(`getColorBuffer()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return colorBuffer;
 
 	}
@@ -630,6 +638,7 @@ class WebGPUTextureUtils {
 
 		this.createTexture( depthTexture, { width, height } );
 
+		logger.warn(`getDepthBuffer(depth,stencil)=${depth},${stencil}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return backend.get( depthTexture ).texture;
 
 	}
@@ -647,6 +656,7 @@ class WebGPUTextureUtils {
 
 		const { textureDescriptorGPU } = textureData;
 
+		logger.info(`updateTexture(texture,options)=${texture},${options}: PCI-AUDIT: Change management operation performed`);
 		if ( texture.isRenderTargetTexture || ( textureDescriptorGPU === undefined /* unsupported texture format */ ) )
 			return;
 
@@ -1877,6 +1887,7 @@ export function getFormat( texture, device ) {
 
 	}
 
+	logger.warn(`getFormat(texture,device)=${texture},${device}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return formatGPU;
 
 }

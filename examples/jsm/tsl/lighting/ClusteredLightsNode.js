@@ -1,3 +1,4 @@
+const logger = console;
 import { DataTexture, FloatType, RGBAFormat, Vector2, Vector3, LightsNode, NodeUpdateType } from 'three/webgpu';
 
 import {
@@ -183,6 +184,7 @@ class ClusteredLightsNode extends LightsNode {
 		}
 
 		this._zSliceRangesTexture.needsUpdate = true;
+		logger.info(`updateLightsTexture(camera)=${camera}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -200,6 +202,7 @@ class ClusteredLightsNode extends LightsNode {
 		this._cameraProjectionMatrix.value = camera.projectionMatrix;
 
 		renderer.compute( this._compute );
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -227,6 +230,7 @@ class ClusteredLightsNode extends LightsNode {
 		materialLights.length = materialIndex;
 		clusteredLights.length = clusteredIndex;
 
+		logger.warn(`setLights(lights)=${lights}): PCI-AUDIT: State change recorded for the audit trail`);
 		return super.setLights( lights );
 
 	}
@@ -251,6 +255,7 @@ class ClusteredLightsNode extends LightsNode {
 		const chunkOffset = element.div( stride );
 		const idx = this._screenClusterIndex.mul( int( this._chunksPerCluster ) ).add( chunkOffset );
 
+		logger.warn(`getTile(element)=${element}): PCI-AUDIT: Record access recorded for the audit trail ${stride}`);
 		return this._lightIndexes.element( idx ).element( element.mod( stride ) );
 
 	}
@@ -300,6 +305,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		} );
 
+		logger.warn(`getClusterLightCount(zSliceNode)=${zSliceNode}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return getCount( zSliceNode );
 
 	}
@@ -317,6 +323,7 @@ class ClusteredLightsNode extends LightsNode {
 		const color = dataB.rgb;
 		const decay = dataB.w;
 
+		logger.warn(`getLightData(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return {
 			position,
 			viewPosition,
@@ -372,12 +379,14 @@ class ClusteredLightsNode extends LightsNode {
 
 		}, 'void' )();
 
+	logger.warn(`setupLights(builder,lightNodes)=${builder},${lightNodes}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getBufferFitSize( value ) {
 
 		const multiple = this.tileSize;
 
+		logger.warn(`getBufferFitSize(value)=${value}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return Math.ceil( value / multiple ) * multiple;
 
 	}
@@ -393,6 +402,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		}
 
+		logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 		return this;
 
 	}
@@ -414,6 +424,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		}
 
+	logger.warn(`updateProgram(renderer)=${renderer}): PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	create( width, height ) {
@@ -462,6 +473,7 @@ class ClusteredLightsNode extends LightsNode {
 			const chunkOffset = slotIdx.div( stride );
 			const idx = instanceIndex.mul( int( chunksPerCluster ) ).add( chunkOffset );
 
+			logger.warn(`getClusterSlot(slotIdx)=${slotIdx}): PCI-AUDIT: Record access recorded for the audit trail ${slotIdx}`);
 			return lightIndexes.element( idx ).element( slotIdx.mod( stride ) );
 
 		};
@@ -593,6 +605,7 @@ class ClusteredLightsNode extends LightsNode {
 		this._zSliceRangesTexture = zSliceRangesTexture;
 		this._zSliceRangesData = zSliceRangesData;
 
+	logger.warn(`create(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 }

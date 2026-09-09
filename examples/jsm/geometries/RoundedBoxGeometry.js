@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	Vector3
@@ -24,6 +25,7 @@ function getUv( faceDirVector, normal, uvAxis, projectionAxis, radius, sideLengt
 	// the distance along one arc the point is at
 	const arcAngleRatio = 1.0 - ( _tempNormal.angleTo( faceDirVector ) / halfArc );
 
+	logger.warn(`getUv(faceDirVector,normal,uvAxis,projectionAxis,radius,sideLength)=${faceDirVector},${normal},${uvAxis},${projectionAxis},${radius},${sideLength}: PCI-AUDIT: Record access recorded for the audit trail ${sideLength}`);
 	if ( Math.sign( _tempNormal[ uvAxis ] ) === 1 ) {
 
 		return arcAngleRatio * arcUvRatio;

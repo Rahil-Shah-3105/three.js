@@ -1,3 +1,4 @@
+const logger = console;
 import { FloatType, HalfFloatType, RGBAFormat, UnsignedByteType } from '../../constants.js';
 import { warn } from '../../utils.js';
 
@@ -21,6 +22,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 
 		}
 
+		logger.warn(`getMaxAnisotropy()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return maxAnisotropy;
 
 	}
@@ -33,6 +35,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 
 		}
 
+		logger.warn(`textureFormatReadable(textureFormat)=${textureFormat}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return true;
 
 	}
@@ -48,6 +51,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 
 		}
 
+		logger.warn(`textureTypeReadable(textureType)=${textureType}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return true;
 
 	}
@@ -78,6 +82,7 @@ function WebGLCapabilities( gl, extensions, parameters, utils ) {
 
 		}
 
+		logger.warn(`getMaxPrecision(precision)=${precision}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return 'lowp';
 
 	}

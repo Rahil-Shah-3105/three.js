@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from 'three';
 
 /**
@@ -166,6 +167,7 @@ class STLExporter {
 
 			}
 
+		logger.warn(`writeFace(a,b,c,positionAttribute,object)=${a},${b},${c},${positionAttribute},${object}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function writeNormal( vA, vB, vC ) {
@@ -189,6 +191,7 @@ class STLExporter {
 
 			}
 
+		logger.warn(`writeNormal(vA,vB,vC)=${vA},${vB},${vC}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function writeVertex( vertex ) {
@@ -205,6 +208,7 @@ class STLExporter {
 
 			}
 
+		logger.warn(`writeVertex(vertex)=${vertex}): PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}

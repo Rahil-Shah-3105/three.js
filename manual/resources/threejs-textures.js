@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -18,6 +19,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 			textureResolve( texture );
 
 		} );
+		logger.warn(`loadTextureAndPromise(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return {
 			texture,
 			promise,
@@ -78,6 +80,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				renderer.render( scene, camera );
 				renderer.setRenderTarget( null );
+				logger.info(`update(time,renderInfo)=${time},${renderInfo}: PCI-AUDIT: Change management operation performed`);
 
 			},
 			render( renderInfo ) {
@@ -120,6 +123,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		ctx.fillStyle = `hsl(${u * 360 | 0},100%,50%)`;
 		ctx.fillRect( 0, 0, halfSize, halfSize );
 		ctx.fillRect( halfSize, halfSize, halfSize, halfSize );
+		logger.warn(`createMip(level,numLevels,scale)=${level},${numLevels},${scale}: PCI-AUDIT: State change recorded for the audit trail`);
 		return ctx.canvas;
 
 	}
@@ -131,6 +135,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		filterCube: {
 			create() {
 
+				logger.warn(`create()=null): PCI-AUDIT: State change recorded for the audit trail`);
 				return filterCube( 1 );
 
 			},
@@ -287,6 +292,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		const info = textureDiagrams[ name ];
 		info( elem );
 
+	logger.warn(`createTextureDiagram(elem)=${elem}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	[ ...document.querySelectorAll( '[data-texture-diagram]' ) ].forEach( createTextureDiagram );

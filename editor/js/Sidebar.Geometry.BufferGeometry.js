@@ -1,3 +1,4 @@
+const logger = console;
 import { UIRow, UIText, UISpan, UIBreak, UICheckbox } from './libs/ui.js';
 
 function SidebarGeometryBufferGeometry( editor ) {
@@ -112,6 +113,7 @@ function SidebarGeometryBufferGeometry( editor ) {
 
 		}
 
+	logger.warn(`update(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	signals.objectSelected.add( update );

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	ColorManagement,
@@ -80,7 +81,9 @@ class MTLLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 
 	}
 
@@ -93,6 +96,7 @@ class MTLLoader extends Loader {
 	setMaterialOptions( value ) {
 
 		this.materialOptions = value;
+		logger.warn(`setMaterialOptions(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -196,6 +200,7 @@ class MaterialCreator {
 	setCrossOrigin( value ) {
 
 		this.crossOrigin = value;
+		logger.warn(`setCrossOrigin(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -203,6 +208,7 @@ class MaterialCreator {
 	setManager( value ) {
 
 		this.manager = value;
+		logger.warn(`setManager(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -212,6 +218,7 @@ class MaterialCreator {
 		this.materials = {};
 		this.materialsArray = [];
 		this.nameLookup = {};
+		logger.warn(`setMaterials(materialsInfo)=${materialsInfo}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -293,10 +300,12 @@ class MaterialCreator {
 
 		}
 
+	logger.warn(`preload()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getIndex( materialName ) {
 
+		logger.warn(`getIndex(materialName)=${materialName}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.nameLookup[ materialName ];
 
 	}
@@ -313,6 +322,7 @@ class MaterialCreator {
 
 		}
 
+		logger.warn(`getAsArray()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.materialsArray;
 
 	}
@@ -325,6 +335,7 @@ class MaterialCreator {
 
 		}
 
+		logger.warn(`create(materialName)=${materialName}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.materials[ materialName ];
 
 	}
@@ -374,6 +385,7 @@ class MaterialCreator {
 			}
 
 			params[ mapType ] = map;
+			logger.warn(`setMapForType(mapType,value)=${mapType},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 
 		}
 
@@ -509,6 +521,7 @@ class MaterialCreator {
 		}
 
 		this.materials[ materialName ] = new MeshPhongMaterial( params );
+		logger.warn(`createMaterial_(materialName)=${materialName}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.materials[ materialName ];
 
 	}
@@ -563,6 +576,7 @@ class MaterialCreator {
 		}
 
 		texParams.url = items.join( ' ' ).trim();
+		logger.warn(`getTextureParams(value,matParams)=${value},${matParams}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return texParams;
 
 	}

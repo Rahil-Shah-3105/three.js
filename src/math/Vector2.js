@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 
 /**
@@ -110,6 +111,7 @@ class Vector2 {
 		this.x = x;
 		this.y = y;
 
+		logger.warn(`set(x,y)=${x},${y}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -125,6 +127,7 @@ class Vector2 {
 		this.x = scalar;
 		this.y = scalar;
 
+		logger.warn(`setScalar(scalar)=${scalar}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -139,6 +142,7 @@ class Vector2 {
 
 		this.x = x;
 
+		logger.warn(`setX(x)=${x}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -153,6 +157,7 @@ class Vector2 {
 
 		this.y = y;
 
+		logger.warn(`setY(y)=${y}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -174,6 +179,7 @@ class Vector2 {
 
 		}
 
+		logger.warn(`setComponent(index,value)=${index},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -194,6 +200,7 @@ class Vector2 {
 
 		}
 
+	logger.warn(`getComponent(index)=${index}): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -233,6 +240,7 @@ class Vector2 {
 		this.x += v.x;
 		this.y += v.y;
 
+		logger.warn(`add(v)=${v}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -248,6 +256,7 @@ class Vector2 {
 		this.x += s;
 		this.y += s;
 
+		logger.warn(`addScalar(s)=${s}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -264,6 +273,7 @@ class Vector2 {
 		this.x = a.x + b.x;
 		this.y = a.y + b.y;
 
+		logger.warn(`addVectors(a,b)=${a},${b}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -280,6 +290,7 @@ class Vector2 {
 		this.x += v.x * s;
 		this.y += v.y * s;
 
+		logger.warn(`addScaledVector(v,s)=${v},${s}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -402,6 +413,7 @@ class Vector2 {
 		this.x = e[ 0 ] * x + e[ 3 ] * y + e[ 6 ];
 		this.y = e[ 1 ] * x + e[ 4 ] * y + e[ 7 ];
 
+		logger.warn(`applyMatrix3(m)=${m}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -719,6 +731,7 @@ class Vector2 {
 	 */
 	setLength( length ) {
 
+		logger.warn(`setLength(length)=${length}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.normalize().multiplyScalar( length );
 
 	}

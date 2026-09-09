@@ -1,3 +1,4 @@
+const logger = console;
 import { SampledTexture } from '../SampledTexture.js';
 
 /**
@@ -63,6 +64,7 @@ class NodeSampledTexture extends SampledTexture {
 
 		}
 
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 		return super.update();
 
 	}

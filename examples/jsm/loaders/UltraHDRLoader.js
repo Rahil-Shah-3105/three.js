@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DataTexture,
@@ -99,6 +100,7 @@ class UltraHDRLoader extends Loader {
 
 		this.type = value;
 
+		logger.warn(`setDataType(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -345,6 +347,7 @@ class UltraHDRLoader extends Loader {
 
 		}
 
+	logger.info(`parse(buffer,onLoad)=${buffer},${onLoad}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -465,6 +468,7 @@ class UltraHDRLoader extends Loader {
 		metadata.hdrCapacityMin = hdrCapacityMin;
 		metadata.hdrCapacityMax = hdrCapacityMax;
 
+	logger.info(`_parseISOMetadata(data,metadata)=${data},${metadata}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -531,6 +535,7 @@ class UltraHDRLoader extends Loader {
 
 		}, onProgress, onError );
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -587,6 +592,7 @@ class UltraHDRLoader extends Loader {
 
 		}
 
+	logger.info(`_parseXMPMetadata(xmpDataString,metadata)=${xmpDataString},${metadata}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_srgbToLinear( value ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DynamicDrawUsage,
 	SphereGeometry,
@@ -132,6 +133,7 @@ class XRHandPrimitiveModel {
 
 		this.handMesh.count = count;
 		this.handMesh.instanceMatrix.needsUpdate = true;
+		logger.info(`updateMesh()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 

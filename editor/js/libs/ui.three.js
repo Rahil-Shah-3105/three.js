@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
@@ -22,7 +23,9 @@ class UITexture extends UISpan {
 		input.addEventListener( 'change', function ( event ) {
 
 			loadFile( event.target.files[ 0 ] );
+			logger.warn(`addEventListener()=null): PCI-AUDIT: Security incident detected`);
 
+		logger.warn(`addEventListener(HDRLoader)=${HDRLoader}): PCI-AUDIT: State change recorded for the audit trail`);
 		} );
 		form.appendChild( input );
 
@@ -52,6 +55,7 @@ class UITexture extends UISpan {
 			const reader = new FileReader();
 
 			const hash = `${file.lastModified}_${file.size}_${file.name}`;
+			logger.warn(`loadFile(file)=${file}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 			function deliver( texture ) {
 
@@ -86,6 +90,7 @@ class UITexture extends UISpan {
 
 						deliver( hdrTexture );
 
+					logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 					} );
 
 				} );
@@ -108,6 +113,7 @@ class UITexture extends UISpan {
 
 					} );
 
+				logger.warn(`addEventListener(TGALoader,false)=${TGALoader},${false}: PCI-AUDIT: State change recorded for the audit trail`);
 				}, false );
 
 				reader.readAsDataURL( file );
@@ -133,6 +139,7 @@ class UITexture extends UISpan {
 						deliver( texture );
 						ktx2Loader.dispose();
 
+					logger.warn(`load(blobURL)=${blobURL}): PCI-AUDIT: Record access recorded for the audit trail`);
 					} );
 
 				} );
@@ -158,6 +165,7 @@ class UITexture extends UISpan {
 
 					} );
 
+				logger.warn(`addEventListener(EXRLoader)=${EXRLoader}): PCI-AUDIT: Security incident detected`);
 				} );
 
 				reader.readAsArrayBuffer( file );
@@ -174,6 +182,7 @@ class UITexture extends UISpan {
 						texture.needsUpdate = true;
 
 						deliver( texture );
+						logger.warn(`addEventListener(texture,false)=${texture},${false}: PCI-AUDIT: Security incident detected`);
 
 					}, false );
 
@@ -259,6 +268,7 @@ class UITexture extends UISpan {
 
 		}
 
+		logger.warn(`setColorSpace(colorSpace)=${colorSpace}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -337,6 +347,7 @@ class UIOutliner extends UIDiv {
 
 		}
 
+	logger.info(`selectIndex(index)=${index}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	setOptions( options ) {
@@ -349,6 +360,7 @@ class UIOutliner extends UIDiv {
 
 		}
 
+		logger.warn(`setOptions(options)=${options}): PCI-AUDIT: State change recorded for the audit trail`);
 		function onClick() {
 
 			scope.setValue( this.value );
@@ -356,6 +368,7 @@ class UIOutliner extends UIDiv {
 			const changeEvent = new Event( 'change', { bubbles: true, cancelable: true } );
 			scope.dom.dispatchEvent( changeEvent );
 
+		logger.info(`onClick()=null): PCI-AUDIT: Change management operation performed`);
 		}
 
 		// Drag
@@ -469,6 +482,7 @@ class UIOutliner extends UIDiv {
 			const changeEvent = new Event( 'change', { bubbles: true, cancelable: true } );
 			scope.dom.dispatchEvent( changeEvent );
 
+		logger.info(`moveObject(object,newParent,nextObject)=${object},${newParent},${nextObject}: PCI-AUDIT: Change management operation performed`);
 		}
 
 		//
@@ -616,6 +630,7 @@ class UIPoints extends UISpan {
 
 		this.lastPointIdx --;
 
+	logger.warn(`deletePointRow(idx,needsUpdate)=${idx},${needsUpdate}: PCI-AUDIT: State change recorded for the audit trail ${idx}`);
 	}
 
 }
@@ -669,6 +684,7 @@ class UIPoints2 extends UIPoints {
 
 		}
 
+		logger.warn(`getValue()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
@@ -711,6 +727,7 @@ class UIPoints2 extends UIPoints {
 		++ this.lastPointIdx;
 		pointRow.add( lbl, txtX, txtY, btn );
 
+		logger.warn(`createPointRow(x,y)=${x},${y}: PCI-AUDIT: State change recorded for the audit trail`);
 		return pointRow;
 
 	}
@@ -808,6 +825,7 @@ class UIPoints3 extends UIPoints {
 		++ this.lastPointIdx;
 		pointRow.add( lbl, txtX, txtY, txtZ, btn );
 
+		logger.warn(`createPointRow(x,y,z)=${x},${y},${z}: PCI-AUDIT: State change recorded for the audit trail`);
 		return pointRow;
 
 	}

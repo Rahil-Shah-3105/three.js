@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -116,6 +117,7 @@ class DRACOLoader extends Loader {
 
 		}
 
+		logger.warn(`setDecoderPath(path)=${path}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -132,6 +134,7 @@ class DRACOLoader extends Loader {
 		console.warn( 'THREE.DRACOLoader: setDecoderConfig to has been deprecated and will be removed in r194.' );
 		this.decoderConfig = config;
 
+		logger.warn(`setDecoderConfig(config)=${config}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -147,6 +150,7 @@ class DRACOLoader extends Loader {
 
 		this.workerLimit = workerLimit;
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -175,6 +179,7 @@ class DRACOLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -286,6 +291,7 @@ class DRACOLoader extends Loader {
 
 		} );
 
+		logger.info(`decodeGeometry(buffer,taskConfig)=${buffer},${taskConfig}: PCI-AUDIT: Change management operation performed`);
 		return geometryPending;
 
 	}
@@ -373,6 +379,7 @@ class DRACOLoader extends Loader {
 
 		this._initDecoder();
 
+		logger.warn(`preload()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this;
 
 	}
@@ -493,6 +500,7 @@ class DRACOLoader extends Loader {
 		delete worker._callbacks[ taskID ];
 		delete worker._taskCosts[ taskID ];
 
+	logger.info(`_releaseTask(worker,taskID)=${worker},${taskID}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	debug() {
@@ -765,6 +773,7 @@ function DRACOWorker() {
 
 		}
 
+	logger.warn(`getDracoDataType(draco,TypedArray)=${draco},${TypedArray}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

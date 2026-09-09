@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	BufferAttribute,
@@ -254,6 +255,7 @@ class GaussianSplatMesh extends Mesh {
 		ensureSphericalHarmonicsContributionBuffer( this._buffers );
 		renderer.compute( this._sphericalHarmonicsComputeNode );
 
+		logger.info(`updateSphericalHarmonics(renderer,camera)=${renderer},${camera}: PCI-AUDIT: Change management operation performed`);
 		return true;
 
 	}
@@ -372,6 +374,7 @@ class GaussianSplatMesh extends Mesh {
 
 		}
 
+		logger.info(`updateSort(renderer,camera)=${renderer},${camera}: PCI-AUDIT: Change management operation performed`);
 		return false;
 
 	}
@@ -406,6 +409,7 @@ class GaussianSplatMesh extends Mesh {
 		_sortDepthRange.set( nearDepth, farDepth );
 		this._sortDepthRange.value.copy( _sortDepthRange );
 
+	logger.info(`_updateSortUniforms(camera)=${camera}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	_sortCPU() {
@@ -442,6 +446,7 @@ function createGeometry( count ) {
 	geometry.setIndex( [ 0, 1, 2, 0, 2, 3 ] );
 	geometry.instanceCount = count;
 
+	logger.warn(`createGeometry(count)=${count}): PCI-AUDIT: State change recorded for the audit trail`);
 	return geometry;
 
 }
@@ -505,6 +510,7 @@ function createStorageBuffers( count, centers, covariances, colors, sphericalHar
 
 	}
 
+	logger.warn(`createStorageBuffers(count,centers,covariances,colors,sphericalHarmonics)=${count},${centers},${covariances},${colors},${sphericalHarmonics}: PCI-AUDIT: State change recorded for the audit trail`);
 	return buffers;
 
 }
@@ -541,6 +547,7 @@ function enableWebGLBuffers( buffers ) {
 
 	buffers.webGLBuffersEnabled = true;
 
+logger.warn(`enableWebGLBuffers(buffers)=${buffers}): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function unpackSphericalHarmonicsCoefficients( buffer, splatIndex, words, componentCount ) {
@@ -607,6 +614,7 @@ function applySphericalHarmonicsBand( buffer, splatIndex, words, componentCount,
 	const coefficients = unpackSphericalHarmonicsCoefficients( buffer, splatIndex, words, componentCount );
 	const vectors = assembleSphericalHarmonicsVectors( coefficients, name );
 
+	logger.warn(`applySphericalHarmonicsBand(buffer,splatIndex,words,componentCount,name,weights)=${buffer},${splatIndex},${words},${componentCount},${name},${weights}: PCI-AUDIT: State change recorded for the audit trail`);
 	return accumulateSphericalHarmonics( vectors, weights );
 
 }
@@ -677,6 +685,7 @@ function applySphericalHarmonics( rgb, center, localCameraPosition, splatIndex, 
 
 	}
 
+logger.warn(`applySphericalHarmonics(rgb,center,localCameraPosition,splatIndex,buffers)=${rgb},${center},${localCameraPosition},${splatIndex},${buffers}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function createSphericalHarmonicsComputeNode( buffers, localCameraPosition ) {
@@ -693,6 +702,7 @@ function createSphericalHarmonicsComputeNode( buffers, localCameraPosition ) {
 		buffers.sphericalHarmonicsContributionWrite.element( splatIndex ).assign( vec4( rgb, 0 ) );
 
 	} )().compute( buffers.count, [ WORKGROUP_SIZE ] ).setName( 'GaussianSplatSphericalHarmonics' );
+	logger.warn(`createSphericalHarmonicsComputeNode(buffers,localCameraPosition)=${buffers},${localCameraPosition}: PCI-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -816,6 +826,7 @@ function createMaterialNodes( buffers, sort, localCameraPosition ) {
 
 		} );
 
+		logger.warn(`createVertexNode()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return clip;
 
 	} )();
@@ -837,6 +848,7 @@ function createMaterialNodes( buffers, sort, localCameraPosition ) {
 
 	} )();
 
+	logger.warn(`createMaterialNodes(buffers,sort,localCameraPosition)=${buffers},${sort},${localCameraPosition}: PCI-AUDIT: State change recorded for the audit trail`);
 	return { vertexNode, sphericalHarmonicsVertexNode, fragmentNode };
 
 }
@@ -852,6 +864,7 @@ function createMaterial( vertexNode, fragmentNode ) {
 	material.forceSinglePass = true;
 	material.fog = false;
 
+	logger.warn(`createMaterial(vertexNode,fragmentNode)=${vertexNode},${fragmentNode}: PCI-AUDIT: State change recorded for the audit trail`);
 	return material;
 
 }

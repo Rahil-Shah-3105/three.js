@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { nodeImmutable, nodeObject } from '../tsl/TSLCore.js';
 import { hashString } from './NodeUtils.js';
 
@@ -88,6 +89,7 @@ class PropertyNode extends Node {
 
 		}
 
+		logger.warn(`getNodeType(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return nodeType;
 
 	}
@@ -100,6 +102,7 @@ class PropertyNode extends Node {
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.name || super.getHash( builder );
 
 	}

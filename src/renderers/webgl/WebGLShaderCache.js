@@ -1,3 +1,4 @@
+const logger = console;
 let _id = 0;
 
 class WebGLShaderCache {
@@ -27,6 +28,7 @@ class WebGLShaderCache {
 
 		}
 
+		logger.info(`update(material,vertexShaderStage,fragmentShaderStage)=${material},${vertexShaderStage},${fragmentShaderStage}: PCI-AUDIT: Change management operation performed`);
 		return this;
 
 	}
@@ -45,18 +47,21 @@ class WebGLShaderCache {
 
 		this.materialCache.delete( material );
 
+		logger.warn(`remove(material)=${material}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
 
 	getVertexShaderStage( material ) {
 
+		logger.warn(`getVertexShaderStage(material)=${material}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._getShaderStage( material.vertexShader );
 
 	}
 
 	getFragmentShaderStage( material ) {
 
+		logger.warn(`getFragmentShaderStage(material)=${material}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this._getShaderStage( material.fragmentShader );
 
 	}

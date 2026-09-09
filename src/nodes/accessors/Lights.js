@@ -1,3 +1,4 @@
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { Vector3 } from '../../math/Vector3.js';
@@ -14,6 +15,7 @@ function getLightData( light ) {
 
 	if ( uniforms === undefined ) uniformsLib.set( light, uniforms = {} );
 
+	logger.warn(`getLightData(light)=${light}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return uniforms;
 
 }
@@ -101,6 +103,7 @@ export function lightTargetPosition( light ) {
 
 	const data = getLightData( light );
 
+	logger.warn(`lightTargetPosition(light)=${light}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return data.targetPosition || ( data.targetPosition = uniform( new Vector3() ).setGroup( renderGroup ).onRenderUpdate( ( _, self ) => self.value.setFromMatrixPosition( light.target.matrixWorld ) ) );
 
 }
@@ -125,6 +128,7 @@ export function lightViewPosition( light ) {
 		self.value.applyMatrix4( camera.matrixWorldInverse );
 
 	} ) );
+	logger.warn(`lightViewPosition(light)=${light}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 }
 

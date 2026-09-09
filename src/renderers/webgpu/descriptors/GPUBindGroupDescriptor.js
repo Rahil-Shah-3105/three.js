@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createBindGroup()`.
  *
@@ -41,6 +42,7 @@ class GPUBindGroupDescriptor {
 		this.layout = null;
 		this.entries.length = 0;
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

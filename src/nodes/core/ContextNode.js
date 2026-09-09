@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { addMethodChaining } from '../tsl/TSLCore.js';
 import { warn } from '../../utils.js';
 
@@ -104,6 +105,7 @@ class ContextNode extends Node {
 
 		} );
 
+		logger.warn(`getFlowContextData()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		return Object.assign( {}, ...children );
 
 	}
@@ -117,6 +119,7 @@ class ContextNode extends Node {
 	 */
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.node.getMemberType( builder, name );
 
 	}
@@ -145,6 +148,7 @@ class ContextNode extends Node {
 
 		builder.setContext( previousContext );
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return node;
 
 	}

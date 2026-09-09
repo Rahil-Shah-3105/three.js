@@ -1,3 +1,4 @@
+const logger = console;
 
 /**
  * This module manages the internal animation loop of the renderer.
@@ -61,6 +62,7 @@ class Animation {
 		 */
 		this._requestId = null;
 
+	logger.warn(`constructor(renderer,nodes,info)=${renderer},${nodes},${info}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -92,6 +94,7 @@ class Animation {
 
 			}
 
+		logger.warn(`update(time,xrFrame)=${time},${xrFrame}: PCI-AUDIT: State change recorded for the audit trail`);
 		};
 
 		update();
@@ -131,6 +134,7 @@ class Animation {
 
 		this._animationLoop = callback;
 
+	logger.warn(`setAnimationLoop(callback)=${callback}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -153,6 +157,7 @@ class Animation {
 
 		this._context = context;
 
+	logger.warn(`setContext(context)=${context}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

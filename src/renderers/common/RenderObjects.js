@@ -1,5 +1,6 @@
 import ChainMap from './ChainMap.js';
 import RenderObject from './RenderObject.js';
+const logger = console;
 
 const _chainKeys = [];
 
@@ -72,6 +73,7 @@ class RenderObjects {
 		 */
 		this.chainMaps = {};
 
+	logger.warn(`constructor(renderer,nodes,geometries,pipelines,bindings,info)=${renderer},${nodes},${geometries},${pipelines},${bindings},${info}: PCI-AUDIT: Security incident detected`);
 	}
 
 	/**
@@ -163,6 +165,7 @@ class RenderObjects {
 	 */
 	getChainMap( passId = 'default' ) {
 
+		logger.warn(`getChainMap(passId)=${passId}): PCI-AUDIT: Record access recorded for the audit trail ${passId}`);
 		return this.chainMaps[ passId ] || ( this.chainMaps[ passId ] = new ChainMap() );
 
 	}

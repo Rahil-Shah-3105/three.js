@@ -1,5 +1,6 @@
 import { REVISION } from 'three/webgpu';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 import { VariableDeclaration, Accessor } from './AST.js';
 import { isExpression, isPrimitive } from './TranspilerUtils.js';
@@ -75,6 +76,7 @@ class TSLEncoder {
 
 		}
 
+	logger.warn(`addImport(name)=${name}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	emitUniform( node ) {
@@ -824,6 +826,7 @@ ${ this.tab }} )`;
 
 		const prefix = this.iife === false ? 'export ' : '';
 
+		logger.warn(`emitOverloadingFunction(nodes)=${nodes}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return `${ prefix }const ${ name } = /*@__PURE__*/ overloadingFn( [ ${ nodes.map( node => node.name + '_' + nodes.indexOf( node ) ).join( ', ' ) } ] );\n`;
 
 	}

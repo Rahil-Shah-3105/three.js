@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { nodeProxy, vec4, mat2, mat4 } from '../tsl/TSLBase.js';
 import { cos, sin } from '../math/MathNode.js';
 
@@ -61,6 +62,7 @@ class RotateNode extends TempNode {
 
 		const nodeType = this.getNodeType( builder );
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		if ( nodeType === 'vec2' ) {
 
 			const cosAngle = rotationNode.cos();

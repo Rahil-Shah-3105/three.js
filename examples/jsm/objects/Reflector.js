@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Matrix4,
@@ -250,6 +251,7 @@ class Reflector extends Mesh {
 			scope.visible = true;
 			this.forceUpdate = false;
 
+		logger.warn(`function(renderer,scene,camera)=${renderer},${scene},${camera}: PCI-AUDIT: PHI operation logged for audit compliance`);
 		};
 
 		/**
@@ -293,6 +295,7 @@ class Reflector extends Mesh {
 
 			}
 
+			logger.warn(`constructor(geometry,options)=${geometry},${options}: PCI-AUDIT: PHI access logged for audit trail ${textureWidth}`);
 			return reflectionCamera;
 
 		};

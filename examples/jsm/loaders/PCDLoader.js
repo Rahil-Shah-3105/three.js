@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -93,8 +94,10 @@ class PCDLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -361,6 +364,7 @@ class PCDLoader extends Loader {
 
 			PCDheader.rowSize = sizeSum;
 
+			logger.info(`parseHeader(binaryData)=${binaryData}): PCI-AUDIT: Change management operation performed`);
 			return PCDheader;
 
 		}

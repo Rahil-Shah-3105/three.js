@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CullFaceNone, CullFaceBack, CullFaceFront, DoubleSide, BackSide,
 	NormalBlending, NoBlending, CustomBlending, AddEquation,
@@ -164,6 +165,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`enable(id)=${id}): PCI-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	/**
@@ -185,6 +187,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`disable(id)=${id}): PCI-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	/**
@@ -216,6 +219,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setFlipSided(flipSided)=${flipSided}): PCI-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	/**
@@ -261,6 +265,7 @@ class WebGLState {
 
 		this.currentCullFace = cullFace;
 
+	logger.warn(`setCullFace(cullFace)=${cullFace}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -283,6 +288,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setLineWidth(width)=${width}): PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	setMRTBlending( textures, mrt, material ) {
@@ -339,6 +345,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setMRTBlending(textures,mrt,material)=${textures},${mrt},${material}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -590,6 +597,7 @@ class WebGLState {
 		this.currentBlending = blending;
 		this.currentPremultipledAlpha = false;
 
+	logger.warn(`setBlending(blending,blendEquation,blendSrc,blendDst,blendEquationAlpha,blendSrcAlpha,blendDstAlpha,blendColor,blendAlpha,premultipliedAlpha)=${blending},${blendEquation},${blendSrc},${blendDst},${blendEquationAlpha},${blendSrcAlpha},${blendDstAlpha},${blendColor},${blendAlpha},${premultipliedAlpha}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -610,6 +618,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setColorMask(colorMask)=${colorMask}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -631,6 +640,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setDepthTest(depthTest)=${depthTest}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 
@@ -659,6 +669,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setReversedDepth(reversed)=${reversed}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -679,6 +690,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setDepthMask(depthMask)=${depthMask}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -749,6 +761,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setDepthFunc(depthFunc)=${depthFunc}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -795,6 +808,7 @@ class WebGLState {
 			gl.viewport( viewport.x, viewport.y, viewport.z, viewport.w );
 			this.currentViewport.copy( viewport );
 
+		logger.warn(`viewport(x,y,width,height)=${x},${y},${width},${height}: PCI-AUDIT: Record access recorded for the audit trail ${width}`);
 		}
 
 	}
@@ -818,6 +832,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setScissorTest(boolean)=${boolean}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -839,6 +854,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setStencilTest(stencilTest)=${stencilTest}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -859,6 +875,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setStencilMask(stencilMask)=${stencilMask}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -885,6 +902,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setStencilFunc(stencilFunc,stencilRef,stencilMask)=${stencilFunc},${stencilRef},${stencilMask}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -912,6 +930,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setStencilOp(stencilFail,stencilZFail,stencilZPass)=${stencilFail},${stencilZFail},${stencilZPass}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1018,6 +1037,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setPolygonOffset(polygonOffset,factor,units)=${polygonOffset},${factor},${units}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1073,6 +1093,7 @@ class WebGLState {
 
 		}
 
+		logger.warn(`setVertexState(vao,indexBuffer)=${vao},${indexBuffer}: PCI-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -1090,6 +1111,7 @@ class WebGLState {
 		this.currentVAO = null;
 		this.currentIndex = null;
 
+	logger.warn(`resetVertexState()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// framebuffer
@@ -1348,6 +1370,7 @@ class WebGLState {
 
 		const { gl, parameters } = this;
 
+		logger.warn(`getParameter(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		if ( parameters[ name ] !== undefined ) {
 
 			return parameters[ name ];
@@ -1377,6 +1400,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`pixelStorei(name,value)=${name},${value}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1501,6 +1525,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

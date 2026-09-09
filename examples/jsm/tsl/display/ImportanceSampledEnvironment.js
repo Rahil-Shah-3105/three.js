@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * HDR environment importance sampling (CDF tables + MIS) for screen-space effects.
  *
@@ -38,6 +39,7 @@ function binarySearchFindClosestIndexOf( array, targetValue, offset = 0, count =
 
 	}
 
+	logger.warn(`binarySearchFindClosestIndexOf(array,targetValue,offset,count)=${array},${targetValue},${offset},${count}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return lower - offset;
 
 }
@@ -117,6 +119,7 @@ function preprocessEnvMap( envMap ) {
 
 	}
 
+	logger.warn(`preprocessEnvMap(envMap)=${envMap}): PCI-AUDIT: State change recorded for the audit trail`);
 	return map;
 
 }
@@ -255,6 +258,7 @@ class EnvMapCDFGenerator {
 		this.conditionalWeights.needsUpdate = true;
 
 		this.totalSum = totalSumValue;
+		logger.info(`updateFrom(hdr)=${hdr}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -272,6 +276,7 @@ class EnvMapCDFGenerator {
 
 		this.map = map;
 		this.totalSum = 0;
+		logger.info(`updateMapOnly(hdr)=${hdr}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

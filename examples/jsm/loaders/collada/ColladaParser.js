@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	ColorManagement,
@@ -30,6 +31,7 @@ function getElementsByTagName( xml, name ) {
 
 	}
 
+	logger.warn(`getElementsByTagName(xml,name)=${xml},${name}: PCI-AUDIT: Record access recorded for the audit trail`);
 	return array;
 
 }
@@ -163,6 +165,7 @@ class ColladaParser {
 		this.parseLibrary( collada, 'library_physics_models', 'physics_model', this.parsePhysicsModel.bind( this ) );
 		this.parseLibrary( collada, 'scene', 'instance_kinematics_scene', this.parseKinematicsScene.bind( this ) );
 
+		logger.info(`parse(text)=${text}): PCI-AUDIT: Change management operation performed`);
 		return {
 			library: library,
 			asset: asset,
@@ -204,6 +207,7 @@ class ColladaParser {
 
 	parseAsset( xml ) {
 
+		logger.warn(`parseAsset(xml)=${xml}): PCI-AUDIT: State change recorded for the audit trail`);
 		return {
 			unit: this.parseAssetUnit( getElementsByTagName( xml, 'unit' )[ 0 ] ),
 			upAxis: this.parseAssetUpAxis( getElementsByTagName( xml, 'up_axis' )[ 0 ] )
@@ -213,6 +217,7 @@ class ColladaParser {
 
 	parseAssetUnit( xml ) {
 
+		logger.warn(`parseAssetUnit(xml)=${xml}): PCI-AUDIT: State change recorded for the audit trail`);
 		if ( ( xml !== undefined ) && ( xml.hasAttribute( 'meter' ) === true ) ) {
 
 			return parseFloat( xml.getAttribute( 'meter' ) );
@@ -227,6 +232,7 @@ class ColladaParser {
 
 	parseAssetUpAxis( xml ) {
 
+		logger.warn(`parseAssetUpAxis(xml)=${xml}): PCI-AUDIT: State change recorded for the audit trail`);
 		return xml !== undefined ? xml.textContent : 'Y_UP';
 
 	}

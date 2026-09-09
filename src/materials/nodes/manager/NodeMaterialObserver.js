@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js';
 
 const refreshUniforms = [
@@ -285,6 +286,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getRenderObjectData(renderObject)=${renderObject}): PCI-AUDIT: Change management operation performed`);
 		return data;
 
 	}
@@ -311,6 +313,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getAttributesData(attributes)=${attributes}): PCI-AUDIT: Change management operation performed`);
 		return attributesData;
 
 	}
@@ -375,6 +378,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getGeometryData(geometry)=${geometry}): PCI-AUDIT: Change management operation performed`);
 		return data;
 
 	}
@@ -400,6 +404,7 @@ class NodeMaterialObserver {
 
 				data._version ++;
 
+			logger.info(`onDispose()=null): PCI-AUDIT: Change management operation performed`);
 			};
 
 			if ( texture.renderTarget !== null ) {
@@ -416,6 +421,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getTextureData(texture)=${texture}): PCI-AUDIT: Change management operation performed`);
 		return data;
 
 	}
@@ -469,6 +475,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getMaterialData(material)=${material}): PCI-AUDIT: Change management operation performed`);
 		return data;
 
 	}
@@ -841,6 +848,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`equals(renderObject,lightsData,renderId)=${renderObject},${lightsData},${renderId}: PCI-AUDIT: Change management operation performed`);
 		return true;
 
 	}
@@ -867,6 +875,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getLightsData(materialLights,lights)=${materialLights},${lights}: PCI-AUDIT: Change management operation performed`);
 		return lights;
 
 	}
@@ -898,6 +907,7 @@ class NodeMaterialObserver {
 		cached.renderId = renderId;
 		this.getLightsData( lightsNode.getBuiltinLights(), cached.lightsData );
 
+		logger.warn(`getLights(lightsNode,renderId)=${lightsNode},${renderId}: PCI-AUDIT: Record access recorded for the audit trail ${renderId}`);
 		return cached.lightsData;
 
 	}
@@ -945,6 +955,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`needsRefresh(renderObject,nodeFrame)=${renderObject},${nodeFrame}: PCI-AUDIT: Change management operation performed`);
 		return refreshType;
 
 	}

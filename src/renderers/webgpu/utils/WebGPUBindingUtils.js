@@ -11,6 +11,7 @@ import { hashString } from '../../../nodes/core/NodeUtils.js';
 import GPUBindGroupDescriptor from '../descriptors/GPUBindGroupDescriptor.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUTextureViewDescriptor from '../descriptors/GPUTextureViewDescriptor.js';
+const logger = console;
 
 const _bindGroupDescriptor = new GPUBindGroupDescriptor();
 const _bufferDescriptor = new GPUBufferDescriptor();
@@ -128,6 +129,7 @@ class WebGPUBindingUtils {
 		bindingsData.layout = bindGroupLayout;
 		bindingsData.layoutKey = bindGroupLayoutKey;
 
+		logger.warn(`createBindingsLayout(bindGroup)=${bindGroup}): PCI-AUDIT: State change recorded for the audit trail`);
 		return bindGroupLayout.layoutGPU;
 
 	}
@@ -182,6 +184,7 @@ class WebGPUBindingUtils {
 		}
 
 		bindingsData.group = bindGroupGPU;
+		logger.info(`createBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -253,6 +256,7 @@ class WebGPUBindingUtils {
 
 		}
 
+	logger.warn(`updateBinding(binding)=${binding}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -288,6 +292,7 @@ class WebGPUBindingUtils {
 
 		_bindGroupDescriptor.reset();
 
+		logger.warn(`createBindGroupIndex(data,layoutGPU)=${data},${layoutGPU}: PCI-AUDIT: State change recorded for the audit trail`);
 		return bindGroup;
 
 	}
@@ -406,6 +411,7 @@ class WebGPUBindingUtils {
 
 		_bindGroupDescriptor.reset();
 
+		logger.warn(`createBindGroup(bindGroup,layoutGPU)=${bindGroup},${layoutGPU}: PCI-AUDIT: State change recorded for the audit trail`);
 		return bindGroupGPU;
 
 	}
@@ -640,6 +646,7 @@ class WebGPUBindingUtils {
 
 		}
 
+	logger.warn(`deleteBindGroupData(bindGroup)=${bindGroup}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

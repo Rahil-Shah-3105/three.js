@@ -1,4 +1,5 @@
 import RenderContext from './RenderContext.js';
+const logger = console;
 
 /**
  * This module manages the render contexts of the renderer.
@@ -82,6 +83,7 @@ class RenderContexts {
 		renderState.clearDepthValue = this.renderer.getClearDepth();
 		renderState.clearStencilValue = this.renderer.getClearStencil();
 
+		logger.warn(`get(renderTarget,mrt,callDepth)=${renderTarget},${mrt},${callDepth}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return renderState;
 
 	}

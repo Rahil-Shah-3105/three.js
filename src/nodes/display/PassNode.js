@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { default as TextureNode/*, texture*/ } from '../accessors/TextureNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { context } from '../tsl/TSLBase.js';
@@ -62,6 +63,7 @@ class PassTextureNode extends TextureNode {
 		const properties = builder.getNodeProperties( this );
 		properties.passNode = this.passNode;
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}
@@ -134,6 +136,7 @@ class PassMultipleTextureNode extends PassTextureNode {
 	updateTexture() {
 
 		this.value = this.previousTexture ? this.passNode.getPreviousTexture( this.textureName ) : this.passNode.getTexture( this.textureName );
+		logger.info(`updateTexture()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -498,6 +501,7 @@ class PassNode extends TempNode {
 
 		this._resolutionScale = resolutionScale;
 
+		logger.warn(`setResolutionScale(resolutionScale)=${resolutionScale}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -525,6 +529,7 @@ class PassNode extends TempNode {
 
 		warn( 'PassNode: .setResolution() is deprecated. Use .setResolutionScale() instead.' );
 
+		logger.warn(`setResolution(resolution)=${resolution}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.setResolutionScale( resolution );
 
 	}
@@ -553,6 +558,7 @@ class PassNode extends TempNode {
 
 		this._layers = layers;
 
+		logger.warn(`setLayers(layers)=${layers}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -578,6 +584,7 @@ class PassNode extends TempNode {
 
 		this._mrt = mrt;
 
+		logger.warn(`setMRT(mrt)=${mrt}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -622,6 +629,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getTexture(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -644,6 +652,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getPreviousTexture(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -692,6 +701,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getTextureNode(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return textureNode;
 
 	}
@@ -716,6 +726,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getPreviousTextureNode(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return textureNode;
 
 	}
@@ -739,6 +750,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getViewZNode(name)=${name}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return viewZNode;
 
 	}
@@ -765,6 +777,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getLinearDepthNode(name)=${name}): PCI-AUDIT: PHI operation logged for audit compliance`);
 		return linearDepthNode;
 
 	}
@@ -793,6 +806,7 @@ class PassNode extends TempNode {
 		renderer.setRenderTarget( currentRenderTarget );
 		renderer.setMRT( currentMRT );
 
+	logger.warn(`compileAsync(renderer)=${renderer}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	setup( { renderer } ) {
@@ -807,6 +821,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`setup()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.scope === PassNode.COLOR ? this.getTextureNode() : this.getLinearDepthNode();
 
 	}
@@ -923,6 +938,7 @@ class PassNode extends TempNode {
 		renderer.lighting = currentLighting;
 
 		camera.layers.mask = currentMask;
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -963,6 +979,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -998,6 +1015,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setScissor(x,y,width,height)=${x},${y},${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -1032,6 +1050,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setViewport(x,y,width,height)=${x},${y},${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

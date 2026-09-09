@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from '../../math/Matrix3.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Plane } from '../../math/Plane.js';
@@ -106,6 +107,7 @@ class ClippingContext {
 
 		}
 
+	logger.info(`constructor(parentContext)=${parentContext}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -148,6 +150,7 @@ class ClippingContext {
 
 		this.viewMatrix.copy( camera.matrixWorldInverse );
 		this.viewNormalMatrix.getNormalMatrix( this.viewMatrix );
+		logger.info(`updateGlobal(scene,camera)=${scene},${camera}: PCI-AUDIT: Change management operation performed`);
 
 	}
 

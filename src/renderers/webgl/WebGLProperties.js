@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLProperties() {
 
 	let properties = new WeakMap();
@@ -19,6 +20,7 @@ function WebGLProperties() {
 
 		}
 
+		logger.warn(`get(object)=${object}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return map;
 
 	}
@@ -27,11 +29,13 @@ function WebGLProperties() {
 
 		properties.delete( object );
 
+	logger.warn(`remove(object)=${object}): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function update( object, key, value ) {
 
 		properties.get( object )[ key ] = value;
+		logger.info(`update(object,key,value)=${object},${key},${value}: PCI-AUDIT: Change management operation performed`);
 
 	}
 

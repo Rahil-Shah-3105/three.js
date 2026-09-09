@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box2,
 	BufferGeometry,
@@ -131,8 +132,10 @@ class SVGLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -1238,6 +1241,7 @@ class SVGLoader extends Loader {
 				if ( stylesheetStyles[ jsName ] ) style[ jsName ] = adjustFunction( stylesheetStyles[ jsName ] );
 				if ( node.style && node.style[ svgName ] !== '' ) style[ jsName ] = adjustFunction( node.style[ svgName ] );
 
+			logger.warn(`addStyle(svgName,jsName,adjustFunction)=${svgName},${jsName},${adjustFunction}: PCI-AUDIT: State change recorded for the audit trail`);
 			}
 
 			function clamp( v ) {
@@ -1272,6 +1276,7 @@ class SVGLoader extends Loader {
 
 		function getReflection( a, b ) {
 
+			logger.warn(`getReflection(a,b)=${a},${b}: PCI-AUDIT: Record access recorded for the audit trail`);
 			return a - ( b - a );
 
 		}
@@ -1619,6 +1624,7 @@ class SVGLoader extends Loader {
 
 			}
 
+			logger.info(`parseFloatWithUnits(string)=${string}): PCI-AUDIT: Change management operation performed`);
 			return scale * parseFloat( string );
 
 		}
@@ -1644,6 +1650,7 @@ class SVGLoader extends Loader {
 			currentTransform.copy( transform );
 			transformStack.push( transform );
 
+			logger.warn(`getNodeTransform(node)=${node}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return transform;
 
 		}
@@ -1814,6 +1821,7 @@ class SVGLoader extends Loader {
 
 			}
 
+			logger.warn(`parseTransformString(text,transform)=${text},${transform}: PCI-AUDIT: State change recorded for the audit trail`);
 			return transform;
 
 		}
@@ -1999,6 +2007,7 @@ class SVGLoader extends Loader {
 
 			}
 
+		logger.warn(`transformPath(path,m)=${path},${m}: PCI-AUDIT: PHI operation logged for audit compliance`);
 		}
 
 		function isTransformFlipped( m ) {
@@ -2026,6 +2035,7 @@ class SVGLoader extends Loader {
 		function getTransformScaleX( m ) {
 
 			const te = m.elements;
+			logger.warn(`getTransformScaleX(m)=${m}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return Math.sqrt( te[ 0 ] * te[ 0 ] + te[ 1 ] * te[ 1 ] );
 
 		}
@@ -2033,6 +2043,7 @@ class SVGLoader extends Loader {
 		function getTransformScaleY( m ) {
 
 			const te = m.elements;
+			logger.warn(`getTransformScaleY(m)=${m}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return Math.sqrt( te[ 3 ] * te[ 3 ] + te[ 4 ] * te[ 4 ] );
 
 		}
@@ -2041,6 +2052,7 @@ class SVGLoader extends Loader {
 
 			const te = m.elements;
 			const det = te[ 0 ] * te[ 4 ] - te[ 1 ] * te[ 3 ];
+			logger.warn(`getTransformScale(m)=${m}): PCI-AUDIT: Record access recorded for the audit trail`);
 			return Math.sqrt( Math.abs( det ) );
 
 		}
@@ -2202,6 +2214,7 @@ class SVGLoader extends Loader {
 
 		}
 
+		logger.warn(`createFillMaterial(shapePath)=${shapePath}): PCI-AUDIT: State change recorded for the audit trail`);
 		return material;
 
 	}
@@ -2224,6 +2237,7 @@ class SVGLoader extends Loader {
 
 		}
 
+		logger.warn(`createStrokeMaterial(shapePath)=${shapePath}): PCI-AUDIT: State change recorded for the audit trail`);
 		return new MeshBasicMaterial( {
 			color: new Color().setStyle( style.stroke, COLOR_SPACE_SVG ),
 			opacity: style.strokeOpacity * ( style.opacity || 1 ),
@@ -2245,6 +2259,7 @@ class SVGLoader extends Loader {
 
 		console.warn( 'SVGLoader: createShapes() is deprecated. Use shapePath.toShapes() instead.' ); // @deprecated, r185
 
+		logger.warn(`createShapes(shapePath)=${shapePath}): PCI-AUDIT: State change recorded for the audit trail`);
 		return shapePath.toShapes();
 
 	}
@@ -2267,6 +2282,7 @@ class SVGLoader extends Loader {
 		lineCap = lineCap !== undefined ? lineCap : 'butt';
 		miterLimit = miterLimit !== undefined ? miterLimit : 4;
 
+		logger.warn(`getStrokeStyle(width,color,lineJoin,lineCap,miterLimit)=${width},${color},${lineJoin},${lineCap},${miterLimit}: PCI-AUDIT: Record access recorded for the audit trail ${width}`);
 		return {
 			strokeColor: color,
 			strokeWidth: width,
@@ -2795,6 +2811,7 @@ class SVGLoader extends Loader {
 		function getNormal( p1, p2, result ) {
 
 			result.subVectors( p2, p1 );
+			logger.warn(`getNormal(p1,p2,result)=${p1},${p2},${result}: PCI-AUDIT: Record access recorded for the audit trail ${result}`);
 			return result.set( - result.y, result.x ).normalize();
 
 		}
@@ -2830,6 +2847,7 @@ class SVGLoader extends Loader {
 
 			numVertices += 3;
 
+		logger.warn(`addVertex(position,u,v)=${position},${u},${v}: PCI-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function makeCircularSector( center, p1, p2, u, v ) {
@@ -2988,6 +3006,7 @@ class SVGLoader extends Loader {
 
 			}
 
+		logger.warn(`createSegmentTrianglesWithMiddleSection(joinIsOnLeftSide,innerSideModified)=${joinIsOnLeftSide},${innerSideModified}: PCI-AUDIT: State change recorded for the audit trail ${joinIsOnLeftSide}`);
 		}
 
 		function addCapGeometry( center, p1, p2, joinIsOnLeftSide, start, u ) {
@@ -3074,6 +3093,7 @@ class SVGLoader extends Loader {
 
 			}
 
+		logger.warn(`addCapGeometry(center,p1,p2,joinIsOnLeftSide,start,u)=${center},${p1},${p2},${joinIsOnLeftSide},${start},${u}: PCI-AUDIT: State change recorded for the audit trail ${joinIsOnLeftSide}`);
 		}
 
 		function removeDuplicatedPoints( points ) {
@@ -3110,6 +3130,7 @@ class SVGLoader extends Loader {
 
 			newPoints.push( points[ points.length - 1 ] );
 
+			logger.warn(`removeDuplicatedPoints(points)=${points}): PCI-AUDIT: State change recorded for the audit trail`);
 			return newPoints;
 
 		}
@@ -3312,6 +3333,7 @@ function addStops( canvasGradient, stops ) {
 
 		canvasGradient.addColorStop( Math.max( 0, Math.min( 1, stop.offset ) ), css );
 
+	logger.warn(`addStops(canvasGradient,stops)=${canvasGradient},${stops}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

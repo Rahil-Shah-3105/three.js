@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Euler } from 'three';
 
@@ -40,6 +41,7 @@ class SetRotationCommand extends Command {
 		this.object.rotation.copy( this.newRotation );
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
+		logger.info(`execute()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -49,11 +51,13 @@ class SetRotationCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`undo()=null): PCI-AUDIT: Change management operation performed`);
 	}
 
 	update( command ) {
 
 		this.newRotation.copy( command.newRotation );
+		logger.info(`update(command)=${command}): PCI-AUDIT: Change management operation performed`);
 
 	}
 

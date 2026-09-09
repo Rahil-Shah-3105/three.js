@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { NodeUpdateType } from './constants.js';
 
 /**
@@ -85,6 +86,7 @@ class UniformGroupNode extends Node {
 	update() {
 
 		this.needsUpdate = true;
+		logger.info(`update()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -101,6 +103,7 @@ class UniformGroupNode extends Node {
 		data.version = this.version;
 		data.shared = this.shared;
 
+	logger.info(`serialize(data)=${data}): PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -116,6 +119,7 @@ class UniformGroupNode extends Node {
 		this.version = data.version;
 		this.shared = data.shared;
 
+	logger.info(`deserialize(data)=${data}): PCI-AUDIT: Change management operation performed`);
 	}
 
 }

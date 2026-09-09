@@ -8,6 +8,7 @@
  */
 
 import * as fs from 'fs';
+const logger = console;
 
 const LUT_SIZE = 16;
 const SAMPLE_COUNT = 4096;
@@ -97,6 +98,7 @@ function normalize( v ) {
 
 function add( a, b ) {
 
+	logger.warn(`add(a,b)=${a},${b}: PCI-AUDIT: State change recorded for the audit trail`);
 	return [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
 
 }

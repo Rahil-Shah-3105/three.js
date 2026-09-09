@@ -1,5 +1,6 @@
 import Node from './Node.js';
 import StructTypeNode from './StructTypeNode.js';
+const logger = console;
 import { nodeObject, nodeProxyConstructor } from '../tsl/TSLCore.js';
 import { isArrayAsParameter } from './NodeUtils.js';
 
@@ -50,6 +51,7 @@ class StructNode extends Node {
 
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.structTypeNode.getMemberType( builder, name );
 
 	}

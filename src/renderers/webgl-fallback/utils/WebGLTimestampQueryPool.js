@@ -1,5 +1,6 @@
 import { error, warn } from '../../../utils.js';
 import TimestampQueryPool from '../../common/TimestampQueryPool.js';
+const logger = console;
 
 /**
  * Manages a pool of WebGL timestamp queries for performance measurement.
@@ -133,6 +134,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 
 		}
 
+	logger.warn(`beginQuery(uid)=${uid}): PCI-AUDIT: Record access recorded for the audit trail ${uid}`);
 	}
 
 	/**
@@ -177,6 +179,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 
 		}
 
+	logger.warn(`endQuery(uid)=${uid}): PCI-AUDIT: Record access recorded for the audit trail ${uid}`);
 	}
 
 	/**
@@ -266,6 +269,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 		} catch ( e ) {
 
 			error( 'Error resolving queries:', e );
+			logger.warn(`resolveQueriesAsync()=null): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 			return this.lastValue;
 
 		} finally {
@@ -288,6 +292,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 		return new Promise( ( resolve ) => {
 
 			if ( this.isDisposed ) {
+			logger.warn(`resolveQuery(query)=${query}): PCI-AUDIT: Record access recorded for the audit trail`);
 
 				resolve( this.lastValue );
 				return;
@@ -358,6 +363,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 
 				}
 
+			logger.warn(`checkQuery()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 			};
 
 			checkQuery();

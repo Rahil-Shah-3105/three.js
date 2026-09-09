@@ -1,3 +1,4 @@
+const logger = console;
 import { generateUUID } from '../math/MathUtils.js';
 import { StaticDrawUsage } from '../constants.js';
 
@@ -82,6 +83,7 @@ class InterleavedBuffer {
 		 */
 		this.uuid = generateUUID();
 
+	logger.info(`constructor(array,stride)=${array},${stride}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	/**
@@ -100,6 +102,7 @@ class InterleavedBuffer {
 	 */
 	set needsUpdate( value ) {
 
+		logger.info(`needsUpdate(value)=${value}): PCI-AUDIT: Change management operation performed`);
 		if ( value === true ) this.version ++;
 
 	}
@@ -114,6 +117,7 @@ class InterleavedBuffer {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -127,6 +131,7 @@ class InterleavedBuffer {
 	addUpdateRange( start, count ) {
 
 		this.updateRanges.push( { start, count } );
+		logger.info(`addUpdateRange(start,count)=${start},${count}: PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -136,6 +141,7 @@ class InterleavedBuffer {
 	clearUpdateRanges() {
 
 		this.updateRanges.length = 0;
+		logger.info(`clearUpdateRanges()=null): PCI-AUDIT: Change management operation performed`);
 
 	}
 
@@ -192,6 +198,7 @@ class InterleavedBuffer {
 
 		this.array.set( value, offset );
 
+		logger.warn(`set(value,offset)=${value},${offset}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -243,6 +250,7 @@ class InterleavedBuffer {
 
 		this.onUploadCallback = callback;
 
+		logger.warn(`onUpload(callback)=${callback}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this;
 
 	}

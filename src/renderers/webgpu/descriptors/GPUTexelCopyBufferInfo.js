@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUTexelCopyBufferInfo`, the buffer side of
  * `GPUCommandEncoder.copyTextureToBuffer()` and `copyBufferToTexture()`.
@@ -50,6 +51,7 @@ class GPUTexelCopyBufferInfo {
 		this.bytesPerRow = undefined;
 		this.rowsPerImage = undefined;
 
+	logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

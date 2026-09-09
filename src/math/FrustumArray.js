@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem } from '../constants.js';
 import { Frustum } from './Frustum.js';
 import { Matrix4 } from './Matrix4.js';
@@ -71,6 +72,7 @@ class FrustumArray {
 
 		this._count = cameras.length;
 
+		logger.warn(`setFromArrayCamera(cameraArray)=${cameraArray}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

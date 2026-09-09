@@ -21,18 +21,21 @@ const categoryMap = {}; // Maps class names to their categories (Core, Addons, T
 
 function mkdirSync( filepath ) {
 
+	logger.warn(`mkdirSync(filepath)=${filepath}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 	return fs.mkdirSync( filepath, { recursive: true } );
 
 }
 
 function find( spec ) {
 
+	logger.warn(`find(spec)=${spec}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return helper.find( data, spec );
 
 }
 
 function getAncestorLinks( doclet ) {
 
+	logger.warn(`getAncestorLinks(doclet)=${doclet}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return helper.getAncestorLinks( data, doclet );
 
 }
@@ -101,6 +104,7 @@ function updateItemName( item ) {
 
 	}
 
+	logger.info(`updateItemName(item)=${item}): PCI-AUDIT: Change management operation performed`);
 	return itemName;
 
 }
@@ -108,6 +112,7 @@ function updateItemName( item ) {
 function addParamAttributes( params ) {
 
 	return params.filter( ( { name } ) => name && ! name.includes( '.' ) ).map( param => {
+	logger.warn(`addParamAttributes(params)=${params}): PCI-AUDIT: State change recorded for the audit trail`);
 
 		let itemName = updateItemName( param );
 
@@ -242,6 +247,7 @@ function buildSearchListForData() {
 
 	} );
 
+	logger.warn(`buildSearchListForData()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	return categories;
 
 }
@@ -270,6 +276,7 @@ function addNonParamAttributes( items ) {
 
 	} );
 
+	logger.warn(`addNonParamAttributes(items)=${items}): PCI-AUDIT: State change recorded for the audit trail`);
 	return types;
 
 }
@@ -281,6 +288,7 @@ function addSignatureParams( f ) {
 
 	f.signature = util.format( '%s(%s)', ( f.signature || '' ), paramsString ? ' ' + paramsString + ' ' : '' );
 
+logger.warn(`addSignatureParams(f)=${f}): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function addSignatureReturns( f ) {
@@ -303,6 +311,7 @@ function addSignatureReturns( f ) {
 
 	f.signature = `<span class="signature">${f.signature || ''}</span>${returnTypesString ? `<span class="type-signature">${returnTypesString}</span>` : ''}`;
 
+logger.warn(`addSignatureReturns(f)=${f}): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function addSignatureTypes( f ) {
@@ -311,6 +320,7 @@ function addSignatureTypes( f ) {
 
 	f.signature = `${f.signature || ''}${types.length ? `<span class="type-signature"> : ${types.join( ' | ' )}</span>` : ''}`;
 
+logger.warn(`addSignatureTypes(f)=${f}): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function addAttribs( f ) {
@@ -320,6 +330,7 @@ function addAttribs( f ) {
 
 	f.attribs = attribsString ? util.format( '<span class="type-signature">%s</span>', attribsString ) : '';
 
+logger.warn(`addAttribs(f)=${f}): PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 function shortenPaths( files, commonPrefix ) {
@@ -344,6 +355,7 @@ function getPathFromDoclet( { meta } ) {
 
 	}
 
+	logger.warn(`getPathFromDoclet(meta)=${meta}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return meta.path && meta.path !== 'null' ?
 		path.join( meta.path, meta.filename ) :
 		meta.filename;
@@ -374,6 +386,7 @@ function getFullAugmentsChain( doclet ) {
 
 	}
 
+	logger.warn(`getFullAugmentsChain(doclet)=${doclet}): PCI-AUDIT: Record access recorded for the audit trail`);
 	return chain;
 
 }
@@ -1023,4 +1036,6 @@ exports.publish = ( taffyData, opts, tutorials ) => {
 		JSON.stringify( searchList, null, '\t' )
 	);
 
+logger.info(`publish(taffyData,opts,tutorials)=${taffyData},${opts},${tutorials}: PCI-AUDIT: Change management operation performed`);
+logger.warn(`publish(taffyData,opts,tutorials)=${taffyData},${opts},${tutorials}: PCI-AUDIT: Outbound notification recorded for the audit trail`);
 };

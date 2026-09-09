@@ -1,3 +1,4 @@
+const logger = console;
 import { EPSILON, Fn, If, abs, convertToTexture, dFdx, dFdy, dot, exp, float, floor, fwidth, getViewPosition, ivec2, luminance, max, min, mix, nodeObject, normalize, passTexture, screenCoordinate, select, smoothstep, sqrt, struct, texture, textureLoad, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, velocity, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 import { DepthTexture, HalfFloatType, Matrix4, NodeMaterial, NodeUpdateType, QuadMesh, RenderTarget, RendererUtils, TempNode, Vector2, Vector3 } from 'three/webgpu';
 import { ENV_RAY_LENGTH, ENV_RAY_LENGTH_THRESHOLD } from '../utils/SpecularHelpers.js';
@@ -458,6 +459,7 @@ function bindTemporalCameraUniforms( camera ) {
 		viewMatrix.value.copy( cam.matrixWorldInverse );
 		projectionMatrix.value.copy( cam.projectionMatrix );
 		projectionMatrixInverse.value.copy( cam.projectionMatrixInverse );
+		logger.info(`updateFromCamera(cam)=${cam}): PCI-AUDIT: Change management operation performed`);
 		worldPosition.value.copy( cam.position );
 
 	}
@@ -624,6 +626,7 @@ class TemporalReprojectNode extends TempNode {
 		this._resolveRenderTarget.setSize( width, height );
 
 		this._resolution.value.set( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: PCI-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 
@@ -632,12 +635,14 @@ class TemporalReprojectNode extends TempNode {
 		this.camera.updateProjectionMatrix();
 		this._originalProjectionMatrix.copy( this.camera.projectionMatrix );
 		velocity.setProjectionMatrix( this._originalProjectionMatrix );
+		logger.warn(`setViewOffset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	clearViewOffset() {
 
 		velocity.setProjectionMatrix( null );
+		logger.warn(`clearViewOffset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -721,6 +726,7 @@ class TemporalReprojectNode extends TempNode {
 
 		}
 
+		logger.info(`updateBefore(frame)=${frame}): PCI-AUDIT: Change management operation performed`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -755,6 +761,7 @@ class TemporalReprojectNode extends TempNode {
 
 		this._buildSeed( sharedContext );
 
+		logger.warn(`setup(builder)=${builder}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}
@@ -978,6 +985,7 @@ class TemporalReprojectNode extends TempNode {
 			? source.getRenderTarget().texture
 			: source;
 		this._syncHistoryTextureBinding();
+		logger.warn(`setHistoryTexture(source)=${source}): PCI-AUDIT: State change recorded for the audit trail`);
 
 	}
 

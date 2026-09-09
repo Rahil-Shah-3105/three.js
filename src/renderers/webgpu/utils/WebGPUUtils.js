@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, UnsignedByteType } from '../../../constants.js';
 import { GPUPrimitiveTopology, GPUTextureFormat } from './WebGPUConstants.js';
 
@@ -79,6 +80,7 @@ class WebGPUUtils {
 
 		}
 
+		logger.warn(`getCurrentDepthStencilFormat(renderContext)=${renderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return format;
 
 	}
@@ -91,6 +93,7 @@ class WebGPUUtils {
 	 */
 	getTextureFormatGPU( texture ) {
 
+		logger.warn(`getTextureFormatGPU(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.backend.get( texture ).format;
 
 	}
@@ -139,6 +142,7 @@ class WebGPUUtils {
 		const isMSAAArrayDepthTexture = samples > 1 && texture.renderTarget !== null && texture.isDepthTexture === true && texture.isArrayTexture === true;
 		const primarySamples = isMSAA || isMSAAArrayDepthTexture ? 1 : samples;
 
+		logger.warn(`getTextureSampleData(texture)=${texture}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return { samples, primarySamples, isMSAA };
 
 	}
@@ -163,6 +167,7 @@ class WebGPUUtils {
 
 		}
 
+		logger.warn(`getCurrentColorFormat(renderContext)=${renderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return format;
 
 	}
@@ -175,6 +180,7 @@ class WebGPUUtils {
 	 */
 	getCurrentColorFormats( renderContext ) {
 
+		logger.warn(`getCurrentColorFormats(renderContext)=${renderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 		if ( renderContext.textures !== null ) {
 
 			return renderContext.textures.map( t => this.getTextureFormatGPU( t ) );
@@ -201,6 +207,7 @@ class WebGPUUtils {
 
 		}
 
+		logger.warn(`getCurrentColorSpace(renderContext)=${renderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.backend.renderer.outputColorSpace;
 
 	}
@@ -214,6 +221,7 @@ class WebGPUUtils {
 	 */
 	getPrimitiveTopology( object, material ) {
 
+		logger.warn(`getPrimitiveTopology(object,material)=${object},${material}: PCI-AUDIT: Security incident detected`);
 		if ( object.isPoints ) return GPUPrimitiveTopology.PointList;
 		else if ( object.isLineSegments || ( object.isMesh && material.wireframe === true ) ) return GPUPrimitiveTopology.LineList;
 		else if ( object.isLine ) return GPUPrimitiveTopology.LineStrip;
@@ -231,6 +239,7 @@ class WebGPUUtils {
 	 */
 	getSampleCount( sampleCount ) {
 
+		logger.warn(`getSampleCount(sampleCount)=${sampleCount}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return sampleCount >= 4 ? 4 : 1;
 
 	}
@@ -249,6 +258,7 @@ class WebGPUUtils {
 
 		}
 
+		logger.warn(`getSampleCountRenderContext(renderContext)=${renderContext}): PCI-AUDIT: Record access recorded for the audit trail`);
 		return this.getSampleCount( this.backend.renderer.currentSamples );
 
 	}
@@ -291,6 +301,7 @@ class WebGPUUtils {
 
 		}
 
+	logger.warn(`getPreferredCanvasFormat()=null): PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }
@@ -311,6 +322,7 @@ export function submit( device, command ) {
 
 	_commandList[ 0 ] = null;
 
+logger.warn(`submit(device,command)=${device},${command}: PCI-AUDIT: State change recorded for the audit trail`);
 }
 
 export default WebGPUUtils;

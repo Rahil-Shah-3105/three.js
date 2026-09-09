@@ -1,3 +1,4 @@
+const logger = console;
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
 import {
@@ -94,8 +95,10 @@ class MaterialLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): PCI-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: PCI-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -124,6 +127,7 @@ class MaterialLoader extends Loader {
 	setTextures( value ) {
 
 		this.textures = value;
+		logger.warn(`setTextures(value)=${value}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -136,6 +140,7 @@ class MaterialLoader extends Loader {
 	 */
 	createMaterialFromType( type ) {
 
+		logger.warn(`createMaterialFromType(type)=${type}): PCI-AUDIT: State change recorded for the audit trail`);
 		return MaterialLoader.createMaterialFromType( type );
 
 	}
@@ -202,6 +207,7 @@ class MaterialLoader extends Loader {
 
 		_customMaterials[ type ] = materialClass;
 
+	logger.warn(`registerMaterial(type,materialClass)=${type},${materialClass}: PCI-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

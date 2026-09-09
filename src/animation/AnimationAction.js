@@ -1,3 +1,4 @@
+const logger = console;
 import { WrapAroundEnding, ZeroCurvatureEnding, ZeroSlopeEnding, LoopPingPong, LoopOnce, LoopRepeat, NormalAnimationBlendMode, AdditiveAnimationBlendMode } from '../constants.js';
 
 /**
@@ -208,6 +209,7 @@ class AnimationAction {
 		this._loopCount = - 1;// forget previous loops
 		this._startTime = null;// forget scheduling
 
+		logger.warn(`reset()=null): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.stopFading().stopWarping();
 
 	}
@@ -261,6 +263,7 @@ class AnimationAction {
 		this.loop = mode;
 		this.repetitions = repetitions;
 
+		logger.warn(`setLoop(mode,repetitions)=${mode},${repetitions}: PCI-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -281,6 +284,7 @@ class AnimationAction {
 		// note: same logic as when updated at runtime
 		this._effectiveWeight = this.enabled ? weight : 0;
 
+		logger.warn(`setEffectiveWeight(weight)=${weight}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.stopFading();
 
 	}
@@ -406,6 +410,7 @@ class AnimationAction {
 		this.timeScale = timeScale;
 		this._effectiveTimeScale = this.paused ? 0 : timeScale;
 
+		logger.warn(`setEffectiveTimeScale(timeScale)=${timeScale}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.stopWarping();
 
 	}
@@ -431,6 +436,7 @@ class AnimationAction {
 
 		this.timeScale = this._clip.duration / duration;
 
+		logger.warn(`setDuration(duration)=${duration}): PCI-AUDIT: State change recorded for the audit trail`);
 		return this.stopWarping();
 
 	}
@@ -446,6 +452,7 @@ class AnimationAction {
 		this.time = action.time;
 		this.timeScale = action.timeScale;
 
+		logger.warn(`syncWith(action)=${action}): PCI-AUDIT: Outbound notification recorded for the audit trail`);
 		return this.stopWarping();
 
 	}
@@ -633,6 +640,7 @@ class AnimationAction {
 
 		}
 
+	logger.info(`_update(time,deltaTime,timeDirection,accuIndex)=${time},${deltaTime},${timeDirection},${accuIndex}: PCI-AUDIT: Change management operation performed`);
 	}
 
 	_updateWeight( time ) {
@@ -668,6 +676,7 @@ class AnimationAction {
 		}
 
 		this._effectiveWeight = weight;
+		logger.info(`_updateWeight(time)=${time}): PCI-AUDIT: Change management operation performed`);
 		return weight;
 
 	}
@@ -717,6 +726,7 @@ class AnimationAction {
 		}
 
 		this._effectiveTimeScale = timeScale;
+		logger.info(`_updateTimeScale(time)=${time}): PCI-AUDIT: Change management operation performed`);
 		return timeScale;
 
 	}
@@ -875,6 +885,7 @@ class AnimationAction {
 
 		}
 
+		logger.info(`_updateTime(deltaTime)=${deltaTime}): PCI-AUDIT: Change management operation performed`);
 		return time;
 
 	}
