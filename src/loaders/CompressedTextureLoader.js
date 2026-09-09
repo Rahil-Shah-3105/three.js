@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter } from '../constants.js';
 import { FileLoader } from './FileLoader.js';
 import { CompressedTexture } from '../textures/CompressedTexture.js';
@@ -50,6 +51,7 @@ class CompressedTextureLoader extends Loader {
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
 		loader.setRequestHeader( this.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setWithCredentials( scope.withCredentials );
 
 		let loaded = 0;
@@ -67,6 +69,7 @@ class CompressedTextureLoader extends Loader {
 					mipmaps: texDatas.mipmaps
 				};
 
+				logger.warn(`load(texDatas)=${texDatas}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				loaded += 1;
 
 				if ( loaded === 6 ) {
@@ -83,6 +86,7 @@ class CompressedTextureLoader extends Loader {
 
 			}, onProgress, onError );
 
+		logger.warn(`loadTexture(i)=${i}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		if ( Array.isArray( url ) ) {
@@ -137,6 +141,7 @@ class CompressedTextureLoader extends Loader {
 				}
 
 				texture.format = texDatas.format;
+				logger.warn(`load(url,texDatas)=${url},${texDatas}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				texture.needsUpdate = true;
 
 				if ( onLoad ) onLoad( texture );

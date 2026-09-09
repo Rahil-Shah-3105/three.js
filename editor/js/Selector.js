@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 const mouse = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
@@ -74,6 +75,7 @@ class Selector {
 
 		} );
 
+		logger.warn(`getIntersects(raycaster)=${raycaster}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.editor.sceneHelpers.traverseVisible( function ( child ) {
 
 			if ( child.name === 'picker' || child.userData.object !== undefined ) objects.push( child );
@@ -88,6 +90,7 @@ class Selector {
 
 		mouse.set( ( point.x * 2 ) - 1, - ( point.y * 2 ) + 1 );
 
+		logger.warn(`getPointerIntersects(point,camera)=${point},${camera}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		raycaster.setFromCamera( mouse, camera );
 
 		return this.getIntersects( raycaster );

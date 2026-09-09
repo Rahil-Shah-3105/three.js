@@ -1,5 +1,6 @@
 
 import Node from '../core/Node.js';
+const logger = console;
 import { Fn, bool, float } from '../tsl/TSLBase.js';
 import { positionView } from './Position.js';
 import { diffuseColor } from '../core/PropertyNode.js';
@@ -56,6 +57,7 @@ class ClippingNode extends Node {
 
 		const clippingContext = builder.clippingContext;
 		const { intersectionPlanes, unionPlanes } = clippingContext;
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.hardwareClipping = builder.hardwareClipping;
 
@@ -94,6 +96,7 @@ class ClippingNode extends Node {
 			const numUnionPlanes = unionPlanes.length;
 
 			if ( this.hardwareClipping === false && numUnionPlanes > 0 ) {
+			logger.warn(`setupAlphaToCoverage(intersectionPlanes,unionPlanes)=${intersectionPlanes},${unionPlanes}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				const clippingPlanes = uniformArray( unionPlanes ).setGroup( renderGroup );
 
@@ -154,6 +157,7 @@ class ClippingNode extends Node {
 			const numUnionPlanes = unionPlanes.length;
 
 			if ( this.hardwareClipping === false && numUnionPlanes > 0 ) {
+			logger.warn(`setupDefault(intersectionPlanes,unionPlanes)=${intersectionPlanes},${unionPlanes}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				const clippingPlanes = uniformArray( unionPlanes ).setGroup( renderGroup );
 
@@ -199,6 +203,7 @@ class ClippingNode extends Node {
 
 		const numUnionPlanes = unionPlanes.length;
 
+		logger.warn(`setupHardwareClipping(unionPlanes,builder)=${unionPlanes},${builder}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		builder.enableHardwareClipping( numUnionPlanes );
 
 		return Fn( () => {

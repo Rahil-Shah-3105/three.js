@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 
 /**
  * A generic class that can be used by nodes which contribute
@@ -38,6 +39,7 @@ class AONode extends LightingNode {
 
 		builder.context.ambientOcclusion.mulAssign( this.aoNode );
 
+	logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

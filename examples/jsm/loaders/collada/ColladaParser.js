@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	ColorManagement,
@@ -18,6 +19,7 @@ function getElementsByTagName( xml, name ) {
 	const array = [];
 	const childNodes = xml.childNodes;
 
+	logger.warn(`getElementsByTagName(xml,name)=${xml},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	for ( let i = 0, l = childNodes.length; i < l; i ++ ) {
 
 		const child = childNodes[ i ];
@@ -204,6 +206,7 @@ class ColladaParser {
 
 	parseAsset( xml ) {
 
+		logger.warn(`parseAsset(xml)=${xml}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return {
 			unit: this.parseAssetUnit( getElementsByTagName( xml, 'unit' )[ 0 ] ),
 			upAxis: this.parseAssetUpAxis( getElementsByTagName( xml, 'up_axis' )[ 0 ] )
@@ -217,6 +220,7 @@ class ColladaParser {
 
 			return parseFloat( xml.getAttribute( 'meter' ) );
 
+		logger.warn(`parseAssetUnit(xml)=${xml}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} else {
 
 			return 1; // default 1 meter
@@ -227,6 +231,7 @@ class ColladaParser {
 
 	parseAssetUpAxis( xml ) {
 
+		logger.warn(`parseAssetUpAxis(xml)=${xml}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return xml !== undefined ? xml.textContent : 'Y_UP';
 
 	}

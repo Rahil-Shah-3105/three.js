@@ -1,3 +1,4 @@
+const logger = console;
 import { Mesh } from '../objects/Mesh.js';
 import { MeshBasicMaterial } from '../materials/MeshBasicMaterial.js';
 import { SphereGeometry } from '../geometries/SphereGeometry.js';
@@ -95,6 +96,7 @@ class PointLightHelper extends Mesh {
 		/*
 		const d = this.light.distance;
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( d === 0.0 ) {
 
 			this.lightDistance.visible = false;

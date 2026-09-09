@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { createElementNS } from '../utils.js';
@@ -50,6 +51,7 @@ class ImageLoader extends Loader {
 
 		const scope = this;
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const cached = Cache.get( `image:${url}` );
 
 		if ( cached !== undefined ) {
@@ -62,6 +64,7 @@ class ImageLoader extends Loader {
 
 					if ( onLoad ) onLoad( cached );
 
+					logger.warn(`setTimeout()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 					scope.manager.itemEnd( url );
 
 				}, 0 );
@@ -105,6 +108,7 @@ class ImageLoader extends Loader {
 			}
 
 			_loading.delete( this );
+			logger.warn(`onImageLoad()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			scope.manager.itemEnd( url );
 
@@ -139,6 +143,7 @@ class ImageLoader extends Loader {
 
 		function removeEventListeners() {
 
+			logger.warn(`removeEventListeners()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			image.removeEventListener( 'load', onImageLoad, false );
 			image.removeEventListener( 'error', onImageError, false );
 

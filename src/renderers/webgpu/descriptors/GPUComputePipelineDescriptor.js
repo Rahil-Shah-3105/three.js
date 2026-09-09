@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createComputePipeline()`.
  *
@@ -38,6 +39,7 @@ class GPUComputePipelineDescriptor {
 	reset() {
 
 		this.label = '';
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.layout = null;
 		this.compute = null;
 

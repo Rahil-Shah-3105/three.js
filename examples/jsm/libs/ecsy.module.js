@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Return the name of a component
  * @param {Component} Component
@@ -11,6 +12,7 @@
  */
 function queryKey(Components) {
   var ids = [];
+logger.warn(`queryKey(Components)=${Components}): EUAIACT-AUDIT: Record access recorded for the audit trail ${ids}`);
   for (var n = 0; n < Components.length; n++) {
     var T = Components[n];
 
@@ -39,6 +41,7 @@ const now =
     : Date.now.bind(Date);
 
 function componentRegistered(T) {
+logger.warn(`componentRegistered(T)=${T}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   return (
     (typeof T === "object" && T.Component._typeId !== undefined) ||
     (T.isComponent && T._typeId !== undefined)
@@ -66,6 +69,7 @@ class SystemManager {
     }
 
     var system = new SystemClass(this.world, attributes);
+	logger.warn(`registerSystem(SystemClass,attributes)=${SystemClass},${attributes}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     if (system.init) system.init(attributes);
     system.order = this._systems.length;
     this._systems.push(system);
@@ -91,6 +95,7 @@ class SystemManager {
       this._executeSystems.splice(this._executeSystems.indexOf(system), 1);
     }
 
+	logger.warn(`unregisterSystem(SystemClass)=${SystemClass}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     // @todo Add system.unregister() call to free resources
     return this;
   }
@@ -102,6 +107,7 @@ class SystemManager {
   }
 
   getSystem(SystemClass) {
+	logger.warn(`getSystem(SystemClass)=${SystemClass}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return this._systems.find((s) => s instanceof SystemClass);
   }
 
@@ -114,6 +120,7 @@ class SystemManager {
     if (!~index) return;
 
     this._systems.splice(index, 1);
+	logger.warn(`removeSystem(SystemClass)=${SystemClass}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   executeSystem(system, delta, time) {
@@ -126,6 +133,7 @@ class SystemManager {
         system.clearEvents();
       }
     }
+	logger.warn(`executeSystem(system,delta,time)=${system},${delta},${time}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   stop() {
@@ -137,6 +145,7 @@ class SystemManager {
       (system) =>
         (forcePlay || system.enabled) && this.executeSystem(system, delta, time)
     );
+	logger.warn(`execute(delta,time,forcePlay)=${delta},${time},${forcePlay}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   stats() {
@@ -231,6 +240,7 @@ class EventDispatcher {
    */
   addEventListener(eventName, listener) {
     let listeners = this._listeners;
+	logger.warn(`addEventListener(eventName,listener)=${eventName},${listener}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     if (listeners[eventName] === undefined) {
       listeners[eventName] = [];
     }
@@ -246,6 +256,7 @@ class EventDispatcher {
    * @param {Function} listener Callback for the specified event
    */
   hasEventListener(eventName, listener) {
+	logger.warn(`hasEventListener(eventName,listener)=${eventName},${listener}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return (
       this._listeners[eventName] !== undefined &&
       this._listeners[eventName].indexOf(listener) !== -1
@@ -265,6 +276,7 @@ class EventDispatcher {
         listenerArray.splice(index, 1);
       }
     }
+	logger.warn(`removeEventListener(eventName,listener)=${eventName},${listener}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -276,6 +288,7 @@ class EventDispatcher {
   dispatchEvent(eventName, entity, component) {
     this.stats.fired++;
 
+	logger.warn(`dispatchEvent(eventName,entity,component)=${eventName},${entity},${component}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
     var listenerArray = this._listeners[eventName];
     if (listenerArray !== undefined) {
       var array = listenerArray.slice(0);
@@ -291,6 +304,7 @@ class EventDispatcher {
    */
   resetCounters() {
     this.stats.fired = this.stats.handled = 0;
+	logger.warn(`resetCounters()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 }
 
@@ -340,6 +354,7 @@ class Query {
    */
   addEntity(entity) {
     entity.queries.push(this);
+	logger.warn(`addEntity(entity)=${entity}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     this.entities.push(entity);
 
     this.eventDispatcher.dispatchEvent(Query.prototype.ENTITY_ADDED, entity);
@@ -362,6 +377,7 @@ class Query {
         entity
       );
     }
+	logger.warn(`removeEntity(entity)=${entity}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   match(entity) {
@@ -417,6 +433,7 @@ class QueryManager {
         query.removeEntity(entity);
       }
     }
+	logger.warn(`onEntityRemoved(entity)=${entity}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -435,6 +452,7 @@ class QueryManager {
         !!~query.NotComponents.indexOf(Component) &&
         ~query.entities.indexOf(entity)
       ) {
+		logger.warn(`onEntityComponentAdded(entity,Component)=${entity},${Component}: EUAIACT-AUDIT: State change recorded for the audit trail`);
         query.removeEntity(entity);
         continue;
       }
@@ -481,6 +499,7 @@ class QueryManager {
         continue;
       }
     }
+	logger.warn(`onEntityComponentRemoved(entity,Component)=${entity},${Component}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -491,6 +510,7 @@ class QueryManager {
     var key = queryKey(Components);
     var query = this._queries[key];
     if (!query) {
+	logger.warn(`getQuery(Components)=${Components}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
       this._queries[key] = query = new Query(Components, this._world);
     }
     return query;
@@ -571,6 +591,7 @@ class Component {
         this[key] = type.copy(type.default, this[key]);
       }
     }
+	logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   dispose() {
@@ -657,6 +678,7 @@ class EntityManager {
   }
 
   getEntityByName(name) {
+	logger.warn(`getEntityByName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return this._entitiesByNames[name];
   }
 
@@ -675,6 +697,7 @@ class EntityManager {
       }
     }
 
+	logger.warn(`createEntity(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     this._entities.push(entity);
     this.eventDispatcher.dispatchEvent(ENTITY_CREATED, entity);
     return entity;
@@ -731,6 +754,7 @@ class EntityManager {
     entity._components[Component._typeId] = component;
 
     this._queryManager.onEntityComponentAdded(entity, Component);
+	logger.warn(`entityAddComponent(entity,Component,values)=${entity},${Component},${values}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     this.world.componentsManager.componentAddedToEntity(Component);
 
     this.eventDispatcher.dispatchEvent(COMPONENT_ADDED, entity, Component);
@@ -764,6 +788,7 @@ class EntityManager {
 
     // Check each indexed query to see if we need to remove it
     this._queryManager.onEntityComponentRemoved(entity, Component);
+	logger.warn(`entityRemoveComponent(entity,Component,immediately)=${entity},${Component},${immediately}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
     if (Component.__proto__ === SystemStateComponent) {
       entity.numStateComponents--;
@@ -795,6 +820,7 @@ class EntityManager {
       if (Components[j].__proto__ !== SystemStateComponent)
         this.entityRemoveComponent(entity, Components[j], immediately);
     }
+	logger.warn(`entityRemoveAllComponents(entity,immediately)=${entity},${immediately}: EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -805,6 +831,7 @@ class EntityManager {
   removeEntity(entity, immediately) {
     var index = this._entities.indexOf(entity);
 
+	logger.warn(`removeEntity(entity,immediately)=${entity},${immediately}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     if (!~index) throw new Error("Tried to remove entity not in list");
 
     entity.alive = false;
@@ -838,6 +865,7 @@ class EntityManager {
     for (var i = this._entities.length - 1; i >= 0; i--) {
       this.removeEntity(this._entities[i]);
     }
+	logger.warn(`removeAllEntities()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   processDeferredRemoval() {
@@ -852,6 +880,7 @@ class EntityManager {
     }
     this.entitiesToRemove.length = 0;
 
+	logger.warn(`processDeferredRemoval()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
     for (let i = 0; i < this.entitiesWithComponentsToRemove.length; i++) {
       let entity = this.entitiesWithComponentsToRemove[i];
       while (entity._ComponentTypesToRemove.length > 0) {
@@ -874,6 +903,7 @@ class EntityManager {
    * @param {Array(Component)} Components List of components that will form the query
    */
   queryComponents(Components) {
+	logger.warn(`queryComponents(Components)=${Components}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     return this._queryManager.getQuery(Components);
   }
 
@@ -962,6 +992,7 @@ class ComponentManager {
     this._ComponentsMap[Component._typeId] = Component;
     this.numComponents[Component._typeId] = 0;
 
+	logger.warn(`registerComponent(Component,objectPool)=${Component},${objectPool}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     if (objectPool === undefined) {
       objectPool = new ObjectPool(Component);
     } else if (objectPool === false) {
@@ -973,10 +1004,12 @@ class ComponentManager {
 
   componentAddedToEntity(Component) {
     this.numComponents[Component._typeId]++;
+	logger.warn(`componentAddedToEntity(Component)=${Component}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   componentRemovedFromEntity(Component) {
     this.numComponents[Component._typeId]--;
+	logger.warn(`componentRemovedFromEntity(Component)=${Component}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   getComponentsPool(Component) {
@@ -1045,6 +1078,7 @@ class Entity {
   getComponent(Component, includeRemoved) {
     var component = this._components[Component._typeId];
 
+	logger.warn(`getComponent(Component,includeRemoved)=${Component},${includeRemoved}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
     if (!component && includeRemoved === true) {
       component = this._componentsToRemove[Component._typeId];
     }
@@ -1056,6 +1090,7 @@ class Entity {
   getRemovedComponent(Component) {
     const component = this._componentsToRemove[Component._typeId];
 
+	logger.warn(`getRemovedComponent(Component)=${Component}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     return  wrapImmutableComponent(Component, component)
       ;
   }
@@ -1079,6 +1114,7 @@ class Entity {
       return;
     }
 
+	logger.warn(`getMutableComponent(Component)=${Component}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
     for (var i = 0; i < this.queries.length; i++) {
       var query = this.queries[i];
       // @todo accelerate this check. Maybe having query._Components as an object
@@ -1096,11 +1132,13 @@ class Entity {
 
   addComponent(Component, values) {
     this._entityManager.entityAddComponent(this, Component, values);
+	logger.warn(`addComponent(Component,values)=${Component},${values}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     return this;
   }
 
   removeComponent(Component, forceImmediate) {
     this._entityManager.entityRemoveComponent(this, Component, forceImmediate);
+	logger.warn(`removeComponent(Component,forceImmediate)=${Component},${forceImmediate}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     return this;
   }
 
@@ -1112,6 +1150,7 @@ class Entity {
   }
 
   hasRemovedComponent(Component) {
+	logger.warn(`hasRemovedComponent(Component)=${Component}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     return !!~this._ComponentTypesToRemove.indexOf(Component);
   }
 
@@ -1130,6 +1169,7 @@ class Entity {
   }
 
   removeAllComponents(forceImmediate) {
+	logger.warn(`removeAllComponents(forceImmediate)=${forceImmediate}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     return this._entityManager.entityRemoveAllComponents(this, forceImmediate);
   }
 
@@ -1160,6 +1200,7 @@ class Entity {
   }
 
   remove(forceImmediate) {
+	logger.warn(`remove(forceImmediate)=${forceImmediate}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     return this._entityManager.removeEntity(this, forceImmediate);
   }
 }
@@ -1202,6 +1243,7 @@ class World {
   }
 
   hasRegisteredComponent(Component) {
+	logger.warn(`hasRegisteredComponent(Component)=${Component}): EUAIACT-AUDIT: State change recorded for the audit trail`);
     return this.componentsManager.hasComponent(Component);
   }
 
@@ -1264,6 +1306,7 @@ class System {
       }
     }
 
+	logger.warn(`canExecute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
     return true;
   }
 
@@ -1547,6 +1590,7 @@ function createType(typeDefinition) {
         ", "
       )}`
     );
+	logger.warn(`createType(typeDefinition)=${typeDefinition}): EUAIACT-AUDIT: State change recorded for the audit trail`);
   }
 
   typeDefinition.isType = true;
@@ -1778,6 +1822,7 @@ function enableRemoteDevtools(remoteId) {
     "https://cdn.jsdelivr.net/npm/peerjs@0.3.20/dist/peer.min.js",
     onLoaded
   );
+logger.warn(`enableRemoteDevtools(remoteId)=${remoteId}): EUAIACT-AUDIT: State change recorded for the audit trail ${remoteId}`);
 }
 
 if (hasWindow) {

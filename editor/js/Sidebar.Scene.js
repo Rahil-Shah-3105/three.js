@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIBreak, UIRow, UIColor, UISelect, UIText, UINumber } from './libs/ui.js';
 import { UIOutliner, UITexture } from './libs/ui.three.js';
@@ -55,6 +56,7 @@ function SidebarScene( editor ) {
 
 	function getMaterialName( material ) {
 
+		logger.warn(`getMaterialName(material)=${material}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( Array.isArray( material ) ) {
 
 			const array = [];
@@ -93,6 +95,7 @@ function SidebarScene( editor ) {
 		if ( object.isLine ) return 'Line';
 		if ( object.isPoints ) return 'Points';
 
+		logger.warn(`getObjectType(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return 'Object3D';
 
 	}
@@ -123,6 +126,7 @@ function SidebarScene( editor ) {
 
 		if ( editor.scripts[ uuid ].length === 0 ) return '';
 
+		logger.warn(`getScript(uuid)=${uuid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${uuid}`);
 		return ' <span class="type Script"></span>';
 
 	}
@@ -228,6 +232,7 @@ function SidebarScene( editor ) {
 			backgroundRotation.getValue()
 		);
 
+	logger.warn(`onBackgroundChanged()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function refreshBackgroundUI() {
@@ -287,6 +292,7 @@ function SidebarScene( editor ) {
 			environmentEquirectangularTexture.getValue()
 		);
 
+	logger.warn(`onEnvironmentChanged()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function refreshEnvironmentUI() {
@@ -310,6 +316,7 @@ function SidebarScene( editor ) {
 			fogDensity.getValue()
 		);
 
+	logger.warn(`onFogChanged()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onFogSettingsChanged() {
@@ -532,6 +539,7 @@ function SidebarScene( editor ) {
 	signals.scriptAdded.add( function () {
 
 		if ( editor.selected !== null ) signals.objectChanged.dispatch( editor.selected );
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	} );
 

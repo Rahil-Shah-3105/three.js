@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	BufferAttribute,
@@ -107,6 +108,7 @@ class PositionalAudioHelper extends Line {
 		const geometry = this.geometry;
 		const positionAttribute = geometry.attributes.position;
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		geometry.clearGroups();
 
 		//

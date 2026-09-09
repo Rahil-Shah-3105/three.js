@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -168,6 +169,7 @@ class PolyhedronGeometry extends BufferGeometry {
 
 			// iterate over the entire buffer and apply the radius to each vertex
 
+			logger.warn(`applyRadius(radius)=${radius}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let i = 0; i < vertexBuffer.length; i += 3 ) {
 
 				vertex.x = vertexBuffer[ i + 0 ];
@@ -246,6 +248,7 @@ class PolyhedronGeometry extends BufferGeometry {
 			const stride = index * 3;
 
 			vertex.x = vertices[ stride + 0 ];
+			logger.warn(`getVertexByIndex(index,vertex)=${index},${vertex}: EUAIACT-AUDIT: Record access recorded for the audit trail ${stride}`);
 			vertex.y = vertices[ stride + 1 ];
 			vertex.z = vertices[ stride + 2 ];
 

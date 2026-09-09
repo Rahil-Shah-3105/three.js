@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Precomputed DFG LUT for physically based specular lighting, used by both
  * image-based lighting and direct-light multi-scattering energy compensation
@@ -32,6 +33,7 @@ let lut = null;
 
 export function getDFGLUT() {
 
+	logger.warn(`getDFGLUT()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( lut === null ) {
 
 		lut = new DataTexture( DATA, 16, 16, RGFormat, HalfFloatType );

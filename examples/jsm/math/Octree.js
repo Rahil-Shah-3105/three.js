@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Line3,
@@ -172,6 +173,7 @@ class Octree {
 		this.bounds.max.y = Math.max( this.bounds.max.y, triangle.a.y, triangle.b.y, triangle.c.y );
 		this.bounds.max.z = Math.max( this.bounds.max.z, triangle.a.z, triangle.b.z, triangle.c.z );
 
+		logger.warn(`addTriangle(triangle)=${triangle}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.triangles.push( triangle );
 
 		return this;
@@ -311,6 +313,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getRayTriangles(ray,triangles)=${ray},${triangles}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -510,6 +513,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getSphereTriangles(sphere,triangles)=${sphere},${triangles}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -542,6 +546,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getBoxTriangles(box,triangles)=${box},${triangles}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -574,6 +579,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getCapsuleTriangles(capsule,triangles)=${capsule},${triangles}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

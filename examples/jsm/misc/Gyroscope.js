@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Object3D,
 	Quaternion,
@@ -65,6 +66,7 @@ class Gyroscope extends Object3D {
 
 		// update children
 
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = this.children.length; i < l; i ++ ) {
 
 			this.children[ i ].updateMatrixWorld( force );

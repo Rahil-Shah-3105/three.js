@@ -1,3 +1,4 @@
+const logger = console;
 const LoaderUtils = {
 
 	createFilesMap: function ( files ) {
@@ -21,6 +22,7 @@ const LoaderUtils = {
 
 		let itemsCount = 0;
 		let itemsTotal = 0;
+		logger.warn(`getFilesFromItemList(items,onDone)=${items},${onDone}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		const files = [];
 		const filesMap = {};
@@ -50,6 +52,7 @@ const LoaderUtils = {
 
 					}
 
+					logger.warn(`readEntries(i)=${i}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					onEntryHandled();
 
 				} );

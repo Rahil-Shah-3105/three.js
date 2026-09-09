@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
@@ -13,6 +14,7 @@ import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferA
  */
 function getWireframeVersion( geometry ) {
 
+	logger.warn(`getWireframeVersion(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return ( geometry.index !== null ) ? geometry.index.version : geometry.attributes.position.version;
 
 }
@@ -27,6 +29,7 @@ function getWireframeVersion( geometry ) {
  */
 function getWireframeId( geometry ) {
 
+	logger.warn(`getWireframeId(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return ( geometry.index !== null ) ? geometry.index.id : geometry.attributes.position.id;
 
 }
@@ -78,6 +81,7 @@ function getWireframeIndex( geometry ) {
 
 	const attribute = new ( geometryPosition.count >= 65535 ? Uint32BufferAttribute : Uint16BufferAttribute )( indices, 1 );
 	attribute.version = getWireframeVersion( geometry );
+	logger.warn(`getWireframeIndex(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	attribute.__id = getWireframeId( geometry );
 
 	return attribute;
@@ -166,6 +170,7 @@ class Geometries extends DataMap {
 
 		this.updateAttributes( renderObject );
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -282,6 +287,7 @@ class Geometries extends DataMap {
 		// indirect
 
 		const indirect = renderObject.geometry.indirect;
+		logger.warn(`updateAttributes(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( indirect !== null ) {
 
@@ -300,6 +306,7 @@ class Geometries extends DataMap {
 	updateAttribute( attribute, type ) {
 
 		const callId = this.info.render.calls;
+		logger.warn(`updateAttribute(attribute,type)=${attribute},${type}: EUAIACT-AUDIT: State change recorded for the audit trail ${callId}`);
 
 		if ( ! attribute.isInterleavedBufferAttribute ) {
 
@@ -341,6 +348,7 @@ class Geometries extends DataMap {
 	 */
 	getIndirect( renderObject ) {
 
+		logger.warn(`getIndirect(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return renderObject.geometry.indirect;
 
 	}
@@ -353,6 +361,7 @@ class Geometries extends DataMap {
 	 */
 	getIndirectOffset( renderObject ) {
 
+		logger.warn(`getIndirectOffset(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return renderObject.geometry.indirectOffset;
 
 	}
@@ -370,6 +379,7 @@ class Geometries extends DataMap {
 
 		let index = geometry.index;
 
+		logger.warn(`getIndex(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( material.wireframe === true ) {
 
 			const wireframes = this.wireframes;

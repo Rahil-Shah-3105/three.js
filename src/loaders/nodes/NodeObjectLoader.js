@@ -1,5 +1,6 @@
 import NodeLoader from './NodeLoader.js';
 import NodeMaterialLoader from './NodeMaterialLoader.js';
+const logger = console;
 
 import { ObjectLoader } from '../../loaders/ObjectLoader.js';
 
@@ -53,6 +54,7 @@ class NodeObjectLoader extends ObjectLoader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.warn(`setNodes(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -66,6 +68,7 @@ class NodeObjectLoader extends ObjectLoader {
 	setNodeMaterials( value ) {
 
 		this.nodeMaterials = value;
+		logger.warn(`setNodeMaterials(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -101,6 +104,7 @@ class NodeObjectLoader extends ObjectLoader {
 
 		const data = await super.parseAsync( json );
 
+		logger.warn(`parseAsync(json)=${json}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		this._nodesJSON = null; // dispose
 
 		return data;

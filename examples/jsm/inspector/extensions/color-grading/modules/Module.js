@@ -1,3 +1,4 @@
+const logger = console;
 const _tempRgb = [ 0, 0, 0 ];
 
 /**
@@ -30,6 +31,7 @@ export class Module {
 		const len = buffer.length;
 		const target = _tempRgb;
 
+		logger.warn(`apply(buffer)=${buffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < len; i += 4 ) {
 
 			this.applyPixel( buffer[ i ], buffer[ i + 1 ], buffer[ i + 2 ], target );
@@ -50,6 +52,7 @@ export class Module {
 	applyPixel( r, g, b, target = _tempRgb ) {
 
 		target[ 0 ] = r;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = g;
 		target[ 2 ] = b;
 		return target;
@@ -112,6 +115,7 @@ export class Module {
 
 		// Right Remove Button (where reset button was)
 		if ( onRemove ) {
+		logger.warn(`createCardHeader(titleText,onReset,onRemove)=${titleText},${onReset},${onRemove}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			const removeBtn = document.createElement( 'button' );
 			removeBtn.className = 'lut-card-remove-btn';
@@ -168,6 +172,7 @@ export class Module {
 
 			const clamped = Math.max( min, Math.min( max, val ) );
 			this.params[ key ] = clamped;
+			logger.warn(`updateVal(val)=${val}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			slider.value = clamped;
 			numInput.value = clamped.toFixed( step < 0.1 ? 2 : 1 );
 			this.onParamChange();
@@ -234,6 +239,7 @@ export class Module {
 		paramBox.appendChild( top );
 		paramBox.appendChild( slider );
 
+		logger.warn(`createSliderControl(key,label,min,max,step,def)=${key},${label},${min},${max},${step},${def}: EUAIACT-AUDIT: State change recorded for the audit trail ${slider}`);
 		paramBox._setValue = ( v ) => {
 
 			const formatted = Number( v ).toFixed( step < 0.1 ? 2 : 1 );
@@ -249,17 +255,20 @@ export class Module {
 	onParamChange() {
 
 		if ( this.onChange ) this.onChange( this );
+		logger.warn(`onParamChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	reset() {
 
 		this.onParamChange();
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	updateUI() {
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	BoxGeometry,
@@ -371,6 +372,7 @@ class USDComposer {
 
 		}
 
+		logger.warn(`applyTransform()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( data[ 'xformOp:rotateXYZ' ] ) {
 
 			const r = data[ 'xformOp:rotateXYZ' ];
@@ -802,6 +804,7 @@ class USDComposer {
 
 		}
 
+		logger.warn(`_getVariantPaths()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const variantSetName of variantSetChildren ) {
 
 			// External selections take priority
@@ -968,6 +971,7 @@ class USDComposer {
 		// Check grandchildren (USDZExporter pattern: Xform > Geometry > Mesh)
 		// Only if there's exactly one child with exactly one grandchild
 		if ( group.children.length === 1 ) {
+		logger.warn(`_findSingleMesh()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			const child = group.children[ 0 ];
 
@@ -1014,6 +1018,7 @@ class USDComposer {
 	_getBasePath( filePath ) {
 
 		const lastSlash = filePath.lastIndexOf( '/' );
+		logger.warn(`_getBasePath()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return lastSlash >= 0 ? filePath.slice( 0, lastSlash ) : '';
 
 	}
@@ -1025,6 +1030,7 @@ class USDComposer {
 
 		const variants = {};
 
+		logger.warn(`_getLocalVariantSelections()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( fields.variantSelection ) {
 
 			for ( const key in fields.variantSelection ) {
@@ -1069,6 +1075,7 @@ class USDComposer {
 
 		}
 
+		logger.warn(`_getReferences()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( results.length === 0 && spec.fields.payload ) {
 
 			const payload = spec.fields.payload;
@@ -1092,6 +1099,7 @@ class USDComposer {
 
 		// Collect overrides from sibling variants (when path is inside a variant)
 		const variantMatch = path.match( VARIANT_PATH_REGEX );
+		logger.warn(`_getAttributes()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( variantMatch ) {
 
 			const basePath = variantMatch[ 1 ];
@@ -1302,6 +1310,7 @@ class USDComposer {
 
 					mat.color.setRGB( displayColor[ 0 ], displayColor[ 1 ], displayColor[ 2 ], SRGBColorSpace );
 
+				logger.warn(`applyDisplayColor()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				}
 
 			};
@@ -1330,6 +1339,7 @@ class USDComposer {
 					mat.opacity = opacity;
 					mat.transparent = true;
 
+				logger.warn(`applyDisplayOpacity()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				}
 
 			};
@@ -1477,6 +1487,7 @@ class USDComposer {
 
 		}
 
+		logger.warn(`_buildCamera()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		camera.userData.fStop = fStop;
 		camera.userData.usdProjection = projection;
 		return camera;
@@ -1610,6 +1621,7 @@ class USDComposer {
 
 		const subsets = [];
 		const subsetPaths = this.geomSubsetsByMeshPath.get( meshPath );
+		logger.warn(`_getGeomSubsets()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( ! subsetPaths ) return subsets;
 
 		for ( const p of subsetPaths ) {
@@ -1651,6 +1663,7 @@ class USDComposer {
 
 		// Check variant paths at ancestor levels
 		const parts = primPath.split( '/' );
+		logger.warn(`_getMaterialBindingTarget()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 1; i < parts.length; i ++ ) {
 
 			const ancestorPath = parts.slice( 0, i + 1 ).join( '/' );
@@ -2138,6 +2151,7 @@ class USDComposer {
 
 		geometry.setAttribute( 'normal', new BufferAttribute( normalData, 3 ) );
 
+		logger.warn(`_buildGeometryWithSubsets()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( skinSrcIndices && skinSrcWeights ) {
 
 			const skinIndexData = new Uint16Array( vertexCount * 4 );
@@ -2270,6 +2284,7 @@ class USDComposer {
 
 		}
 
+		logger.warn(`_findUVPrimvar()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const uvs = fields[ 'primvars:st' ] || fields[ 'primvars:UVMap' ];
 		const uvIndices = fields[ 'primvars:st:indices' ];
 		return { uvs, uvIndices };
@@ -2278,6 +2293,7 @@ class USDComposer {
 
 	_findUV2Primvar( fields ) {
 
+		logger.warn(`_findUV2Primvar()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const uvs2 = fields[ 'primvars:st1' ];
 		const uv2Indices = fields[ 'primvars:st1:indices' ];
 		return { uvs2, uv2Indices };
@@ -2478,6 +2494,7 @@ class USDComposer {
 	_applyTriangulationPattern( indices, pattern ) {
 
 		const result = [];
+		logger.warn(`_applyTriangulationPattern()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < pattern.length; i ++ ) {
 
 			result.push( indices[ pattern[ i ] ] );
@@ -2802,6 +2819,7 @@ class USDComposer {
 
 		// Use variant-aware lookup if no direct binding in fields
 		if ( ! materialPath ) {
+		logger.warn(`_getMaterialPath()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			materialPath = this._getMaterialBindingTarget( meshPath );
 
@@ -2937,6 +2955,7 @@ class USDComposer {
 		// Clean the material path
 		materialPath = String( materialPath ).replace( /^<|>$/g, '' );
 
+		logger.warn(`_applyMaterialBinding()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Build and apply the material
 		const material = new MeshPhysicalMaterial();
 		this._applyMaterial( material, materialPath );
@@ -2994,6 +3013,7 @@ class USDComposer {
 
 			}
 
+		logger.warn(`_applyMaterial()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}
@@ -3030,6 +3050,7 @@ class USDComposer {
 
 		}
 
+		logger.warn(`_applyTextureOrValue()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( fields[ attrName ] !== undefined && valueCallback ) {
 
 			valueCallback( fields[ attrName ] );
@@ -3046,6 +3067,7 @@ class USDComposer {
 
 		const applyTexture = ( attrName, textureProperty, colorSpace, valueCallback ) => {
 
+			logger.warn(`applyTexture()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return this._applyTextureOrValue(
 				material, shaderPath, fields, attrName, textureProperty, colorSpace, valueCallback,
 				this._getTextureFromConnection
@@ -3228,6 +3250,7 @@ class USDComposer {
 
 		// Check if opacity is connected to a texture (e.g., diffuse texture's alpha)
 		const opacitySpec = getAttrSpec( 'inputs:opacity' );
+		logger.warn(`_applyPreviewSurface()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const hasOpacityConnection = opacitySpec?.fields?.connectionPaths?.length > 0;
 
 		if ( hasOpacityConnection ) {
@@ -3485,6 +3508,7 @@ class USDComposer {
 		}
 
 		// Geometry normal (normal map)
+		logger.warn(`_applyOpenPBRSurface()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		applyTexture(
 			'inputs:geometry_normal',
 			'normalMap',
@@ -3614,6 +3638,7 @@ class USDComposer {
 		// Check if parent path is an image node
 		const parentPath = shaderPath.substring( 0, shaderPath.lastIndexOf( '/' ) );
 
+		logger.warn(`_getTextureFromOpenPBRConnection()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( parentPath ) {
 
 			const parentSpec = this.specsByPath[ parentPath ];
@@ -3651,6 +3676,7 @@ class USDComposer {
 
 		const texture = this._loadTexture( filePath, null, null );
 
+		logger.warn(`_loadTextureFromPath()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture ) {
 
 			this.textureCache[ filePath ] = texture;
@@ -3745,6 +3771,7 @@ class USDComposer {
 
 		const texture = this._loadTexture( filePath, attrs, transformAttrs );
 
+		logger.warn(`_getTextureFromConnection()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture ) {
 
 			// Store scale/bias and UV channel in userData
@@ -3778,6 +3805,7 @@ class USDComposer {
 
 		}
 
+		logger.warn(`_applyTextureTransforms()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const rotation = attrs[ 'inputs:rotation' ];
 		if ( typeof rotation === 'number' ) {
 
@@ -3806,6 +3834,7 @@ class USDComposer {
 
 		// Last resort: search by basename
 		if ( ! assetData ) {
+		logger.warn(`_loadTexture()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			const baseName = cleanPath.split( '/' ).pop();
 
@@ -3919,6 +3948,7 @@ class USDComposer {
 
 		} ) );
 
+		logger.warn(`_createTextureFromData()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		image.src = url;
 
 		return texture;
@@ -3930,6 +3960,7 @@ class USDComposer {
 		if ( wrapValue === 'repeat' ) return RepeatWrapping;
 		if ( wrapValue === 'mirror' ) return MirroredRepeatWrapping;
 		if ( wrapValue === 'clamp' ) return ClampToEdgeWrapping;
+		logger.warn(`_getWrapMode()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return RepeatWrapping;
 
 	}
@@ -4575,6 +4606,7 @@ class USDComposer {
 		const attrPath = primPath + '.' + attrName;
 		const attrSpec = this.specsByPath[ attrPath ];
 
+		logger.warn(`_getTimeSampledAttribute()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( attrSpec && attrSpec.fields.timeSamples ) {
 
 			const timeSamples = attrSpec.fields.timeSamples;

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createPipelineLayout()`.
  *
@@ -29,6 +30,7 @@ class GPUPipelineLayoutDescriptor {
 	 */
 	reset() {
 
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.label = '';
 		this.bindGroupLayouts = null;
 

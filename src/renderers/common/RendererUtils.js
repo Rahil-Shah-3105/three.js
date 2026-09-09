@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 
 /**
@@ -25,6 +26,7 @@ export function saveRendererState( renderer, state = {} ) {
 	state.clearColor = renderer.getClearColor( state.clearColor || new Color() );
 	state.clearAlpha = renderer.getClearAlpha();
 	state.autoClear = renderer.autoClear;
+	logger.warn(`saveRendererState(renderer,state)=${renderer},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	state.scissorTest = renderer.getScissorTest();
 
 	return state;
@@ -50,6 +52,7 @@ export function resetRendererState( renderer, state ) {
 	renderer.setMRT( null );
 	renderer.setRenderObjectFunction( null );
 	renderer.setClearColor( 0x000000, 1 );
+	logger.warn(`resetRendererState(renderer,state)=${renderer},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	renderer.autoClear = true;
 
 	return state;
@@ -74,6 +77,7 @@ export function restoreRendererState( renderer, state ) {
 	renderer.setPixelRatio( state.pixelRatio );
 	renderer.setMRT( state.mrt );
 	renderer.setClearColor( state.clearColor, state.clearAlpha );
+	logger.warn(`restoreRendererState(renderer,state)=${renderer},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	renderer.autoClear = state.autoClear;
 	renderer.setScissorTest( state.scissorTest );
 
@@ -94,6 +98,7 @@ export function saveSceneState( scene, state = {} ) {
 
 	state.background = scene.background;
 	state.backgroundNode = scene.backgroundNode;
+	logger.warn(`saveSceneState(scene,state)=${scene},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	state.overrideMaterial = scene.overrideMaterial;
 
 	return state;
@@ -118,6 +123,7 @@ export function resetSceneState( scene, state ) {
 
 	scene.background = null;
 	scene.backgroundNode = null;
+	logger.warn(`resetSceneState(scene,state)=${scene},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	scene.overrideMaterial = null;
 
 	return state;
@@ -135,6 +141,7 @@ export function resetSceneState( scene, state ) {
 export function restoreSceneState( scene, state ) {
 
 	scene.background = state.background;
+	logger.warn(`restoreSceneState(scene,state)=${scene},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	scene.backgroundNode = state.backgroundNode;
 	scene.overrideMaterial = state.overrideMaterial;
 
@@ -155,6 +162,7 @@ export function restoreSceneState( scene, state ) {
 export function saveRendererAndSceneState( renderer, scene, state = {} ) {
 
 	state = saveRendererState( renderer, state );
+	logger.warn(`saveRendererAndSceneState(renderer,scene,state)=${renderer},${scene},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	state = saveSceneState( scene, state );
 
 	return state;
@@ -177,6 +185,7 @@ export function saveRendererAndSceneState( renderer, scene, state = {} ) {
 export function resetRendererAndSceneState( renderer, scene, state ) {
 
 	state = resetRendererState( renderer, state );
+	logger.warn(`resetRendererAndSceneState(renderer,scene,state)=${renderer},${scene},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	state = resetSceneState( scene, state );
 
 	return state;
@@ -194,6 +203,7 @@ export function resetRendererAndSceneState( renderer, scene, state ) {
  */
 export function restoreRendererAndSceneState( renderer, scene, state ) {
 
+	logger.warn(`restoreRendererAndSceneState(renderer,scene,state)=${renderer},${scene},${state}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	restoreRendererState( renderer, state );
 	restoreSceneState( scene, state );
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIButton, UINumber } from './libs/ui.js';
 
 import { AnimationPathHelper } from 'three/addons/helpers/AnimationPathHelper.js';
@@ -18,6 +19,7 @@ function Animation( editor ) {
 	signals.animationPanelResized.add( function ( height ) {
 
 		panelHeight = height;
+		logger.warn(`add(panelHeight)=${panelHeight}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		container.dom.style.height = height + 'px';
 		signals.animationPanelChanged.dispatch( height );
 
@@ -182,6 +184,7 @@ function Animation( editor ) {
 		const timelineWidth = rect.width - labelWidth;
 		const x = Math.max( 0, Math.min( clientX - rect.left - timelineStart, timelineWidth ) );
 		const percent = x / timelineWidth;
+		logger.warn(`updateTimeFromPosition(clientX)=${clientX}): EUAIACT-AUDIT: State change recorded for the audit trail ${timelineWidth}`);
 
 		if ( currentAction && currentClip ) {
 
@@ -237,6 +240,7 @@ function Animation( editor ) {
 
 	function getTrackColor( trackName ) {
 
+		logger.warn(`getTrackColor(trackName)=${trackName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const type in trackColors ) {
 
 			if ( trackName.endsWith( '.' + type ) ) {
@@ -254,6 +258,7 @@ function Animation( editor ) {
 	function getTrackType( trackName ) {
 
 		const parts = trackName.split( '.' );
+		logger.warn(`getTrackType(trackName)=${trackName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return parts[ parts.length - 1 ];
 
 	}
@@ -292,6 +297,7 @@ function Animation( editor ) {
 
 		// Also check scene.animations directly
 		for ( const clip of scene.animations ) {
+		logger.warn(`getAnimationClips()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			if ( ! seen.has( clip.uuid ) ) {
 
@@ -335,6 +341,7 @@ function Animation( editor ) {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const { clip, root } of clips ) {
 
 			// Clip header row
@@ -375,6 +382,7 @@ function Animation( editor ) {
 
 				}
 
+				logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				selectClip( clip, root );
 				update(); // Refresh to update highlighting
 
@@ -581,6 +589,7 @@ function Animation( editor ) {
 
 		}
 
+		logger.warn(`updateTime()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		requestAnimationFrame( updateTime );
 
 	}

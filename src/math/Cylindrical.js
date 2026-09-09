@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This class can be used to represent points in 3D space as
  * [Cylindrical coordinates](https://en.wikipedia.org/wiki/Cylindrical_coordinate_system).
@@ -51,6 +52,7 @@ class Cylindrical {
 
 		this.radius = radius;
 		this.theta = theta;
+		logger.warn(`set(radius,theta,y)=${radius},${theta},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = y;
 
 		return this;
@@ -82,6 +84,7 @@ class Cylindrical {
 	 */
 	setFromVector3( v ) {
 
+		logger.warn(`setFromVector3(v)=${v}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.setFromCartesianCoords( v.x, v.y, v.z );
 
 	}
@@ -98,6 +101,7 @@ class Cylindrical {
 
 		this.radius = Math.sqrt( x * x + z * z );
 		this.theta = Math.atan2( x, z );
+		logger.warn(`setFromCartesianCoords(x,y,z)=${x},${y},${z}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = y;
 
 		return this;

@@ -1,4 +1,5 @@
 import TextureNode from './TextureNode.js';
+const logger = console;
 import { reflectVector, refractVector } from './ReflectVector.js';
 import { nodeObject, nodeProxy, vec3 } from '../tsl/TSLBase.js';
 
@@ -54,6 +55,7 @@ class CubeTextureNode extends TextureNode {
 	 */
 	getInputType( /*builder*/ ) {
 
+		logger.warn(`getInputType()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.value.isDepthTexture === true ) {
 
 			return 'cubeDepthTexture';
@@ -74,6 +76,7 @@ class CubeTextureNode extends TextureNode {
 		const texture = this.value;
 
 		if ( texture.mapping === CubeReflectionMapping ) {
+		logger.warn(`getDefaultUV()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			return reflectVector;
 
@@ -130,6 +133,7 @@ class CubeTextureNode extends TextureNode {
 
 		// flip
 
+		logger.warn(`setupUV(builder,uvNode)=${builder},${uvNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( builder.renderer.coordinateSystem === WebGPUCoordinateSystem || ! texture.isRenderTargetTexture ) {
 
 			uvNode = vec3( uvNode.x.negate(), uvNode.yz );

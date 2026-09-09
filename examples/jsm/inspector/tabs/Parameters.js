@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Item } from '../ui/Item.js';
@@ -56,6 +57,7 @@ class ParametersGroup {
 
 		let item = null;
 
+		logger.warn(`add(object,property)=${object},${property}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( typeof params[ 0 ] === 'object' ) {
 
 			item = this.addSelect( object, property, params[ 0 ] );
@@ -134,6 +136,7 @@ class ParametersGroup {
 
 				}
 
+				logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				requestAnimationFrame( update );
 
 			};
@@ -180,6 +183,7 @@ class ParametersGroup {
 
 		// extend object property
 
+		logger.warn(`addString(object,property)=${object},${property}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._addParameter( object, property, editor, subItem );
 
 		return editor;
@@ -190,6 +194,7 @@ class ParametersGroup {
 
 		const group = new ParametersGroup( this.parameters, name );
 
+		logger.warn(`addFolder(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.paramList.add( group.paramList );
 
 		return group;
@@ -235,6 +240,7 @@ class ParametersGroup {
 
 		// extend object property
 
+		logger.warn(`addBoolean(object,property)=${object},${property}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._addParameter( object, property, editor, subItem );
 
 		return editor;
@@ -263,6 +269,7 @@ class ParametersGroup {
 
 		// extend object property
 
+		logger.warn(`addSelect(object,property,options)=${object},${property},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._addParameter( object, property, editor, subItem );
 
 		return editor;
@@ -291,6 +298,7 @@ class ParametersGroup {
 
 		// extend object property
 
+		logger.warn(`addColor(object,property)=${object},${property}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._addParameter( object, property, editor, subItem );
 
 		return editor;
@@ -319,6 +327,7 @@ class ParametersGroup {
 
 		// extend object property
 
+		logger.warn(`addSlider(object,property,min,max,step)=${object},${property},${min},${max},${step}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._addParameter( object, property, editor, subItem );
 
 		return editor;
@@ -348,6 +357,7 @@ class ParametersGroup {
 
 		// extend object property
 
+		logger.warn(`addNumber(object,property)=${object},${property}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._addParameter( object, property, editor, subItem );
 
 		return editor;
@@ -394,6 +404,7 @@ class ParametersGroup {
 
 		this._addInfo( editor, editor.domElement.childNodes[ 0 ] );
 
+		logger.warn(`addButton(object,property)=${object},${property}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._registerParameter( object, property, editor, subItem );
 
 		return editor;
@@ -429,6 +440,7 @@ class Parameters extends Tab {
 		const group = new ParametersGroup( this, name );
 
 		this.paramList.add( group.paramList );
+		logger.warn(`createGroup(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.groups.push( group );
 
 		return group;

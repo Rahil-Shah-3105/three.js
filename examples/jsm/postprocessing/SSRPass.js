@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -210,6 +211,7 @@ class SSRPass extends Pass {
 
 				}
 
+			logger.warn(`set(val)=${val}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			}
 		} );
 
@@ -706,6 +708,7 @@ class SSRPass extends Pass {
 		this.ssrMaterial.uniforms[ 'resolution' ].value.set( effectiveWidth, effectiveHeight );
 		this.ssrMaterial.uniforms[ 'cameraProjectionMatrix' ].value.copy( this.camera.projectionMatrix );
 		this.ssrMaterial.uniforms[ 'cameraInverseProjectionMatrix' ].value.copy( this.camera.projectionMatrixInverse );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this.blurMaterial.uniforms[ 'resolution' ].value.set( effectiveWidth, effectiveHeight );
 		this.blurMaterial2.uniforms[ 'resolution' ].value.set( effectiveWidth, effectiveHeight );

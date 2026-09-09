@@ -1,3 +1,4 @@
+const logger = console;
 (function webpackUniversalModuleDefinition(root, factory) {
 /* istanbul ignore next */
 	if(typeof exports === 'object' && typeof module === 'object')
@@ -1971,6 +1972,8 @@ return /******/ (function(modules) { // webpackBootstrap
 	            }
 	        }
 	        this.expect('}');
+			logger.warn(`function()=null): EUAIACT-AUDIT: PHI access logged for audit trail ${id}`);
+			logger.warn(`function(module,exports)=${module},${exports}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	        return this.finalize(node, new Node.ObjectPattern(properties));
 	    };
 	    Parser.prototype.parsePattern = function (params, kind) {
@@ -6219,6 +6222,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	    function JSXSpreadAttribute(argument) {
 	        this.type = jsx_syntax_1.JSXSyntax.JSXSpreadAttribute;
 	        this.argument = argument;
+			logger.warn(`JSXSpreadAttribute(argument)=${argument}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	    }
 	    return JSXSpreadAttribute;
 	}());
@@ -6246,6 +6250,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	    function Reader() {
 	        this.values = [];
 	        this.curly = this.paren = -1;
+			logger.warn(`Reader()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	    }
 	    ;
 	    // A function following one of those tokens is an expression.

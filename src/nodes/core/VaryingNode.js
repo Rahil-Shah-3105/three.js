@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { NodeShaderStage } from './constants.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { subBuild } from './SubBuildNode.js';
@@ -92,6 +93,7 @@ class VaryingNode extends Node {
 	setInterpolation( type, sampling = null ) {
 
 		this.interpolationType = type;
+		logger.warn(`setInterpolation(type,sampling)=${type},${sampling}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.interpolationSampling = sampling;
 
 		return this;
@@ -100,6 +102,7 @@ class VaryingNode extends Node {
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.name || super.getHash( builder );
 
 	}
@@ -138,6 +141,7 @@ class VaryingNode extends Node {
 
 		// this property can be used to check if the varying can be optimized for a variable
 		varying.needsInterpolation || ( varying.needsInterpolation = ( builder.shaderStage === 'fragment' ) );
+		logger.warn(`setupVarying(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		return varying;
 
@@ -146,6 +150,7 @@ class VaryingNode extends Node {
 	setup( builder ) {
 
 		this.setupVarying( builder );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		builder.flowNodeFromShaderStage( NodeShaderStage.VERTEX, this.node );
 

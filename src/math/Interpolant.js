@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Abstract base class of interpolants over parametric samples.
  *
@@ -313,6 +314,7 @@ class Interpolant {
 
 		// empty
 
+	logger.warn(`intervalChanged_(i1,t0)=${i1},${t0}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

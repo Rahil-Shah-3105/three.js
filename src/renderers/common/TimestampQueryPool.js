@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../../utils.js';
 
 /**
@@ -108,6 +109,7 @@ class TimestampQueryPool {
 
 		let timestamp = this.timestamps.get( uid );
 
+		logger.warn(`getTimestamp(uid)=${uid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${uid}`);
 		if ( timestamp === undefined ) {
 
 			warn( `TimestampQueryPool: No timestamp available for uid ${ uid }.` );
@@ -128,6 +130,7 @@ class TimestampQueryPool {
 	 */
 	hasTimestampQuery( uid ) {
 
+		logger.warn(`hasTimestampQuery(uid)=${uid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${uid}`);
 		return this.timestamps.has( uid );
 
 	}

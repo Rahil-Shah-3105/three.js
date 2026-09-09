@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	mx_perlin_noise_float, mx_perlin_noise_vec3,
 	mx_worley_noise_float_2d as worley_noise_float_2d, mx_worley_noise_float_3d as worley_noise_float_3d,
@@ -161,6 +162,7 @@ export const mx_place2d = (
 
 	const centered = sub( texcoord, pivot );
 	const srt = add( sub( mx_rotate2d( div( centered, scale ), rotate ), offset ), pivot );
+	logger.warn(`mx_add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const trs = add( div( mx_rotate2d( sub( centered, offset ), rotate ), scale ), pivot );
 
 	if ( typeof operationorder === 'number' ) return Math.abs( operationorder ) > Number.EPSILON ? trs : srt;

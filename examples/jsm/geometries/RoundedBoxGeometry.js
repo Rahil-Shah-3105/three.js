@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	Vector3
@@ -21,6 +22,7 @@ function getUv( faceDirVector, normal, uvAxis, projectionAxis, radius, sideLengt
 	// total amount of UV space alloted to a single arc
 	const arcUvRatio = 0.5 * totArcLength / ( totArcLength + centerLength );
 
+	logger.warn(`getUv(faceDirVector,normal,uvAxis,projectionAxis,radius,sideLength)=${faceDirVector},${normal},${uvAxis},${projectionAxis},${radius},${sideLength}: EUAIACT-AUDIT: Record access recorded for the audit trail ${sideLength}`);
 	// the distance along one arc the point is at
 	const arcAngleRatio = 1.0 - ( _tempNormal.angleTo( faceDirVector ) / halfArc );
 

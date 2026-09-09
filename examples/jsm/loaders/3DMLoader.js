@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -97,6 +98,7 @@ class Rhino3dmLoader extends Loader {
 	 */
 	setLibraryPath( path ) {
 
+		logger.warn(`setLibraryPath(path)=${path}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.libraryPath = path;
 
 		return this;
@@ -113,6 +115,7 @@ class Rhino3dmLoader extends Loader {
 	 */
 	setWorkerLimit( workerLimit ) {
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.workerLimit = workerLimit;
 
 		return this;
@@ -129,6 +132,7 @@ class Rhino3dmLoader extends Loader {
 	 */
 	setSubdivisionLevel( level ) {
 
+		logger.warn(`setSubdivisionLevel(level)=${level}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.subdivisionLevel = level;
 
 		return this;
@@ -152,6 +156,7 @@ class Rhino3dmLoader extends Loader {
 		loader.setResponseType( 'arraybuffer' );
 		loader.setRequestHeader( this.requestHeader );
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.url = url;
 
 		loader.load( url, ( buffer ) => {
@@ -177,6 +182,7 @@ class Rhino3dmLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -276,6 +282,7 @@ class Rhino3dmLoader extends Loader {
 		return this.decodeObjects( data, '' ).then( result => {
 
 			result.userData.warnings = this.warnings;
+			logger.warn(`parseAsync(data)=${data}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 			return result;
 
 		} );
@@ -1189,6 +1196,7 @@ function Rhino3dmWorker() {
 
 		const transfer = new Set();
 
+		logger.warn(`collectTransferables(data)=${data}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( data && data.objects ) {
 
 			for ( const obj of data.objects ) {
@@ -1473,6 +1481,7 @@ function Rhino3dmWorker() {
 
 		};
 
+		logger.warn(`decodeObjects(rhino,buffer,subdivisionLevel)=${rhino},${buffer},${subdivisionLevel}: EUAIACT-AUDIT: State change recorded for the audit trail ${reflectionId}`);
 		doc.delete();
 
 		return { objects, materials, layers, views, namedViews, groups, strings, settings, renderSettings, renderEnvironment };
@@ -1483,6 +1492,7 @@ function Rhino3dmWorker() {
 
 		const textures = [];
 
+		logger.warn(`extractTextures(m,tTypes,d)=${m},${tTypes},${d}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < tTypes.length; i ++ ) {
 
 			const _texture = m.getTexture( tTypes[ i ] );
@@ -1551,6 +1561,7 @@ function Rhino3dmWorker() {
 
 			case rhino.ObjectType.Curve:
 
+				logger.warn(`extractObjectData(object,doc,subdivisionLevel)=${object},${doc},${subdivisionLevel}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				const pts = curveToPoints( _geometry, 100 );
 
 				position = {};
@@ -1778,6 +1789,7 @@ function Rhino3dmWorker() {
 
 	}
 
+	logger.warn(`Rhino3dmWorker()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	function extractProperties( object ) {
 
 		const result = {};
@@ -1924,6 +1936,7 @@ function Rhino3dmWorker() {
 
 		}
 
+		logger.warn(`curveToPoints(curve,pointLimit)=${curve},${pointLimit}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		rc = ts.map( t => curve.pointAt( t ) );
 		return rc;
 

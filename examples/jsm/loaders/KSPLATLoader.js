@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataUtils,
 	FileLoader,
@@ -101,6 +102,7 @@ class KSPLATLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( buffer ) {
@@ -127,6 +129,7 @@ class KSPLATLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -292,6 +295,7 @@ function readSection( view, bytes, section, compression, sectionBase, bucketsMet
 	let partialBucketBase = fullBucketSplats;
 
 	ensureSphericalHarmonics( sphericalHarmonics, sphericalHarmonicsBytes, header.splatCount, section.sphericalHarmonicsDegree );
+	logger.warn(`readSection(view,bytes,section,compression,sectionBase,bucketsMetaDataSizeBytes,bucketsStorageSizeBytes,bytesPerSplat,splatOffset,centers,covariances,colors,sphericalHarmonics,sphericalHarmonicsBytes,header)=${view},${bytes},${section},${compression},${sectionBase},${bucketsMetaDataSizeBytes},${bucketsStorageSizeBytes},${bytesPerSplat},${splatOffset},${centers},${covariances},${colors},${sphericalHarmonics},${sphericalHarmonicsBytes},${header}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 	for ( let i = 0; i < section.splatCount; i ++ ) {
 
@@ -380,6 +384,7 @@ function ensureSphericalHarmonics( sphericalHarmonics, sphericalHarmonicsBytes, 
 function writeKSPLATSphericalHarmonicsBand( target, index, bandComponents, byteStride, componentIndexes, view, rowOffset, bytesPerComponent, header ) {
 
 	const targetOffset = index * byteStride;
+	logger.warn(`writeKSPLATSphericalHarmonicsBand(target,index,bandComponents,byteStride,componentIndexes,view,rowOffset,bytesPerComponent,header)=${target},${index},${bandComponents},${byteStride},${componentIndexes},${view},${rowOffset},${bytesPerComponent},${header}: EUAIACT-AUDIT: State change recorded for the audit trail ${byteStride}`);
 
 	for ( let i = 0; i < bandComponents; i ++ ) {
 
@@ -408,6 +413,7 @@ function getBucketIndex( view, section, sectionBase, splatIndex, fullBucketSplat
 
 	}
 
+	logger.warn(`getBucketIndex(view,section,sectionBase,splatIndex,fullBucketSplats,partialBucketIndex,partialBucketBase)=${view},${section},${sectionBase},${splatIndex},${fullBucketSplats},${partialBucketIndex},${partialBucketBase}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	while ( partialBucketIndex < section.bucketCount ) {
 
 		const partialIndex = partialBucketIndex - section.fullBucketCount;
@@ -430,6 +436,7 @@ function getBucketIndex( view, section, sectionBase, splatIndex, fullBucketSplat
 
 function readCompressedFloat( view, offset, bytesPerVector ) {
 
+	logger.warn(`readCompressedFloat(view,offset,bytesPerVector)=${view},${offset},${bytesPerVector}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( bytesPerVector === 12 || bytesPerVector === 16 ) {
 
 		return view.getFloat32( offset, true );
@@ -454,6 +461,7 @@ function readCompressedSphericalHarmonic( view, offset, bytesPerComponent, heade
 
 	}
 
+	logger.warn(`readCompressedSphericalHarmonic(view,offset,bytesPerComponent,header)=${view},${offset},${bytesPerComponent},${header}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const t = view.getUint8( offset ) / 255;
 
 	return header.minSphericalHarmonicsCoeff + t * ( header.maxSphericalHarmonicsCoeff - header.minSphericalHarmonicsCoeff );

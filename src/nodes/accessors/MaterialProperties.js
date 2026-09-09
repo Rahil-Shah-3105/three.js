@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../../math/Matrix4.js';
 import { uniform } from '../core/UniformNode.js';
 
@@ -22,6 +23,7 @@ export const materialEnvIntensity = /*@__PURE__*/ uniform( 1 ).onReference( ( { 
 
 	return material.envMap ? material.envMapIntensity : scene.environmentIntensity;
 
+logger.warn(`onObjectUpdate()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 } );
 
 /**

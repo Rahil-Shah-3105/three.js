@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../../core/BufferAttribute.js';
 import { Mesh } from '../../objects/Mesh.js';
@@ -99,6 +100,7 @@ class QuadMesh extends Mesh {
 		warnOnce( 'QuadMesh: "renderAsync()" has been deprecated. Use "render()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
 
 		await renderer.init();
+		logger.warn(`renderAsync(renderer)=${renderer}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		renderer.render( this, _camera );
 

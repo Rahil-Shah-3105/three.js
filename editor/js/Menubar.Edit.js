@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3, Vector3 } from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
@@ -42,6 +43,7 @@ function MenubarEdit( editor ) {
 	const redo = new UIRow();
 	redo.setClass( 'option' );
 	redo.setTextContent( strings.getKey( 'menubar/edit/redo' ) );
+	logger.warn(`MenubarEdit(editor)=${editor}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	redo.add( new UIText( 'CTRL+SHIFT+Z' ).setClass( 'key' ) );
 	redo.onClick( function () {
 
@@ -63,6 +65,7 @@ function MenubarEdit( editor ) {
 
 		}
 
+		logger.warn(`onHistoryChanged()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( history.redos.length == 0 ) {
 
 			redo.setClass( 'inactive' );

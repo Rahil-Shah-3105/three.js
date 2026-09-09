@@ -8,6 +8,7 @@ import { nodeProxy, vec3 } from '../tsl/TSLBase.js';
 import { CubeUVReflectionMapping } from '../../constants.js';
 import { Texture } from '../../textures/Texture.js';
 import PMREMGenerator from '../../renderers/common/extras/PMREMGenerator.js';
+const logger = console;
 import { materialEnvRotation } from '../accessors/MaterialProperties.js';
 
 const _cache = new WeakMap();
@@ -48,6 +49,7 @@ function _getPMREMFromTexture( texture, renderer, generator ) {
 
 	const pmremVersion = cacheTexture !== undefined ? cacheTexture.pmremVersion : - 1;
 
+	logger.warn(`_getPMREMFromTexture(texture,renderer,generator)=${texture},${renderer},${generator}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( pmremVersion !== texture.pmremVersion ) {
 
 		const image = texture.image;
@@ -127,6 +129,7 @@ function _getCache( renderer ) {
 
 	let rendererCache = _cache.get( renderer );
 
+	logger.warn(`_getCache(renderer)=${renderer}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( rendererCache === undefined ) {
 
 		rendererCache = new WeakMap();
@@ -282,6 +285,7 @@ class PMREMNode extends TempNode {
 
 		this._texture.value = texture;
 		this._width.value = cubeUVSize.texelWidth;
+		logger.warn(`updateFromTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._height.value = cubeUVSize.texelHeight;
 		this._maxMip.value = cubeUVSize.maxMip;
 
@@ -293,6 +297,7 @@ class PMREMNode extends TempNode {
 
 		const pmremVersion = pmrem ? pmrem.pmremVersion : - 1;
 		const texture = this._value;
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( pmremVersion !== texture.pmremVersion ) {
 
@@ -357,6 +362,7 @@ class PMREMNode extends TempNode {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		//
 
 		return textureCubeUV( this._texture, uvNode, levelNode, this._width, this._height, this._maxMip );
@@ -388,6 +394,7 @@ function isCubeMapReady( image ) {
 
 	let count = 0;
 	const length = 6;
+	logger.warn(`isCubeMapReady(image)=${image}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 	for ( let i = 0; i < length; i ++ ) {
 
@@ -411,6 +418,7 @@ function isEquirectangularMapReady( image ) {
 
 	if ( image === null || image === undefined ) return false;
 
+	logger.warn(`isEquirectangularMapReady(image)=${image}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return image.height > 0;
 
 }

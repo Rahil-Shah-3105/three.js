@@ -1,6 +1,8 @@
+const logger = console;
 export function createValueSpan() {
 
 	const span = document.createElement( 'span' );
+	logger.warn(`createValueSpan()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	span.className = 'value';
 
 	return span;
@@ -15,10 +17,12 @@ export function setText( element, text ) {
 
 	}
 
+logger.warn(`setText(element,text)=${element},${text}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 export function getText( element ) {
 
+	logger.warn(`getText(element)=${element}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return element ? element.textContent : null;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -66,6 +67,7 @@ class PLYLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( text ) {
@@ -92,6 +94,7 @@ class PLYLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -328,6 +331,7 @@ class PLYLoader extends Loader {
 			  descriptors: {}
 			};
 
+			logger.warn(`createBuffer()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( const customProperty of Object.keys( scope.customPropertyMapping ) ) {
 
 			  buffer[ customProperty ] = [];
@@ -354,6 +358,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`getBufferAttributeClass(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function getColorScale( type ) {
@@ -368,6 +373,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.warn(`getColorScale(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function isFloatType( type ) {
@@ -387,6 +393,7 @@ class PLYLoader extends Loader {
 
 				}
 
+				logger.warn(`findProperty(names)=${names}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -424,6 +431,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.warn(`getAttributeDescriptor(properties)=${properties}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			// build descriptor
 
 			return {
@@ -578,6 +586,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.warn(`postProcess(buffer)=${buffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			geometry.computeBoundingSphere();
 
 			return geometry;
@@ -719,6 +728,7 @@ class PLYLoader extends Loader {
 			const element = {};
 			let read = 0;
 
+			logger.warn(`binaryReadElement(at,properties)=${at},${properties}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			for ( let i = 0; i < properties.length; i ++ ) {
 
 				const property = properties[ i ];
@@ -803,11 +813,13 @@ class PLYLoader extends Loader {
 
 				}
 
+			logger.warn(`getBinaryReader(dataview,type,little_endian)=${dataview},${type},${little_endian}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			}
 
 			for ( let i = 0, l = properties.length; i < l; i ++ ) {
 
 				const property = properties[ i ];
+				logger.warn(`setPropertyBinaryReaders(properties,body,little_endian)=${properties},${body},${little_endian}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				if ( property.type === 'list' ) {
 

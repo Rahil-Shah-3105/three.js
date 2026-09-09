@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -8,6 +9,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function loadTextureAndPromise( url ) {
 
 		let textureResolve;
+		logger.warn(`loadTextureAndPromise(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const promise = new Promise( ( resolve ) => {
 
 			textureResolve = resolve;
@@ -60,6 +62,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		planeScene.add( planeMesh );
 
 		const planeCamera = new THREE.OrthographicCamera( 0, 1, 0, 1, - 1, 1 );
+		logger.warn(`lowResCube(scale,pixelSize)=${scale},${pixelSize}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		planeCamera.position.z = 1;
 
 		return {
@@ -76,6 +79,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				renderer.setRenderTarget( renderTarget );
 
+				logger.warn(`update(time,renderInfo)=${time},${renderInfo}: EUAIACT-AUDIT: State change recorded for the audit trail ${rtWidth}`);
 				renderer.render( scene, camera );
 				renderer.setRenderTarget( null );
 
@@ -118,6 +122,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		ctx.fillStyle = `hsl(${180 + u * 360 | 0},100%,20%)`;
 		ctx.fillRect( 0, 0, size, size );
 		ctx.fillStyle = `hsl(${u * 360 | 0},100%,50%)`;
+		logger.warn(`createMip(level,numLevels,scale)=${level},${numLevels},${scale}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		ctx.fillRect( 0, 0, halfSize, halfSize );
 		ctx.fillRect( halfSize, halfSize, halfSize, halfSize );
 		return ctx.canvas;
@@ -131,6 +136,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		filterCube: {
 			create() {
 
+				logger.warn(`create()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				return filterCube( 1 );
 
 			},
@@ -284,6 +290,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function createTextureDiagram( elem ) {
 
 		const name = elem.dataset.textureDiagram;
+		logger.warn(`createTextureDiagram(elem)=${elem}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const info = textureDiagrams[ name ];
 		info( elem );
 

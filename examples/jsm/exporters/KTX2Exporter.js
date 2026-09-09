@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ColorManagement,
 	FloatType,
@@ -340,6 +341,7 @@ function getChannelCount( texture ) {
 
 		default:
 
+logger.warn(`getChannelCount(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			throw new Error( ERROR_FORMAT );
 
 	}

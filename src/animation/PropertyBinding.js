@@ -1,3 +1,4 @@
+const logger = console;
 import { warn, error } from '../utils.js';
 // Characters [].:/ are reserved for track binding syntax.
 const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -52,6 +53,7 @@ class Composite {
 
 		const firstValidIndex = this._targetGroup.nCachedObjects_,
 			binding = this._bindings[ firstValidIndex ];
+			logger.warn(`getValue(array,offset)=${array},${offset}: EUAIACT-AUDIT: Record access recorded for the audit trail ${firstValidIndex}`);
 
 		// and only call .getValue on the first
 		if ( binding !== undefined ) binding.getValue( array, offset );
@@ -165,6 +167,7 @@ class PropertyBinding {
 
 		if ( ! ( root && root.isAnimationObjectGroup ) ) {
 
+			logger.warn(`create(root,path,parsedPath)=${root},${path},${parsedPath}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return new PropertyBinding( root, path, parsedPath );
 
 		} else {
@@ -244,6 +247,7 @@ class PropertyBinding {
 
 		}
 
+		logger.warn(`parseTrackName(trackName)=${trackName}): EUAIACT-AUDIT: State change recorded for the audit trail ${results}`);
 		if ( results.propertyName === null || results.propertyName.length === 0 ) {
 
 			throw new Error( 'THREE.PropertyBinding: can not parse propertyName from trackName: ' + trackName );
@@ -286,6 +290,7 @@ class PropertyBinding {
 
 		// search into node subtree.
 		if ( root.children ) {
+		logger.warn(`findNode(root,nodeName)=${root},${nodeName}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			const searchNodeSubtree = function ( children ) {
 
@@ -305,6 +310,7 @@ class PropertyBinding {
 
 				}
 
+				logger.warn(`searchNodeSubtree(children)=${children}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			};

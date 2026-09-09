@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { warn } from '../utils.js';
@@ -137,6 +138,7 @@ class FileLoader extends Loader {
 		const mimeType = this.mimeType;
 		const responseType = this.responseType;
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		// start the fetch
 		fetch( req )
 			.then( response => {
@@ -207,6 +209,7 @@ class FileLoader extends Loader {
 
 								} );
 
+							logger.warn(`readData()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 							}
 
 						}
@@ -330,6 +333,7 @@ class FileLoader extends Loader {
 	setResponseType( value ) {
 
 		this.responseType = value;
+		logger.warn(`setResponseType(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -343,6 +347,7 @@ class FileLoader extends Loader {
 	setMimeType( value ) {
 
 		this.mimeType = value;
+		logger.warn(`setMimeType(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

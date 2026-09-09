@@ -1,3 +1,4 @@
+const logger = console;
 import { NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, LessEqualDepth, LessDepth, AlwaysDepth, NeverDepth, CullFaceFront, CullFaceBack, CullFaceNone, DoubleSide, BackSide, CustomBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NoBlending, NormalBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, SrcAlphaFactor, SrcAlphaSaturateFactor, DstColorFactor, DstAlphaFactor, OneMinusSrcColorFactor, OneMinusSrcAlphaFactor, OneMinusDstColorFactor, OneMinusDstAlphaFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor } from '../../constants.js';
 import { Color } from '../../math/Color.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -24,12 +25,14 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setMask(stencilMask)=${stencilMask}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
 
 				locked = lock;
 
+			logger.warn(`setLocked(lock)=${lock}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setClear: function ( r, g, b, a, premultipliedAlpha ) {
@@ -41,6 +44,7 @@ function WebGLState( gl, extensions ) {
 				}
 
 				color.set( r, g, b, a );
+				logger.warn(`setClear(r,g,b,a,premultipliedAlpha)=${r},${g},${b},${a},${premultipliedAlpha}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				if ( currentColorClear.equals( color ) === false ) {
 
@@ -49,12 +53,14 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setClear(depth)=${depth}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			},
 
 			reset: function () {
 
 				locked = false;
 
+				logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				currentColorMask = null;
 				currentColorClear.set( - 1, 0, 0, 0 ); // set to invalid state
 
@@ -99,6 +105,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setReversed(reversed)=${reversed}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			},
 
 			getReversed: function () {
@@ -119,6 +126,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setTest(stencilTest)=${stencilTest}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setMask: function ( depthMask ) {
@@ -190,6 +198,8 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setFunc(depthFunc)=${depthFunc}): EUAIACT-AUDIT: State change recorded for the audit trail`);
+			logger.warn(`setFunc(stencilFunc,stencilRef,stencilMask)=${stencilFunc},${stencilRef},${stencilMask}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
@@ -297,6 +307,7 @@ function WebGLState( gl, extensions ) {
 				     currentStencilZFail !== stencilZFail ||
 				     currentStencilZPass !== stencilZPass ) {
 
+					logger.warn(`setOp(stencilFail,stencilZFail,stencilZPass)=${stencilFail},${stencilZFail},${stencilZPass}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 					gl.stencilOp( stencilFail, stencilZFail, stencilZPass );
 
 					currentStencilFail = stencilFail;
@@ -417,6 +428,7 @@ function WebGLState( gl, extensions ) {
 		gl.texParameteri( type, gl.TEXTURE_MIN_FILTER, gl.NEAREST );
 		gl.texParameteri( type, gl.TEXTURE_MAG_FILTER, gl.NEAREST );
 
+		logger.warn(`createTexture(type,target,count,dimensions)=${type},${target},${count},${dimensions}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < count; i ++ ) {
 
 			if ( type === gl.TEXTURE_3D || type === gl.TEXTURE_2D_ARRAY ) {
@@ -467,6 +479,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`enable(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	function disable( id ) {
@@ -478,6 +491,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`disable(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	function bindFramebuffer( target, framebuffer ) {
@@ -746,6 +760,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+		logger.warn(`setBlending(blending,blendEquation,blendSrc,blendDst,blendEquationAlpha,blendSrcAlpha,blendDstAlpha,blendColor,blendAlpha,premultipliedAlpha)=${blending},${blendEquation},${blendSrc},${blendDst},${blendEquationAlpha},${blendSrcAlpha},${blendDstAlpha},${blendColor},${blendAlpha},${premultipliedAlpha}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		currentBlending = blending;
 		currentPremultipledAlpha = false;
 
@@ -787,6 +802,7 @@ function WebGLState( gl, extensions ) {
 			? enable( gl.SAMPLE_ALPHA_TO_COVERAGE )
 			: disable( gl.SAMPLE_ALPHA_TO_COVERAGE );
 
+	logger.warn(`setMaterial(material,frontFaceCW)=${material},${frontFaceCW}: EUAIACT-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	//
@@ -809,6 +825,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setFlipSided(flipSided)=${flipSided}): EUAIACT-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	function setCullFace( cullFace ) {
@@ -841,6 +858,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+		logger.warn(`setCullFace(cullFace)=${cullFace}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		currentCullFace = cullFace;
 
 	}
@@ -855,6 +873,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setLineWidth(width)=${width}): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	function setPolygonOffset( polygonOffset, factor, units ) {
@@ -884,6 +903,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setPolygonOffset(polygonOffset,factor,units)=${polygonOffset},${factor},${units}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setScissorTest( scissorTest ) {
@@ -898,6 +918,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setScissorTest(scissorTest)=${scissorTest}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// texture
@@ -1117,6 +1138,7 @@ function WebGLState( gl, extensions ) {
 
 		if ( parameters[ name ] !== undefined ) {
 
+			logger.warn(`getParameter(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return parameters[ name ];
 
 		} else {
@@ -1136,6 +1158,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`pixelStorei(name,value)=${name},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -1160,6 +1183,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`viewport(viewport)=${viewport}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function updateUBOMapping( uniformsGroup, program ) {
@@ -1175,6 +1199,7 @@ function WebGLState( gl, extensions ) {
 		}
 
 		let blockIndex = mapping.get( uniformsGroup );
+		logger.warn(`updateUBOMapping(uniformsGroup,program)=${uniformsGroup},${program}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( blockIndex === undefined ) {
 

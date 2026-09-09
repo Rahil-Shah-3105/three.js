@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments } from '../objects/LineSegments.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -126,6 +127,7 @@ class SkeletonHelper extends LineSegments {
 		}
 
 		geometry.getAttribute( 'position' ).needsUpdate = true;
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		super.updateMatrixWorld( force );
 
@@ -150,6 +152,7 @@ class SkeletonHelper extends LineSegments {
 
 		}
 
+		logger.warn(`setColors(color1,color2)=${color1},${color2}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		colorAttribute.needsUpdate = true;
 
 		return this;
@@ -182,6 +185,7 @@ function getBoneList( object ) {
 
 	}
 
+	logger.warn(`getBoneList(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	for ( let i = 0; i < object.children.length; i ++ ) {
 
 		boneList.push( ...getBoneList( object.children[ i ] ) );

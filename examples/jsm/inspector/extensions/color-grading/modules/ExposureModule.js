@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -50,6 +51,7 @@ export class ExposureModule extends Module {
 		}
 
 		target[ 0 ] = cr;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = cg;
 		target[ 2 ] = cb;
 		return target;
@@ -59,6 +61,7 @@ export class ExposureModule extends Module {
 	reset() {
 
 		this.params.exposure = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -68,6 +71,7 @@ export class ExposureModule extends Module {
 
 		this.exposureControl._setValue( this.params.exposure );
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

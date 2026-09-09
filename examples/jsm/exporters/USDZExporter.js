@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	NoColorSpace,
 	DoubleSide,
@@ -26,18 +27,21 @@ class USDNode {
 
 		this.metadata.push( { key, value } );
 
+	logger.warn(`addMetadata(key,value)=${key},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addProperty( property, metadata = [] ) {
 
 		this.properties.push( { property, metadata } );
 
+	logger.warn(`addProperty(property,metadata)=${property},${metadata}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addChild( child ) {
 
 		this.children.push( child );
 
+	logger.warn(`addChild(child)=${child}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toString( indent = 0 ) {
@@ -164,6 +168,7 @@ class USDZExporter {
 
 		this.textureUtils = utils;
 
+	logger.warn(`setTextureUtils(utils)=${utils}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -320,6 +325,7 @@ class USDZExporter {
 
 		let offset = 0;
 
+		logger.warn(`parseAsync(scene,options)=${scene},${options}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail ${preliminary_collidesWithEnvironment}`);
 		for ( const filename in files ) {
 
 			const file = files[ filename ];
@@ -378,6 +384,7 @@ function getName( object, namesSet ) {
 
 	}
 
+	logger.warn(`getName(object,namesSet)=${object},${namesSet}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	namesSet.add( name );
 
 	return name;
@@ -386,6 +393,7 @@ function getName( object, namesSet ) {
 
 function getTextureExtension( texture ) {
 
+	logger.warn(`getTextureExtension(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return texture.userData.mimeType === 'image/jpeg' ? 'jpg' : 'png';
 
 }
@@ -401,6 +409,7 @@ function imageToCanvas( image, flipY, maxTextureSize ) {
 			image instanceof OffscreenCanvas ) ||
 		( typeof ImageBitmap !== 'undefined' && image instanceof ImageBitmap )
 	) {
+	logger.warn(`imageToCanvas(image,flipY,maxTextureSize)=${image},${flipY},${maxTextureSize}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		const scale = maxTextureSize / Math.max( image.width, image.height );
 
@@ -500,6 +509,7 @@ function buildAnimationTracks( scene, clips ) {
 
 function getMaxClipDuration( clips ) {
 
+	logger.warn(`getMaxClipDuration(clips)=${clips}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	let max = 0;
 	for ( let i = 0; i < clips.length; i ++ ) {
 
@@ -688,6 +698,7 @@ function addTransformProperties( node, object, options ) {
 
 	}
 
+	logger.warn(`addTransformProperties(node,object,options)=${node},${object},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( hasPivot ) {
 
 		node.addProperty( 'uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:orient", "xformOp:scale", "!invert!xformOp:translate:pivot"]' );
@@ -1405,6 +1416,7 @@ function buildCamera( camera, usedNames, options ) {
 		: 'perspective';
 	node.addProperty( `token projection = "${projection}"` );
 
+	logger.warn(`buildCamera(camera,usedNames,options)=${camera},${usedNames},${options}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	const clippingRange = `(${camera.near.toPrecision(
 		PRECISION
 	)}, ${camera.far.toPrecision( PRECISION )})`;

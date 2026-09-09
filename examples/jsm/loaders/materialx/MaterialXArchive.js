@@ -1,3 +1,4 @@
+const logger = console;
 import { unzipSync } from '../../libs/fflate.module.js';
 
 const _textDecoder = new TextDecoder();
@@ -51,6 +52,7 @@ function readMtlxArchive( buffer ) {
 
 	}
 
+	logger.warn(`readMtlxArchive(buffer)=${buffer}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const text = _textDecoder.decode( fileMap.get( mtlxPath ) );
 	return { text, mtlxPath, files: fileMap };
 
@@ -62,6 +64,7 @@ function createArchiveResolver( files ) {
 
 	const getFile = ( uri ) => {
 
+		logger.warn(`getFile(uri)=${uri}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const normalized = normalizePath( decodeURI( uri ) );
 		if ( files.has( normalized ) ) return files.get( normalized );
 
@@ -89,6 +92,7 @@ function createArchiveResolver( files ) {
 
 	};
 
+	logger.warn(`createArchiveResolver(files)=${files}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const dispose = () => {
 
 		for ( const objectUrl of objectUrlCache.values() ) {

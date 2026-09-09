@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CullFaceNone, CullFaceBack, CullFaceFront, DoubleSide, BackSide,
 	NormalBlending, NoBlending, CustomBlending, AddEquation,
@@ -156,6 +157,7 @@ class WebGLState {
 	enable( id ) {
 
 		const { enabled } = this;
+		logger.warn(`enable(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 
 		if ( enabled[ id ] !== true ) {
 
@@ -177,6 +179,7 @@ class WebGLState {
 	disable( id ) {
 
 		const { enabled } = this;
+		logger.warn(`disable(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 
 		if ( enabled[ id ] !== false ) {
 
@@ -216,6 +219,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setFlipSided(flipSided)=${flipSided}): EUAIACT-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	/**
@@ -259,6 +263,7 @@ class WebGLState {
 
 		}
 
+		logger.warn(`setCullFace(cullFace)=${cullFace}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.currentCullFace = cullFace;
 
 	}
@@ -274,6 +279,7 @@ class WebGLState {
 	setLineWidth( width ) {
 
 		const { currentLineWidth, gl } = this;
+		logger.warn(`setLineWidth(width)=${width}): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		if ( width !== currentLineWidth ) {
 
@@ -298,6 +304,7 @@ class WebGLState {
 
 		}
 
+		logger.warn(`setMRTBlending(textures,mrt,material)=${textures},${mrt},${material}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < textures.length; i ++ ) {
 
 			const texture = textures[ i ];
@@ -587,6 +594,7 @@ class WebGLState {
 
 		}
 
+		logger.warn(`setBlending(blending,blendEquation,blendSrc,blendDst,blendEquationAlpha,blendSrcAlpha,blendDstAlpha,blendColor,blendAlpha,premultipliedAlpha)=${blending},${blendEquation},${blendSrc},${blendDst},${blendEquationAlpha},${blendSrcAlpha},${blendDstAlpha},${blendColor},${blendAlpha},${premultipliedAlpha}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.currentBlending = blending;
 		this.currentPremultipledAlpha = false;
 
@@ -610,6 +618,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setColorMask(colorMask)=${colorMask}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -620,6 +629,7 @@ class WebGLState {
 	setDepthTest( depthTest ) {
 
 		const { gl } = this;
+		logger.warn(`setDepthTest(depthTest)=${depthTest}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( depthTest ) {
 
@@ -659,6 +669,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setReversedDepth(reversed)=${reversed}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -679,6 +690,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setDepthMask(depthMask)=${depthMask}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -749,6 +761,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setDepthFunc(depthFunc)=${depthFunc}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -787,6 +800,7 @@ class WebGLState {
 	viewport( x, y, width, height ) {
 
 		const viewport = this._tempVec4.set( x, y, width, height );
+		logger.warn(`viewport(x,y,width,height)=${x},${y},${width},${height}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 
 		if ( this.currentViewport.equals( viewport ) === false ) {
 
@@ -807,6 +821,7 @@ class WebGLState {
 	setScissorTest( boolean ) {
 
 		const gl = this.gl;
+		logger.warn(`setScissorTest(boolean)=${boolean}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( boolean ) {
 
@@ -828,6 +843,7 @@ class WebGLState {
 	setStencilTest( stencilTest ) {
 
 		const { gl } = this;
+		logger.warn(`setStencilTest(stencilTest)=${stencilTest}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( stencilTest ) {
 
@@ -859,6 +875,7 @@ class WebGLState {
 
 		}
 
+	logger.warn(`setStencilMask(stencilMask)=${stencilMask}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -877,6 +894,7 @@ class WebGLState {
 			 this.currentStencilRef !== stencilRef ||
 			 this.currentStencilFuncMask !== stencilMask ) {
 
+			logger.warn(`setStencilFunc(stencilFunc,stencilRef,stencilMask)=${stencilFunc},${stencilRef},${stencilMask}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			this.gl.stencilFunc( stencilFunc, stencilRef, stencilMask );
 
 			this.currentStencilFunc = stencilFunc;
@@ -904,6 +922,7 @@ class WebGLState {
 			 this.currentStencilZFail !== stencilZFail ||
 			 this.currentStencilZPass !== stencilZPass ) {
 
+			logger.warn(`setStencilOp(stencilFail,stencilZFail,stencilZPass)=${stencilFail},${stencilZFail},${stencilZPass}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			this.gl.stencilOp( stencilFail, stencilZFail, stencilZPass );
 
 			this.currentStencilFail = stencilFail;
@@ -998,6 +1017,7 @@ class WebGLState {
 	setPolygonOffset( polygonOffset, factor, units ) {
 
 		const { gl } = this;
+		logger.warn(`setPolygonOffset(polygonOffset,factor,units)=${polygonOffset},${factor},${units}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( polygonOffset ) {
 
@@ -1056,6 +1076,7 @@ class WebGLState {
 
 		const gl = this.gl;
 
+		logger.warn(`setVertexState(vao,indexBuffer)=${vao},${indexBuffer}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.currentVAO !== vao || this.currentIndex !== indexBuffer ) {
 
 			gl.bindVertexArray( vao );
@@ -1087,6 +1108,7 @@ class WebGLState {
 		gl.bindVertexArray( null );
 		gl.bindBuffer( gl.ELEMENT_ARRAY_BUFFER, null );
 
+		logger.warn(`resetVertexState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.currentVAO = null;
 		this.currentIndex = null;
 
@@ -1349,6 +1371,7 @@ class WebGLState {
 		const { gl, parameters } = this;
 
 		if ( parameters[ name ] !== undefined ) {
+		logger.warn(`getParameter(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			return parameters[ name ];
 
@@ -1369,6 +1392,7 @@ class WebGLState {
 	pixelStorei( name, value ) {
 
 		const { gl, parameters } = this;
+		logger.warn(`pixelStorei(name,value)=${name},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( parameters[ name ] !== value ) {
 
@@ -1494,6 +1518,7 @@ class WebGLState {
 		// re-apply reversed depth if used by the renderer
 
 		this.currentDepthReversed = false;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.backend.renderer.reversedDepthBuffer === true ) {
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { EPSILON, Fn, If, abs, convertToTexture, dFdx, dFdy, dot, exp, float, floor, fwidth, getViewPosition, ivec2, luminance, max, min, mix, nodeObject, normalize, passTexture, screenCoordinate, select, smoothstep, sqrt, struct, texture, textureLoad, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, velocity, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 import { DepthTexture, HalfFloatType, Matrix4, NodeMaterial, NodeUpdateType, QuadMesh, RenderTarget, RendererUtils, TempNode, Vector2, Vector3 } from 'three/webgpu';
 import { ENV_RAY_LENGTH, ENV_RAY_LENGTH_THRESHOLD } from '../utils/SpecularHelpers.js';
@@ -456,6 +457,7 @@ function bindTemporalCameraUniforms( camera ) {
 
 		worldMatrix.value.copy( cam.matrixWorld );
 		viewMatrix.value.copy( cam.matrixWorldInverse );
+		logger.warn(`updateFromCamera(cam)=${cam}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		projectionMatrix.value.copy( cam.projectionMatrix );
 		projectionMatrixInverse.value.copy( cam.projectionMatrixInverse );
 		worldPosition.value.copy( cam.position );
@@ -618,6 +620,7 @@ class TemporalReprojectNode extends TempNode {
 
 	setSize( width, height ) {
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		if ( width === null || height === null ) return;
 
 		this._historyRenderTarget.setSize( width, height );
@@ -629,6 +632,7 @@ class TemporalReprojectNode extends TempNode {
 
 	setViewOffset() {
 
+		logger.warn(`setViewOffset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.camera.updateProjectionMatrix();
 		this._originalProjectionMatrix.copy( this.camera.projectionMatrix );
 		velocity.setProjectionMatrix( this._originalProjectionMatrix );
@@ -638,6 +642,7 @@ class TemporalReprojectNode extends TempNode {
 	clearViewOffset() {
 
 		velocity.setProjectionMatrix( null );
+		logger.warn(`clearViewOffset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -712,6 +717,7 @@ class TemporalReprojectNode extends TempNode {
 		const srcW = currentDepth.image !== null && currentDepth.image !== undefined ? currentDepth.image.width : 0;
 		const srcH = currentDepth.image !== null && currentDepth.image !== undefined ? currentDepth.image.height : 0;
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		if ( srcW > 0 && srcH > 0 ) {
 
 			renderer.copyTextureToTexture( currentDepth, this._historyRenderTarget.depthTexture );
@@ -753,6 +759,7 @@ class TemporalReprojectNode extends TempNode {
 		this._resolveMaterial.fragmentNode = this._buildResolve();
 		this._resolveMaterial.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._buildSeed( sharedContext );
 
 		return this._textureNode;
@@ -978,6 +985,7 @@ class TemporalReprojectNode extends TempNode {
 			? source.getRenderTarget().texture
 			: source;
 		this._syncHistoryTextureBinding();
+		logger.warn(`setHistoryTexture(source)=${source}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 

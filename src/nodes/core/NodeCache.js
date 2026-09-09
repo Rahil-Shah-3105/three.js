@@ -1,3 +1,4 @@
+const logger = console;
 let _id = 0;
 
 /**
@@ -48,6 +49,7 @@ class NodeCache {
 
 		let data = this.nodesData.get( node );
 
+		logger.warn(`getData(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( data === undefined && this.parent !== null ) {
 
 			data = this.parent.getData( node );

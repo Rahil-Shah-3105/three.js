@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, LinearFilter, NearestFilter, RenderTarget, Texture, Vector2, QuadMesh, NodeMaterial, TempNode, RendererUtils } from 'three/webgpu';
 import { abs, Fn, NodeUpdateType, uv, uniform, convertToTexture, vec2, vec4, passTexture, max, step, dot, float, texture, If, Loop, int, Break, sqrt, sign, mix, context } from 'three/tsl';
 
@@ -225,6 +226,7 @@ class SMAANode extends TempNode {
 		this._invSize.value.set( 1 / width, 1 / height );
 
 		this._renderTargetEdges.setSize( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._renderTargetWeights.setSize( width, height );
 		this._renderTargetBlend.setSize( width, height );
 
@@ -269,6 +271,7 @@ class SMAANode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -663,6 +666,7 @@ class SMAANode extends TempNode {
 
 		this._materialBlend.contextNode = sharedContext;
 		this._materialBlend.fragmentNode = SMAABlend();
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._materialBlend.needsUpdate = true;
 
 		return this._textureNode;

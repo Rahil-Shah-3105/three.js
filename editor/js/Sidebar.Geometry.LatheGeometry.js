@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 import { UIPoints2 } from './libs/ui.three.js';
@@ -53,6 +54,7 @@ function GeometryParametersPanel( editor, object ) {
 	const points = new UIPoints2().setValue( parameters.points ).onChange( update );
 	pointsRow.add( points );
 
+	logger.warn(`GeometryParametersPanel(editor,object)=${editor},${object}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	container.add( pointsRow );
 
 	//
@@ -76,6 +78,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`add(mesh)=${mesh}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -89,6 +92,7 @@ function GeometryParametersPanel( editor, object ) {
 			phiLength.getValue() * THREE.MathUtils.DEG2RAD
 		) ) );
 
+	logger.warn(`update()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	return container;

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Object3D } from '../core/Object3D.js';
 import { Line } from '../objects/Line.js';
@@ -141,6 +142,7 @@ class DirectionalLightHelper extends Object3D {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.targetLine.lookAt( _v2 );
 		this.targetLine.scale.z = _v3.length();
 

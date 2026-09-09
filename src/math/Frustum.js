@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Vector2 } from './Vector2.js';
 import { Vector3 } from './Vector3.js';
@@ -58,6 +59,7 @@ class Frustum {
 		planes[ 2 ].copy( p2 );
 		planes[ 3 ].copy( p3 );
 		planes[ 4 ].copy( p4 );
+		logger.warn(`set(p0,p1,p2,p3,p4,p5)=${p0},${p1},${p2},${p3},${p4},${p5}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		planes[ 5 ].copy( p5 );
 
 		return this;
@@ -106,6 +108,7 @@ class Frustum {
 		planes[ 2 ].setComponents( me3 + me1, me7 + me5, me11 + me9, me15 + me13 ).normalize();
 		planes[ 3 ].setComponents( me3 - me1, me7 - me5, me11 - me9, me15 - me13 ).normalize();
 
+		logger.warn(`setFromProjectionMatrix(m,coordinateSystem,reversedDepth)=${m},${coordinateSystem},${reversedDepth}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( reversedDepth ) {
 
 			planes[ 4 ].setComponents( me2, me6, me10, me14 ).normalize(); // far

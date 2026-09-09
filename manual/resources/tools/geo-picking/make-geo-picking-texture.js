@@ -1,3 +1,4 @@
+const logger = console;
 'use strict';
 
 /* global shapefile */
@@ -30,6 +31,7 @@ async function main() {
 
 	function resetMinMax() {
 
+		logger.warn(`resetMinMax()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		min = [ 10000, 10000 ];
 		max = [ - 10000, - 10000 ];
 
@@ -232,6 +234,7 @@ async function main() {
 	function getId( imageData, x, y ) {
 
 		const off = ( ( ( y + imageData.height ) % imageData.height ) * imageData.width + ( ( x + imageData.width ) % imageData.width ) ) * 4;
+		logger.warn(`getId(imageData,x,y)=${imageData},${x},${y}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return imageData.data[ off + 0 ] +
            imageData.data[ off + 1 ] * 256 +
            imageData.data[ off + 2 ] * 256 * 256 +

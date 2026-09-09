@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	Bone,
@@ -147,6 +148,7 @@ class GLTFLoader extends Loader {
 
 			return new GLTFMaterialsClearcoatExtension( parser );
 
+		logger.warn(`register()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		this.register( function ( parser ) {
@@ -315,6 +317,7 @@ class GLTFLoader extends Loader {
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
 		loader.setRequestHeader( this.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setWithCredentials( this.withCredentials );
 
 		loader.load( url, function ( data ) {
@@ -337,6 +340,7 @@ class GLTFLoader extends Loader {
 
 		}, onProgress, _onError );
 
+	logger.warn(`load(url,onProgress,_onError)=${url},${onProgress},${_onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -349,6 +353,7 @@ class GLTFLoader extends Loader {
 	setDRACOLoader( dracoLoader ) {
 
 		this.dracoLoader = dracoLoader;
+		logger.warn(`setDRACOLoader(dracoLoader)=${dracoLoader}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -363,6 +368,7 @@ class GLTFLoader extends Loader {
 	setKTX2Loader( ktx2Loader ) {
 
 		this.ktx2Loader = ktx2Loader;
+		logger.warn(`setKTX2Loader(ktx2Loader)=${ktx2Loader}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -377,6 +383,7 @@ class GLTFLoader extends Loader {
 	setMeshoptDecoder( meshoptDecoder ) {
 
 		this.meshoptDecoder = meshoptDecoder;
+		logger.warn(`setMeshoptDecoder(meshoptDecoder)=${meshoptDecoder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -391,6 +398,7 @@ class GLTFLoader extends Loader {
 	 */
 	register( callback ) {
 
+		logger.warn(`register(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.pluginCallbacks.indexOf( callback ) === - 1 ) {
 
 			this.pluginCallbacks.push( callback );
@@ -409,6 +417,7 @@ class GLTFLoader extends Loader {
 	 */
 	unregister( callback ) {
 
+		logger.warn(`unregister(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.pluginCallbacks.indexOf( callback ) !== - 1 ) {
 
 			this.pluginCallbacks.splice( this.pluginCallbacks.indexOf( callback ), 1 );
@@ -560,6 +569,7 @@ class GLTFLoader extends Loader {
 	 */
 	parseAsync( data, path ) {
 
+		logger.warn(`parseAsync(data,path)=${data},${path}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		const scope = this;
 
 		return new Promise( function ( resolve, reject ) {
@@ -584,24 +594,28 @@ function GLTFRegistry() {
 
 			return objects[ key ];
 
+		logger.warn(`get(key)=${key}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		add: function ( key, object ) {
 
 			objects[ key ] = object;
 
+		logger.warn(`add(key,object)=${key},${object}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		},
 
 		remove: function ( key ) {
 
 			delete objects[ key ];
 
+		logger.warn(`remove(key)=${key}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		},
 
 		removeAll: function () {
 
 			objects = {};
 
+		logger.warn(`removeAll()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	};
@@ -616,6 +630,7 @@ function getMaterialExtension( parser, materialIndex, extensionName ) {
 
 	const materialDef = parser.json.materials[ materialIndex ];
 
+	logger.warn(`getMaterialExtension(parser,materialIndex,extensionName)=${parser},${materialIndex},${extensionName}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( materialDef.extensions && materialDef.extensions[ extensionName ] ) {
 
 		return materialDef.extensions[ extensionName ];
@@ -765,6 +780,7 @@ class GLTFLightsExtension {
 
 		if ( type !== 'light' ) return;
 
+		logger.warn(`getDependency(type,index)=${type},${index}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._loadLight( index );
 
 	}
@@ -776,6 +792,7 @@ class GLTFLightsExtension {
 		const json = parser.json;
 		const nodeDef = json.nodes[ nodeIndex ];
 		const lightDef = ( nodeDef.extensions && nodeDef.extensions[ this.name ] ) || {};
+		logger.warn(`createNodeAttachment(nodeIndex)=${nodeIndex}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const lightIndex = lightDef.light;
 
 		if ( lightIndex === undefined ) return null;
@@ -1472,6 +1489,7 @@ class GLTFTextureBasisUExtension {
 		const extension = textureDef.extensions[ this.name ];
 		const loader = parser.options.ktx2Loader;
 
+		logger.warn(`loadTexture(textureIndex)=${textureIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( ! loader ) {
 
 			if ( json.extensionsRequired && json.extensionsRequired.indexOf( this.name ) >= 0 ) {
@@ -1607,6 +1625,7 @@ class GLTFMeshoptCompression {
 
 		const json = this.parser.json;
 		const bufferView = json.bufferViews[ index ];
+		logger.warn(`loadBufferView(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( bufferView.extensions && bufferView.extensions[ this.name ] ) {
 
@@ -1743,6 +1762,7 @@ class GLTFMeshGpuInstancing {
 
 		}
 
+		logger.warn(`createNodeMesh(nodeIndex)=${nodeIndex}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		pending.push( this.parser.createNodeMesh( nodeIndex ) );
 
 		return Promise.all( pending ).then( results => {
@@ -2316,6 +2336,7 @@ const ALPHA_MODES = {
  */
 function createDefaultMaterial( cache ) {
 
+	logger.warn(`createDefaultMaterial(cache)=${cache}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( cache[ 'DefaultMaterial' ] === undefined ) {
 
 		cache[ 'DefaultMaterial' ] = new MeshStandardMaterial( {
@@ -2338,6 +2359,7 @@ function addUnknownExtensionsToUserData( knownExtensions, object, objectDef ) {
 
 	// Add unknown glTF extensions to an object's userData.
 
+	logger.warn(`addUnknownExtensionsToUserData(knownExtensions,object,objectDef)=${knownExtensions},${object},${objectDef}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( const name in objectDef.extensions ) {
 
 		if ( knownExtensions[ name ] === undefined ) {
@@ -2408,6 +2430,7 @@ function addMorphTargets( geometry, targets, parser ) {
 	const pendingNormalAccessors = [];
 	const pendingColorAccessors = [];
 
+	logger.warn(`addMorphTargets(geometry,targets,parser)=${geometry},${targets},${parser}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0, il = targets.length; i < il; i ++ ) {
 
 		const target = targets[ i ];
@@ -2485,6 +2508,7 @@ function updateMorphTargets( mesh, meshDef ) {
 
 	}
 
+	logger.warn(`updateMorphTargets(mesh,meshDef)=${mesh},${meshDef}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	// .extras has user-defined data, so check that .extras.targetNames is an array.
 	if ( meshDef.extras && Array.isArray( meshDef.extras.targetNames ) ) {
 
@@ -2528,6 +2552,7 @@ function createPrimitiveKey( primitiveDef ) {
 
 	}
 
+	logger.warn(`createPrimitiveKey(primitiveDef)=${primitiveDef}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( primitiveDef.targets !== undefined ) {
 
 		for ( let i = 0, il = primitiveDef.targets.length; i < il; i ++ ) {
@@ -2548,6 +2573,7 @@ function createAttributesKey( attributes ) {
 
 	const keys = Object.keys( attributes ).sort();
 
+	logger.warn(`createAttributesKey(attributes)=${attributes}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0, il = keys.length; i < il; i ++ ) {
 
 		attributesKey += keys[ i ] + ':' + attributes[ keys[ i ] ] + ';';
@@ -2566,6 +2592,7 @@ function getNormalizedComponentScale( constructor ) {
 	switch ( constructor ) {
 
 		case Int8Array:
+			logger.warn(`getNormalizedComponentScale(constructor)=${constructor}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return 1 / 127;
 
 		case Uint8Array:
@@ -2590,6 +2617,7 @@ function getImageURIMimeType( uri ) {
 	if ( uri.search( /\.webp($|\?)/i ) > 0 || uri.search( /^data\:image\/webp/ ) === 0 ) return 'image/webp';
 	if ( uri.search( /\.ktx2($|\?)/i ) > 0 || uri.search( /^data\:image\/ktx2/ ) === 0 ) return 'image/ktx2';
 
+	logger.warn(`getImageURIMimeType(uri)=${uri}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return 'image/png';
 
 }
@@ -2679,12 +2707,14 @@ class GLTFParser {
 
 		this.extensions = extensions;
 
+	logger.warn(`setExtensions(extensions)=${extensions}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setPlugins( plugins ) {
 
 		this.plugins = plugins;
 
+	logger.warn(`setPlugins(plugins)=${plugins}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	parse( onLoad, onError ) {
@@ -2863,6 +2893,7 @@ class GLTFParser {
 
 			}
 
+			logger.warn(`updateMappings(original,clone)=${original},${clone}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( const [ i, child ] of original.children.entries() ) {
 
 				updateMappings( child, clone.children[ i ] );
@@ -3036,6 +3067,7 @@ class GLTFParser {
 
 		let dependencies = this.cache.get( type );
 
+		logger.warn(`getDependencies(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( ! dependencies ) {
 
 			const parser = this;
@@ -3080,6 +3112,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`loadBuffer(bufferIndex)=${bufferIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const options = this.options;
 
 		return new Promise( function ( resolve, reject ) {
@@ -3152,6 +3185,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`loadAccessor(accessorIndex)=${accessorIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( accessorDef.sparse !== undefined ) {
 
 			pendingBufferViews.push( this.getDependency( 'bufferView', accessorDef.sparse.indices.bufferView ) );
@@ -3332,8 +3366,10 @@ class GLTFParser {
 
 		} );
 
+		logger.warn(`loadTextureImage(textureIndex,sourceIndex,loader)=${textureIndex},${sourceIndex},${loader}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.textureCache[ cacheKey ] = promise;
 
+		logger.warn(`loadImageSource(sourceIndex,loader)=${sourceIndex},${loader}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return promise;
 
 	}
@@ -3723,6 +3759,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`loadMaterial(materialIndex)=${materialIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( materialDef.emissiveTexture !== undefined && materialType !== MeshBasicMaterial ) {
 
 			pending.push( parser.assignTexture( materialParams, 'emissiveMap', materialDef.emissiveTexture, SRGBColorSpace ) );
@@ -3759,6 +3796,7 @@ class GLTFParser {
 		const sanitizedName = PropertyBinding.sanitizeNodeName( originalName || '' );
 
 		if ( sanitizedName in this.nodeNamesUsed ) {
+		logger.warn(`createUniqueName(originalName)=${originalName}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			return sanitizedName + '_' + ( ++ this.nodeNamesUsed[ sanitizedName ] );
 
@@ -3783,6 +3821,7 @@ class GLTFParser {
 	 */
 	loadGeometries( primitives ) {
 
+		logger.warn(`loadGeometries(primitives)=${primitives}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const parser = this;
 		const extensions = this.extensions;
 		const cache = this.primitiveCache;
@@ -3795,6 +3834,7 @@ class GLTFParser {
 
 					return addPrimitiveAttributes( geometry, primitive, parser );
 
+				logger.warn(`createDracoPrimitive(primitive)=${primitive}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				} );
 
 		}
@@ -3883,6 +3923,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`loadMesh(meshIndex)=${meshIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		pending.push( parser.loadGeometries( primitives ) );
 
 		return Promise.all( pending ).then( async function ( results ) {
@@ -4034,6 +4075,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`loadCamera(cameraIndex)=${cameraIndex}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		if ( cameraDef.name ) camera.name = this.createUniqueName( cameraDef.name );
 
 		assignExtrasToUserData( camera, cameraDef );
@@ -4061,6 +4103,7 @@ class GLTFParser {
 
 		}
 
+		logger.warn(`loadSkin(skinIndex)=${skinIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( skinDef.inverseBindMatrices !== undefined ) {
 
 			pending.push( this.getDependency( 'accessor', skinDef.inverseBindMatrices ) );
@@ -4135,6 +4178,7 @@ class GLTFParser {
 		const pendingSamplers = [];
 		const pendingTargets = [];
 
+		logger.warn(`loadAnimation(animationIndex)=${animationIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0, il = animationDef.channels.length; i < il; i ++ ) {
 
 			const channel = animationDef.channels[ i ];
@@ -4276,6 +4320,7 @@ class GLTFParser {
 			? Promise.resolve( null )
 			: parser.getDependency( 'skin', nodeDef.skin );
 
+		logger.warn(`loadNode(nodeIndex)=${nodeIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return Promise.all( [
 			nodePending,
 			Promise.all( childPending ),
@@ -4509,6 +4554,7 @@ class GLTFParser {
 
 		const pending = [];
 
+		logger.warn(`loadScene(sceneIndex)=${sceneIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail ${nodeIds}`);
 		for ( let i = 0, il = nodeIds.length; i < il; i ++ ) {
 
 			pending.push( parser.getDependency( 'node', nodeIds[ i ] ) );
@@ -4591,6 +4637,7 @@ class GLTFParser {
 
 			}
 
+		logger.warn(`collectMorphTargets(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 
@@ -4851,6 +4898,7 @@ function computeBounds( geometry, primitiveDef, parser ) {
  */
 function addPrimitiveAttributes( geometry, primitiveDef, parser ) {
 
+	logger.warn(`addPrimitiveAttributes(geometry,primitiveDef,parser)=${geometry},${primitiveDef},${parser}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const attributes = primitiveDef.attributes;
 
 	const pending = [];

@@ -1,3 +1,4 @@
+const logger = console;
 import { Line } from '../objects/Line.js';
 import { Mesh } from '../objects/Mesh.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -73,6 +74,7 @@ class PlaneHelper extends Line {
 		this.lookAt( this.plane.normal );
 
 		this.translateZ( - this.plane.constant );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		super.updateMatrixWorld( force );
 

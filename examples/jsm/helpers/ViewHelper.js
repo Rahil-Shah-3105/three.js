@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CylinderGeometry,
 	CanvasTexture,
@@ -354,6 +355,7 @@ class ViewHelper extends Object3D {
 		 * method whenever this instance is no longer used in your app.
 		 */
 		this.dispose = function () {
+		logger.warn(`constructor(camera,domElement)=${camera},${domElement}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 			geometry.dispose();
 
@@ -433,6 +435,7 @@ class ViewHelper extends Object3D {
 
 		function getAxisMaterial( color ) {
 
+			logger.warn(`getAxisMaterial(color)=${color}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return new MeshBasicMaterial( { color: color, toneMapped: false } );
 
 		}
@@ -461,6 +464,7 @@ class ViewHelper extends Object3D {
 
 			let canvas;
 
+			logger.warn(`createCanvas(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 			if ( useOffscreenCanvas() ) {
 
 				canvas = new OffscreenCanvas( width, height );
@@ -500,6 +504,7 @@ class ViewHelper extends Object3D {
 			}
 
 			const texture = new CanvasTexture( canvas );
+			logger.warn(`getSpriteMaterial(color,text)=${color},${text}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			texture.colorSpace = SRGBColorSpace;
 
 			return new SpriteMaterial( { map: texture, toneMapped: false } );
@@ -517,6 +522,7 @@ class ViewHelper extends Object3D {
 			posZAxisHelper.material.dispose();
 
 			posXAxisHelper.material = getSpriteMaterial( color1, options.labelX );
+			logger.warn(`updateLabels()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			posYAxisHelper.material = getSpriteMaterial( color2, options.labelY );
 			posZAxisHelper.material = getSpriteMaterial( color3, options.labelZ );
 

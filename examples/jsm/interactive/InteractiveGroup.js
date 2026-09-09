@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Raycaster,
@@ -148,6 +149,7 @@ class InteractiveGroup extends Group {
 		this.element.addEventListener( 'pointermove', this._onPointerEvent );
 		this.element.addEventListener( 'mousedown', this._onPointerEvent );
 		this.element.addEventListener( 'mouseup', this._onPointerEvent );
+		logger.warn(`listenToPointerEvents(renderer,camera)=${renderer},${camera}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.element.addEventListener( 'mousemove', this._onPointerEvent );
 		this.element.addEventListener( 'click', this._onPointerEvent );
 
@@ -183,6 +185,7 @@ class InteractiveGroup extends Group {
 		this.controllers.push( controller );
 		controller.addEventListener( 'move', this._onXRControllerEvent );
 		controller.addEventListener( 'select', this._onXRControllerEvent );
+		logger.warn(`listenToXRControllerEvents(controller)=${controller}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		controller.addEventListener( 'selectstart', this._onXRControllerEvent );
 		controller.addEventListener( 'selectend', this._onXRControllerEvent );
 

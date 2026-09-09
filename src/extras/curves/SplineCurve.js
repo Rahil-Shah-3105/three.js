@@ -1,3 +1,4 @@
+const logger = console;
 import { Curve } from '../core/Curve.js';
 import { CatmullRom } from '../core/Interpolations.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -84,6 +85,7 @@ class SplineCurve extends Curve {
 			CatmullRom( weight, p0.y, p1.y, p2.y, p3.y )
 		);
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return point;
 
 	}

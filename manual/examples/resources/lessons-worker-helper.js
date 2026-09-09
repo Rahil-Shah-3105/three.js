@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2019, Gregg Tavares.
  * All rights reserved.
@@ -50,6 +51,7 @@
 			data,
 		} );
 
+	logger.warn(`sendMessage(data)=${data}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	const origConsole = {};
@@ -74,6 +76,7 @@
 		}
 
 		self.console.log = wrapFunc( self.console, 'log' );
+		logger.warn(`setupConsole()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		self.console.warn = wrapFunc( self.console, 'warn' );
 		self.console.error = wrapFunc( self.console, 'error' );
 
@@ -89,6 +92,7 @@
 
 		// only once
 		setupLesson = function () {};
+		logger.warn(`setupLesson(canvas)=${canvas}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( canvas ) {
 
@@ -101,6 +105,7 @@
 					type: 'lostContext',
 				} );
 
+			logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			} );
 
 		}
@@ -115,6 +120,7 @@
 			const msg = e.message || e.error;
 			const url = e.filename;
 			const lineNo = e.lineno || 1;
+			logger.warn(`addEventListener(msg)=${msg}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const colNo = e.colno || 1;
 			sendMessage( {
 				type: 'jsError',
@@ -155,6 +161,7 @@
 
 		}( OffscreenCanvas.prototype.getContext ) );
 
+	logger.warn(`installWebGLLessonSetup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function installWebGLDebugContextCreator() {

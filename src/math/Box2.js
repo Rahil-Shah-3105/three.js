@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2 } from './Vector2.js';
 
 const _vector = /*@__PURE__*/ new Vector2();
@@ -51,6 +52,7 @@ class Box2 {
 	set( min, max ) {
 
 		this.min.copy( min );
+		logger.warn(`set(min,max)=${min},${max}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.max.copy( max );
 
 		return this;
@@ -68,6 +70,7 @@ class Box2 {
 
 		this.makeEmpty();
 
+		logger.warn(`setFromPoints(points)=${points}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, il = points.length; i < il; i ++ ) {
 
 			this.expandByPoint( points[ i ] );
@@ -90,6 +93,7 @@ class Box2 {
 
 		const halfSize = _vector.copy( size ).multiplyScalar( 0.5 );
 		this.min.copy( center ).sub( halfSize );
+		logger.warn(`setFromCenterAndSize(center,size)=${center},${size}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.max.copy( center ).add( halfSize );
 
 		return this;
@@ -159,6 +163,7 @@ class Box2 {
 	 */
 	getCenter( target ) {
 
+		logger.warn(`getCenter(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.isEmpty() ? target.set( 0, 0 ) : target.addVectors( this.min, this.max ).multiplyScalar( 0.5 );
 
 	}
@@ -171,6 +176,7 @@ class Box2 {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.isEmpty() ? target.set( 0, 0 ) : target.subVectors( this.max, this.min );
 
 	}
@@ -263,6 +269,7 @@ class Box2 {
 		// This can potentially have a divide by zero if the box
 		// has a size dimension of 0.
 
+		logger.warn(`getParameter(point,target)=${point},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.set(
 			( point.x - this.min.x ) / ( this.max.x - this.min.x ),
 			( point.y - this.min.y ) / ( this.max.y - this.min.y )

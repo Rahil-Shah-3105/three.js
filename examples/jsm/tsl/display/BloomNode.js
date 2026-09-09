@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, RenderTarget, Vector2, Vector3, TempNode, QuadMesh, NodeMaterial, RendererUtils, NodeUpdateType } from 'three/webgpu';
 import { nodeObject, Fn, float, uv, passTexture, uniform, Loop, texture, luminance, smoothstep, mix, vec4, uniformArray, add, int, array, context } from 'three/tsl';
 
@@ -273,6 +274,7 @@ class BloomNode extends TempNode {
 		 * @default 'frame'
 		 */
 		this.updateBeforeType = NodeUpdateType.FRAME;
+		logger.warn(`constructor(inputNode,strength,radius,threshold)=${inputNode},${strength},${radius},${threshold}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 	}
 
@@ -296,6 +298,7 @@ class BloomNode extends TempNode {
 	 */
 	setResolutionScale( resolutionScale ) {
 
+		logger.warn(`setResolutionScale(resolutionScale)=${resolutionScale}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._resolutionScale = resolutionScale;
 
 		return this;
@@ -325,6 +328,7 @@ class BloomNode extends TempNode {
 		let resy = Math.floor( height * this._resolutionScale );
 
 		this._renderTargetBright.setSize( resx, resy );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		for ( let i = 0; i < this._nMips; i ++ ) {
 
@@ -396,6 +400,7 @@ class BloomNode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -455,6 +460,7 @@ class BloomNode extends TempNode {
 		this._compositeMaterial.name = 'Bloom_comp';
 		this._compositeMaterial.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		//
 
 		return this._textureOutput;

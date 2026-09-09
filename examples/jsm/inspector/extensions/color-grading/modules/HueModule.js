@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -55,6 +56,7 @@ export class HueModule extends Module {
 		}
 
 		target[ 0 ] = cr;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = cg;
 		target[ 2 ] = cb;
 		return target;
@@ -64,6 +66,7 @@ export class HueModule extends Module {
 	reset() {
 
 		this.params.hueShift = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -73,6 +76,7 @@ export class HueModule extends Module {
 
 		this.hueShiftControl._setValue( this.params.hueShift );
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

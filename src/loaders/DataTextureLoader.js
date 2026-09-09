@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, ClampToEdgeWrapping } from '../constants.js';
 import { FileLoader } from './FileLoader.js';
 import { DataTexture } from '../textures/DataTexture.js';
@@ -50,6 +51,7 @@ class DataTextureLoader extends Loader {
 		loader.setRequestHeader( this.requestHeader );
 		loader.setPath( this.path );
 		loader.setWithCredentials( scope.withCredentials );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.load( url, function ( buffer ) {
 
 			let texData;
@@ -74,6 +76,7 @@ class DataTextureLoader extends Loader {
 
 			}
 
+			logger.warn(`load(url,texData)=${url},${texData}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			scope._applyTexData( texture, texData );
 
 			if ( onLoad ) onLoad( texture, texData );
@@ -97,6 +100,7 @@ class DataTextureLoader extends Loader {
 
 		const texture = new DataTexture();
 
+		logger.warn(`createDataTexture(buffer)=${buffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._applyTexData( texture, this.parse( buffer ) );
 
 		return texture;

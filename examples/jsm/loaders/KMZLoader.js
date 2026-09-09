@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Group,
@@ -49,6 +50,7 @@ class KMZLoader extends Loader {
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -75,6 +77,7 @@ class KMZLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -91,6 +94,7 @@ class KMZLoader extends Loader {
 
 				if ( path.slice( - url.length ) === url ) {
 
+					logger.warn(`findFile(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					return zip[ path ];
 
 				}
@@ -104,6 +108,7 @@ class KMZLoader extends Loader {
 
 			const image = findFile( url );
 
+			logger.warn(`setURLModifier(image)=${image}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( image ) {
 
 				console.log( 'Loading', url );

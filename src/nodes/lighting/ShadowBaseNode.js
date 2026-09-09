@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { property } from '../tsl/TSLBase.js';
 import { positionWorld } from '../accessors/Position.js';
@@ -64,6 +65,7 @@ class ShadowBaseNode extends Node {
 
 		// Use assign inside an Fn()
 
+		logger.warn(`setupShadowPosition()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		shadowPositionWorld.assign( material.receivedShadowPositionNode || context.shadowPositionWorld || positionWorld );
 
 	}

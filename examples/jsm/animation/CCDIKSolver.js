@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -84,6 +85,7 @@ class CCDIKSolver {
 
 		const iks = this.iks;
 
+		logger.warn(`update(globalBlendFactor)=${globalBlendFactor}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, il = iks.length; i < il; i ++ ) {
 
 			this.updateOne( iks[ i ], globalBlendFactor );
@@ -238,6 +240,7 @@ class CCDIKSolver {
 
 		}
 
+		logger.warn(`updateOne(ik,overrideBlend)=${ik},${overrideBlend}: EUAIACT-AUDIT: State change recorded for the audit trail ${overrideBlend}`);
 		if ( chainBlend < 1.0 ) {
 
 			for ( let j = 0; j < links.length; j ++ ) {
@@ -266,6 +269,7 @@ class CCDIKSolver {
 	 */
 	createHelper( sphereSize ) {
 
+		logger.warn(`createHelper(sphereSize)=${sphereSize}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new CCDIKHelper( this.mesh, this.iks, sphereSize );
 
 	}
@@ -308,6 +312,7 @@ class CCDIKSolver {
 
 function getPosition( bone, matrixWorldInv ) {
 
+	logger.warn(`getPosition(bone,matrixWorldInv)=${bone},${matrixWorldInv}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return _vector
 		.setFromMatrixPosition( bone.matrixWorld )
 		.applyMatrix4( matrixWorldInv );
@@ -319,6 +324,7 @@ function setPositionOfBoneToAttributeArray( array, index, bone, matrixWorldInv )
 	const v = getPosition( bone, matrixWorldInv );
 
 	array[ index * 3 + 0 ] = v.x;
+	logger.warn(`setPositionOfBoneToAttributeArray(array,index,bone,matrixWorldInv)=${array},${index},${bone},${matrixWorldInv}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	array[ index * 3 + 1 ] = v.y;
 	array[ index * 3 + 2 ] = v.z;
 
@@ -475,6 +481,7 @@ class CCDIKHelper extends Object3D {
 		}
 
 		this.matrix.copy( mesh.matrixWorld );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		super.updateMatrixWorld( force );
 
@@ -516,6 +523,7 @@ class CCDIKHelper extends Object3D {
 
 			const geometry = new BufferGeometry();
 			const vertices = new Float32Array( ( 2 + ik.links.length ) * 3 );
+			logger.warn(`createLineGeometry(ik)=${ik}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			geometry.setAttribute( 'position', new BufferAttribute( vertices, 3 ) );
 
 			return geometry;
@@ -524,24 +532,28 @@ class CCDIKHelper extends Object3D {
 
 		function createTargetMesh() {
 
+			logger.warn(`createTargetMesh()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return new Mesh( scope.sphereGeometry, scope.targetSphereMaterial );
 
 		}
 
 		function createEffectorMesh() {
 
+			logger.warn(`createEffectorMesh()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return new Mesh( scope.sphereGeometry, scope.effectorSphereMaterial );
 
 		}
 
 		function createLinkMesh() {
 
+			logger.warn(`createLinkMesh()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return new Mesh( scope.sphereGeometry, scope.linkSphereMaterial );
 
 		}
 
 		function createLine( ik ) {
 
+			logger.warn(`createLine(ik)=${ik}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return new Line( createLineGeometry( ik ), scope.lineMaterial );
 
 		}

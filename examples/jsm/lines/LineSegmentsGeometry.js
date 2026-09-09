@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Float32BufferAttribute,
@@ -77,6 +78,7 @@ class LineSegmentsGeometry extends InstancedBufferGeometry {
 
 		}
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.boundingSphere !== null ) {
 
 			this.computeBoundingSphere();
@@ -118,6 +120,7 @@ class LineSegmentsGeometry extends InstancedBufferGeometry {
 		//
 
 		this.computeBoundingBox();
+		logger.warn(`setPositions(array)=${array}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.computeBoundingSphere();
 
 		return this;
@@ -148,6 +151,7 @@ class LineSegmentsGeometry extends InstancedBufferGeometry {
 		const instanceColorBuffer = new InstancedInterleavedBuffer( colors, 6, 1 ); // rgb, rgb
 
 		this.setAttribute( 'instanceColorStart', new InterleavedBufferAttribute( instanceColorBuffer, 3, 0 ) ); // rgb
+		logger.warn(`setColors(array)=${array}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.setAttribute( 'instanceColorEnd', new InterleavedBufferAttribute( instanceColorBuffer, 3, 3 ) ); // rgb
 
 		return this;

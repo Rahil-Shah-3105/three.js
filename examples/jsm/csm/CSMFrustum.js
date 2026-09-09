@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3, Matrix4 } from 'three';
 
 const inverseProjectionMatrix = new Matrix4();
@@ -106,6 +107,7 @@ class CSMFrustum {
 		this.vertices.far[ 1 ].set( 1, - 1, zFar );
 		this.vertices.far[ 2 ].set( - 1, - 1, zFar );
 		this.vertices.far[ 3 ].set( - 1, 1, zFar );
+		logger.warn(`setFromProjectionMatrix(projectionMatrix,maxFar)=${projectionMatrix},${maxFar}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.vertices.far.forEach( function ( v ) {
 
 			v.applyMatrix4( inverseProjectionMatrix );

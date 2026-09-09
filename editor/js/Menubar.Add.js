@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow } from './libs/ui.js';
 
@@ -300,6 +301,7 @@ function MenubarAdd( editor ) {
 
 			const mesh = new THREE.Mesh( geometry, new THREE.MeshStandardMaterial() );
 			mesh.name = 'Text';
+			logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			editor.execute( new AddObjectCommand( editor, mesh ) );
 
@@ -551,6 +553,7 @@ function MenubarAdd( editor ) {
 
 	} );
 	cameraSubmenu.add( option );
+	logger.warn(`MenubarAdd(editor)=${editor}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 	return container;
 

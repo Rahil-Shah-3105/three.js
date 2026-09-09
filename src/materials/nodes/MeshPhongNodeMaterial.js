@@ -4,6 +4,7 @@ import { materialShininess, materialSpecular } from '../../nodes/accessors/Mater
 import { float } from '../../nodes/tsl/TSLBase.js';
 import BasicEnvironmentNode from '../../nodes/lighting/BasicEnvironmentNode.js';
 import PhongLightingModel from '../../nodes/functions/PhongLightingModel.js';
+const logger = console;
 
 import { MeshPhongMaterial } from '../MeshPhongMaterial.js';
 
@@ -89,6 +90,7 @@ class MeshPhongNodeMaterial extends NodeMaterial {
 	 */
 	setupEnvironment( builder ) {
 
+		logger.warn(`setupEnvironment(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const envNode = super.setupEnvironment( builder );
 
 		return envNode ? new BasicEnvironmentNode( envNode ) : null;
@@ -102,6 +104,7 @@ class MeshPhongNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new PhongLightingModel();
 
 	}
@@ -122,6 +125,7 @@ class MeshPhongNodeMaterial extends NodeMaterial {
 		// SPECULAR COLOR
 
 		const specularNode = this.specularNode || materialSpecular;
+		logger.warn(`setupVariants()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		specularColor.assign( specularNode );
 

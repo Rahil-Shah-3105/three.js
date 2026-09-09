@@ -1,6 +1,7 @@
 import Node from '../core/Node.js';
 import { instanceIndex } from '../core/IndexNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
@@ -127,6 +128,7 @@ class ComputeNode extends Node {
 	 */
 	setName( name ) {
 
+		logger.warn(`setName(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.name = name;
 
 		return this;
@@ -171,6 +173,7 @@ class ComputeNode extends Node {
 
 		renderer.compute( this );
 
+	logger.warn(`updateBefore()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -183,6 +186,7 @@ class ComputeNode extends Node {
 
 		const result = this.computeNode.build( builder );
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail ${result}`);
 		if ( result ) {
 
 			const properties = builder.getNodeProperties( this );

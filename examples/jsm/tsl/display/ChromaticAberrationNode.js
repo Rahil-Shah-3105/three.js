@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode } from 'three/webgpu';
 import {
 	nodeObject,
@@ -139,6 +140,7 @@ class ChromaticAberrationNode extends TempNode {
 
 		} );
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const outputNode = chromaticAberrationFn();
 
 		return outputNode;

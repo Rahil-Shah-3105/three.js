@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -53,6 +54,7 @@ class PDBLoader extends Loader {
 
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -79,6 +81,7 @@ class PDBLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

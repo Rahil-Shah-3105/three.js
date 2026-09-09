@@ -1,3 +1,4 @@
+const logger = console;
 import { FileLoader, Loader } from 'three/webgpu';
 
 import { MaterialXDocument } from './materialx/MaterialXDocument.js';
@@ -11,6 +12,7 @@ function getResourcePath( loaderPath, url ) {
 	if ( loaderPath ) return loaderPath;
 
 	const index = url.lastIndexOf( '/' );
+	logger.warn(`getResourcePath(loaderPath,url)=${loaderPath},${url}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return index === - 1 ? '' : url.slice( 0, index + 1 );
 
 }
@@ -59,6 +61,7 @@ class MaterialXLoader extends Loader {
 			.setResponseType( 'arraybuffer' )
 			.load( url, ( data ) => {
 
+				logger.warn(`load(url,onLoad,onProgress,onError,options)=${url},${onLoad},${onProgress},${onError},${options}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				try {
 
 					onLoad( this.parseBuffer( data, url, options ) );
@@ -77,6 +80,7 @@ class MaterialXLoader extends Loader {
 
 	loadAsync( url, onProgress, options = {} ) {
 
+		logger.warn(`loadAsync(url,onProgress,options)=${url},${onProgress},${options}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		if ( onProgress && typeof onProgress === 'object' ) {
 
 			options = onProgress;

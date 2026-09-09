@@ -1,6 +1,7 @@
 import { Matrix3, NodeMaterial, Vector3 } from 'three/webgpu';
 import { clamp, Fn, vec4, uv, uniform, max, context } from 'three/tsl';
 import StereoCompositePassNode from './StereoCompositePassNode.js';
+const logger = console;
 import { frameCorners } from '../../utils/CameraUtils.js';
 
 const _eyeL = /*@__PURE__*/ new Vector3();
@@ -66,6 +67,7 @@ function createMatrixPair( leftSpec, rightSpec ) {
 	// | col0row1  col1row1  col2row1 | = | m[1]  m[4]  m[7] |
 	// | col0row2  col1row2  col2row2 |   | m[2]  m[5]  m[8] |
 
+	logger.warn(`createMatrixPair(leftSpec,rightSpec)=${leftSpec},${rightSpec}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	function specToColumnMajor( spec ) {
 
 		const r = spec.r || [ 0, 0, 0 ]; // Output red channel coefficients [fromR, fromG, fromB]
@@ -496,6 +498,7 @@ class AnaglyphPassNode extends StereoCompositePassNode {
 		stereo.cameraR.near = camera.near;
 		stereo.cameraR.far = camera.far;
 		frameCorners( stereo.cameraR, _screenBottomLeft, _screenBottomRight, _screenTopLeft, true );
+		logger.warn(`updateStereoCamera(coordinateSystem)=${coordinateSystem}): EUAIACT-AUDIT: State change recorded for the audit trail ${halfWidth}`);
 		stereo.cameraR.matrixWorld.compose( stereo.cameraR.position, stereo.cameraR.quaternion, stereo.cameraR.scale );
 		stereo.cameraR.matrixWorldInverse.copy( stereo.cameraR.matrixWorld ).invert();
 
@@ -526,6 +529,7 @@ class AnaglyphPassNode extends StereoCompositePassNode {
 		material.contextNode = context( builder.getSharedContext() );
 		material.fragmentNode = anaglyph();
 		material.name = 'Anaglyph';
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		material.needsUpdate = true;
 
 		return super.setup( builder );

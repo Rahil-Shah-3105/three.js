@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Color,
@@ -231,6 +232,7 @@ class OutlinePass extends Pass {
 
 		function replaceDepthToViewZ( string, camera ) {
 
+			logger.warn(`replaceDepthToViewZ(string,camera)=${string},${camera}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			const type = camera.isPerspectiveCamera ? 'perspective' : 'orthographic';
 
 			return string.replace( /DEPTH_TO_VIEW_Z/g, type + 'DepthToViewZ' );
@@ -288,6 +290,7 @@ class OutlinePass extends Pass {
 
 		this.renderTargetBlurBuffer2.setSize( resx, resy );
 		this.renderTargetEdgeBuffer2.setSize( resx, resy );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this.separableBlurMaterial2.uniforms[ 'texSize' ].value.set( resx, resy );
 
@@ -530,6 +533,7 @@ class OutlinePass extends Pass {
 
 			}
 
+		logger.warn(`VisibilityChangeCallBack(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		this.renderScene.traverse( VisibilityChangeCallBack );

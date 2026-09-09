@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	BufferGeometry,
@@ -136,6 +137,7 @@ class MD2Loader extends Loader {
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( buffer ) {
@@ -162,6 +164,7 @@ class MD2Loader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

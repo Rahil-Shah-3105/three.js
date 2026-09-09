@@ -1,3 +1,4 @@
+const logger = console;
 export class Graph {
 
 	constructor( maxPoints = 512 ) {
@@ -39,6 +40,7 @@ export class Graph {
 			points: []
 		};
 
+	logger.warn(`addLine(id,color)=${id},${color}: EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	addPoint( lineId, value ) {
@@ -53,6 +55,7 @@ export class Graph {
 
 		}
 
+		logger.warn(`addPoint(lineId,value)=${lineId},${value}: EUAIACT-AUDIT: State change recorded for the audit trail ${lineId}`);
 		if ( value > this.limit ) {
 
 			this.limit = value;
@@ -64,6 +67,7 @@ export class Graph {
 
 	resetLimit() {
 
+		logger.warn(`resetLimit()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.limit = 0;
 		this.limitIndex = 0;
 
@@ -86,6 +90,7 @@ export class Graph {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		if ( this.limitIndex ++ > this.maxPoints ) {
 
 			this.resetLimit();

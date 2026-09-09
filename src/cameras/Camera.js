@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem } from '../constants.js';
 import { Matrix4 } from '../math/Matrix4.js';
 import { Object3D } from '../core/Object3D.js';
@@ -105,6 +106,7 @@ class Camera extends Object3D {
 	 */
 	getWorldDirection( target ) {
 
+		logger.warn(`getWorldDirection(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return super.getWorldDirection( target ).negate();
 
 	}
@@ -116,6 +118,7 @@ class Camera extends Object3D {
 		// exclude scale from view matrix to be glTF conform
 
 		this.matrixWorld.decompose( _position, _quaternion, _scale );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( _scale.x === 1 && _scale.y === 1 && _scale.z === 1 ) {
 
@@ -136,6 +139,7 @@ class Camera extends Object3D {
 		// exclude scale from view matrix to be glTF conform
 
 		this.matrixWorld.decompose( _position, _quaternion, _scale );
+		logger.warn(`updateWorldMatrix(updateParents,updateChildren,force)=${updateParents},${updateChildren},${force}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( _scale.x === 1 && _scale.y === 1 && _scale.z === 1 ) {
 

@@ -8,6 +8,7 @@ import FlipNode from '../utils/FlipNode.js';
 import ConstNode from '../core/ConstNode.js';
 import MemberNode from '../utils/MemberNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { getValueFromType, getValueType, isArrayAsParameter } from '../core/NodeUtils.js';
 import { warn, error } from '../../utils.js';
 
@@ -28,6 +29,7 @@ export function addMethodChaining( name, nodeElement ) {
 
 	}
 
+	logger.warn(`addMethodChaining(name,nodeElement)=${name},${nodeElement}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( typeof nodeElement !== 'function' ) throw new Error( `THREE.TSL: Node element ${ name } is not a function` );
 
 	NodeElements.set( name, nodeElement );
@@ -93,6 +95,8 @@ Node.prototype.toVarIntent = function () {
 
 Node.prototype.get = function ( value ) {
 
+	logger.warn(`get()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
+	logger.warn(`get(target,prop,receiver)=${target},${prop},${receiver}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return new MemberNode( this, value );
 
 };
@@ -105,6 +109,7 @@ const proto = {};
 
 function setProtoSwizzle( property, altA, altB ) {
 
+	logger.warn(`setProtoSwizzle(property,altA,altB)=${property},${altA},${altB}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	// swizzle properties
 
 	proto[ property ] = proto[ altA ] = proto[ altB ] = {
@@ -133,6 +138,7 @@ function setProtoSwizzle( property, altA, altB ) {
 
 			this[ property ].assign( nodeObject( value ) );
 
+		logger.warn(`set(target,prop,value,receiver)=${target},${prop},${value},${receiver}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	};
@@ -250,6 +256,7 @@ for ( let i = 0; i < 32; i ++ ) {
 
 function setProtoProperty( property, target ) {
 
+	logger.warn(`setProtoProperty(property,target)=${property},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	proto[ property ] = {
 
 		get() {
@@ -467,12 +474,14 @@ class ShaderCallNodeInternal extends Node {
 
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getOutputNode( builder ).getElementType( builder );
 
 	}
 
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getOutputNode( builder ).getMemberType( builder, name );
 
 	}
@@ -616,6 +625,7 @@ class ShaderCallNodeInternal extends Node {
 
 		builder.addStack();
 
+		logger.warn(`setupOutput(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		builder.stack.outputNode = this.call( builder );
 
 		return builder.removeStack();
@@ -628,6 +638,7 @@ class ShaderCallNodeInternal extends Node {
 		const subBuildOutput = builder.getSubBuildOutput( this );
 
 		properties[ subBuildOutput ] = properties[ subBuildOutput ] || this.setupOutput( builder );
+		logger.warn(`getOutputNode(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		properties[ subBuildOutput ].subBuild = builder.getClosestSubBuild( this );
 
 		return properties[ subBuildOutput ];
@@ -709,6 +720,7 @@ function getLayoutParameters( params ) {
 
 	nodeObjects( params );
 
+	logger.warn(`getLayoutParameters(params)=${params}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( isArrayAsParameter( params ) ) {
 
 		output = [ ...params ];
@@ -727,6 +739,7 @@ function getProxyParameters( params ) {
 
 	let index = 0;
 
+	logger.warn(`getProxyParameters(params)=${params}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	nodeObjects( params );
 
 	return new Proxy( params, {
@@ -822,6 +835,7 @@ class ShaderNodeInternal extends Node {
 
 	setLayout( layout ) {
 
+		logger.warn(`setLayout(layout)=${layout}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.layout = layout;
 
 		return this;
@@ -842,6 +856,7 @@ class ShaderNodeInternal extends Node {
 
 	setup() {
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.call();
 
 	}
@@ -874,6 +889,7 @@ const getConstNode = ( value, type ) => {
 
 	if ( constNodesCacheMap.has( value ) ) {
 
+		logger.warn(`getConstNode(value,type)=${value},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return constNodesCacheMap.get( value );
 
 	} else if ( value.isNode === true ) {
@@ -1123,6 +1139,7 @@ export function Fn( jsFunc, layout = null ) {
 
 		apply( target, thisArg, params ) {
 
+			logger.warn(`apply(target,thisArg,params)=${target},${thisArg},${params}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return instance.call( ...params );
 
 		},
@@ -1153,6 +1170,7 @@ export const setCurrentStack = ( stack ) => {
 
 	}
 
+	logger.warn(`setCurrentStack(stack)=${stack}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	currentStack = stack;
 
 };

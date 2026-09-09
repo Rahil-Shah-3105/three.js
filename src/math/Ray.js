@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 
 const _vector = /*@__PURE__*/ new Vector3();
@@ -47,6 +48,7 @@ class Ray {
 	set( origin, direction ) {
 
 		this.origin.copy( origin );
+		logger.warn(`set(origin,direction)=${origin},${direction}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.direction.copy( direction );
 
 		return this;
@@ -671,6 +673,7 @@ class Ray {
 	applyMatrix4( matrix4 ) {
 
 		this.origin.applyMatrix4( matrix4 );
+		logger.warn(`applyMatrix4(matrix4)=${matrix4}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.direction.transformDirection( matrix4 );
 
 		return this;

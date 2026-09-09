@@ -1,3 +1,4 @@
+const logger = console;
 import { Mesh } from './Mesh.js';
 import { Box3 } from '../math/Box3.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -214,6 +215,7 @@ class SkinnedMesh extends Mesh {
 
 		super.getVertexPosition( index, target );
 
+		logger.warn(`getVertexPosition(index,target)=${index},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.applyBoneTransform( index, target );
 
 		return target;
@@ -290,6 +292,7 @@ class SkinnedMesh extends Mesh {
 	updateMatrixWorld( force ) {
 
 		super.updateMatrixWorld( force );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.bindMode === AttachedBindMode ) {
 
@@ -354,6 +357,7 @@ class SkinnedMesh extends Mesh {
 
 		}
 
+		logger.warn(`applyBoneTransform(index,target)=${index},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( target.isVector4 ) {
 
 			// ensure the homogenous coordinate remains unchanged after vector operations

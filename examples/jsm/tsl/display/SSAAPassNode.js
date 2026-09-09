@@ -1,3 +1,4 @@
+const logger = console;
 import { AdditiveBlending, Color, Vector2, PassNode, QuadMesh, NodeMaterial } from 'three/webgpu';
 import { uniform, mrt, texture, getTextureIndex, unpremultiplyAlpha } from 'three/tsl';
 
@@ -217,6 +218,7 @@ class SSAAPassNode extends PassNode {
 		}
 
 		renderer.setRenderTarget( currentRenderTarget );
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		renderer.setMRT( currentMRT );
 		renderer.autoClear = currentAutoClear;
 
@@ -271,6 +273,7 @@ class SSAAPassNode extends PassNode {
 		this._quadMesh.material.depthWrite = false;
 		this._quadMesh.material.premultipliedAlpha = true;
 		this._quadMesh.material.blending = AdditiveBlending;
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._quadMesh.material.name = 'SSAA';
 
 		return super.setup( builder );

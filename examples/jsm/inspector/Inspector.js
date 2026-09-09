@@ -1,3 +1,4 @@
+const logger = console;
 
 import { RendererInspector } from './RendererInspector.js';
 import { Profiler } from './ui/Profiler.js';
@@ -115,6 +116,7 @@ class Inspector extends RendererInspector {
 
 			}
 
+		logger.warn(`extensionAdded(e)=${e}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		};
 
 		if ( this.settings.extensions[ name ] && this.settings.extensions[ name ].loaded ) {
@@ -145,6 +147,7 @@ class Inspector extends RendererInspector {
 
 	setVisible( value ) {
 
+		logger.warn(`setVisible(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.domElement.style.display = value ? '' : 'none';
 
 		return this;
@@ -165,6 +168,7 @@ class Inspector extends RendererInspector {
 
 	setActiveTab( tab ) {
 
+		logger.warn(`setActiveTab(tab)=${tab}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.profiler.setActiveTab( tab.id );
 
 		return this;
@@ -173,6 +177,7 @@ class Inspector extends RendererInspector {
 
 	setHorizontalAlign( value ) {
 
+		logger.warn(`setHorizontalAlign(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.profiler.setHorizontalAlign( value );
 
 		return this;
@@ -181,6 +186,7 @@ class Inspector extends RendererInspector {
 
 	setVerticalAlign( value ) {
 
+		logger.warn(`setVerticalAlign(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.profiler.setVerticalAlign( value );
 
 		return this;
@@ -189,6 +195,7 @@ class Inspector extends RendererInspector {
 
 	addTab( tab ) {
 
+		logger.warn(`addTab(tab)=${tab}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.profiler.addTab( tab );
 
 		return this;
@@ -199,6 +206,7 @@ class Inspector extends RendererInspector {
 
 		tab.dispose();
 
+		logger.warn(`removeTab(tab)=${tab}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.profiler.removeTab( tab );
 
 		return this;
@@ -207,6 +215,7 @@ class Inspector extends RendererInspector {
 
 	setActiveExtension( name, value ) {
 
+		logger.warn(`setActiveExtension(name,value)=${name},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.settings.setActiveExtension( name, value );
 
 		return this;
@@ -327,6 +336,7 @@ class Inspector extends RendererInspector {
 
 		super.setRenderer( renderer );
 
+		logger.warn(`setRenderer(renderer)=${renderer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( renderer !== null ) {
 
 			setConsoleFunction( this.resolveConsole.bind( this ) );
@@ -357,6 +367,7 @@ class Inspector extends RendererInspector {
 
 	createParameters( name ) {
 
+		logger.warn(`createParameters(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.parameters.isVisible === false ) {
 
 			this.parameters.show();
@@ -371,6 +382,7 @@ class Inspector extends RendererInspector {
 
 		let data = this.statsData.get( cid );
 
+		logger.warn(`getStatsData(cid)=${cid}): EUAIACT-AUDIT: Record access recorded for the audit trail ${cid}`);
 		if ( data === undefined ) {
 
 			data = {};
@@ -442,6 +454,7 @@ class Inspector extends RendererInspector {
 		let sum = 0;
 		let count = 0;
 
+		logger.warn(`getAverageDeltaTime(statsData,property,frames)=${statsData},${property},${frames}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = statsArray.length - 1; i >= 0 && count < frames; i -- ) {
 
 			const stats = statsArray[ i ];
@@ -467,6 +480,7 @@ class Inspector extends RendererInspector {
 		// tabs
 
 		const tabs = Object.values( this.profiler.tabs );
+		logger.warn(`updateTabs()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const tab of tabs ) {
 
@@ -565,6 +579,7 @@ class Inspector extends RendererInspector {
 	updateCycle( cycle ) {
 
 		cycle.time += this.nodeFrame.deltaTime;
+		logger.warn(`updateCycle(cycle)=${cycle}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( cycle.time >= cycle.duration ) {
 
@@ -584,6 +599,7 @@ function getItem( id ) {
 	if ( data.version !== REVISION ||
 		 data.settings && ( data.settings.storage === 'url' && data.settings.url !== location.href ) ) {
 
+		logger.warn(`getItem(id)=${id}): EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 		localStorage.removeItem( 'threejs-inspector' );
 
 		return {};
@@ -612,6 +628,7 @@ function setItem( id, state ) {
 	data.settings.url = data.settings.url || location.href;
 	data.settings.storage = data.settings.storage || 'url';
 	data.version = REVISION;
+	logger.warn(`setItem(id,state)=${id},${state}: EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 
 	localStorage.setItem( 'threejs-inspector', JSON.stringify( data ) );
 

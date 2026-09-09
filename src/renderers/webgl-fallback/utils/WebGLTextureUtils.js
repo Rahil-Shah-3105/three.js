@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, NoColorSpace, LinearTransfer, SRGBTransfer } from '../../../constants.js';
 import { ColorManagement } from '../../../math/ColorManagement.js';
 import { getByteLength } from '../../../extras/TextureUtils.js';
@@ -129,6 +130,7 @@ class WebGLTextureUtils {
 
 		let glTextureType;
 
+		logger.warn(`getGLTextureType(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture.isCubeTexture === true ) {
 
 			glTextureType = gl.TEXTURE_CUBE_MAP;
@@ -307,6 +309,7 @@ class WebGLTextureUtils {
 			internalFormat === gl.RG16F || internalFormat === gl.RG32F ||
 			internalFormat === gl.RGBA16F || internalFormat === gl.RGBA32F ) {
 
+			logger.warn(`getInternalFormat(internalFormatName,glFormat,glType,normalized,colorSpace,forceLinearTransfer)=${internalFormatName},${glFormat},${glType},${normalized},${colorSpace},${forceLinearTransfer}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			extensions.get( 'EXT_color_buffer_float' );
 
 		}
@@ -366,6 +369,7 @@ class WebGLTextureUtils {
 
 		}
 
+		logger.warn(`setTextureParameters(textureType,texture)=${textureType},${texture}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( extensions.has( 'EXT_texture_filter_anisotropic' ) === true ) {
 
 			if ( texture.magFilter === NearestFilter ) return;
@@ -417,6 +421,7 @@ class WebGLTextureUtils {
 			glTextureType
 		} );
 
+	logger.warn(`createDefaultTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -476,6 +481,7 @@ class WebGLTextureUtils {
 			glInternalFormat
 		} );
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -530,6 +536,7 @@ class WebGLTextureUtils {
 
 		const { gl } = this;
 		const { width, height } = options;
+		logger.warn(`updateTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const { textureGPU, glTextureType, glFormat, glType, glInternalFormat } = this.backend.get( texture );
 
 		if ( texture.isRenderTargetTexture || ( textureGPU === undefined /* unsupported texture format */ ) )
@@ -1220,6 +1227,7 @@ class WebGLTextureUtils {
 
 		}
 
+		logger.warn(`setupRenderBufferStorage(renderbuffer,renderContext,samples,useMultisampledRTT)=${renderbuffer},${renderContext},${samples},${useMultisampledRTT}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		gl.bindRenderbuffer( gl.RENDERBUFFER, null );
 
 	}
@@ -1369,6 +1377,7 @@ function getImage( source ) {
 		( typeof ImageBitmap !== 'undefined' && source instanceof ImageBitmap ) ||
 		( typeof OffscreenCanvas !== 'undefined' && source instanceof OffscreenCanvas ) ) {
 
+		logger.warn(`getImage(source)=${source}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return source;
 
 	}

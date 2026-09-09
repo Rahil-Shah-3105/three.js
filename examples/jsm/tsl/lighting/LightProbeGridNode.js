@@ -1,3 +1,4 @@
+const logger = console;
 import { AnalyticLightNode, Vector3 } from 'three/webgpu';
 import { array, getShIrradianceAt, normalWorld, positionWorld, texture3D, uniform, vec3 } from 'three/tsl';
 
@@ -86,6 +87,7 @@ class LightProbeGridNode extends AnalyticLightNode {
 		this._min.value.copy( light.boundingBox.min );
 		this._max.value.copy( light.boundingBox.max );
 		this._resolution.value.copy( light.resolution );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._intensity.value = light.intensity;
 		this._falloff.value = light.falloff;
 
@@ -127,6 +129,7 @@ class LightProbeGridNode extends AnalyticLightNode {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail ${result}`);
 		builder.context.irradiance.addAssign( irradiance );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide } from 'three/webgpu';
 import { MaterialXLogCodes } from './MaterialXLog.js';
 import { float, color, mul, clamp, vec2, cos, sin, pow, mix, element, transformNormalToView } from 'three/tsl';
@@ -124,6 +125,7 @@ function getConstNumber( node ) {
 
 	let cursor = node;
 	const visited = new Set();
+	logger.warn(`getConstNumber(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	while ( cursor && typeof cursor === 'object' ) {
 
 		if ( visited.has( cursor ) ) break;
@@ -160,6 +162,7 @@ function isEffectivelyOne( node, epsilon = 1e-6 ) {
 function isEnabledWeightNode( node ) {
 
 	if ( hasNodeValue( node ) === false ) return false;
+	logger.warn(`isEnabledWeightNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return isEffectivelyZero( node ) === false;
 
 }
@@ -170,6 +173,7 @@ function setAnisotropy( material, strengthNode, rotationNode ) {
 	if ( isEffectivelyZero( strengthNode ) && isEffectivelyZero( rotationNode ) ) return;
 	const strength = hasNodeValue( strengthNode ) ? strengthNode : float( 0 );
 	const rotation = hasNodeValue( rotationNode ) ? rotationNode : float( 0 );
+	logger.warn(`setAnisotropy(material,strengthNode,rotationNode)=${material},${strengthNode},${rotationNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	material.anisotropyNode = vec2( cos( rotation ), sin( rotation ) ).mul( strength );
 	material.anisotropyRotationNode = rotation;
 
@@ -183,6 +187,7 @@ function setTransmissionFlags( material, transmissionNode, opacityNode, allowOpa
 
 	}
 
+	logger.warn(`setTransmissionFlags(material,transmissionNode,opacityNode,allowOpacityTransparency)=${material},${transmissionNode},${opacityNode},${allowOpacityTransparency}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( isEnabledWeightNode( transmissionNode ) ) {
 
 		material.side = DoubleSide;
@@ -337,6 +342,7 @@ function applyStandardSurface( material, inputs, log, nodeName ) {
 
 	}
 
+	logger.warn(`applyStandardSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( hasNodeValue( inputs.normal ) ) material.normalNode = transformNormalToView( inputs.normal );
 	if ( hasNodeValue( emissiveNode ) ) material.emissiveNode = emissiveNode;
 
@@ -467,6 +473,7 @@ function applyGltfPbrSurface( material, inputs, log, nodeName ) {
 
 	}
 
+	logger.warn(`applyGltfPbrSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: EUAIACT-AUDIT: State change recorded for the audit trail ${iridescenceEnabled}`);
 	if ( hasNodeValue( inputs.emissive ) && hasNodeValue( inputs.emissive_strength ) )
 		material.emissiveNode = mul( inputs.emissive, inputs.emissive_strength );
 	else if ( hasNodeValue( inputs.emissive ) ) material.emissiveNode = inputs.emissive;
@@ -616,6 +623,7 @@ function applyOpenPbrSurface( material, inputs, log, nodeName ) {
 
 	}
 
+	logger.warn(`applyOpenPbrSurface(material,inputs,log,nodeName)=${material},${inputs},${log},${nodeName}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( hasNodeValue( inputs.geometry_opacity ) && isEffectivelyOne( inputs.geometry_opacity ) === false ) material.transparent = true;
 	if ( transmissionEnabled ) material.transparent = true;
 
@@ -637,6 +645,7 @@ const surfaceMapperRegistry = new Map( Object.entries( MaterialXSurfaceMappings 
 
 function getSurfaceMapper( category ) {
 
+	logger.warn(`getSurfaceMapper(category)=${category}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return surfaceMapperRegistry.get( category );
 
 }

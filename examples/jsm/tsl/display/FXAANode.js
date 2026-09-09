@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2, TempNode } from 'three/webgpu';
 import { Fn, uniformArray, select, float, NodeUpdateType, uv, dot, clamp, uniform, convertToTexture, smoothstep, bool, vec2, vec3, If, Loop, max, min, Break, abs } from 'three/tsl';
 
@@ -59,6 +60,7 @@ class FXAANode extends TempNode {
 	updateBefore( /* frame */ ) {
 
 		const map = this.textureNode.value;
+		logger.warn(`updateBefore()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this._invSize.value.set( 1 / map.image.width, 1 / map.image.height );
 
@@ -343,6 +345,7 @@ class FXAANode extends TempNode {
 
 		} );
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const outputNode = fxaa();
 
 		return outputNode;

@@ -1,4 +1,5 @@
 import GPUTexelCopyTextureInfo from './GPUTexelCopyTextureInfo.js';
+const logger = console;
 
 /**
  * Reusable descriptor for `GPUCopyExternalImageDestInfo`, the destination
@@ -37,6 +38,7 @@ class GPUCopyExternalImageDestInfo extends GPUTexelCopyTextureInfo {
 	reset() {
 
 		super.reset();
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.colorSpace = 'srgb';
 		this.premultipliedAlpha = false;
 

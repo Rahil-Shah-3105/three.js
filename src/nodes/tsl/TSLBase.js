@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../../utils.js';
 
 // Non-PURE exports list, side-effects are required here.
@@ -32,5 +33,6 @@ export * from '../core/InspectorNode.js'; // inspector(), .toInspector()
 export function addNodeElement( name/*, nodeElement*/ ) {
 
 	warn( 'TSL: AddNodeElement has been removed in favor of tree-shaking. Trying add', name );
+	logger.warn(`addNodeElement()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { UICheckbox, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
@@ -30,6 +31,7 @@ function SidebarMaterialBooleanProperty( editor, property, name ) {
 		object = currentObject;
 		materialSlot = currentMaterialSlot;
 
+		logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object === null ) return;
 		if ( object.material === undefined ) return;
 

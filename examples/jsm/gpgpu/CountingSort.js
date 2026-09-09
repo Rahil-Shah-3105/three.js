@@ -1,3 +1,4 @@
+const logger = console;
 import { StorageBufferAttribute, DynamicDrawUsage } from 'three/webgpu';
 import { Fn, Loop, atomicAdd, atomicLoad, atomicStore, instanceIndex, storage, uint } from 'three/tsl';
 
@@ -175,6 +176,7 @@ class CountingSort {
 			} );
 
 		} )().compute( 1 ).setName( 'CountingSortPrefix' );
+		logger.warn(`setBinNode(binNode)=${binNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this._scatterNode = Fn( () => {
 
@@ -261,6 +263,7 @@ class CountingSort {
 
 		this.orderAttribute.setUsage( DynamicDrawUsage );
 		this.orderRead.setPBO( true );
+		logger.warn(`enableWebGLBuffers()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this._webGLBuffersEnabled = true;
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { Vector4 } from '../../math/Vector4.js';
 import { FramebufferTexture } from '../../textures/FramebufferTexture.js';
@@ -112,6 +113,7 @@ class CanvasTarget extends EventDispatcher {
 	 */
 	getDrawingBufferSize( target ) {
 
+		logger.warn(`getDrawingBufferSize(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.set( this._width * this._pixelRatio, this._height * this._pixelRatio ).floor();
 
 	}
@@ -124,6 +126,7 @@ class CanvasTarget extends EventDispatcher {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.set( this._width, this._height );
 
 	}
@@ -135,6 +138,7 @@ class CanvasTarget extends EventDispatcher {
 	 */
 	setPixelRatio( value = 1 ) {
 
+		logger.warn(`setPixelRatio(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this._pixelRatio === value ) return;
 
 		this._pixelRatio = value;
@@ -170,6 +174,7 @@ class CanvasTarget extends EventDispatcher {
 		this.domElement.height = Math.floor( height * pixelRatio );
 
 		this.setViewport( 0, 0, width, height );
+		logger.warn(`setDrawingBufferSize(width,height,pixelRatio)=${width},${height},${pixelRatio}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._dispatchResize();
 
@@ -201,6 +206,7 @@ class CanvasTarget extends EventDispatcher {
 		}
 
 		this.setViewport( 0, 0, width, height );
+		logger.warn(`setSize(width,height,updateStyle)=${width},${height},${updateStyle}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._dispatchResize();
 
@@ -219,6 +225,7 @@ class CanvasTarget extends EventDispatcher {
 		target.x = scissor.x;
 		target.y = scissor.y;
 		target.width = scissor.width;
+		logger.warn(`getScissor(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		target.height = scissor.height;
 
 		return target;
@@ -237,6 +244,7 @@ class CanvasTarget extends EventDispatcher {
 	setScissor( x, y, width, height ) {
 
 		const scissor = this._scissor;
+		logger.warn(`setScissor(x,y,width,height)=${x},${y},${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		if ( x.isVector4 ) {
 
@@ -270,6 +278,7 @@ class CanvasTarget extends EventDispatcher {
 
 		this._scissorTest = boolean;
 
+	logger.warn(`setScissorTest(boolean)=${boolean}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -280,6 +289,7 @@ class CanvasTarget extends EventDispatcher {
 	 */
 	getViewport( target ) {
 
+		logger.warn(`getViewport(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this._viewport );
 
 	}
@@ -308,6 +318,7 @@ class CanvasTarget extends EventDispatcher {
 
 		}
 
+		logger.warn(`setViewport(x,y,width,height,minDepth,maxDepth)=${x},${y},${width},${height},${minDepth},${maxDepth}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		viewport.minDepth = minDepth;
 		viewport.maxDepth = maxDepth;
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { generateUUID } from '../math/MathUtils.js';
 import { StaticDrawUsage } from '../constants.js';
 
@@ -102,6 +103,7 @@ class InterleavedBuffer {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -114,6 +116,7 @@ class InterleavedBuffer {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -128,6 +131,7 @@ class InterleavedBuffer {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -137,6 +141,7 @@ class InterleavedBuffer {
 
 		this.updateRanges.length = 0;
 
+	logger.warn(`clearUpdateRanges()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -190,6 +195,7 @@ class InterleavedBuffer {
 	 */
 	set( value, offset = 0 ) {
 
+		logger.warn(`set(value,offset)=${value},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.array.set( value, offset );
 
 		return this;
@@ -241,6 +247,7 @@ class InterleavedBuffer {
 	 */
 	onUpload( callback ) {
 
+		logger.warn(`onUpload(callback)=${callback}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.onUploadCallback = callback;
 
 		return this;

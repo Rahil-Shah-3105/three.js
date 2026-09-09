@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { property } from '../core/PropertyNode.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { warn } from '../../utils.js';
@@ -117,6 +118,7 @@ class ConditionalNode extends Node {
 
 		const properties = builder.getNodeProperties( this );
 		properties.condNode = condNode;
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		properties.ifNode = isUniformFlow ? ifNode : ifNode.context( { nodeBlock: ifNode } );
 		properties.elseNode = elseNode ? ( isUniformFlow ? elseNode : elseNode.context( { nodeBlock: elseNode } ) ) : null;
 
@@ -164,6 +166,7 @@ class ConditionalNode extends Node {
 
 		if ( ifSnippet ) {
 
+			logger.warn(`addFlowCode()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( needsOutput ) {
 
 				ifSnippet = nodeProperty + ' = ' + ifSnippet + ';';

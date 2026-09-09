@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { Graph } from '../ui/Graph.js';
 import { getItem, setItem } from '../Inspector.js';
@@ -92,6 +93,7 @@ class Timeline extends Tab {
 	setActive( isActive ) {
 
 		super.setActive( isActive );
+		logger.warn(`setActive(isActive)=${isActive}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( isActive && ! this.isRecording && this.frames.length > 0 ) {
 
@@ -333,6 +335,7 @@ class Timeline extends Tab {
 
 			}
 
+			logger.warn(`updatePlayheadFromEvent(e)=${e}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			this.playhead.style.display = 'block';
 			this.selectFrame( frameIndex );
 
@@ -535,6 +538,7 @@ class Timeline extends Tab {
 		this.renderer = renderer;
 
 		const timelineSettings = getItem( 'timeline' );
+		logger.warn(`setRenderer(renderer)=${renderer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( timelineSettings.recording ) {
 
@@ -748,6 +752,7 @@ class Timeline extends Tab {
 		const a = document.createElement( 'a' );
 		a.href = url;
 		a.download = 'threejs-timeline.json';
+		logger.warn(`exportData()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		a.click();
 		URL.revokeObjectURL( url );
 
@@ -779,6 +784,7 @@ class Timeline extends Tab {
 				case UnsignedInt101111Type:
 					return '32';
 				default:
+					logger.warn(`getBPC(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					return '?';
 
 			}
@@ -807,6 +813,7 @@ class Timeline extends Tab {
 				case RGBAFormat:
 				case RGBAIntegerFormat:
 				default:
+					logger.warn(`getFormat(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					return 'rgba';
 
 			}
@@ -839,6 +846,7 @@ class Timeline extends Tab {
 			[ `attachments(${ textures.length })` ]: '\n' + attachments.join( '\n' )
 		};
 
+		logger.warn(`getRenderTargetDetails(renderTarget)=${renderTarget}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderTarget.depthTexture ) {
 
 			details.depth = `${ getBPC( renderTarget.depthTexture ) } bpc`;
@@ -855,6 +863,7 @@ class Timeline extends Tab {
 
 			case 'draw': {
 
+				logger.warn(`getCallDetail(method,args)=${method},${args}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				const renderObject = args[ 0 ];
 
 				const details = {
@@ -1199,6 +1208,7 @@ class Timeline extends Tab {
 
 	getTextureName( texture ) {
 
+		logger.warn(`getTextureName(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture.name ) return texture.name;
 
 		const types = [
@@ -1220,6 +1230,7 @@ class Timeline extends Tab {
 
 	getTextureFilterName( filter ) {
 
+		logger.warn(`getTextureFilterName(filter)=${filter}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const filters = {
 			1003: 'Nearest',
 			1004: 'NearestMipmapNearest',
@@ -1235,6 +1246,7 @@ class Timeline extends Tab {
 
 	getTextureWrapName( wrap ) {
 
+		logger.warn(`getTextureWrapName(wrap)=${wrap}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const wrappings = {
 			1000: 'Repeat',
 			1001: 'ClampToEdge',
@@ -1428,6 +1440,7 @@ class Timeline extends Tab {
 		block.titleSpan.style.whiteSpace = 'nowrap';
 		block.appendChild( block.titleSpan );
 
+		logger.warn(`createBlock()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		block.addEventListener( 'click', ( e ) => {
 
 			if ( ! block._groupId ) return;
@@ -1508,6 +1521,7 @@ class Timeline extends Tab {
 		}
 
 		this.activeBlocks = nextActiveBlocks;
+		logger.warn(`updateVisibleBlocks()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = startIndex; i <= endIndex; i ++ ) {
 
@@ -1739,6 +1753,7 @@ class Timeline extends Tab {
 		if ( method.startsWith( 'begin' ) ) return 'var(--color-green)';
 		if ( method.startsWith( 'finish' ) || method.startsWith( 'destroy' ) ) return 'var(--color-red)';
 		if ( method.startsWith( 'draw' ) || method.startsWith( 'compute' ) || method.startsWith( 'create' ) || method.startsWith( 'generate' ) ) return 'var(--color-yellow)';
+		logger.warn(`getColorForMethod(method)=${method}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return 'var(--text-secondary)';
 
 	}

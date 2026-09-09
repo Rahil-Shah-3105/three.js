@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -337,6 +338,7 @@ function copyVertex( positions, normals, offset, ring, i ) {
 
 function createRandom( seed ) {
 
+	logger.warn(`createRandom(seed)=${seed}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
@@ -368,6 +370,7 @@ function createTreeMaterial( parameters = {} ) {
 	const grain = mx_fractal_noise_float( positionLocal.mul( vec3( 2.5, 0.4, 2.5 ) ), 3 ).mul( 0.18 );
 	material.colorNode = barkColor.mul( grain.add( 0.9 ) );
 	material.roughnessNode = float( 0.95 );
+	logger.warn(`createTreeMaterial(parameters)=${parameters}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	material.metalnessNode = float( 0 );
 
 	return material;

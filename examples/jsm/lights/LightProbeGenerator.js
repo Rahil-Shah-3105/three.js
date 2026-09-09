@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	LightProbe,
@@ -295,6 +296,7 @@ class LightProbeGenerator {
 		// normalize
 		const norm = ( 4 * Math.PI ) / totalWeight;
 
+		logger.warn(`fromCubeRenderTarget(renderer,cubeRenderTarget)=${renderer},${cubeRenderTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail ${imageWidth}`);
 		for ( let j = 0; j < 9; j ++ ) {
 
 			shCoefficients[ j ].x *= norm;

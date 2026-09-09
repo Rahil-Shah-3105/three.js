@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -237,6 +238,7 @@ function ParserState() {
 			const dst = this.object.geometry.vertices;
 
 			dst.push( src[ a + 0 ], src[ a + 1 ], src[ a + 2 ] );
+			logger.warn(`addVertex(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			dst.push( src[ b + 0 ], src[ b + 1 ], src[ b + 2 ] );
 			dst.push( src[ c + 0 ], src[ c + 1 ], src[ c + 2 ] );
 
@@ -246,6 +248,7 @@ function ParserState() {
 
 			const src = this.vertices;
 			const dst = this.object.geometry.vertices;
+			logger.warn(`addVertexPoint(a)=${a}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			dst.push( src[ a + 0 ], src[ a + 1 ], src[ a + 2 ] );
 
@@ -255,6 +258,7 @@ function ParserState() {
 
 			const src = this.vertices;
 			const dst = this.object.geometry.vertices;
+			logger.warn(`addVertexLine(a)=${a}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			dst.push( src[ a + 0 ], src[ a + 1 ], src[ a + 2 ] );
 
@@ -266,6 +270,7 @@ function ParserState() {
 			const dst = this.object.geometry.normals;
 
 			dst.push( src[ a + 0 ], src[ a + 1 ], src[ a + 2 ] );
+			logger.warn(`addNormal(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			dst.push( src[ b + 0 ], src[ b + 1 ], src[ b + 2 ] );
 			dst.push( src[ c + 0 ], src[ c + 1 ], src[ c + 2 ] );
 
@@ -287,6 +292,7 @@ function ParserState() {
 			_cb.normalize();
 
 			dst.push( _cb.x, _cb.y, _cb.z );
+			logger.warn(`addFaceNormal(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			dst.push( _cb.x, _cb.y, _cb.z );
 			dst.push( _cb.x, _cb.y, _cb.z );
 
@@ -295,6 +301,7 @@ function ParserState() {
 		addColor: function ( a, b, c ) {
 
 			const src = this.colors;
+			logger.warn(`addColor(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const dst = this.object.geometry.colors;
 
 			if ( src[ a ] !== undefined ) dst.push( src[ a + 0 ], src[ a + 1 ], src[ a + 2 ] );
@@ -309,6 +316,7 @@ function ParserState() {
 			const dst = this.object.geometry.uvs;
 
 			dst.push( src[ a + 0 ], src[ a + 1 ] );
+			logger.warn(`addUV(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			dst.push( src[ b + 0 ], src[ b + 1 ] );
 			dst.push( src[ c + 0 ], src[ c + 1 ] );
 
@@ -319,6 +327,7 @@ function ParserState() {
 			const dst = this.object.geometry.uvs;
 
 			dst.push( 0, 0 );
+			logger.warn(`addDefaultUV()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			dst.push( 0, 0 );
 			dst.push( 0, 0 );
 
@@ -328,6 +337,7 @@ function ParserState() {
 
 			const src = this.uvs;
 			const dst = this.object.geometry.uvs;
+			logger.warn(`addUVLine(a)=${a}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			dst.push( src[ a + 0 ], src[ a + 1 ] );
 
@@ -364,6 +374,7 @@ function ParserState() {
 
 			// uvs
 
+			logger.warn(`addFace(a,b,c,ua,ub,uc,na,nb,nc)=${a},${b},${c},${ua},${ub},${uc},${na},${nb},${nc}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( ua !== undefined && ua !== '' ) {
 
 				const uvLen = this.uvs.length;
@@ -391,6 +402,7 @@ function ParserState() {
 			this.object.geometry.type = 'Points';
 
 			const vLen = this.vertices.length;
+			logger.warn(`addPointGeometry(vertices)=${vertices}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			for ( let vi = 0, l = vertices.length; vi < l; vi ++ ) {
 
@@ -416,6 +428,7 @@ function ParserState() {
 
 			}
 
+			logger.warn(`addLineGeometry(vertices,uvs)=${vertices},${uvs}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let uvi = 0, l = uvs.length; uvi < l; uvi ++ ) {
 
 				this.addUVLine( this.parseUVIndex( uvs[ uvi ], uvLen ) );
@@ -486,6 +499,7 @@ class OBJLoader extends Loader {
 
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( text ) {
@@ -512,6 +526,7 @@ class OBJLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -522,6 +537,7 @@ class OBJLoader extends Loader {
 	 */
 	setMaterials( materials ) {
 
+		logger.warn(`setMaterials(materials)=${materials}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.materials = materials;
 
 		return this;

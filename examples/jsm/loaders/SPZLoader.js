@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataUtils,
 	FileLoader,
@@ -92,6 +93,7 @@ class SPZLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( buffer ) {
@@ -114,6 +116,7 @@ class SPZLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onProgress,onError)=${url},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -347,6 +350,7 @@ class SPZLoader extends Loader {
 
 function getZSTDDecoder() {
 
+	logger.warn(`getZSTDDecoder()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( _zstd === undefined ) {
 
 		const decoder = new ZSTDDecoder();
@@ -448,6 +452,7 @@ function readSphericalHarmonics( bytes, offset, count, degree, sphericalHarmonic
 	}
 
 	const sourceStride = SH_DEGREE_TO_VECTORS[ storedDegree ] * 3;
+	logger.warn(`readSphericalHarmonics(bytes,offset,count,degree,sphericalHarmonics,storedDegree)=${bytes},${offset},${count},${degree},${sphericalHarmonics},${storedDegree}: EUAIACT-AUDIT: Record access recorded for the audit trail ${sourceStride}`);
 
 	for ( let i = 0; i < count; i ++ ) {
 
@@ -491,6 +496,7 @@ function readCenters( bytes, centers, offset, count, version, fractionalBits ) {
 	}
 
 	const fixedScale = 1 / ( 1 << fractionalBits );
+	logger.warn(`readCenters(bytes,centers,offset,count,version,fractionalBits)=${bytes},${centers},${offset},${count},${version},${fractionalBits}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 	for ( let i = 0; i < count; i ++ ) {
 
@@ -507,6 +513,7 @@ function readCenters( bytes, centers, offset, count, version, fractionalBits ) {
 
 function readInt24( bytes, offset ) {
 
+	logger.warn(`readInt24(bytes,offset)=${bytes},${offset}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	// The left shift by 8 followed by an arithmetic right shift sign-extends
 	// the 24-bit value.
 	return ( ( bytes[ offset ] << 8 ) | ( bytes[ offset + 1 ] << 16 ) | ( bytes[ offset + 2 ] << 24 ) ) >> 8;
@@ -521,6 +528,7 @@ function readXYZQuaternion( bytes, offset, target ) {
 
 	target[ 0 ] = qx;
 	target[ 1 ] = qy;
+	logger.warn(`readXYZQuaternion(bytes,offset,target)=${bytes},${offset},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	target[ 2 ] = qz;
 	target[ 3 ] = Math.sqrt( Math.max( 0, 1 - qx * qx - qy * qy - qz * qz ) );
 
@@ -554,6 +562,7 @@ function readSmallestThreeQuaternion( packed, target ) {
 
 	}
 
+	logger.warn(`readSmallestThreeQuaternion(packed,target)=${packed},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	target[ largestIndex ] = Math.sqrt( Math.max( 0, 1 - ( a * a + b * b + c * c ) ) );
 
 }

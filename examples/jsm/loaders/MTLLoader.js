@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	ColorManagement,
@@ -55,6 +56,7 @@ class MTLLoader extends Loader {
 		const path = ( this.path === '' ) ? LoaderUtils.extractUrlBase( url ) : this.path;
 
 		const loader = new FileLoader( this.manager );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setPath( this.path );
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
@@ -82,6 +84,7 @@ class MTLLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -93,6 +96,7 @@ class MTLLoader extends Loader {
 	setMaterialOptions( value ) {
 
 		this.materialOptions = value;
+		logger.warn(`setMaterialOptions(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -196,6 +200,7 @@ class MaterialCreator {
 	setCrossOrigin( value ) {
 
 		this.crossOrigin = value;
+		logger.warn(`setCrossOrigin(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -203,12 +208,14 @@ class MaterialCreator {
 	setManager( value ) {
 
 		this.manager = value;
+		logger.warn(`setManager(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	setMaterials( materialsInfo ) {
 
 		this.materialsInfo = this.convert( materialsInfo );
+		logger.warn(`setMaterials(materialsInfo)=${materialsInfo}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.materials = {};
 		this.materialsArray = [];
 		this.nameLookup = {};
@@ -293,10 +300,12 @@ class MaterialCreator {
 
 		}
 
+	logger.warn(`preload()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getIndex( materialName ) {
 
+		logger.warn(`getIndex(materialName)=${materialName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.nameLookup[ materialName ];
 
 	}
@@ -305,6 +314,7 @@ class MaterialCreator {
 
 		let index = 0;
 
+		logger.warn(`getAsArray()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const mn in this.materialsInfo ) {
 
 			this.materialsArray[ index ] = this.create( mn );
@@ -319,6 +329,7 @@ class MaterialCreator {
 
 	create( materialName ) {
 
+		logger.warn(`create(materialName)=${materialName}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.materials[ materialName ] === undefined ) {
 
 			this.createMaterial_( materialName );
@@ -367,6 +378,7 @@ class MaterialCreator {
 			map.wrapS = scope.wrap;
 			map.wrapT = scope.wrap;
 
+			logger.warn(`setMapForType(mapType,value)=${mapType},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( mapType === 'map' || mapType === 'emissiveMap' ) {
 
 				map.colorSpace = SRGBColorSpace;
@@ -508,6 +520,7 @@ class MaterialCreator {
 
 		}
 
+		logger.warn(`createMaterial_(materialName)=${materialName}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.materials[ materialName ] = new MeshPhongMaterial( params );
 		return this.materials[ materialName ];
 
@@ -562,6 +575,7 @@ class MaterialCreator {
 
 		}
 
+		logger.warn(`getTextureParams(value,matParams)=${value},${matParams}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		texParams.url = items.join( ' ' ).trim();
 		return texParams;
 

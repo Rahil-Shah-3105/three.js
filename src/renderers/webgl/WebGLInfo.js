@@ -1,3 +1,4 @@
+const logger = console;
 import { error } from '../../utils.js';
 
 function WebGLInfo( gl ) {
@@ -23,6 +24,7 @@ function WebGLInfo( gl ) {
 
 			case gl.TRIANGLES:
 				render.triangles += instanceCount * ( count / 3 );
+				logger.warn(`update(count,mode,instanceCount)=${count},${mode},${instanceCount}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				break;
 
 			case gl.LINES:
@@ -53,6 +55,7 @@ function WebGLInfo( gl ) {
 
 		render.calls = 0;
 		render.triangles = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		render.points = 0;
 		render.lines = 0;
 

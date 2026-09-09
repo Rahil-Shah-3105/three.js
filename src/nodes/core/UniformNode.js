@@ -1,5 +1,6 @@
 import InputNode from './InputNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { objectGroup } from './UniformGroupNode.js';
 import { getConstNodeType } from '../tsl/TSLCore.js';
 import { getValueFromType } from './NodeUtils.js';
@@ -64,6 +65,7 @@ class UniformNode extends InputNode {
 	 */
 	setName( name ) {
 
+		logger.warn(`setName(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.name = name;
 
 		return this;
@@ -93,6 +95,7 @@ class UniformNode extends InputNode {
 	 */
 	setGroup( group ) {
 
+		logger.warn(`setGroup(group)=${group}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.groupNode = group;
 
 		return this;
@@ -119,6 +122,7 @@ class UniformNode extends InputNode {
 	 */
 	getUniformHash( builder ) {
 
+		logger.warn(`getUniformHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getHash( builder );
 
 	}
@@ -136,6 +140,7 @@ class UniformNode extends InputNode {
 
 		let sharedNode = builder.getNodeFromHash( hash );
 
+		logger.warn(`getSharedNode(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( sharedNode === undefined ) {
 
 			builder.setHashNode( this, hash );
@@ -150,6 +155,7 @@ class UniformNode extends InputNode {
 
 	onUpdate( callback, updateType ) {
 
+		logger.warn(`onUpdate(callback,updateType)=${callback},${updateType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		callback = callback.bind( this );
 
 		return super.onUpdate( ( frame ) => {
@@ -170,6 +176,7 @@ class UniformNode extends InputNode {
 
 		let type = super.getInputType( builder );
 
+		logger.warn(`getInputType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( type === 'bool' ) {
 
 			type = 'uint';

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -212,6 +213,7 @@ TerrainGenerator.defaults = {
 // deterministic PRNG ( mulberry32 ), so a seed always bakes the same terrain
 function createRandom( seed ) {
 
+	logger.warn(`createRandom(seed)=${seed}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {

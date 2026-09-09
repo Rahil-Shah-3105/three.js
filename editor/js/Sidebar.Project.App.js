@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 
@@ -153,6 +154,7 @@ function SidebarProjectApp( editor ) {
 			}
 
 			content = content.replace( '\t\t\t/* edit button */', editButton );
+			logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			toZip[ 'index.html' ] = strToU8( content );
 
@@ -193,6 +195,7 @@ function SidebarProjectApp( editor ) {
 
 	signals.editorCleared.add( function () {
 
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		title.setValue( '' );
 		config.setKey( 'project/title', '' );
 

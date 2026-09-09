@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -29,6 +30,7 @@ class SetGeometryCommand extends Command {
 		this.object.geometry = this.newGeometry;
 		this.object.geometry.computeBoundingSphere();
 
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.editor.signals.geometryChanged.dispatch( this.object );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
@@ -49,6 +51,7 @@ class SetGeometryCommand extends Command {
 
 		this.newGeometry = cmd.newGeometry;
 
+	logger.warn(`update(cmd)=${cmd}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

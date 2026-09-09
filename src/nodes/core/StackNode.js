@@ -1,5 +1,6 @@
 import Node from './Node.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { select } from '../math/ConditionalNode.js';
 import { ShaderNode, nodeProxy, getCurrentStack, setCurrentStack, nodeObject } from '../tsl/TSLBase.js';
 import { error } from '../../utils.js';
@@ -99,6 +100,7 @@ class StackNode extends Node {
 
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.outputNode ? this.outputNode.getElementType( builder ) : 'void';
 
 	}
@@ -111,6 +113,7 @@ class StackNode extends Node {
 
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.outputNode ? this.outputNode.getMemberType( builder, name ) : 'void';
 
 	}
@@ -160,6 +163,7 @@ class StackNode extends Node {
 
 		}
 
+		logger.warn(`addToStack(node,index)=${node},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.nodes.splice( index, 0, node );
 
 		return this;
@@ -174,6 +178,7 @@ class StackNode extends Node {
 	 */
 	addToStackBefore( node ) {
 
+		logger.warn(`addToStackBefore(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const index = this._currentNode ? this.nodes.indexOf( this._currentNode ) : 0;
 
 		return this.addToStack( node, index );
@@ -342,6 +347,7 @@ class StackNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// return a outputNode if exists or null
 
 		return nodeProperties.outputNode || null;

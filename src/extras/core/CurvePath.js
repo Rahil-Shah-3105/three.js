@@ -1,5 +1,6 @@
 import { Curve } from './Curve.js';
 import * as Curves from '../curves/Curves.js';
+const logger = console;
 
 /**
  * A base class extending {@link Curve}. `CurvePath` is simply an
@@ -46,6 +47,7 @@ class CurvePath extends Curve {
 
 		this.curves.push( curve );
 
+	logger.warn(`add(curve)=${curve}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -95,6 +97,7 @@ class CurvePath extends Curve {
 
 		// To think about boundaries points.
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( i < curveLengths.length ) {
 
 			if ( curveLengths[ i ] >= d ) {
@@ -125,6 +128,7 @@ class CurvePath extends Curve {
 		// THREE.Curve, getLength() depends on getPoint() but in THREE.CurvePath
 		// getPoint() depends on getLength
 
+		logger.warn(`getLength()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const lens = this.getCurveLengths();
 		return lens[ lens.length - 1 ];
 
@@ -135,6 +139,7 @@ class CurvePath extends Curve {
 		// cacheLengths must be recalculated.
 
 		this.needsUpdate = true;
+		logger.warn(`updateArcLengths()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.cacheLengths = null;
 		this.getCurveLengths();
 
@@ -170,6 +175,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getCurveLengths()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.cacheLengths = lengths;
 
 		return lengths;
@@ -186,6 +192,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getSpacedPoints(divisions)=${divisions}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.autoClose ) {
 
 			points.push( points[ 0 ] );
@@ -224,6 +231,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getPoints(divisions)=${divisions}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.autoClose && points.length > 1 && ! points[ points.length - 1 ].equals( points[ 0 ] ) ) {
 
 			points.push( points[ 0 ] );

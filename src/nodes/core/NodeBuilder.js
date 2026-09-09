@@ -22,6 +22,7 @@ import { getCurrentStack, setCurrentStack } from '../tsl/TSLBase.js';
 import CubeRenderTarget from '../../renderers/common/CubeRenderTarget.js';
 
 import BindGroup from '../../renderers/common/BindGroup.js';
+const logger = console;
 
 import { REVISION, IntType, UnsignedIntType, LinearFilter, LinearMipmapNearestFilter, NearestMipmapLinearFilter, LinearMipmapLinearFilter, NormalBlending } from '../../constants.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
@@ -67,6 +68,7 @@ const _toFloat = ( value ) => {
 
 const _checkWriteUsage = ( data ) => {
 
+	logger.warn(`_checkWriteUsage(data)=${data}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( data.writeUsageCount > 0 ) return true;
 
 	if ( data.subBuildsCache !== undefined ) {
@@ -535,6 +537,7 @@ class NodeBuilder {
 	 */
 	createRenderTarget( width, height, options ) {
 
+		logger.warn(`createRenderTarget(width,height,options)=${width},${height},${options}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		return new RenderTarget( width, height, options );
 
 	}
@@ -549,6 +552,7 @@ class NodeBuilder {
 	 */
 	createCubeRenderTarget( size, options ) {
 
+		logger.warn(`createCubeRenderTarget(size,options)=${size},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new CubeRenderTarget( size, options );
 
 	}
@@ -575,6 +579,7 @@ class NodeBuilder {
 
 		const renderTarget = this.renderer.getRenderTarget();
 
+		logger.warn(`getOutputType(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderTarget !== null ) {
 
 			return getTextureType( renderTarget.textures[ index ] );
@@ -701,6 +706,7 @@ class NodeBuilder {
 
 		let bindGroup = bindings[ groupName ];
 
+		logger.warn(`getBindGroupArray(groupName,shaderStage)=${groupName},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( bindGroup === undefined ) {
 
 			if ( this.bindingsIndexes[ groupName ] === undefined ) {
@@ -726,6 +732,7 @@ class NodeBuilder {
 
 		let bindingsGroups = this.bindGroups;
 
+		logger.warn(`getBindings()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( bindingsGroups === null ) {
 
 			const groups = {};
@@ -819,6 +826,7 @@ class NodeBuilder {
 
 		}
 
+	logger.warn(`addNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -832,6 +840,7 @@ class NodeBuilder {
 
 		const updateBeforeType = node.getUpdateBeforeType();
 		const updateAfterType = node.getUpdateAfterType();
+		logger.warn(`addSequentialNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( updateBeforeType !== NodeUpdateType.NONE || updateAfterType !== NodeUpdateType.NONE ) {
 
@@ -858,6 +867,7 @@ class NodeBuilder {
 
 		}
 
+		logger.warn(`buildUpdateNodes()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const node of this.sequentialNodes ) {
 
 			const updateBeforeType = node.getUpdateBeforeType();
@@ -942,6 +952,7 @@ class NodeBuilder {
 		}
 		*/
 
+		logger.warn(`addChain(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.chaining.push( node );
 
 	}
@@ -954,6 +965,7 @@ class NodeBuilder {
 	removeChain( node ) {
 
 		const lastChain = this.chaining.pop();
+		logger.warn(`removeChain(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( lastChain !== node ) {
 
@@ -974,6 +986,7 @@ class NodeBuilder {
 	 */
 	getMethod( method ) {
 
+		logger.warn(`getMethod(method)=${method}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return method;
 
 	}
@@ -990,6 +1003,7 @@ class NodeBuilder {
 	 */
 	getTernary( /* condSnippet, ifSnippet, elseSnippet*/ ) {
 
+		logger.warn(`getTernary(condSnippet,ifSnippet)=${condSnippet},${ifSnippet}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -1015,6 +1029,7 @@ class NodeBuilder {
 	 */
 	addFlow( shaderStage, node ) {
 
+		logger.warn(`addFlow(shaderStage,node)=${shaderStage},${node}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.flowNodes[ shaderStage ].push( node );
 
 		return node;
@@ -1030,6 +1045,7 @@ class NodeBuilder {
 
 		this.context = context;
 
+	logger.warn(`setContext(context)=${context}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1053,6 +1069,7 @@ class NodeBuilder {
 
 		const previousContext = this.getContext();
 
+		logger.warn(`addContext(context)=${context}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.setContext( { ...this.context, ...context } );
 
 		return previousContext;
@@ -1074,6 +1091,7 @@ class NodeBuilder {
 		delete context.getOutput;
 		delete context.getTextureLevel;
 		delete context.getAO;
+		logger.warn(`getSharedContext()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		delete context.getShadow;
 
 		return context;
@@ -1089,6 +1107,7 @@ class NodeBuilder {
 
 		this.cache = cache;
 
+	logger.warn(`setCache(cache)=${cache}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1114,6 +1133,7 @@ class NodeBuilder {
 		const data = this.getDataFromNode( node );
 		if ( data.cache === undefined ) data.cache = new NodeCache( parent ? this.getCache() : null );
 
+		logger.warn(`getCacheFromNode(node,parent)=${node},${parent}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return data.cache;
 
 	}
@@ -1254,6 +1274,7 @@ class NodeBuilder {
 		const cache = refNode.isGlobal( this ) ? this.globalCache : this.cache;
 		const nodeData = cache.getData( refNode );
 
+		logger.warn(`hasWriteUsage(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( nodeData !== undefined ) {
 
 			for ( const shaderStage in nodeData ) {
@@ -1469,6 +1490,7 @@ class NodeBuilder {
 
 		if ( type === 'color' ) return 'vec3';
 
+		logger.warn(`getType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return type;
 
 	}
@@ -1514,6 +1536,7 @@ class NodeBuilder {
 
 		this.registerDeclaration( attribute );
 
+		logger.warn(`getAttribute(name,type)=${name},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		attributes.push( attribute );
 
 		return attribute;
@@ -1604,6 +1627,7 @@ class NodeBuilder {
 	 */
 	getComponentTypeFromTexture( texture ) {
 
+		logger.warn(`getComponentTypeFromTexture(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const type = texture.type;
 
 		if ( texture.isDepthTexture === true ) return 'float';
@@ -1627,6 +1651,7 @@ class NodeBuilder {
 		if ( type === 'mat3' ) return 'vec3';
 		if ( type === 'mat4' ) return 'vec4';
 
+		logger.warn(`getElementType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getComponentType( type );
 
 	}
@@ -1640,6 +1665,7 @@ class NodeBuilder {
 	getComponentType( type ) {
 
 		type = this.getVectorType( type );
+		logger.warn(`getComponentType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( type === 'float' || type === 'bool' || type === 'int' || type === 'uint' ) return type;
 
@@ -1666,6 +1692,7 @@ class NodeBuilder {
 		if ( type === 'color' ) return 'vec3';
 		if ( type === 'texture' || type === 'cubeTexture' || type === 'storageTexture' || type === 'texture3D' ) return 'vec4';
 
+		logger.warn(`getVectorType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return type;
 
 	}
@@ -1686,6 +1713,7 @@ class NodeBuilder {
 
 		// fix edge case for mat2x2 being same size as vec4
 		if ( /mat2/.test( componentType ) === true ) {
+		logger.warn(`getTypeFromLength(length,componentType)=${length},${componentType}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			baseType = baseType.replace( 'vec', 'mat' );
 
@@ -1703,6 +1731,7 @@ class NodeBuilder {
 	 */
 	getTypeFromArray( array ) {
 
+		logger.warn(`getTypeFromArray(array)=${array}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return typeFromArray.get( array.constructor );
 
 	}
@@ -1737,6 +1766,7 @@ class NodeBuilder {
 
 		let arrayType;
 
+		logger.warn(`getTypeFromAttribute(attribute)=${attribute}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( ! ( attribute instanceof Float16BufferAttribute ) && normalized !== true ) {
 
 			arrayType = this.getTypeFromArray( array );
@@ -1756,6 +1786,7 @@ class NodeBuilder {
 	getTypeLength( type ) {
 
 		const vecType = this.getVectorType( type );
+		logger.warn(`getTypeLength(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const vecNum = /vec([2-4])/.exec( vecType );
 
 		if ( vecNum !== null ) return Number( vecNum[ 1 ] );
@@ -1776,6 +1807,7 @@ class NodeBuilder {
 	 */
 	getVectorFromMatrix( type ) {
 
+		logger.warn(`getVectorFromMatrix(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return type.replace( 'mat', 'vec' );
 
 	}
@@ -1791,6 +1823,7 @@ class NodeBuilder {
 	 */
 	changeComponentType( type, newComponentType ) {
 
+		logger.warn(`changeComponentType(type,newComponentType)=${type},${newComponentType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.getTypeFromLength( this.getTypeLength( type ), newComponentType );
 
 	}
@@ -1803,6 +1836,7 @@ class NodeBuilder {
 	 */
 	getIntegerType( type ) {
 
+		logger.warn(`getIntegerType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const componentType = this.getComponentType( type );
 
 		if ( componentType === 'int' || componentType === 'uint' ) return type;
@@ -1820,6 +1854,7 @@ class NodeBuilder {
 
 		this.activeStacks.push( stack );
 
+	logger.warn(`setActiveStack(stack)=${stack}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1839,6 +1874,7 @@ class NodeBuilder {
 
 		}
 
+	logger.warn(`removeActiveStack(stack)=${stack}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1875,6 +1911,7 @@ class NodeBuilder {
 		const previousStack = getCurrentStack();
 
 		this.stacks.push( previousStack );
+		logger.warn(`addStack()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		setCurrentStack( this.stack );
 
 		return this.stack;
@@ -1899,6 +1936,7 @@ class NodeBuilder {
 
 		this.stack = lastStack.parent;
 
+		logger.warn(`removeStack()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		setCurrentStack( this.stacks.pop() );
 
 		return lastStack;
@@ -1939,6 +1977,7 @@ class NodeBuilder {
 		const subBuilds = nodeData.any ? nodeData.any.subBuilds : null;
 		const subBuild = this.getClosestSubBuild( subBuilds );
 
+		logger.warn(`getDataFromNode(node,shaderStage,cache)=${node},${shaderStage},${cache}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( subBuild ) {
 
 			if ( data.subBuildsCache === undefined ) data.subBuildsCache = {};
@@ -1966,6 +2005,7 @@ class NodeBuilder {
 	 */
 	getNodeProperties( node, shaderStage = 'any' ) {
 
+		logger.warn(`getNodeProperties(node,shaderStage)=${node},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const nodeData = this.getDataFromNode( node, shaderStage );
 
 		return nodeData.properties || ( nodeData.properties = { outputNode: null } );
@@ -1986,6 +2026,7 @@ class NodeBuilder {
 
 		let bufferAttribute = nodeData.bufferAttribute;
 
+		logger.warn(`getBufferAttributeFromNode(node,type,name)=${node},${type},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( bufferAttribute === undefined ) {
 
 			const index = this.uniforms.index ++;
@@ -2018,6 +2059,7 @@ class NodeBuilder {
 	 */
 	getStructTypeNode( name, shaderStage = this.shaderStage ) {
 
+		logger.warn(`getStructTypeNode(name,shaderStage)=${name},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.types[ shaderStage ][ name ] || null;
 
 	}
@@ -2037,6 +2079,7 @@ class NodeBuilder {
 
 		let structType = nodeData.structType;
 
+		logger.warn(`getStructTypeFromNode(node,membersLayout,name,shaderStage)=${node},${membersLayout},${name},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( structType === undefined ) {
 
 			const index = this.structs.index ++;
@@ -2066,6 +2109,7 @@ class NodeBuilder {
 	getOutputStructTypeFromNode( node, membersLayout ) {
 
 		const structType = this.getStructTypeFromNode( node, membersLayout, 'OutputType', 'fragment' );
+		logger.warn(`getOutputStructTypeFromNode(node,membersLayout)=${node},${membersLayout}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		structType.output = true;
 
 		return structType;
@@ -2087,6 +2131,7 @@ class NodeBuilder {
 
 		let nodeUniform = nodeData.uniform;
 
+		logger.warn(`getUniformFromNode(node,type,shaderStage,name)=${node},${type},${shaderStage},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeUniform === undefined ) {
 
 			const index = this.uniforms.index ++;
@@ -2123,6 +2168,7 @@ class NodeBuilder {
 
 		let nodeVar = nodeData[ subBuildVariable ];
 
+		logger.warn(`getVarFromNode(node,name,type,shaderStage,readOnly)=${node},${name},${type},${shaderStage},${readOnly}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeVar === undefined ) {
 
 			const idNS = readOnly ? '_const' : '_var';
@@ -2232,6 +2278,7 @@ class NodeBuilder {
 
 		let nodeVarying = nodeData[ subBuildVarying ];
 
+		logger.warn(`getVaryingFromNode(node,name,type,interpolationType,interpolationSampling)=${node},${name},${type},${interpolationType},${interpolationSampling}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeVarying === undefined ) {
 
 			const varyings = this.varyings;
@@ -2296,6 +2343,7 @@ class NodeBuilder {
 
 		}
 
+		logger.warn(`registerDeclaration(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		declarations[ property ] = node;
 
 	}
@@ -2314,6 +2362,7 @@ class NodeBuilder {
 
 		let nodeCode = nodeData.code;
 
+		logger.warn(`getCodeFromNode(node,type,shaderStage)=${node},${type},${shaderStage}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeCode === undefined ) {
 
 			const codes = this.codes[ shaderStage ] || ( this.codes[ shaderStage ] = [] );
@@ -2360,6 +2409,7 @@ class NodeBuilder {
 
 		}
 
+		logger.warn(`addFlowCodeHierarchy(node,nodeBlock)=${node},${nodeBlock}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( needsFlowCode ) {
 
 			for ( const flowCode of flowCodes ) {
@@ -2385,6 +2435,7 @@ class NodeBuilder {
 		const flowCodes = nodeData.flowCodes || ( nodeData.flowCodes = [] );
 		const codeBlock = nodeData.flowCodeBlock || ( nodeData.flowCodeBlock = new WeakMap() );
 
+		logger.warn(`addLineFlowCodeBlock(node,code,nodeBlock)=${node},${code},${nodeBlock}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		flowCodes.push( code );
 		codeBlock.set( nodeBlock, true );
 
@@ -2415,6 +2466,7 @@ class NodeBuilder {
 
 		}
 
+		logger.warn(`addLineFlowCode(code,node)=${code},${node}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.flow.code += code;
 
 		return this;
@@ -2429,6 +2481,7 @@ class NodeBuilder {
 	 */
 	addFlowCode( code ) {
 
+		logger.warn(`addFlowCode(code)=${code}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.flow.code += code;
 
 		return this;
@@ -2443,6 +2496,7 @@ class NodeBuilder {
 	 */
 	addFlowTab() {
 
+		logger.warn(`addFlowTab()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.tab += '\t';
 
 		return this;
@@ -2456,6 +2510,7 @@ class NodeBuilder {
 	 */
 	removeFlowTab() {
 
+		logger.warn(`removeFlowTab()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.tab = this.tab.slice( 0, - 1 );
 
 		return this;
@@ -2507,6 +2562,7 @@ class NodeBuilder {
 
 		}
 
+	logger.warn(`addInclude(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2830,6 +2886,7 @@ class NodeBuilder {
 	 */
 	getVar( type, name, count = null ) {
 
+		logger.warn(`getVar(type,name,count)=${type},${name},${count}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return `${ count !== null ? this.generateArrayDeclaration( type, count ) : this.getType( type ) } ${ name }`;
 
 	}
@@ -2847,6 +2904,7 @@ class NodeBuilder {
 
 		const vars = this.vars[ shaderStage ];
 
+		logger.warn(`getVars(shaderStage,global)=${shaderStage},${global}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( vars !== undefined ) {
 
 			for ( const variable of vars ) {
@@ -2886,6 +2944,7 @@ class NodeBuilder {
 
 		let code = '';
 
+		logger.warn(`getCodes(shaderStage)=${shaderStage}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( codes !== undefined ) {
 
 			for ( const nodeCode of codes ) {
@@ -2920,6 +2979,7 @@ class NodeBuilder {
 
 		this.shaderStage = shaderStage;
 
+	logger.warn(`setShaderStage(shaderStage)=${shaderStage}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2942,6 +3002,7 @@ class NodeBuilder {
 
 		this.buildStage = buildStage;
 
+	logger.warn(`setBuildStage(buildStage)=${buildStage}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2986,6 +3047,7 @@ class NodeBuilder {
 
 		this.subBuildLayers.push( subBuild );
 
+	logger.warn(`addSubBuild(subBuild)=${subBuild}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2995,6 +3057,7 @@ class NodeBuilder {
 	 */
 	removeSubBuild() {
 
+		logger.warn(`removeSubBuild()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.subBuildLayers.pop();
 
 	}
@@ -3039,6 +3102,7 @@ class NodeBuilder {
 
 		const subBuildLayers = this.subBuildLayers;
 
+		logger.warn(`getClosestSubBuild(data)=${data}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = subBuilds.length - 1; i >= 0; i -- ) {
 
 			const subBuild = subBuilds[ i ];
@@ -3064,6 +3128,7 @@ class NodeBuilder {
 	 */
 	getSubBuildOutput( node ) {
 
+		logger.warn(`getSubBuildOutput(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getSubBuildProperty( 'outputNode', node );
 
 	}
@@ -3091,6 +3156,7 @@ class NodeBuilder {
 
 		let result;
 
+		logger.warn(`getSubBuildProperty(property,node)=${property},${node}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( subBuild ) {
 
 			result = property ? ( subBuild + '_' + property ) : subBuild;
@@ -3280,6 +3346,7 @@ class NodeBuilder {
 		// stage 4: build code for a specific output
 
 		this.buildCode();
+		logger.warn(`buildAsync()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		this.buildUpdateNodes();
 
 		return this;
@@ -3296,6 +3363,7 @@ class NodeBuilder {
 
 		let data = sharedNodeData.get( node );
 
+		logger.warn(`getSharedDataFromNode(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( data === undefined ) {
 
 			data = {};
@@ -3319,6 +3387,7 @@ class NodeBuilder {
 
 		let node = nodeData.cache;
 
+		logger.warn(`getNodeUniform(uniformNode,type)=${uniformNode},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( node === undefined ) {
 
 			if ( type === 'float' || type === 'int' || type === 'uint' ) node = new NumberNodeUniform( uniformNode );

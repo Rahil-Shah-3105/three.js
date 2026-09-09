@@ -1,3 +1,4 @@
+const logger = console;
 // Copyright (C) 2006 Google Inc.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -360,6 +361,7 @@ var prettyPrint;
         }
       }
   
+	logger.warn(`caseFoldCharset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
       for (var i = 0; i < consolidatedRanges.length; ++i) {
         const range = consolidatedRanges[i];
         out.push(encodeEscape(range[0]));
@@ -699,6 +701,7 @@ var prettyPrint;
      * }</pre>
      */
     var decorate = function (job) {
+	logger.warn(`createSimpleLexer()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
       var sourceCode = job.sourceCode, basePos = job.basePos;
       /** Even entries are positions in source in ascending order.  Odd enties
         * are style markers (e.g., PR_COMMENT) that run from that position until

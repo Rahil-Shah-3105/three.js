@@ -1,4 +1,5 @@
 import BindGroup from '../BindGroup.js';
+const logger = console;
 
 /**
  * This module represents the state of a node builder after it was
@@ -128,6 +129,7 @@ class NodeBuilderState {
 
 		const bindings = [];
 
+		logger.warn(`createBindings()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const instanceGroup of this.bindings ) {
 
 			const shared = instanceGroup.bindings[ 0 ].groupNode.shared; // All bindings in the group must have the same groupNode.

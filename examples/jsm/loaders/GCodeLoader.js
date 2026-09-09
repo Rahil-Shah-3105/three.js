@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -58,6 +59,7 @@ class GCodeLoader extends Loader {
 
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -84,6 +86,7 @@ class GCodeLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -121,6 +124,7 @@ class GCodeLoader extends Loader {
 
 			}
 
+			logger.warn(`addSegment(p1,p2)=${p1},${p2}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( state.extruding ) {
 
 				currentLayer.vertex.push( p1.x, p1.y, p1.z );
@@ -259,6 +263,7 @@ class GCodeLoader extends Loader {
 			const geometry = new BufferGeometry();
 			geometry.setAttribute( 'position', new Float32BufferAttribute( vertex, 3 ) );
 			const segments = new LineSegments( geometry, extruding ? extrudingMaterial : pathMaterial );
+			logger.warn(`addObject(vertex,extruding,i)=${vertex},${extruding},${i}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			segments.name = 'layer' + i;
 			object.add( segments );
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, Vector2, RenderTarget, RendererUtils, QuadMesh, NodeMaterial, TempNode, NodeUpdateType, Matrix4, DepthTexture, FloatType } from 'three/webgpu';
 import { add, float, If, Fn, max, texture, uniform, uv, vec2, vec4, luminance, convertToTexture, passTexture, velocity, getViewPosition, viewZToPerspectiveDepth, struct, ivec2, mix, logarithmicDepthToViewZ, viewZToOrthographicDepth, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 
@@ -274,6 +275,7 @@ class TRAANode extends TempNode {
 
 		this._historyRenderTarget.setSize( width, height );
 		this._resolveRenderTarget.setSize( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._invSize.value.set( 1 / width, 1 / height );
 
@@ -319,6 +321,7 @@ class TRAANode extends TempNode {
 			viewOffset.width, viewOffset.height
 
 		);
+		logger.warn(`setViewOffset(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 
@@ -333,6 +336,7 @@ class TRAANode extends TempNode {
 
 		// update jitter index
 
+		logger.warn(`clearViewOffset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._jitterIndex ++;
 		this._jitterIndex = this._jitterIndex % ( _haltonOffsets.length - 1 );
 
@@ -430,6 +434,7 @@ class TRAANode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -537,6 +542,7 @@ class TRAANode extends TempNode {
 		const samplePreviousDepth = ( uv ) => {
 
 			let depth = this._previousDepthNode.sample( uv ).r;
+			logger.warn(`samplePreviousDepth(uv)=${uv}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			if ( builder.renderer.logarithmicDepthBuffer ) depth = logarithmicToPerspectiveDepth( depth );
 			const positionView = getViewPosition( uv, depth, this._previousCameraProjectionMatrixInverse );
 			const positionWorld = this._previousCameraWorldMatrix.mul( vec4( positionView, 1 ) ).xyz;
@@ -710,6 +716,7 @@ class TRAANode extends TempNode {
 		// materials
 
 		this._resolveMaterial.contextNode = context( builder.getSharedContext() );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		this._resolveMaterial.colorNode = resolve();
 
 		return this._textureNode;

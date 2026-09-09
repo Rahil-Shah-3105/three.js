@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, TempNode, NodeUpdateType, QuadMesh, RendererUtils, NodeMaterial } from 'three/webgpu';
 import { convertToTexture, nodeObject, Fn, passTexture, uv, vec2, vec3, vec4, max, float, sub, int, Loop, fract, pow, distance, context } from 'three/tsl';
 
@@ -156,6 +157,7 @@ class LensflareNode extends TempNode {
 
 		const resx = Math.round( width / this.downSampleRatio );
 		const resy = Math.round( height / this.downSampleRatio );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._renderTarget.setSize( resx, resy );
 
@@ -188,6 +190,7 @@ class LensflareNode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -241,6 +244,7 @@ class LensflareNode extends TempNode {
 
 		this._material.contextNode = context( builder.getSharedContext() );
 		this._material.fragmentNode = lensflare();
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._material.needsUpdate = true;
 
 		return this._textureNode;

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Matrix4,
@@ -247,6 +248,7 @@ class Reflector extends Mesh {
 
 			}
 
+			logger.warn(`function(renderer,scene,camera)=${renderer},${scene},${camera}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			scope.visible = true;
 			this.forceUpdate = false;
 
@@ -282,6 +284,7 @@ class Reflector extends Mesh {
 		 * @return {Camera} The corresponding reflection camera.
 		 */
 		this.getReflectionCamera = function ( camera ) {
+		logger.warn(`constructor(geometry,options)=${geometry},${options}: EUAIACT-AUDIT: PHI access logged for audit trail ${textureWidth}`);
 
 			let reflectionCamera = this._reflectionCameras.get( camera );
 

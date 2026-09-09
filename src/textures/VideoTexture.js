@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter } from '../constants.js';
 import { Texture } from './Texture.js';
 
@@ -70,6 +71,7 @@ class VideoTexture extends Texture {
 
 		function updateVideo() {
 
+			logger.warn(`updateVideo()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			scope.needsUpdate = true;
 			scope._requestVideoFrameCallbackId = video.requestVideoFrameCallback( updateVideo );
 
@@ -99,6 +101,7 @@ class VideoTexture extends Texture {
 
 		const video = this.image;
 		const hasVideoFrameCallback = 'requestVideoFrameCallback' in video;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${video}`);
 
 		if ( hasVideoFrameCallback === false && video.readyState >= video.HAVE_CURRENT_DATA ) {
 

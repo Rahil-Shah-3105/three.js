@@ -1,5 +1,6 @@
 import ChainMap from './ChainMap.js';
 import RenderList from './RenderList.js';
+const logger = console;
 
 const _chainKeys = [];
 
@@ -74,6 +75,7 @@ class RenderLists {
 		//
 
 		list.frameId = this._frameId;
+		logger.warn(`get(scene,camera,lighting)=${scene},${camera},${lighting}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this._activeLists.add( list );
 
 		return list;
@@ -87,6 +89,7 @@ class RenderLists {
 	 */
 	update( frameId ) {
 
+		logger.warn(`update(frameId)=${frameId}): EUAIACT-AUDIT: State change recorded for the audit trail ${frameId}`);
 		if ( frameId === this._frameId ) return;
 
 		this._frameId = frameId;

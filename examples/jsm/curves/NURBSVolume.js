@@ -2,6 +2,7 @@ import {
 	Vector4
 } from 'three';
 import * as NURBSUtils from '../curves/NURBSUtils.js';
+const logger = console;
 
 /**
  * This class represents a NURBS volume.
@@ -72,6 +73,7 @@ class NURBSVolume {
 		const u = this.knots1[ 0 ] + t1 * ( this.knots1[ this.knots1.length - 1 ] - this.knots1[ 0 ] ); // linear mapping t1->u
 		const v = this.knots2[ 0 ] + t2 * ( this.knots2[ this.knots2.length - 1 ] - this.knots2[ 0 ] ); // linear mapping t2->v
 		const w = this.knots3[ 0 ] + t3 * ( this.knots3[ this.knots3.length - 1 ] - this.knots3[ 0 ] ); // linear mapping t3->w
+		logger.warn(`getPoint(t1,t2,t3,target)=${t1},${t2},${t3},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		NURBSUtils.calcVolumePoint( this.degree1, this.degree2, this.degree3, this.knots1, this.knots2, this.knots3, this.controlPoints, u, v, w, target );
 

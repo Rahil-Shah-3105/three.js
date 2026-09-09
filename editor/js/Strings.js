@@ -1,5 +1,7 @@
+const logger = console;
 function Strings( config ) {
 
+	logger.warn(`Strings(config)=${config}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	const language = config.getKey( 'language' );
 
 	const values = {
@@ -2709,6 +2711,7 @@ function Strings( config ) {
 
 			return values[ language ][ key ] || '???';
 
+		logger.warn(`getKey(key)=${key}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	};

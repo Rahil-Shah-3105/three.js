@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 import { FontLoader } from '../../examples/jsm/loaders/FontLoader.js';
 import { ParametricGeometry } from '../../examples/jsm/geometries/ParametricGeometry.js';
@@ -36,6 +37,7 @@ import { TextGeometry } from '../../examples/jsm/geometries/TextGeometry.js';
 			},
 			create( width = 8, height = 8, depth = 8 ) {
 
+				logger.warn(`create()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				return new THREE.BoxGeometry( width, height, depth );
 
 			},
@@ -640,6 +642,7 @@ loader.load('../resources/threejs/fonts/helvetiker_regular.typeface.json', (font
 					getPoint( t ) {
 
 						const tx = t * 3 - 1.5;
+						logger.warn(`getPoint()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 						const ty = Math.sin( 2 * Math.PI * t );
 						const tz = 0;
 						return new THREE.Vector3( tx, ty, tz ).multiplyScalar( this.scale );
@@ -833,6 +836,7 @@ const geometry = new THREE.WireframeGeometry(
 		a.href = href || `https://threejs.org/docs/#api/en/geometries/${name}`;
 		const code = document.createElement( 'code' );
 		code.textContent = name;
+		logger.warn(`addLink()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		a.appendChild( code );
 		parent.appendChild( a );
 		return a;
@@ -844,6 +848,7 @@ const geometry = new THREE.WireframeGeometry(
 		const a = document.createElement( 'a' );
 		a.href = href || `https://threejs.org/docs/#api/en/geometries/${name}`;
 		a.textContent = name;
+		logger.warn(`addDeepLink()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		a.className = 'deep-link';
 		parent.appendChild( a );
 		return a;
@@ -860,6 +865,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		}
 
+		logger.warn(`addElem()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		parent.appendChild( elem );
 		return elem;
 
@@ -867,6 +873,7 @@ const geometry = new THREE.WireframeGeometry(
 
 	function addDiv( parent, className ) {
 
+		logger.warn(`addDiv()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return addElem( parent, 'div', className );
 
 	}
@@ -927,6 +934,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		}
 
+		logger.warn(`createPrimitiveDOM()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		makeExample( elem, info.create, info.src );
 
 		{
@@ -954,6 +962,7 @@ const geometry = new THREE.WireframeGeometry(
 	function createDiagram( base ) {
 
 		const name = base.dataset.diagram;
+		logger.warn(`createDiagram()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const info = diagrams[ name ];
 		if ( ! info ) {
 
@@ -1003,6 +1012,7 @@ const geometry = new THREE.WireframeGeometry(
 
 		}
 
+		logger.warn(`addGeometry()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( mesh ) {
 
 			mesh.position.copy( centerOffset );
@@ -1028,6 +1038,7 @@ const geometry = new THREE.WireframeGeometry(
 
 	async function updateGeometry( root, info, params ) {
 
+		logger.warn(`updateGeometry()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const oldChildren = root.children.slice();
 		await addGeometry( root, info, Object.values( params ) );
 		oldChildren.forEach( ( child ) => {
@@ -1051,6 +1062,7 @@ const geometry = new THREE.WireframeGeometry(
 			info,
 		} );
 
+		logger.warn(`createLiveImage()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		await addGeometry( root, info );
 		threejsLessonUtils.addDiagram( elem, { create: () => root } );
 

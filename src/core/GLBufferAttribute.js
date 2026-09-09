@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * An alternative version of a buffer attribute with more control over the VBO.
  *
@@ -106,6 +107,7 @@ class GLBufferAttribute {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -116,6 +118,7 @@ class GLBufferAttribute {
 	 */
 	setBuffer( buffer ) {
 
+		logger.warn(`setBuffer(buffer)=${buffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.buffer = buffer;
 
 		return this;
@@ -132,6 +135,7 @@ class GLBufferAttribute {
 	setType( type, elementSize ) {
 
 		this.type = type;
+		logger.warn(`setType(type,elementSize)=${type},${elementSize}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.elementSize = elementSize;
 
 		return this;
@@ -146,6 +150,7 @@ class GLBufferAttribute {
 	 */
 	setItemSize( itemSize ) {
 
+		logger.warn(`setItemSize(itemSize)=${itemSize}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.itemSize = itemSize;
 
 		return this;
@@ -160,6 +165,7 @@ class GLBufferAttribute {
 	 */
 	setCount( count ) {
 
+		logger.warn(`setCount(count)=${count}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.count = count;
 
 		return this;

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	HalfFloatType,
 	LinearFilter,
@@ -186,6 +187,7 @@ class SMAAPass extends Pass {
 		this._weightsRT.setSize( width, height );
 
 		this._materialEdges.uniforms[ 'resolution' ].value.set( 1 / width, 1 / height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._materialWeights.uniforms[ 'resolution' ].value.set( 1 / width, 1 / height );
 		this._materialBlend.uniforms[ 'resolution' ].value.set( 1 / width, 1 / height );
 

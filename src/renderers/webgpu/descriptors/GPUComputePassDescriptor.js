@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUCommandEncoder.beginComputePass()`.
  *
@@ -28,6 +29,7 @@ class GPUComputePassDescriptor {
 	 */
 	reset() {
 
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.label = '';
 		this.timestampWrites = undefined;
 

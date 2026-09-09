@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3,
 	Vector4
@@ -36,6 +37,7 @@ function findSpan( p, u, U ) {
 	let high = n;
 	let mid = Math.floor( ( low + high ) / 2 );
 
+	logger.warn(`findSpan(p,u,U)=${p},${u},${U}: EUAIACT-AUDIT: Record access recorded for the audit trail ${mid}`);
 	while ( u < U[ mid ] || u >= U[ mid + 1 ] ) {
 
 		if ( u < U[ mid ] ) {

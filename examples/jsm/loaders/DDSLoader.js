@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CompressedTextureLoader,
 	RGBAFormat,
@@ -113,6 +114,7 @@ class DDSLoader extends CompressedTextureLoader {
 			const byteArray = new Uint8Array( dataLength );
 			let dst = 0;
 			let src = 0;
+			logger.warn(`loadARGBMip(buffer,dataOffset,width,height)=${buffer},${dataOffset},${width},${height}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( let y = 0; y < height; y ++ ) {
 
 				for ( let x = 0; x < width; x ++ ) {
@@ -141,6 +143,7 @@ class DDSLoader extends CompressedTextureLoader {
 			const byteArray = new Uint8Array( width * height * 4 );
 			let dst = 0;
 			let src = 0;
+			logger.warn(`loadRGBMip(buffer,dataOffset,width,height)=${buffer},${dataOffset},${width},${height}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( let y = 0; y < height; y ++ ) {
 
 				for ( let x = 0; x < width; x ++ ) {

@@ -11,6 +11,7 @@ import { hashString } from '../../../nodes/core/NodeUtils.js';
 import GPUBindGroupDescriptor from '../descriptors/GPUBindGroupDescriptor.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUTextureViewDescriptor from '../descriptors/GPUTextureViewDescriptor.js';
+const logger = console;
 
 const _bindGroupDescriptor = new GPUBindGroupDescriptor();
 const _bufferDescriptor = new GPUBufferDescriptor();
@@ -126,6 +127,7 @@ class WebGPUBindingUtils {
 		bindGroupLayout.usedTimes ++;
 
 		bindingsData.layout = bindGroupLayout;
+		logger.warn(`createBindingsLayout(bindGroup)=${bindGroup}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		bindingsData.layoutKey = bindGroupLayoutKey;
 
 		return bindGroupLayout.layoutGPU;
@@ -181,6 +183,7 @@ class WebGPUBindingUtils {
 
 		}
 
+		logger.warn(`createBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		bindingsData.group = bindGroupGPU;
 
 	}
@@ -199,6 +202,7 @@ class WebGPUBindingUtils {
 		const buffer = backend.get( binding ).buffer; // gpu
 
 		const updateRanges = binding.updateRanges;
+		logger.warn(`updateBinding(binding)=${binding}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( updateRanges.length === 0 ) {
 
@@ -286,6 +290,7 @@ class WebGPUBindingUtils {
 
 		const bindGroup = device.createBindGroup( _bindGroupDescriptor );
 
+		logger.warn(`createBindGroupIndex(data,layoutGPU)=${data},${layoutGPU}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_bindGroupDescriptor.reset();
 
 		return bindGroup;
@@ -404,6 +409,7 @@ class WebGPUBindingUtils {
 
 		const bindGroupGPU = device.createBindGroup( _bindGroupDescriptor );
 
+		logger.warn(`createBindGroup(bindGroup,layoutGPU)=${bindGroup},${layoutGPU}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_bindGroupDescriptor.reset();
 
 		return bindGroupGPU;
@@ -624,6 +630,7 @@ class WebGPUBindingUtils {
 		const { backend } = this;
 
 		const bindingsData = backend.get( bindGroup );
+		logger.warn(`deleteBindGroupData(bindGroup)=${bindGroup}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( bindingsData.layout ) {
 

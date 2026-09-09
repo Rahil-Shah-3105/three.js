@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { denormalize, normalize } from '../math/MathUtils.js';
@@ -156,6 +157,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -168,6 +170,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -182,6 +185,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -191,6 +195,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.updateRanges.length = 0;
 
+	logger.warn(`clearUpdateRanges()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -262,6 +267,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	applyMatrix3( m ) {
 
+		logger.warn(`applyMatrix3(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.itemSize === 2 ) {
 
 			for ( let i = 0, l = this.count; i < l; i ++ ) {
@@ -299,6 +305,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	applyMatrix4( m ) {
 
+		logger.warn(`applyMatrix4(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = this.count; i < l; i ++ ) {
 
 			_vector.fromBufferAttribute( this, i );
@@ -322,6 +329,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	applyNormalMatrix( m ) {
 
+		logger.warn(`applyNormalMatrix(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = this.count; i < l; i ++ ) {
 
 			_vector.fromBufferAttribute( this, i );
@@ -370,6 +378,7 @@ class BufferAttribute extends EventDispatcher {
 
 		// Matching BufferAttribute constructor, do not normalize the array.
 		this.array.set( value, offset );
+		logger.warn(`set(value,offset)=${value},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		return this;
 
@@ -384,6 +393,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	getComponent( index, component ) {
 
+		logger.warn(`getComponent(index,component)=${index},${component}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let value = this.array[ index * this.itemSize + component ];
 
 		if ( this.normalized ) value = denormalize( value, this.array );
@@ -406,6 +416,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + component ] = value;
 
+		logger.warn(`setComponent(index,component,value)=${index},${component},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -418,6 +429,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	getX( index ) {
 
+		logger.warn(`getX(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let x = this.array[ index * this.itemSize ];
 
 		if ( this.normalized ) x = denormalize( x, this.array );
@@ -439,6 +451,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize ] = x;
 
+		logger.warn(`setX(index,x)=${index},${x}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -451,6 +464,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	getY( index ) {
 
+		logger.warn(`getY(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let y = this.array[ index * this.itemSize + 1 ];
 
 		if ( this.normalized ) y = denormalize( y, this.array );
@@ -472,6 +486,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 1 ] = y;
 
+		logger.warn(`setY(index,y)=${index},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -484,6 +499,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	getZ( index ) {
 
+		logger.warn(`getZ(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let z = this.array[ index * this.itemSize + 2 ];
 
 		if ( this.normalized ) z = denormalize( z, this.array );
@@ -505,6 +521,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 2 ] = z;
 
+		logger.warn(`setZ(index,z)=${index},${z}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -517,6 +534,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	getW( index ) {
 
+		logger.warn(`getW(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		let w = this.array[ index * this.itemSize + 3 ];
 
 		if ( this.normalized ) w = denormalize( w, this.array );
@@ -538,6 +556,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 3 ] = w;
 
+		logger.warn(`setW(index,w)=${index},${w}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -562,6 +581,7 @@ class BufferAttribute extends EventDispatcher {
 		}
 
 		this.array[ index + 0 ] = x;
+		logger.warn(`setXY(index,x,y)=${index},${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.array[ index + 1 ] = y;
 
 		return this;
@@ -591,6 +611,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index + 0 ] = x;
 		this.array[ index + 1 ] = y;
+		logger.warn(`setXYZ(index,x,y,z)=${index},${x},${y},${z}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.array[ index + 2 ] = z;
 
 		return this;
@@ -623,6 +644,7 @@ class BufferAttribute extends EventDispatcher {
 		this.array[ index + 0 ] = x;
 		this.array[ index + 1 ] = y;
 		this.array[ index + 2 ] = z;
+		logger.warn(`setXYZW(index,x,y,z,w)=${index},${x},${y},${z},${w}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.array[ index + 3 ] = w;
 
 		return this;
@@ -639,6 +661,7 @@ class BufferAttribute extends EventDispatcher {
 	 */
 	onUpload( callback ) {
 
+		logger.warn(`onUpload(callback)=${callback}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.onUploadCallback = callback;
 
 		return this;

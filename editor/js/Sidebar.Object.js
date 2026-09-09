@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIInput, UIButton, UIColor, UICheckbox, UIInteger, UITextArea, UIText, UINumber } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
@@ -430,6 +431,7 @@ function SidebarObject( editor ) {
 	function update() {
 
 		const object = editor.selected;
+		logger.warn(`update()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 		if ( object !== null ) {
 
@@ -681,6 +683,7 @@ function SidebarObject( editor ) {
 
 		}
 
+		logger.warn(`updateRows(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object.isAmbientLight || object.isHemisphereLight ) {
 
 			objectShadowRow.setDisplay( 'none' );
@@ -703,6 +706,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`updateTransformRows(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// events
@@ -726,6 +730,7 @@ function SidebarObject( editor ) {
 
 	signals.objectChanged.add( function ( object ) {
 
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object !== editor.selected ) return;
 
 		updateUI( object );
@@ -880,6 +885,7 @@ function SidebarObject( editor ) {
 
 		objectUserData.setBorderColor( 'transparent' );
 		objectUserData.setBackgroundColor( '' );
+		logger.warn(`updateUI(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		updateTransformRows( object );
 

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	CubeCamera,
@@ -124,6 +125,7 @@ function _restoreSunLights( scene, replacements ) {
 
 	}
 
+logger.warn(`_restoreSunLights(scene,replacements)=${scene},${replacements}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 // Number of padding texels added at each boundary of every sub-volume in the atlas.
@@ -267,6 +269,7 @@ class LightProbeGridWebGL extends Object3D {
 			res.z > 1 ? pos.z - d / 2 + iz * d / ( res.z - 1 ) : pos.z
 		);
 
+		logger.warn(`getProbePosition(ix,iy,iz,target)=${ix},${iy},${iz},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -276,6 +279,7 @@ class LightProbeGridWebGL extends Object3D {
 	 */
 	updateBoundingBox() {
 
+		logger.warn(`updateBoundingBox()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_size.set( this.width, this.height, this.depth );
 		this.boundingBox.setFromCenterAndSize( this.position, _size );
 
@@ -745,6 +749,7 @@ function _ensureBakeResources( options ) {
 
 function _ensureBatchTarget( totalProbes ) {
 
+	logger.warn(`_ensureBatchTarget(totalProbes)=${totalProbes}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( _batchTarget === null || _batchTargetProbes !== totalProbes ) {
 
 		if ( _batchTarget !== null ) _batchTarget.dispose();

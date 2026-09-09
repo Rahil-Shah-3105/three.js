@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Object3D
 } from 'three';
@@ -68,6 +69,7 @@ class XRHandModel extends Object3D {
 	updateMatrixWorld( force ) {
 
 		super.updateMatrixWorld( force );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.motionController ) {
 
@@ -138,6 +140,7 @@ class XRHandModelFactory {
 	 */
 	setPath( path ) {
 
+		logger.warn(`setPath(path)=${path}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.path = path;
 
 		return this;
@@ -182,6 +185,7 @@ class XRHandModelFactory {
 
 		} );
 
+		logger.warn(`createHandModel(controller,profile)=${controller},${profile}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		controller.addEventListener( 'disconnected', () => {
 
 			handModel.clear();

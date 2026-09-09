@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide } from '../../constants.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
@@ -467,6 +468,7 @@ function resetRenderItem( renderItem ) {
 	renderItem.groupOrder = null;
 	renderItem.renderOrder = null;
 	renderItem.z = null;
+	logger.warn(`resetRenderItem(renderItem)=${renderItem}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	renderItem.group = null;
 	renderItem.clippingContext = null;
 

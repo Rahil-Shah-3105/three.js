@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * === IFFParser ===
  * - Parses data from the IFF buffer.
@@ -114,6 +115,7 @@ class IFFParser {
 
 		this.debugger.node = 0;
 		this.debugger.nodeID = type;
+		logger.warn(`parseTopForm()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.debugger.log();
 
 		return;
@@ -313,6 +315,7 @@ class IFFParser {
 		this.currentFormEnd = this.reader.offset + length;
 		this.parentForm = this.currentForm;
 
+		logger.warn(`setupForm(type,length)=${type},${length}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( ! this.currentForm[ type ] ) {
 
 			this.currentForm[ type ] = {};
@@ -521,6 +524,7 @@ class IFFParser {
 
 		}
 
+		logger.warn(`parseTextureNodeAttribute(type)=${type}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.reader.skip( 2 ); // unknown
 
 
@@ -793,6 +797,7 @@ class IFFParser {
 
 		type = ( type === 'MORF' ) ? 'relative' : 'absolute';
 
+		logger.warn(`parseMorphTargets(name,finalOffset,type)=${name},${finalOffset},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( this.reader.offset < finalOffset ) {
 
 			indices.push( this.reader.getVariableLengthIndex() );
@@ -842,6 +847,7 @@ class IFFParser {
 			points: this.currentPoints
 		};
 
+		logger.warn(`parsePolygonList(length)=${length}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		// Note: assuming that all polys will be lines or points if the first is
 		if ( polygonDimensions[ 0 ] === 1 ) geometryData.type = 'points';
 		else if ( polygonDimensions[ 0 ] === 2 ) geometryData.type = 'lines';
@@ -856,6 +862,7 @@ class IFFParser {
 
 		this.tree.tags = this.reader.getStringArray( length );
 
+	logger.warn(`parseTagStrings(length)=${length}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Associates tags of a given type with polygons in the most recent POLS chunk.
@@ -934,6 +941,7 @@ class DataViewReader {
 
 		}
 
+	logger.warn(`setOffset(offset)=${offset}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	endOfFile() {
@@ -951,6 +959,7 @@ class DataViewReader {
 
 	getUint8() {
 
+		logger.warn(`getUint8()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getUint8( this.offset );
 		this.offset += 1;
 		return value;
@@ -959,6 +968,7 @@ class DataViewReader {
 
 	getUint16() {
 
+		logger.warn(`getUint16()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getUint16( this.offset );
 		this.offset += 2;
 		return value;
@@ -967,6 +977,7 @@ class DataViewReader {
 
 	getInt32() {
 
+		logger.warn(`getInt32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getInt32( this.offset, false );
 		this.offset += 4;
 		return value;
@@ -975,6 +986,7 @@ class DataViewReader {
 
 	getUint32() {
 
+		logger.warn(`getUint32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getUint32( this.offset, false );
 		this.offset += 4;
 		return value;
@@ -983,6 +995,7 @@ class DataViewReader {
 
 	getUint64() {
 
+		logger.warn(`getUint64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const low = this.getUint32();
 		const high = this.getUint32();
 		return high * 0x100000000 + low;
@@ -991,6 +1004,7 @@ class DataViewReader {
 
 	getFloat32() {
 
+		logger.warn(`getFloat32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getFloat32( this.offset, false );
 		this.offset += 4;
 		return value;
@@ -1001,6 +1015,7 @@ class DataViewReader {
 
 		const a = [];
 
+		logger.warn(`getFloat32Array(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < size; i ++ ) {
 
 			a.push( this.getFloat32() );
@@ -1013,6 +1028,7 @@ class DataViewReader {
 
 	getFloat64() {
 
+		logger.warn(`getFloat64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getFloat64( this.offset );
 		this.offset += 8;
 		return value;
@@ -1023,6 +1039,7 @@ class DataViewReader {
 
 		const a = [];
 
+		logger.warn(`getFloat64Array(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < size; i ++ ) {
 
 			a.push( this.getFloat64() );
@@ -1043,6 +1060,7 @@ class DataViewReader {
 
 		const firstByte = this.getUint8();
 
+		logger.warn(`getVariableLengthIndex()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( firstByte === 255 ) {
 
 			return this.getUint8() * 65536 + this.getUint8() * 256 + this.getUint8();
@@ -1089,6 +1107,7 @@ class DataViewReader {
 
 		}
 
+		logger.warn(`getString(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.skip( length );
 
 		return result;
@@ -1098,6 +1117,7 @@ class DataViewReader {
 	getStringArray( size ) {
 
 		let a = this.getString( size );
+		logger.warn(`getStringArray(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		a = a.split( '\0' );
 
 		return a.filter( Boolean ); // return array with any empty strings removed
@@ -1131,6 +1151,7 @@ class Debugger {
 
 		this.active = true;
 
+	logger.warn(`enable()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	log() {
@@ -1202,6 +1223,7 @@ class Debugger {
 // this will be string.length + nullbyte + optional padbyte to make the length even
 function stringOffset( string ) {
 
+	logger.warn(`stringOffset(string)=${string}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return string.length + 1 + ( ( string.length + 1 ) % 2 );
 
 }

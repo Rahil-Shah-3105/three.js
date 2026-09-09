@@ -1,4 +1,5 @@
 import BufferNode from './BufferNode.js';
+const logger = console;
 import { bufferAttribute } from './BufferAttributeNode.js';
 import { varying } from '../tsl/TSLBase.js';
 import { storageElement } from '../utils/StorageArrayElementNode.js';
@@ -170,6 +171,7 @@ class StorageBufferNode extends BufferNode {
 
 		let id;
 
+		logger.warn(`getHash(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.bufferCount === 0 ) {
 
 			let bufferData = builder.globalCache.getData( this.value );
@@ -228,6 +230,7 @@ class StorageBufferNode extends BufferNode {
 	 */
 	setPBO( value ) {
 
+		logger.warn(`setPBO(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.isPBO = value;
 
 		return this;
@@ -253,6 +256,7 @@ class StorageBufferNode extends BufferNode {
 	 */
 	setAccess( value ) {
 
+		logger.warn(`setAccess(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.access = value;
 
 		return this;
@@ -266,6 +270,7 @@ class StorageBufferNode extends BufferNode {
 	 */
 	toReadOnly() {
 
+		logger.warn(`toReadOnly()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.setAccess( NodeAccess.READ_ONLY );
 
 	}
@@ -278,6 +283,7 @@ class StorageBufferNode extends BufferNode {
 	 */
 	setAtomic( value ) {
 
+		logger.warn(`setAtomic(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.isAtomic = value;
 
 		return this;
@@ -302,6 +308,7 @@ class StorageBufferNode extends BufferNode {
 	 */
 	getAttributeData() {
 
+		logger.warn(`getAttributeData()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._attribute === null ) {
 
 			this._attribute = bufferAttribute( this.value );
@@ -352,6 +359,7 @@ class StorageBufferNode extends BufferNode {
 	 */
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.structTypeNode !== null ) {
 
 			return this.structTypeNode.getMemberType( builder, name );

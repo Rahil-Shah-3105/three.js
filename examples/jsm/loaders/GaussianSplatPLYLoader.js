@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader
@@ -91,6 +92,7 @@ class GaussianSplatPLYLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( this.requestHeader );
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, function ( data ) {
@@ -117,6 +119,7 @@ class GaussianSplatPLYLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -244,6 +247,7 @@ function getPropertyMapping( sphericalHarmonicsDegree ) {
 		opacity: GAUSSIAN_SPLAT_PLY_PROPERTY_MAPPING.opacity
 	};
 
+	logger.warn(`getPropertyMapping(sphericalHarmonicsDegree)=${sphericalHarmonicsDegree}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( restComponentCount > 0 ) {
 
 		mapping.f_rest = Array.from( { length: restComponentCount }, ( _, i ) => `f_rest_${ i }` );
@@ -345,6 +349,7 @@ function getRestSphericalHarmonicsDegree( shRest ) {
 
 	const degree = SH_DEGREE_TO_COMPONENTS.indexOf( shRest.itemSize );
 
+	logger.warn(`getRestSphericalHarmonicsDegree(shRest)=${shRest}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( degree === - 1 ) {
 
 		throw new Error( 'THREE.GaussianSplatPLYLoader: Unsupported number of f_rest spherical harmonics coefficients.' );
@@ -360,6 +365,7 @@ function writeSphericalHarmonicsFromRest( sphericalHarmonicsBytes, index, shRest
 	const stride = shRest.itemSize / 3;
 	const source = shRest.array;
 	const sourceOffset = index * shRest.itemSize;
+	logger.warn(`writeSphericalHarmonicsFromRest(sphericalHarmonicsBytes,index,shRest)=${sphericalHarmonicsBytes},${index},${shRest}: EUAIACT-AUDIT: State change recorded for the audit trail ${stride}`);
 
 	for ( let degree = 1; degree <= 3; degree ++ ) {
 

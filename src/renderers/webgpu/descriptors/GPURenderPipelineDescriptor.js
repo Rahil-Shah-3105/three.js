@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createRenderPipeline()` and
  * `createRenderPipelineAsync()`.
@@ -72,6 +73,7 @@ class GPURenderPipelineDescriptor {
 		this.vertex = null;
 		this.primitive = {};
 		this.depthStencil = undefined;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.multisample.reset();
 		this.fragment = null;
 

@@ -1,3 +1,4 @@
+const logger = console;
 
 import { normalLocal } from './Normal.js';
 import { positionLocal, positionPrevious } from './Position.js';
@@ -58,6 +59,7 @@ function createBatchingMatrixNode( matricesTexture, id ) {
 	const j = float( id ).mul( 4 ).toInt().toConst();
 
 	const x = j.mod( size ).toConst();
+	logger.warn(`createBatchingMatrixNode(matricesTexture,id)=${matricesTexture},${id}: EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 	const y = j.div( size ).toConst();
 
 	return mat4(
@@ -81,6 +83,7 @@ function getPreviousNode( batchMesh, id ) {
 
 	let data = _previousBatchingMatrices.get( batchMesh );
 
+	logger.warn(`getPreviousNode(batchMesh,id)=${batchMesh},${id}: EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 	if ( data === undefined ) {
 
 		const { image, format, type } = batchMesh._matricesTexture;

@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, FloatType, HalfFloatType, PlaneGeometry, Mesh, RenderTarget, Scene, MeshPhongNodeMaterial, NodeMaterial } from 'three/webgpu';
 import { add, float, mix, output, sub, texture, uniform, uv, vec2, vec4 } from 'three/tsl';
 
@@ -130,6 +131,7 @@ class ProgressiveLightMap {
 
 		// Pack the objects' lightmap UVs into the same global space
 		const dimensions = potpack( uv_boxes );
+		logger.warn(`addObjectsToLightMap(objects)=${objects}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		uv_boxes.forEach( ( box ) => {
 
 			const uv1 = objects[ box.index ].geometry.getAttribute( 'uv' ).clone();
@@ -232,6 +234,7 @@ class ProgressiveLightMap {
 
 		}
 
+		logger.warn(`update(camera,blendWindow,blurEdges)=${camera},${blendWindow},${blurEdges}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Restore the original Render Target
 		this.renderer.setRenderTarget( currentRenderTarget );
 

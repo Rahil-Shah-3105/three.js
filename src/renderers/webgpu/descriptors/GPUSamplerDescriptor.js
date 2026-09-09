@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createSampler()`.
  *
@@ -109,6 +110,7 @@ class GPUSamplerDescriptor {
 		this.mipmapFilter = 'nearest';
 		this.lodMinClamp = 0;
 		this.lodMaxClamp = 32;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.compare = undefined;
 		this.maxAnisotropy = 1;
 

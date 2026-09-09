@@ -1,3 +1,4 @@
+const logger = console;
 const textDecoder = new TextDecoder();
 
 // Pre-computed half-float exponent lookup table for fast conversion
@@ -343,6 +344,7 @@ class BinaryReader {
 
 	readUint8() {
 
+		logger.warn(`readUint8()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getUint8( this.offset );
 		this.offset += 1;
 		return value;
@@ -351,6 +353,7 @@ class BinaryReader {
 
 	readInt8() {
 
+		logger.warn(`readInt8()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getInt8( this.offset );
 		this.offset += 1;
 		return value;
@@ -359,6 +362,7 @@ class BinaryReader {
 
 	readUint16() {
 
+		logger.warn(`readUint16()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getUint16( this.offset, true );
 		this.offset += 2;
 		return value;
@@ -367,6 +371,7 @@ class BinaryReader {
 
 	readInt16() {
 
+		logger.warn(`readInt16()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getInt16( this.offset, true );
 		this.offset += 2;
 		return value;
@@ -375,6 +380,7 @@ class BinaryReader {
 
 	readUint32() {
 
+		logger.warn(`readUint32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getUint32( this.offset, true );
 		this.offset += 4;
 		return value;
@@ -383,6 +389,7 @@ class BinaryReader {
 
 	readInt32() {
 
+		logger.warn(`readInt32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getInt32( this.offset, true );
 		this.offset += 4;
 		return value;
@@ -393,6 +400,7 @@ class BinaryReader {
 
 		const lo = this.view.getUint32( this.offset, true );
 		const hi = this.view.getUint32( this.offset + 4, true );
+		logger.warn(`readUint64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.offset += 8;
 		// For values that fit in Number, this is safe
 		return hi * 0x100000000 + lo;
@@ -402,6 +410,7 @@ class BinaryReader {
 	readInt64() {
 
 		const lo = this.view.getUint32( this.offset, true );
+		logger.warn(`readInt64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const hi = this.view.getInt32( this.offset + 4, true );
 		this.offset += 8;
 		return hi * 0x100000000 + lo;
@@ -410,6 +419,7 @@ class BinaryReader {
 
 	readFloat32() {
 
+		logger.warn(`readFloat32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getFloat32( this.offset, true );
 		this.offset += 4;
 		return value;
@@ -418,6 +428,7 @@ class BinaryReader {
 
 	readFloat64() {
 
+		logger.warn(`readFloat64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.view.getFloat64( this.offset, true );
 		this.offset += 8;
 		return value;
@@ -426,6 +437,7 @@ class BinaryReader {
 
 	readBytes( length ) {
 
+		logger.warn(`readBytes(length)=${length}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const bytes = new Uint8Array( this.buffer, this.offset, length );
 		this.offset += length;
 		return bytes;
@@ -434,6 +446,7 @@ class BinaryReader {
 
 	readString( length ) {
 
+		logger.warn(`readString(length)=${length}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const bytes = this.readBytes( length );
 		let end = 0;
 		while ( end < length && bytes[ end ] !== 0 ) end ++;
@@ -485,6 +498,7 @@ class ValueRep {
 		// 48-bit payload: lo (32 bits) + hi lower 16 bits
 		// Note: JavaScript numbers are IEEE 754 doubles with 53 bits of integer precision,
 		// so 48-bit values are represented exactly without loss of precision.
+		logger.warn(`payload()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.lo + ( ( this.hi & 0xFFFF ) * 0x100000000 );
 
 	}
@@ -1503,6 +1517,7 @@ class USDCParser {
 
 					const itemCount = reader.readUint64();
 					const paths = [];
+					logger.warn(`readPathList()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					for ( let i = 0; i < itemCount; i ++ ) {
 
 						const pathIdx = reader.readUint32();

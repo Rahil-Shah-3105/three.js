@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIRow, UIInput } from './libs/ui.js';
 
 import { MultiCmdsCommand } from './commands/MultiCmdsCommand.js';
@@ -5,6 +6,7 @@ import { RemoveObjectCommand } from './commands/RemoveObjectCommand.js';
 
 function SidebarSettingsShortcuts( editor ) {
 
+	logger.warn(`SidebarSettingsShortcuts(editor)=${editor}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const strings = editor.strings;
 
 	const IS_MAC = navigator.platform.toUpperCase().indexOf( 'MAC' ) >= 0;
@@ -51,6 +53,7 @@ function SidebarSettingsShortcuts( editor ) {
 
 			shortcutInput.dom.select();
 
+		logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		// If the value of the input field is invalid, revert the input field
@@ -85,6 +88,7 @@ function SidebarSettingsShortcuts( editor ) {
 		shortcutInput.dom.maxLength = 1;
 		shortcutRow.add( new UIText( strings.getKey( 'sidebar/settings/shortcuts/' + name ) ).setTextTransform( 'capitalize' ).setClass( 'Label' ) );
 		shortcutRow.add( shortcutInput );
+		logger.warn(`createShortcutInput(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		container.add( shortcutRow );
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { DataTexture, RenderTarget, RepeatWrapping, Vector2, Vector3, TempNode, QuadMesh, NodeMaterial, RendererUtils, RedFormat } from 'three/webgpu';
 import { reference, logarithmicDepthToViewZ, viewZToPerspectiveDepth, getNormalFromDepth, getViewPosition, getScreenPositionFromClip, nodeObject, Fn, float, NodeUpdateType, uv, uniform, Loop, vec2, vec3, vec4, int, dot, max, min, pow, abs, If, textureSize, sin, cos, PI, texture, passTexture, mat3, normalize, cross, mix, acos, clamp, interleavedGradientNoise, screenCoordinate, rand, context } from 'three/tsl';
 
@@ -312,6 +313,7 @@ class GTAONode extends TempNode {
 		height = Math.round( this.resolutionScale * height );
 
 		this._resolutionScale.value = this.resolutionScale;
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._resolution.value.set( width, height );
 		this._aoRenderTarget.setSize( width, height );
 
@@ -375,6 +377,7 @@ class GTAONode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -576,6 +579,7 @@ class GTAONode extends TempNode {
 		this._material.fragmentNode = this._ao();
 		this._material.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		//
 
 		return this._textureNode;

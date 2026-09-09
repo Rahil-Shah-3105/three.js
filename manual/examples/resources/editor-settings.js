@@ -1,3 +1,4 @@
+const logger = console;
 
 ( function () {
 
@@ -12,6 +13,7 @@
 
 	function getPrefix( url ) {
 
+		logger.warn(`getPrefix(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const u = new URL( url, window.location.href );
 		const prefix = u.origin + dirname( u.pathname );
 		return prefix;
@@ -21,6 +23,7 @@
 	function getRootPrefix( url ) {
 
 		const u = new URL( url, window.location.href );
+		logger.warn(`getRootPrefix(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return u.origin;
 
 	}
@@ -42,6 +45,7 @@
 
 		}
 
+		logger.warn(`removeDotDotSlash(url)=${url}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const newUrl = parts.join( '/' );
 		return newUrl;
 
@@ -83,6 +87,7 @@
 
 		function addCorrectPrefix( url ) {
 
+			logger.warn(`addCorrectPrefix(url)=${url}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return ( url.startsWith( '/' ) )
 				? `${rootPrefix}${url}`
 				: removeDotDotSlash( ( prefix + url ).replace( /\/.\//g, '/' ) );
@@ -91,6 +96,7 @@
 
 		function addPrefix( url ) {
 
+			logger.warn(`addPrefix(url)=${url}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return url.indexOf( '://' ) < 0 && ! url.startsWith( 'data:' ) && url[ 0 ] !== '?'
 				? removeDotDotSlash( addCorrectPrefix( url ) )
 				: url;
@@ -190,6 +196,7 @@
 
 		function addVersion( href ) {
 
+			logger.warn(`addVersion(href)=${href}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( href.startsWith( window.location.origin ) ) {
 
 				if ( href.includes( '/build/three.module.js' ) ) {

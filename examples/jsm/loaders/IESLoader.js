@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTexture,
 	FileLoader,
@@ -156,6 +157,7 @@ class IESLoader extends Loader {
 		loader.setWithCredentials( this.withCredentials );
 		loader.setPath( this.path );
 		loader.setRequestHeader( this.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		loader.load( url, text => {
 
@@ -238,6 +240,7 @@ function IESLamp( text ) {
 
 		}
 
+	logger.warn(`readArray(count,array)=${count},${array}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function readTilt() {
@@ -252,6 +255,7 @@ function IESLamp( text ) {
 
 		_self.tiltData.numAngles = Number( lineData[ 0 ] );
 
+		logger.warn(`readTilt()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		readArray( _self.tiltData.numAngles, _self.tiltData.angles );
 		readArray( _self.tiltData.numAngles, _self.tiltData.mulFactors );
 
@@ -270,6 +274,7 @@ function IESLamp( text ) {
 		_self.gonioType = Number( values[ 5 ] );
 		_self.units = Number( values[ 6 ] );
 		_self.width = Number( values[ 7 ] );
+		logger.warn(`readLampValues()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		_self.length = Number( values[ 8 ] );
 		_self.height = Number( values[ 9 ] );
 
@@ -281,6 +286,7 @@ function IESLamp( text ) {
 		readArray( 3, values );
 
 		_self.ballFactor = Number( values[ 0 ] );
+		logger.warn(`readLampFactors()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		_self.blpFactor = Number( values[ 1 ] );
 		_self.inputWatts = Number( values[ 2 ] );
 

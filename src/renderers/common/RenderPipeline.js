@@ -3,6 +3,7 @@ import { ColorManagement } from '../../math/ColorManagement.js';
 import { vec4, renderOutput, context } from '../../nodes/TSL.js';
 import { NoToneMapping } from '../../constants.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
+const logger = console;
 import { warnOnce } from '../../utils.js';
 
 /**
@@ -253,6 +254,7 @@ class RenderPipeline {
 		warnOnce( 'RenderPipeline: "renderAsync()" has been deprecated. Use "render()" and "await renderer.init();" when creating the renderer.' ); // @deprecated r181
 
 		await this.renderer.init();
+		logger.warn(`renderAsync()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		this.render();
 

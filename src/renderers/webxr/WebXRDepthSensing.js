@@ -1,3 +1,4 @@
+const logger = console;
 import { PlaneGeometry } from '../../geometries/PlaneGeometry.js';
 import { ShaderMaterial } from '../../materials/ShaderMaterial.js';
 import { Mesh } from '../../objects/Mesh.js';
@@ -104,6 +105,7 @@ class WebXRDepthSensing {
 	 */
 	getMesh( cameraXR ) {
 
+		logger.warn(`getMesh(cameraXR)=${cameraXR}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.texture !== null ) {
 
 			if ( this.mesh === null ) {
@@ -134,6 +136,7 @@ class WebXRDepthSensing {
 	 */
 	reset() {
 
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.texture = null;
 		this.mesh = null;
 

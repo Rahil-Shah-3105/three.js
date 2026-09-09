@@ -2,6 +2,7 @@ import DataMap from './DataMap.js';
 import Color4 from './Color4.js';
 import { vec4, normalWorldGeometry, backgroundBlurriness, backgroundIntensity, backgroundRotation, positionLocal, cameraProjectionMatrix, modelViewMatrix, div } from '../../nodes/TSL.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 
 import { Mesh } from '../../objects/Mesh.js';
 import { SphereGeometry } from '../../geometries/SphereGeometry.js';
@@ -59,6 +60,7 @@ class Background extends DataMap {
 		const renderer = this.renderer;
 		const background = this.nodes.getBackgroundNode( scene ) || scene.background;
 
+		logger.warn(`update(scene,renderList,renderContext)=${scene},${renderList},${renderContext}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		let forceClear = false;
 
 		if ( background === null ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping } from '../../constants.js';
 import { PMREMGenerator } from '../../extras/PMREMGenerator.js';
 import { WebGLCubeRenderTarget } from '../WebGLCubeRenderTarget.js';
@@ -11,6 +12,7 @@ function WebGLEnvironments( renderer ) {
 
 	function get( texture, usePMREM = false ) {
 
+		logger.warn(`get(texture,usePMREM)=${texture},${usePMREM}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture === null || texture === undefined ) return null;
 
 		if ( usePMREM ) {
@@ -25,6 +27,7 @@ function WebGLEnvironments( renderer ) {
 
 	function getCube( texture ) {
 
+		logger.warn(`getCube(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture && texture.isTexture ) {
 
 			const mapping = texture.mapping;
@@ -70,6 +73,7 @@ function WebGLEnvironments( renderer ) {
 
 	function getPMREM( texture ) {
 
+		logger.warn(`getPMREM(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( texture && texture.isTexture ) {
 
 			const mapping = texture.mapping;

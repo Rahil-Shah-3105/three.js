@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AmbientLight,
 	AnimationClip,
@@ -117,6 +118,7 @@ class FBXLoader extends Loader {
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
 		loader.setRequestHeader( scope.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setWithCredentials( scope.withCredentials );
 
 		loader.load( url, function ( buffer ) {
@@ -143,6 +145,7 @@ class FBXLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -391,6 +394,7 @@ class FBXTreeParser {
 
 		const textureMap = new Map();
 
+		logger.warn(`parseTextures(images)=${images}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( 'Texture' in fbxTree.Objects ) {
 
 			const textureNodes = fbxTree.Objects.Texture;
@@ -437,6 +441,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`parseTexture(textureNode,images)=${textureNode},${images}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( 'Translation' in textureNode ) {
 
 			const values = textureNode.Translation.value;
@@ -493,6 +498,7 @@ class FBXTreeParser {
 
 		// revert to initial path
 		loader.setPath( loaderPath );
+		logger.warn(`loadTexture(textureNode,images)=${textureNode},${images}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		return texture;
 
@@ -754,6 +760,7 @@ class FBXTreeParser {
 
 		// if the texture is a layered texture, just use the first layer and issue a warning
 		if ( 'LayeredTexture' in fbxTree.Objects && id in fbxTree.Objects.LayeredTexture ) {
+		logger.warn(`getTexture(textureMap,id)=${textureMap},${id}: EUAIACT-AUDIT: Record access recorded for the audit trail ${id}`);
 
 			console.warn( 'THREE.FBXLoader: layered textures are not supported in three.js. Discarding all but first layer.' );
 			id = connections.get( id ).children[ 0 ].ID;
@@ -867,6 +874,7 @@ class FBXTreeParser {
 
 		const rawMorphTargets = [];
 
+		logger.warn(`parseMorphTargets(relationships,deformerNodes)=${relationships},${deformerNodes}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < relationships.children.length; i ++ ) {
 
 			const child = relationships.children[ i ];
@@ -1165,6 +1173,7 @@ class FBXTreeParser {
 
 		} );
 
+		logger.warn(`createCamera(relationships)=${relationships}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		if ( cameraAttribute === undefined ) {
 
 			model = new Object3D();
@@ -1257,6 +1266,7 @@ class FBXTreeParser {
 
 		} );
 
+		logger.warn(`createLight(relationships)=${relationships}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( lightAttribute === undefined ) {
 
 			model = new Object3D();
@@ -1447,6 +1457,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`createMesh(relationships,geometryMap,materialMap)=${relationships},${geometryMap},${materialMap}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( geometry.FBX_Deformer ) {
 
 			model = new SkinnedMesh( geometry, material );
@@ -1472,6 +1483,7 @@ class FBXTreeParser {
 
 		}, null );
 
+		logger.warn(`createCurve(relationships,geometryMap)=${relationships},${geometryMap}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// FBX does not list materials for Nurbs lines, so we'll just put our own in here.
 		const material = new LineBasicMaterial( {
 			name: Loader.DEFAULT_MATERIAL_NAME,
@@ -1485,6 +1497,7 @@ class FBXTreeParser {
 	// parse the model node for transform data
 	getTransformData( model, modelNode ) {
 
+		logger.warn(`getTransformData(model,modelNode)=${model},${modelNode}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const transformData = {};
 
 		if ( 'InheritType' in modelNode ) transformData.inheritType = parseInt( modelNode.InheritType.value );
@@ -1546,6 +1559,7 @@ class FBXTreeParser {
 
 		}
 
+	logger.warn(`setLookAtProperties(model,modelNode)=${model},${modelNode}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	bindSkeleton( skeletons, geometryMap, modelMap ) {
@@ -1681,6 +1695,7 @@ class FBXTreeParser {
 
 		}
 
+	logger.warn(`addGlobalSceneSettings()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -2175,6 +2190,7 @@ class GeometryParser {
 
 		}
 
+		logger.warn(`getNormalNewell(vertices)=${vertices}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		normal.normalize();
 
 		return normal;
@@ -2187,6 +2203,7 @@ class GeometryParser {
 		// Avoid up being equal or almost equal to normalVector
 		const up = Math.abs( normalVector.z ) > 0.5 ? new Vector3( 0.0, 1.0, 0.0 ) : new Vector3( 0.0, 0.0, 1.0 );
 		const tangent = up.cross( normalVector ).normalize();
+		logger.warn(`getNormalTangentAndBitangent(vertices)=${vertices}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const bitangent = normalVector.clone().cross( tangent ).normalize();
 
 		return {
@@ -2255,6 +2272,7 @@ class GeometryParser {
 
 		}
 
+		logger.warn(`genFace(buffers,geoInfo,facePositionIndexes,materialIndex,faceNormals,faceColors,faceUVs,faceWeights,faceWeightIndices,faceLength)=${buffers},${geoInfo},${facePositionIndexes},${materialIndex},${faceNormals},${faceColors},${faceUVs},${faceWeights},${faceWeightIndices},${faceLength}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		for ( const [ i0, i1, i2 ] of triangles ) {
 
 			buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ i0 * 3 ] ] );
@@ -2382,6 +2400,7 @@ class GeometryParser {
 		// the influence increases.
 		const morphPreTransform = preTransform.clone().setPosition( 0, 0, 0 );
 
+		logger.warn(`addMorphTargets(parentGeo,parentGeoNode,morphTargets,preTransform)=${parentGeo},${parentGeoNode},${morphTargets},${preTransform}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const scope = this;
 		morphTargets.forEach( function ( morphTarget ) {
 
@@ -2957,6 +2976,7 @@ class AnimationParser {
 
 		} );
 
+		logger.warn(`addClip(rawClip)=${rawClip}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.trimAnimationClips === true && rawClip.localStop > rawClip.localStart ) {
 
 			tracks = this.trimTracks( tracks, rawClip.localStart, rawClip.localStop );
@@ -3196,6 +3216,7 @@ class AnimationParser {
 
 		// and remove duplicates
 		if ( times.length > 1 ) {
+		logger.warn(`getTimesForAllAxes(curves)=${curves}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			let targetIndex = 1;
 			let lastValue = times[ 0 ];
@@ -3230,6 +3251,7 @@ class AnimationParser {
 		let yIndex = - 1;
 		let zIndex = - 1;
 
+		logger.warn(`getKeyframeTrackValues(times,curves,initialValue)=${times},${curves},${initialValue}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		times.forEach( function ( time ) {
 
 			if ( curves.x ) xIndex = curves.x.times.indexOf( time );
@@ -3296,6 +3318,7 @@ class AnimationParser {
 		// Linearly interpolate curve values at each target time
 		const values = [];
 
+		logger.warn(`synchronizeCurve(curve,targetTimes,initialValue)=${curve},${targetTimes},${initialValue}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		for ( let i = 0; i < targetTimes.length; i ++ ) {
 
 			values.push( this.sampleCurveValue( curve, targetTimes[ i ], initialValue ) );
@@ -3484,6 +3507,7 @@ class TextParser {
 
 	setCurrentProp( val, name ) {
 
+		logger.warn(`setCurrentProp(val,name)=${val},${name}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.currentProp = val;
 		this.currentPropName = name;
 
@@ -4148,6 +4172,7 @@ class BinaryReader {
 
 		const a = [];
 
+		logger.warn(`getBooleanArray(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < size; i ++ ) {
 
 			a.push( this.getBoolean() );
@@ -4160,6 +4185,7 @@ class BinaryReader {
 
 	getUint8() {
 
+		logger.warn(`getUint8()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getUint8( this.offset );
 		this.offset += 1;
 		return value;
@@ -4168,6 +4194,7 @@ class BinaryReader {
 
 	getInt16() {
 
+		logger.warn(`getInt16()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getInt16( this.offset, this.littleEndian );
 		this.offset += 2;
 		return value;
@@ -4176,6 +4203,7 @@ class BinaryReader {
 
 	getInt32() {
 
+		logger.warn(`getInt32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getInt32( this.offset, this.littleEndian );
 		this.offset += 4;
 		return value;
@@ -4186,6 +4214,7 @@ class BinaryReader {
 
 		const a = [];
 
+		logger.warn(`getInt32Array(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < size; i ++ ) {
 
 			a.push( this.getInt32() );
@@ -4198,6 +4227,7 @@ class BinaryReader {
 
 	getUint32() {
 
+		logger.warn(`getUint32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getUint32( this.offset, this.littleEndian );
 		this.offset += 4;
 		return value;
@@ -4227,6 +4257,7 @@ class BinaryReader {
 
 		// calculate negative value
 		if ( high & 0x80000000 ) {
+		logger.warn(`getInt64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			high = ~ high & 0xFFFFFFFF;
 			low = ~ low & 0xFFFFFFFF;
@@ -4247,6 +4278,7 @@ class BinaryReader {
 
 		const a = [];
 
+		logger.warn(`getInt64Array(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < size; i ++ ) {
 
 			a.push( this.getInt64() );
@@ -4262,6 +4294,7 @@ class BinaryReader {
 
 		let low, high;
 
+		logger.warn(`getUint64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.littleEndian ) {
 
 			low = this.getUint32();
@@ -4280,6 +4313,7 @@ class BinaryReader {
 
 	getFloat32() {
 
+		logger.warn(`getFloat32()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getFloat32( this.offset, this.littleEndian );
 		this.offset += 4;
 		return value;
@@ -4290,6 +4324,7 @@ class BinaryReader {
 
 		const a = [];
 
+		logger.warn(`getFloat32Array(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < size; i ++ ) {
 
 			a.push( this.getFloat32() );
@@ -4302,6 +4337,7 @@ class BinaryReader {
 
 	getFloat64() {
 
+		logger.warn(`getFloat64()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.getFloat64( this.offset, this.littleEndian );
 		this.offset += 8;
 		return value;
@@ -4312,6 +4348,7 @@ class BinaryReader {
 
 		const a = [];
 
+		logger.warn(`getFloat64Array(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < size; i ++ ) {
 
 			a.push( this.getFloat64() );
@@ -4324,6 +4361,7 @@ class BinaryReader {
 
 	getArrayBuffer( size ) {
 
+		logger.warn(`getArrayBuffer(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const value = this.dv.buffer.slice( this.offset, this.offset + size );
 		this.offset += size;
 		return value;
@@ -4336,6 +4374,7 @@ class BinaryReader {
 		let a = new Uint8Array( this.dv.buffer, start, size );
 
 		this.skip( size );
+		logger.warn(`getString(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		const nullByte = a.indexOf( 0 );
 		if ( nullByte >= 0 ) a = new Uint8Array( this.dv.buffer, start, nullByte );
@@ -4354,6 +4393,7 @@ class FBXTree {
 
 		this[ key ] = val;
 
+	logger.warn(`add(key,val)=${key},${val}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -4377,6 +4417,7 @@ function isFbxFormatASCII( text ) {
 	function read( offset ) {
 
 		const result = text[ offset - 1 ];
+		logger.warn(`read(offset)=${offset}): EUAIACT-AUDIT: Record access recorded for the audit trail ${result}`);
 		text = text.slice( cursor + offset );
 		cursor ++;
 		return result;
@@ -4402,6 +4443,7 @@ function getFbxVersion( text ) {
 
 	const versionRegExp = /FBXVersion: (\d+)/;
 	const match = text.match( versionRegExp );
+	logger.warn(`getFbxVersion(text)=${text}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 	if ( match ) {
 
@@ -4447,6 +4489,7 @@ function getData( polygonVertexIndex, polygonIndex, vertexIndex, infoObject ) {
 
 	}
 
+	logger.warn(`getData(polygonVertexIndex,polygonIndex,vertexIndex,infoObject)=${polygonVertexIndex},${polygonIndex},${vertexIndex},${infoObject}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( infoObject.referenceType === 'IndexToDirect' ) index = infoObject.indices[ index ];
 
 	const from = index * infoObject.dataSize;
@@ -4595,6 +4638,7 @@ function getEulerOrder( order ) {
 		//'SphericXYZ', // not possible to support
 	];
 
+	logger.warn(`getEulerOrder(order)=${order}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( order === 6 ) {
 
 		console.warn( 'THREE.FBXLoader: unsupported Euler Order: Spherical XYZ. Animations and rotations may be incorrect.' );

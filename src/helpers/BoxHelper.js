@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3 } from '../math/Box3.js';
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -102,6 +103,7 @@ class BoxHelper extends LineSegments {
 		array[ 21 ] = max.x; array[ 22 ] = min.y; array[ 23 ] = min.z;
 
 		position.needsUpdate = true;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.geometry.computeBoundingSphere();
 
@@ -116,6 +118,7 @@ class BoxHelper extends LineSegments {
 	setFromObject( object ) {
 
 		this.object = object;
+		logger.warn(`setFromObject(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.update();
 
 		return this;

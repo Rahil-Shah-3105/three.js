@@ -1,3 +1,4 @@
+const logger = console;
 import { AlwaysDepth, EqualDepth, GreaterDepth, GreaterEqualDepth, LessDepth, LessEqualDepth, NeverDepth, NotEqualDepth } from './constants.js';
 
 /**
@@ -102,6 +103,7 @@ const TYPED_ARRAYS = {
  */
 function getTypedArray( type, buffer ) {
 
+	logger.warn(`getTypedArray(type,buffer)=${type},${buffer}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return new TYPED_ARRAYS[ type ]( buffer );
 
 }
@@ -130,6 +132,7 @@ function isTypedArray( array ) {
  */
 function createElementNS( name ) {
 
+	logger.warn(`createElementNS(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return document.createElementNS( 'http://www.w3.org/1999/xhtml', name );
 
 }
@@ -145,6 +148,7 @@ function createElementNS( name ) {
  */
 function createCanvasElement() {
 
+	logger.warn(`createCanvasElement()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const canvas = createElementNS( 'canvas' );
 	canvas.style.display = 'block';
 	return canvas;
@@ -181,6 +185,7 @@ function setConsoleFunction( fn ) {
 
 	_setConsoleFunction = fn;
 
+logger.warn(`setConsoleFunction(fn)=${fn}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -385,6 +390,7 @@ function yieldToMain() {
  */
 function probeAsync( gl, sync, interval ) {
 
+	logger.warn(`probeAsync(gl,sync,interval)=${gl},${sync},${interval}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 	return new Promise( function ( resolve, reject ) {
 
 		function probe() {
@@ -404,6 +410,7 @@ function probeAsync( gl, sync, interval ) {
 
 			}
 
+		logger.warn(`Promise()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		}
 
 		setTimeout( probe, interval );

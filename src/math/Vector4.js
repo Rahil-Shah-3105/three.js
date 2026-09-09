@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 
 /**
@@ -127,6 +128,7 @@ class Vector4 {
 		this.x = x;
 		this.y = y;
 		this.z = z;
+		logger.warn(`set(x,y,z,w)=${x},${y},${z},${w}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w = w;
 
 		return this;
@@ -144,6 +146,7 @@ class Vector4 {
 		this.x = scalar;
 		this.y = scalar;
 		this.z = scalar;
+		logger.warn(`setScalar(scalar)=${scalar}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w = scalar;
 
 		return this;
@@ -158,6 +161,7 @@ class Vector4 {
 	 */
 	setX( x ) {
 
+		logger.warn(`setX(x)=${x}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.x = x;
 
 		return this;
@@ -172,6 +176,7 @@ class Vector4 {
 	 */
 	setY( y ) {
 
+		logger.warn(`setY(y)=${y}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.y = y;
 
 		return this;
@@ -186,6 +191,7 @@ class Vector4 {
 	 */
 	setZ( z ) {
 
+		logger.warn(`setZ(z)=${z}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.z = z;
 
 		return this;
@@ -200,6 +206,7 @@ class Vector4 {
 	 */
 	setW( w ) {
 
+		logger.warn(`setW(w)=${w}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w = w;
 
 		return this;
@@ -224,6 +231,7 @@ class Vector4 {
 			case 3: this.w = value; break;
 			default: throw new Error( 'THREE.Vector4: index is out of range: ' + index );
 
+		logger.warn(`setComponent(index,value)=${index},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		return this;
@@ -249,6 +257,7 @@ class Vector4 {
 
 		}
 
+	logger.warn(`getComponent(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -290,6 +299,7 @@ class Vector4 {
 		this.x += v.x;
 		this.y += v.y;
 		this.z += v.z;
+		logger.warn(`add(v)=${v}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w += v.w;
 
 		return this;
@@ -307,6 +317,7 @@ class Vector4 {
 		this.x += s;
 		this.y += s;
 		this.z += s;
+		logger.warn(`addScalar(s)=${s}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w += s;
 
 		return this;
@@ -325,6 +336,7 @@ class Vector4 {
 		this.x = a.x + b.x;
 		this.y = a.y + b.y;
 		this.z = a.z + b.z;
+		logger.warn(`addVectors(a,b)=${a},${b}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w = a.w + b.w;
 
 		return this;
@@ -343,6 +355,7 @@ class Vector4 {
 		this.x += v.x * s;
 		this.y += v.y * s;
 		this.z += v.z * s;
+		logger.warn(`addScaledVector(v,s)=${v},${s}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w += v.w * s;
 
 		return this;
@@ -449,6 +462,7 @@ class Vector4 {
 		this.x = e[ 0 ] * x + e[ 4 ] * y + e[ 8 ] * z + e[ 12 ] * w;
 		this.y = e[ 1 ] * x + e[ 5 ] * y + e[ 9 ] * z + e[ 13 ] * w;
 		this.z = e[ 2 ] * x + e[ 6 ] * y + e[ 10 ] * z + e[ 14 ] * w;
+		logger.warn(`applyMatrix4(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w = e[ 3 ] * x + e[ 7 ] * y + e[ 11 ] * z + e[ 15 ] * w;
 
 		return this;
@@ -499,6 +513,7 @@ class Vector4 {
 
 		const s = Math.sqrt( 1 - q.w * q.w );
 
+		logger.warn(`setAxisAngleFromQuaternion(q)=${q}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( s < 0.0001 ) {
 
 			this.x = 1;
@@ -646,6 +661,7 @@ class Vector4 {
 		this.x = ( m32 - m23 ) / s;
 		this.y = ( m13 - m31 ) / s;
 		this.z = ( m21 - m12 ) / s;
+		logger.warn(`setAxisAngleFromRotationMatrix(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w = Math.acos( ( m11 + m22 + m33 - 1 ) / 2 );
 
 		return this;
@@ -666,6 +682,7 @@ class Vector4 {
 		this.x = e[ 12 ];
 		this.y = e[ 13 ];
 		this.z = e[ 14 ];
+		logger.warn(`setFromMatrixPosition(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.w = e[ 15 ];
 
 		return this;
@@ -919,6 +936,7 @@ class Vector4 {
 	 */
 	setLength( length ) {
 
+		logger.warn(`setLength(length)=${length}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.normalize().multiplyScalar( length );
 
 	}

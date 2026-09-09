@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
 
 export const threejsLessonUtils = {
@@ -170,6 +171,7 @@ export const threejsLessonUtils = {
 
 		} );
 
+	logger.warn(`addDiagrams(diagrams)=${diagrams}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	},
 	addDiagram( elem, info ) {
 
@@ -200,6 +202,7 @@ export const threejsLessonUtils = {
 		const promise = ( obj3D instanceof Promise ) ? obj3D : Promise.resolve( obj3D );
 
 		const updateFunctions = [];
+		logger.warn(`addDiagram(elem,info)=${elem},${info}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const resizeFunctions = [];
 
 		const settings = {
@@ -212,6 +215,7 @@ export const threejsLessonUtils = {
 			render( renderInfo ) {
 
 				renderInfo.renderer.render( renderInfo.scene, renderInfo.camera );
+				logger.warn(`update(time,renderInfo)=${time},${renderInfo}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			},
 		};

@@ -6,6 +6,7 @@ import { MathUtils } from '../../math/MathUtils.js';
 import { warn, error } from '../../utils.js';
 
 import StackTrace from './StackTrace.js';
+const logger = console;
 
 const _parentBuildStage = {
 	analyze: 'setup',
@@ -182,6 +183,7 @@ class Node extends EventDispatcher {
 
 		}
 
+	logger.warn(`needsUpdate(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -224,6 +226,7 @@ class Node extends EventDispatcher {
 	onUpdate( callback, updateType ) {
 
 		this.updateType = updateType;
+		logger.warn(`onUpdate(callback,updateType)=${callback},${updateType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.update = callback.bind( this );
 
 		return this;
@@ -239,6 +242,7 @@ class Node extends EventDispatcher {
 	 */
 	onFrameUpdate( callback ) {
 
+		logger.warn(`onFrameUpdate(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.onUpdate( callback, NodeUpdateType.FRAME );
 
 	}
@@ -252,6 +256,7 @@ class Node extends EventDispatcher {
 	 */
 	onRenderUpdate( callback ) {
 
+		logger.warn(`onRenderUpdate(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.onUpdate( callback, NodeUpdateType.RENDER );
 
 	}
@@ -265,6 +270,7 @@ class Node extends EventDispatcher {
 	 */
 	onObjectUpdate( callback ) {
 
+		logger.warn(`onObjectUpdate(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.onUpdate( callback, NodeUpdateType.OBJECT );
 
 	}
@@ -292,6 +298,7 @@ class Node extends EventDispatcher {
 	 */
 	updateReference( /*state*/ ) {
 
+		logger.warn(`updateReference()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -437,6 +444,7 @@ class Node extends EventDispatcher {
 
 		force = force || this.version !== this._cacheKeyVersion;
 
+		logger.warn(`getCacheKey(force,ignores)=${force},${ignores}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( force === true || this._cacheKey === null ) {
 
 			if ( ignores === null ) ignores = new Set();
@@ -542,6 +550,7 @@ class Node extends EventDispatcher {
 	getElementType( builder ) {
 
 		const type = this.getNodeType( builder );
+		logger.warn(`getElementType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const elementType = builder.getElementType( type );
 
 		return elementType;
@@ -574,6 +583,7 @@ class Node extends EventDispatcher {
 
 		let type;
 
+		logger.warn(`getNodeType(builder,output)=${builder},${output}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( output !== null ) {
 
 			nodeData.typeFromOutput = nodeData.typeFromOutput || {};
@@ -644,6 +654,7 @@ class Node extends EventDispatcher {
 
 		let sharedNode = null;
 
+		logger.warn(`getShared(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( nodeFromHash && nodeFromHash !== this ) {
 
 			sharedNode = nodeFromHash;
@@ -714,6 +725,7 @@ class Node extends EventDispatcher {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// return a outputNode if exists or null
 
 		return nodeProperties.outputNode || null;
@@ -792,6 +804,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.warn(`updateBefore()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -806,6 +819,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.warn(`updateAfter()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -820,6 +834,7 @@ class Node extends EventDispatcher {
 
 		warn( 'Abstract function.' );
 
+	logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	before( node ) {

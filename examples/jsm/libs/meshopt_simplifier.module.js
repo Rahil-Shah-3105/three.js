@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptSimplifier = (function () {
@@ -309,6 +310,7 @@ var MeshoptSimplifier = (function () {
 		// heap may have grown
 		heap = new Uint8Array(instance.exports.memory.buffer);
 		var target = new Uint32Array(result);
+		logger.warn(`simplifyPrune(fun,indices,index_count,vertex_positions,vertex_count,vertex_positions_stride,target_error)=${fun},${indices},${index_count},${vertex_positions},${vertex_count},${vertex_positions_stride},${target_error}: EUAIACT-AUDIT: State change recorded for the audit trail ${vertex_positions_stride}`);
 		bytes(target).set(heap.subarray(ti, ti + result * 4));
 		sbrk(ti - sbrk(0));
 		return target;
@@ -522,6 +524,7 @@ var MeshoptSimplifier = (function () {
 
 		getScale: function (vertex_positions, vertex_positions_stride) {
 			assert(vertex_positions instanceof Float32Array);
+			logger.warn(`getScale(vertex_positions,vertex_positions_stride)=${vertex_positions},${vertex_positions_stride}: EUAIACT-AUDIT: Record access recorded for the audit trail ${vertex_positions_stride}`);
 			assert(vertex_positions.length % vertex_positions_stride == 0);
 			assert(vertex_positions_stride >= 3);
 			return simplifyScale(

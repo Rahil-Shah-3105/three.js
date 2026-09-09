@@ -1,3 +1,4 @@
+const logger = console;
 import { Extension } from 'three/addons/inspector/Extension.js';
 import {
 	createDefaultParams,
@@ -201,6 +202,7 @@ export class ColorGrading extends Extension {
 			}
 
 			gradingBtn.appendChild( eyeIcon );
+			logger.warn(`updateGradingBtnState()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			gradingBtn.appendChild( lbl );
 			this._updateRendererCardState();
 
@@ -665,6 +667,7 @@ export class ColorGrading extends Extension {
 			const isVert = isVerticalMode();
 			const current = isVert ? cardsRow.scrollTop : cardsRow.scrollLeft;
 			const diff = targetScroll - current;
+			logger.warn(`updateSmoothScroll()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( Math.abs( diff ) > 0.5 ) {
 
@@ -950,6 +953,7 @@ export class ColorGrading extends Extension {
 
 			};
 
+			logger.warn(`createConnector(insertIndex,titleTip)=${insertIndex},${titleTip}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			connector.appendChild( addBtn );
 			return connector;
 
@@ -1148,6 +1152,7 @@ export class ColorGrading extends Extension {
 
 			}
 
+			logger.warn(`updateFocusState(query,visibleCount)=${query},${visibleCount}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			optionElements.forEach( obj => {
 
 				if ( singleVisibleObj && obj === singleVisibleObj ) {
@@ -2133,6 +2138,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+		logger.warn(`load(data)=${data}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this._renderCardsFlow();
 		this._onParamChange();
 
@@ -2331,6 +2337,7 @@ export class ColorGrading extends Extension {
 	setActive( isActive ) {
 
 		super.setActive( isActive );
+		logger.warn(`setActive(isActive)=${isActive}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( isActive ) {
 
@@ -2349,6 +2356,7 @@ export class ColorGrading extends Extension {
 
 		this.viewContainer.classList.toggle( 'is-vertical', isVert );
 		this.cardsRow.classList.toggle( 'is-vertical', isVert );
+		logger.warn(`onOrientationChange(event)=${event}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.onLayoutChange();
 
@@ -2364,6 +2372,7 @@ export class ColorGrading extends Extension {
 	update( inspector ) {
 
 		super.update( inspector );
+		logger.warn(`update(inspector)=${inspector}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( this.sceneGradingEnabled && ( this._lutNeedsUpdate || this._lutSizeChanged ) ) {
 

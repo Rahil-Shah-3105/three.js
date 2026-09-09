@@ -1,3 +1,4 @@
+const logger = console;
 import { Sphere } from '../math/Sphere.js';
 import { BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
@@ -51,6 +52,7 @@ class BufferGeometryLoader extends Loader {
 
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -77,6 +79,7 @@ class BufferGeometryLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -102,6 +105,7 @@ class BufferGeometryLoader extends Loader {
 			const array = getTypedArray( interleavedBuffer.type, buffer );
 			const ib = new InterleavedBuffer( array, interleavedBuffer.stride );
 			ib.uuid = interleavedBuffer.uuid;
+			logger.warn(`getInterleavedBuffer(json,uuid)=${json},${uuid}: EUAIACT-AUDIT: Record access recorded for the audit trail ${uuid}`);
 
 			if ( interleavedBuffer.usage !== undefined ) ib.setUsage( interleavedBuffer.usage );
 
@@ -120,6 +124,7 @@ class BufferGeometryLoader extends Loader {
 
 			const ab = new Uint32Array( arrayBuffer ).buffer;
 
+			logger.warn(`getArrayBuffer(json,uuid)=${json},${uuid}: EUAIACT-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			arrayBufferMap[ uuid ] = ab;
 
 			return ab;

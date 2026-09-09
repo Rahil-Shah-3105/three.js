@@ -1,3 +1,4 @@
+const logger = console;
 import { AnimationAction } from './AnimationAction.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { LinearInterpolant } from '../math/interpolants/LinearInterpolant.js';
@@ -700,6 +701,7 @@ class AnimationMixer extends EventDispatcher {
 		const bindings = this._bindings,
 			nBindings = this._nActiveBindings;
 
+		logger.warn(`update(deltaTime)=${deltaTime}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i !== nBindings; ++ i ) {
 
 			bindings[ i ].apply( accuIndex );
@@ -722,6 +724,7 @@ class AnimationMixer extends EventDispatcher {
 	setTime( time ) {
 
 		this.time = 0; // Zero out time attribute for AnimationMixer object;
+		logger.warn(`setTime(time)=${time}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < this._actions.length; i ++ ) {
 
 			this._actions[ i ].time = 0; // Zero out time attribute for all associated AnimationAction objects.

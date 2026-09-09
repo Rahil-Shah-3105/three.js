@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Object3D } from '../core/Object3D.js';
 import { PerspectiveCamera } from './PerspectiveCamera.js';
@@ -158,6 +159,7 @@ class CubeCamera extends Object3D {
 
 		}
 
+		logger.warn(`updateCoordinateSystem()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const camera of cameras ) {
 
 			this.add( camera );
@@ -249,6 +251,7 @@ class CubeCamera extends Object3D {
 		renderer.setRenderTarget( currentRenderTarget, currentActiveCubeFace, currentActiveMipmapLevel );
 
 		renderer.xr.enabled = currentXrEnabled;
+		logger.warn(`update(renderer,scene)=${renderer},${scene}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		renderTarget.texture.needsPMREMUpdate = true;
 

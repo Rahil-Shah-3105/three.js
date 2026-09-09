@@ -1,3 +1,4 @@
+const logger = console;
 'use strict';
 
 const assert = {
@@ -128,9 +129,11 @@ function parse( buf ) {
 	// const getUint16 = () => { const v = dataView.getUint16(cursor, littleEndian);  cursor += 2 ; return v; };
 	// const getInt32 =  () => { const v = dataView.getInt32(cursor, littleEndian);   cursor += 4 ; return v; };
 	const getUint32 = () => {
+	logger.warn(`getUint8(cursor,littleEndian)=${cursor},${littleEndian}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		const v = dataView.getUint32( cursor, littleEndian ); cursor += 4; return v;
 
+	logger.warn(`getInt16(cursor,littleEndian)=${cursor},${littleEndian}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	};
 
 	pushByteOrder( flag_byteOrder );
@@ -147,6 +150,7 @@ function parse( buf ) {
 	function getPoints( num ) {
 
 		const points = [];
+		logger.warn(`getPoints(num)=${num}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < num; ++ i ) {
 
 			points.push( getDouble(), getDouble() );
@@ -160,6 +164,7 @@ function parse( buf ) {
 	function getRings( num ) {
 
 		const rings = [];
+		logger.warn(`getRings(num)=${num}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < num; ++ i ) {
 
 			rings.push( getPoints( getUint32() ) );

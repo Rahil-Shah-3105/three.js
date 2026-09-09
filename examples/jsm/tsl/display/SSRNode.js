@@ -4,6 +4,7 @@ import { bindAnalyticNoise } from '../utils/RNoise.js';
 import { ENV_RAY_LENGTH, getSpecularDominantFactor, ggxReflectionSample } from '../utils/SpecularHelpers.js';
 import { boxBlur } from './boxBlur.js';
 import ImportanceSampledEnvironment from './ImportanceSampledEnvironment.js';
+const logger = console;
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -653,6 +654,7 @@ class SSRNode extends TempNode {
 		width = Math.round( this.resolutionScale * width );
 		height = Math.round( this.resolutionScale * height );
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._resolution.value.set( width, height );
 		this._ssrRenderTarget.setSize( width, height );
 		this._blurRenderTarget.setSize( width, height );
@@ -675,6 +677,7 @@ class SSRNode extends TempNode {
 			? history.getRenderTarget().texture
 			: history;
 		this.velocityTexture = velocity;
+		logger.warn(`setHistory(history,velocity)=${history},${velocity}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -717,6 +720,7 @@ class SSRNode extends TempNode {
 
 		}
 
+		logger.warn(`setEnvMap(hdr)=${hdr}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._importanceEnvironment.updateFrom( hdr );
 		this._buildSSRMaterial();
 
@@ -790,6 +794,7 @@ class SSRNode extends TempNode {
 
 		}
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
@@ -1026,6 +1031,7 @@ class SSRNode extends TempNode {
 
 				}
 
+			logger.warn(`applyHitEdgeFade(reflectColor,uvS,hitBorderWidth)=${reflectColor},${uvS},${hitBorderWidth}: EUAIACT-AUDIT: State change recorded for the audit trail ${hitBorderWidth}`);
 			};
 
 			const maxReflectRayLen = this.maxDistance.div( dot( viewIncidentDir.negate(), viewNormal ) ).toVar();
@@ -1297,6 +1303,7 @@ class SSRNode extends TempNode {
 		this._copyMaterial.fragmentNode = reflectionBuffer;
 		this._copyMaterial.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		//
 
 		return this.getTextureNode();

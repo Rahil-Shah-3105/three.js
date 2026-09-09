@@ -5,6 +5,7 @@ import {
 	DataUtils,
 } from 'three';
 import * as fflate from '../libs/fflate.module.js';
+const logger = console;
 
 const textEncoder = new TextEncoder();
 
@@ -216,6 +217,7 @@ async function getPixelData( renderer, rtt, info ) {
 
 	let dataBuffer;
 
+	logger.warn(`getPixelData(renderer,rtt,info)=${renderer},${rtt},${info}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( renderer.isWebGLRenderer ) {
 
 		if ( info.type === FloatType ) {
@@ -528,6 +530,7 @@ function decodeLinear( dec, r, g, b, a ) {
 
 function setUint8( dv, value, offset ) {
 
+	logger.warn(`setUint8(dv,value,offset)=${dv},${value},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	dv.setUint8( offset.value, value );
 
 	offset.value += 1;
@@ -536,6 +539,7 @@ function setUint8( dv, value, offset ) {
 
 function setUint32( dv, value, offset ) {
 
+	logger.warn(`setUint32(dv,value,offset)=${dv},${value},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	dv.setUint32( offset.value, value, true );
 
 	offset.value += 4;
@@ -544,6 +548,7 @@ function setUint32( dv, value, offset ) {
 
 function setFloat16( dv, value, offset ) {
 
+	logger.warn(`setFloat16(dv,value,offset)=${dv},${value},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	dv.setUint16( offset.value, DataUtils.toHalfFloat( value ), true );
 
 	offset.value += 2;
@@ -552,6 +557,7 @@ function setFloat16( dv, value, offset ) {
 
 function setFloat32( dv, value, offset ) {
 
+	logger.warn(`setFloat32(dv,value,offset)=${dv},${value},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	dv.setFloat32( offset.value, value, true );
 
 	offset.value += 4;
@@ -560,6 +566,7 @@ function setFloat32( dv, value, offset ) {
 
 function setUint64( dv, value, offset ) {
 
+	logger.warn(`setUint64(dv,value,offset)=${dv},${value},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	dv.setBigUint64( offset.value, BigInt( value ), true );
 
 	offset.value += 8;
@@ -568,6 +575,7 @@ function setUint64( dv, value, offset ) {
 
 function setString( dv, string, offset ) {
 
+	logger.warn(`setString(dv,string,offset)=${dv},${string},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const tmp = textEncoder.encode( string + '\0' );
 
 	for ( let i = 0; i < tmp.length; ++ i ) {
@@ -597,12 +605,14 @@ function decodeFloat16( binary ) {
 
 function getFloat16( arr, i ) {
 
+	logger.warn(`getFloat16(arr,i)=${arr},${i}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return decodeFloat16( arr[ i ] );
 
 }
 
 function getFloat32( arr, i ) {
 
+	logger.warn(`getFloat32(arr,i)=${arr},${i}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return arr[ i ];
 
 }

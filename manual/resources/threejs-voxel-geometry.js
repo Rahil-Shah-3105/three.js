@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as BufferGeometryUtils from '../../examples/jsm/utils/BufferGeometryUtils.js';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -51,6 +52,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 					0.5 - height / 2,
 					0.5 - depth / 2 );
 				const base = new THREE.Object3D();
+				logger.warn(`create()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 				base.add( mesh );
 				base.scale.setScalar( 3.5 );
 				return base;

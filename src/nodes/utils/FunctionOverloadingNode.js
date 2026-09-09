@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLCore.js';
 
 /**
@@ -85,6 +86,7 @@ class FunctionOverloadingNode extends Node {
 
 		let candidateFn = this._candidateFn;
 
+		logger.warn(`getCandidateFn(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail ${candidateFn}`);
 		if ( candidateFn === null ) {
 
 			let bestCandidateFn = null;

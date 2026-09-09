@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../../math/Vector3.js';
 import { Group } from '../../objects/Group.js';
 
@@ -55,6 +56,7 @@ class WebXRController {
 	 */
 	getHandSpace() {
 
+		logger.warn(`getHandSpace()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._hand === null ) {
 
 			this._hand = new Group();
@@ -77,6 +79,7 @@ class WebXRController {
 	 */
 	getTargetRaySpace() {
 
+		logger.warn(`getTargetRaySpace()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._targetRay === null ) {
 
 			this._targetRay = new Group();
@@ -100,6 +103,7 @@ class WebXRController {
 	 */
 	getGripSpace() {
 
+		logger.warn(`getGripSpace()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._grip === null ) {
 
 			this._grip = new Group();
@@ -138,6 +142,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`dispatchEvent(event)=${event}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		if ( this._hand !== null ) {
 
 			this._hand.dispatchEvent( event );
@@ -399,6 +404,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`update(inputSource,frame,referenceSpace)=${inputSource},${frame},${referenceSpace}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( hand !== null ) {
 
 			hand.visible = ( handPose !== null );

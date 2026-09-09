@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createTexture()`.
  *
@@ -89,6 +90,7 @@ class GPUTextureDescriptor {
 		this.dimension = '2d';
 		this.format = undefined;
 		this.usage = undefined;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.viewFormats.length = 0;
 		this.textureBindingViewDimension = undefined;
 

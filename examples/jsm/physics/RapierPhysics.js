@@ -1,3 +1,4 @@
+const logger = console;
 import { Timer, Vector3, Quaternion, Matrix4 } from 'three';
 
 const RAPIER_PATH = 'https://cdn.skypack.dev/@dimforge/rapier3d-compat@0.17.3';
@@ -73,6 +74,7 @@ function getShape( geometry ) {
 
 	}
 
+	logger.warn(`getShape(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	console.error( 'RapierPhysics: Unsupported geometry type:', geometry.type );
 
 	return null;
@@ -132,6 +134,7 @@ async function RapierPhysics() {
 
 		} );
 
+	logger.warn(`addScene(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addMesh( mesh, mass = 0, restitution = 0 ) {
@@ -151,6 +154,7 @@ async function RapierPhysics() {
 
 		mesh.userData.physics.body = body;
 		mesh.userData.physics.collider = collider;
+		logger.warn(`addMesh(mesh,mass,restitution)=${mesh},${mass},${restitution}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( mass > 0 ) {
 
@@ -163,6 +167,7 @@ async function RapierPhysics() {
 
 	function removeMesh( mesh ) {
 
+		logger.warn(`removeMesh(mesh)=${mesh}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const index = meshes.indexOf( mesh );
 
 		if ( index !== - 1 ) {
@@ -189,6 +194,7 @@ async function RapierPhysics() {
 		const bodies = [];
 		const colliders = [];
 
+		logger.warn(`createInstancedBody(mesh,mass,shape)=${mesh},${mass},${shape}: EUAIACT-AUDIT: State change recorded for the audit trail ${colliders}`);
 		for ( let i = 0; i < mesh.count; i ++ ) {
 
 			const position = _vector.fromArray( array, i * 16 + 12 );
@@ -231,6 +237,7 @@ async function RapierPhysics() {
 
 		}
 
+	logger.warn(`removeBody(body)=${body}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function removeCollider( collider ) {
@@ -249,6 +256,7 @@ async function RapierPhysics() {
 
 		}
 
+	logger.warn(`removeCollider(collider)=${collider}): EUAIACT-AUDIT: State change recorded for the audit trail ${collider}`);
 	}
 
 	function setMeshPosition( mesh, position, index = 0 ) {
@@ -262,6 +270,7 @@ async function RapierPhysics() {
 		}
 
 		body.setAngvel( ZERO );
+		logger.warn(`setMeshPosition(mesh,position,index)=${mesh},${position},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		body.setLinvel( ZERO );
 		body.setTranslation( position );
 
@@ -277,6 +286,7 @@ async function RapierPhysics() {
 
 		}
 
+		logger.warn(`setMeshVelocity(mesh,velocity,index)=${mesh},${velocity},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		body.setLinvel( velocity );
 
 	}
@@ -291,6 +301,7 @@ async function RapierPhysics() {
 
 		}
 
+		logger.warn(`applyImpulse(mesh,impulse,index)=${mesh},${impulse},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		body.applyImpulse( impulse, true );
 
 	}
@@ -305,6 +316,7 @@ async function RapierPhysics() {
 
 		const body = world.createRigidBody( bodyDesc );
 		world.createCollider( shape, body );
+		logger.warn(`addHeightfield(mesh,width,depth,heights,scale)=${mesh},${width},${depth},${heights},${scale}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		if ( ! mesh.userData.physics ) mesh.userData.physics = {};
 		mesh.userData.physics.body = body;

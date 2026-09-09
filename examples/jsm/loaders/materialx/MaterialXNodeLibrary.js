@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	abs,
 	add,
@@ -182,6 +183,7 @@ const mx_viewdirection = ( space = 'world' ) => {
 	const outputSpace = normalizeSpaceName( space, 'world' );
 	const worldDirection = normalize( sub( positionWorld, cameraPosition ) );
 
+	logger.warn(`mx_viewdirection(space)=${space}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( outputSpace === 'world' ) {
 
 		return worldDirection;
@@ -380,6 +382,7 @@ const applyBlendByChannel = ( channelFunc, fg, bg, mixval = 1 ) => {
 
 	}
 
+	logger.warn(`applyBlendByChannel(channelFunc,fg,bg,mixval)=${channelFunc},${fg},${bg},${mixval}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( isVec3Like( fg ) || isVec3Like( bg ) ) {
 
 		return vec3(

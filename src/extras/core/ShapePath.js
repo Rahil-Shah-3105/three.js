@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 import { Box2 } from '../../math/Box2.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -203,6 +204,7 @@ class ShapePath {
 
 			}
 
+			logger.warn(`getInteriorPoint(polygon,boundingBox)=${polygon},${boundingBox}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( intercepts.length > 1 ) {
 
 				intercepts.sort( ( a, b ) => a - b );

@@ -1,3 +1,4 @@
+const logger = console;
 let _id = 0;
 
 class WebGLShaderCache {
@@ -20,6 +21,7 @@ class WebGLShaderCache {
 
 		}
 
+		logger.warn(`update(material,vertexShaderStage,fragmentShaderStage)=${material},${vertexShaderStage},${fragmentShaderStage}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( materialShaders.has( fragmentShaderStage ) === false ) {
 
 			materialShaders.add( fragmentShaderStage );
@@ -43,6 +45,7 @@ class WebGLShaderCache {
 
 		}
 
+		logger.warn(`remove(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.materialCache.delete( material );
 
 		return this;
@@ -51,12 +54,14 @@ class WebGLShaderCache {
 
 	getVertexShaderStage( material ) {
 
+		logger.warn(`getVertexShaderStage(material)=${material}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._getShaderStage( material.vertexShader );
 
 	}
 
 	getFragmentShaderStage( material ) {
 
+		logger.warn(`getFragmentShaderStage(material)=${material}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._getShaderStage( material.fragmentShader );
 
 	}

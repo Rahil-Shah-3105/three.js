@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createBuffer()`.
  *
@@ -47,6 +48,7 @@ class GPUBufferDescriptor {
 
 		this.label = '';
 		this.size = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.usage = 0;
 		this.mappedAtCreation = false;
 

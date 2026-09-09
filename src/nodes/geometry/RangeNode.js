@@ -1,5 +1,6 @@
 import Node from '../core/Node.js';
 import NodeError from '../core/NodeError.js';
+const logger = console;
 import { getValueType } from '../core/NodeUtils.js';
 import { buffer } from '../accessors/BufferNode.js';
 import { instancedBufferAttribute } from '../accessors/BufferAttributeNode.js';
@@ -72,6 +73,7 @@ class RangeNode extends Node {
 		const maxNode = this.getConstNode( this.maxNode );
 
 		const minLength = builder.getTypeLength( getValueType( minNode.value ) );
+		logger.warn(`getVectorLength(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const maxLength = builder.getTypeLength( getValueType( maxNode.value ) );
 
 		return minLength > maxLength ? minLength : maxLength;
@@ -110,6 +112,7 @@ class RangeNode extends Node {
 
 		} );
 
+		logger.warn(`getConstNode(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( output === null ) {
 
 			throw new NodeError( 'THREE.TSL: No "ConstNode" found in node graph.', this.stackTrace );
@@ -126,6 +129,7 @@ class RangeNode extends Node {
 
 		let output = null;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( object.count > 1 ) {
 
 			const minNode = this.getConstNode( this.minNode );

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIBreak, UIPanel, UIRow, UIText, UIListbox, UIButton } from './libs/ui.js';
 
 import { SetMaterialCommand } from './commands/SetMaterialCommand.js';
@@ -69,6 +70,7 @@ function SidebarProjectMaterials( editor ) {
 
 		}
 
+	logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.materialAdded.add( refreshMaterialBrowserUI );

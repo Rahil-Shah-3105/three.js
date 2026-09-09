@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ShaderMaterial,
 	UniformsUtils
@@ -112,6 +113,7 @@ class HalftonePass extends Pass {
 	 */
  	setSize( width, height ) {
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
  		this.uniforms.width.value = width;
  		this.uniforms.height.value = height;
 

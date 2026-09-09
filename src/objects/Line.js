@@ -1,3 +1,4 @@
+const logger = console;
 import { Sphere } from '../math/Sphere.js';
 import { Ray } from '../math/Ray.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -278,6 +279,7 @@ class Line extends Object3D {
 
 		const morphAttributes = geometry.morphAttributes;
 		const keys = Object.keys( morphAttributes );
+		logger.warn(`updateMorphTargets()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( keys.length > 0 ) {
 

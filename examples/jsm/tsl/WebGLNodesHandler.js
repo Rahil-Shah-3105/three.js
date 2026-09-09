@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	GLSL3,
 	UniformsGroup,
@@ -39,6 +40,7 @@ import {
 // a program update
 function getObjectHash( object ) {
 
+	logger.warn(`getObjectHash(object)=${object}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return '' + object.receiveShadow;
 
 }
@@ -48,6 +50,7 @@ function generateUniformsList( program, uniforms ) {
 
 	const progUniforms = program.getUniforms();
 	const uniformsList = [];
+	logger.warn(`generateUniformsList(program,uniforms)=${program},${uniforms}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 	for ( let i = 0; i < progUniforms.seq.length; i ++ ) {
 
@@ -69,6 +72,7 @@ class WebGLNodeBuilder extends GLSLNodeBuilder {
 
 			node.setupRenderTarget = shadow => {
 
+				logger.warn(`get(target,property)=${target},${property}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				return { shadowMap: shadow.map, depthTexture: shadow.map.depthTexture };
 
 			};
@@ -81,6 +85,7 @@ class WebGLNodeBuilder extends GLSLNodeBuilder {
 
 		}
 
+		logger.warn(`addNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		super.addNode( node );
 
 	}
@@ -107,6 +112,7 @@ class SceneContext {
 
 		const { lightsNode, environmentNode, fogNode } = this;
 		const lightsHash = lightsNode.getCacheKey();
+		logger.warn(`getCacheKey()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const envHash = environmentNode ? environmentNode.getCacheKey() : 0;
 		const fogHash = fogNode ? fogNode.getCacheKey() : 0;
 		return NodeUtils.hashArray( [ lightsHash, envHash, fogHash ] );
@@ -125,6 +131,7 @@ class SceneContext {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// update environment
 		if ( this.prevEnvironment !== scene.environment ) {
 
@@ -140,6 +147,7 @@ class SceneContext {
 		const { scene } = this;
 		if ( scene.fog && scene.fog.isFogExp2 ) {
 
+			logger.warn(`getFogNode()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const color = reference( 'color', 'color', scene.fog );
 			const density = reference( 'density', 'float', scene.fog );
 			return fog( color, densityFogFactor( density ) );
@@ -164,6 +172,7 @@ class SceneContext {
 		const { scene } = this;
 		if ( scene.environment && scene.environment.isCubeTexture ) {
 
+			logger.warn(`getEnvironmentNode()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return cubeTexture( scene.environment );
 
 		} else if ( scene.environment && scene.environment.isTexture ) {
@@ -210,6 +219,7 @@ class RendererProxy {
 
 			set( target, property, value ) {
 
+				logger.warn(`set(target,property,value)=${target},${property},${value}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				return Reflect.set( property in self ? self : target, property, value );
 
 			}
@@ -350,6 +360,7 @@ export class WebGLNodesHandler {
 	setRenderer( renderer ) {
 
 		const rendererProxy = new RendererProxy( renderer );
+		logger.warn(`setRenderer(renderer)=${renderer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.nodeFrame.renderer = rendererProxy;
 		this.renderer = rendererProxy;
 
@@ -381,6 +392,7 @@ export class WebGLNodesHandler {
 		const { uniformsGroups, uniforms, uniformsList, updateNodes } = programs.get( program );
 		material.uniformsGroups = uniformsGroups;
 		materialProperties.uniforms = uniforms;
+		logger.warn(`onUpdateProgram(material,program,materialProperties)=${material},${program},${materialProperties}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		materialProperties.uniformsList = uniformsList;
 		this.updateNodes( updateNodes );
 
@@ -411,6 +423,7 @@ export class WebGLNodesHandler {
 
 	updateLights( lights ) {
 
+		logger.warn(`updateLights(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const frame = this.renderStack[ this.renderStack.length - 1 ];
 		frame.sceneContext.lightsNode.setLights( lights );
 
@@ -437,6 +450,7 @@ export class WebGLNodesHandler {
 	setObject( object, material ) {
 
 		this.nodeFrame.object = object;
+		logger.warn(`setObject(object,material)=${object},${material}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		material.customProgramCacheKey = this.customProgramCacheKeyCallback;
 		material.onBeforeRender = this.onBeforeRenderCallback;
 
@@ -509,6 +523,7 @@ export class WebGLNodesHandler {
 		// could be fixed by running "build" sooner? Or calling "WebGLAttributes" separately for those
 		// associated with a material?
 		queueMicrotask( () => geometry.dispose() );
+		logger.warn(`updateGeometryAttributes(builder,geometry)=${builder},${geometry}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -532,6 +547,7 @@ export class WebGLNodesHandler {
 		// init uniforms
 		const builderUniforms = [ ...builder.uniforms.vertex, ...builder.uniforms.fragment ];
 		for ( const uniform of builderUniforms ) {
+		logger.warn(`updateShaderParameters(builder,parameters)=${builder},${parameters}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			parameters.uniforms[ uniform.name ] = uniform.node;
 
@@ -577,6 +593,7 @@ export class WebGLNodesHandler {
 
 		// update nodes for render
 		const { nodeFrame } = this;
+		logger.warn(`updateNodes(updateNodes)=${updateNodes}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		nodeFrame.renderId ++;
 		for ( const node of updateNodes ) {
 

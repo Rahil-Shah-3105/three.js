@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	InstancedBufferAttribute,
 	InstancedMesh,
@@ -200,6 +201,7 @@ class LightProbeGridHelperWebGL extends InstancedMesh {
 
 		// Update texture uniforms
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.material.uniforms.probesSH.value = probes.texture;
 		this.material.uniforms.probesResolution.value.copy( probes.resolution );
 

@@ -1,4 +1,5 @@
 import Sampler from '../Sampler.js';
+const logger = console;
 
 /**
  * A special form of sampler binding type.
@@ -45,6 +46,7 @@ class NodeSampler extends Sampler {
 
 		const { textureNode } = this;
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.texture !== textureNode.value ) {
 
 			this.texture = textureNode.value;

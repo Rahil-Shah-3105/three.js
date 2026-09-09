@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { sample3DLUT } from '../LUTMath.js';
 
@@ -66,6 +67,7 @@ export class ImportedCubeModule extends Module {
 		const [ lr, lg, lb ] = sample3DLUT( r, g, b, size, dataLines );
 
 		target[ 0 ] = r * ( 1 - weight ) + lr * weight;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = g * ( 1 - weight ) + lg * weight;
 		target[ 2 ] = b * ( 1 - weight ) + lb * weight;
 		return target;
@@ -75,6 +77,7 @@ export class ImportedCubeModule extends Module {
 	reset() {
 
 		this.params.weight = 1.0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -84,6 +87,7 @@ export class ImportedCubeModule extends Module {
 
 		this.weightControl._setValue( this.params.weight );
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

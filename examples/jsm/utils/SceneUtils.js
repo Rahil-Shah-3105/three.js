@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -46,6 +47,7 @@ function createMeshesFromInstancedMesh( instancedMesh ) {
 	}
 
 	group.copy( instancedMesh );
+	logger.warn(`createMeshesFromInstancedMesh(instancedMesh)=${instancedMesh}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	group.updateMatrixWorld(); // ensure correct world matrices of meshes
 
 	return group;
@@ -81,6 +83,7 @@ function createMeshesFromMultiMaterialMesh( mesh ) {
 
 	// create a mesh for each group by extracting the buffer data into a new geometry
 
+	logger.warn(`createMeshesFromMultiMaterialMesh(mesh)=${mesh}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < groups.length; i ++ ) {
 
 		const group = groups[ i ];
@@ -144,6 +147,7 @@ function createMultiMaterialObject( geometry, materials ) {
 
 	const group = new Group();
 
+	logger.warn(`createMultiMaterialObject(geometry,materials)=${geometry},${materials}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0, l = materials.length; i < l; i ++ ) {
 
 		group.add( new Mesh( geometry, materials[ i ] ) );

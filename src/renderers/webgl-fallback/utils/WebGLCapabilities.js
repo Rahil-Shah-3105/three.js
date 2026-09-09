@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A WebGL 2 backend utility module for managing the device's capabilities.
  *
@@ -51,6 +52,7 @@ class WebGLCapabilities {
 		const gl = this.backend.gl;
 		const extensions = this.backend.extensions;
 
+		logger.warn(`getMaxAnisotropy()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( extensions.has( 'EXT_texture_filter_anisotropic' ) === true ) {
 
 			const extension = extensions.get( 'EXT_texture_filter_anisotropic' );
@@ -78,6 +80,7 @@ class WebGLCapabilities {
 
 		const gl = this.backend.gl;
 
+		logger.warn(`getUniformBufferLimit()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.maxUniformBlockSize = gl.getParameter( gl.MAX_UNIFORM_BLOCK_SIZE );
 
 		return this.maxUniformBlockSize;

@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments, LineBasicMaterial, BufferAttribute } from 'three';
 /**
  * This class displays all Rapier Colliders in outline.
@@ -38,6 +39,7 @@ class RapierHelper extends LineSegments {
 		this.geometry.deleteAttribute( 'position' );
 		this.geometry.deleteAttribute( 'color' );
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.geometry.setAttribute( 'position', new BufferAttribute( vertices, 3 ) );
 		this.geometry.setAttribute( 'color', new BufferAttribute( colors, 4 ) );
 

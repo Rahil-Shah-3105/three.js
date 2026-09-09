@@ -1,3 +1,4 @@
+const logger = console;
 import { IntType } from '../../../constants.js';
 
 let _id = 0;
@@ -180,6 +181,7 @@ class WebGLAttributeUtils {
 
 		}
 
+		logger.warn(`createAttribute(attribute,bufferType)=${attribute},${bufferType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		backend.set( attribute, attributeData );
 
 	}
@@ -223,6 +225,7 @@ class WebGLAttributeUtils {
 		}
 
 		gl.bindBuffer( bufferType, null );
+		logger.warn(`updateAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		bufferData.version = bufferAttribute.version;
 
@@ -319,6 +322,7 @@ class WebGLAttributeUtils {
 		gl.bindBuffer( gl.COPY_READ_BUFFER, null );
 		gl.bindBuffer( gl.COPY_WRITE_BUFFER, null );
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		// return the appropriate type
 		if ( target && target.isReadbackBuffer ) {
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -49,6 +50,7 @@ export class BrightnessModule extends Module {
 		}
 
 		target[ 0 ] = cr;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = cg;
 		target[ 2 ] = cb;
 		return target;
@@ -58,6 +60,7 @@ export class BrightnessModule extends Module {
 	reset() {
 
 		this.params.brightness = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -67,6 +70,7 @@ export class BrightnessModule extends Module {
 
 		this.brightnessControl._setValue( this.params.brightness );
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

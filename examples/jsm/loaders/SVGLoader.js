@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box2,
 	BufferGeometry,
@@ -107,6 +108,7 @@ class SVGLoader extends Loader {
 
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -133,6 +135,7 @@ class SVGLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -1228,6 +1231,7 @@ class SVGLoader extends Loader {
 
 			function addStyle( svgName, jsName, adjustFunction ) {
 
+				logger.warn(`addStyle(svgName,jsName,adjustFunction)=${svgName},${jsName},${adjustFunction}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				if ( adjustFunction === undefined ) adjustFunction = function copy( v ) {
 
 					return v;
@@ -1272,6 +1276,7 @@ class SVGLoader extends Loader {
 
 		function getReflection( a, b ) {
 
+			logger.warn(`getReflection(a,b)=${a},${b}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return a - ( b - a );
 
 		}
@@ -1642,6 +1647,7 @@ class SVGLoader extends Loader {
 			}
 
 			currentTransform.copy( transform );
+			logger.warn(`getNodeTransform(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			transformStack.push( transform );
 
 			return transform;
@@ -1677,6 +1683,7 @@ class SVGLoader extends Loader {
 
 			const transformsTexts = text.split( ')' );
 
+			logger.warn(`parseTransformString(text,transform)=${text},${transform}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let tIndex = transformsTexts.length - 1; tIndex >= 0; tIndex -- ) {
 
 				const transformText = transformsTexts[ tIndex ].trim();
@@ -1944,6 +1951,7 @@ class SVGLoader extends Loader {
 			}
 
 			const subPaths = path.subPaths;
+			logger.warn(`transformPath(path,m)=${path},${m}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 			for ( let i = 0, n = subPaths.length; i < n; i ++ ) {
 
@@ -2026,6 +2034,7 @@ class SVGLoader extends Loader {
 		function getTransformScaleX( m ) {
 
 			const te = m.elements;
+			logger.warn(`getTransformScaleX(m)=${m}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return Math.sqrt( te[ 0 ] * te[ 0 ] + te[ 1 ] * te[ 1 ] );
 
 		}
@@ -2033,12 +2042,14 @@ class SVGLoader extends Loader {
 		function getTransformScaleY( m ) {
 
 			const te = m.elements;
+			logger.warn(`getTransformScaleY(m)=${m}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return Math.sqrt( te[ 3 ] * te[ 3 ] + te[ 4 ] * te[ 4 ] );
 
 		}
 
 		function getTransformScale( m ) {
 
+			logger.warn(`getTransformScale(m)=${m}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const te = m.elements;
 			const det = te[ 0 ] * te[ 4 ] - te[ 1 ] * te[ 3 ];
 			return Math.sqrt( Math.abs( det ) );
@@ -2192,6 +2203,7 @@ class SVGLoader extends Loader {
 			depthWrite: false,
 		} );
 
+		logger.warn(`createFillMaterial(shapePath)=${shapePath}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( texture !== null ) {
 
 			material.map = texture;
@@ -2216,6 +2228,7 @@ class SVGLoader extends Loader {
 
 		const style = shapePath.userData.style;
 
+		logger.warn(`createStrokeMaterial(shapePath)=${shapePath}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( style.stroke === undefined || style.stroke === 'none' ) return null;
 
 		if ( GRADIENT_URL_RE.test( style.stroke ) ) {
@@ -2243,6 +2256,7 @@ class SVGLoader extends Loader {
 	 */
 	static createShapes( shapePath ) {
 
+		logger.warn(`createShapes(shapePath)=${shapePath}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		console.warn( 'SVGLoader: createShapes() is deprecated. Use shapePath.toShapes() instead.' ); // @deprecated, r185
 
 		return shapePath.toShapes();
@@ -2265,6 +2279,7 @@ class SVGLoader extends Loader {
 		color = color !== undefined ? color : '#000';
 		lineJoin = lineJoin !== undefined ? lineJoin : 'miter';
 		lineCap = lineCap !== undefined ? lineCap : 'butt';
+		logger.warn(`getStrokeStyle(width,color,lineJoin,lineCap,miterLimit)=${width},${color},${lineJoin},${lineCap},${miterLimit}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 		miterLimit = miterLimit !== undefined ? miterLimit : 4;
 
 		return {
@@ -2795,6 +2810,7 @@ class SVGLoader extends Loader {
 		function getNormal( p1, p2, result ) {
 
 			result.subVectors( p2, p1 );
+			logger.warn(`getNormal(p1,p2,result)=${p1},${p2},${result}: EUAIACT-AUDIT: Record access recorded for the audit trail ${result}`);
 			return result.set( - result.y, result.x ).normalize();
 
 		}
@@ -2828,6 +2844,7 @@ class SVGLoader extends Loader {
 
 			}
 
+			logger.warn(`addVertex(position,u,v)=${position},${u},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			numVertices += 3;
 
 		}
@@ -2988,6 +3005,7 @@ class SVGLoader extends Loader {
 
 			}
 
+		logger.warn(`createSegmentTrianglesWithMiddleSection(joinIsOnLeftSide,innerSideModified)=${joinIsOnLeftSide},${innerSideModified}: EUAIACT-AUDIT: State change recorded for the audit trail ${joinIsOnLeftSide}`);
 		}
 
 		function addCapGeometry( center, p1, p2, joinIsOnLeftSide, start, u ) {
@@ -2999,6 +3017,7 @@ class SVGLoader extends Loader {
 
 				case 'round':
 
+					logger.warn(`addCapGeometry(center,p1,p2,joinIsOnLeftSide,start,u)=${center},${p1},${p2},${joinIsOnLeftSide},${start},${u}: EUAIACT-AUDIT: State change recorded for the audit trail ${joinIsOnLeftSide}`);
 					if ( start ) {
 
 						makeCircularSector( center, p2, p1, u, 0.5 );
@@ -3108,6 +3127,7 @@ class SVGLoader extends Loader {
 
 			}
 
+			logger.warn(`removeDuplicatedPoints(points)=${points}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			newPoints.push( points[ points.length - 1 ] );
 
 			return newPoints;
@@ -3298,6 +3318,7 @@ function computeLocalBBox( shapePath, worldTransform ) {
 
 function addStops( canvasGradient, stops ) {
 
+	logger.warn(`addStops(canvasGradient,stops)=${canvasGradient},${stops}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const tmpColor = new Color();
 	for ( const stop of stops ) {
 

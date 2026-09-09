@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -63,6 +64,7 @@ class LDrawUtils {
 
 		function addGeometry( mat, geometry, geometries ) {
 
+			logger.warn(`addGeometry(mat,geometry,geometries)=${mat},${geometry},${geometries}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const geoms = geometries[ mat.uuid ];
 			if ( ! geoms ) {
 

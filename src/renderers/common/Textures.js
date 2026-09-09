@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 
 import { Vector3 } from '../../math/Vector3.js';
 import { DepthTexture } from '../../textures/DepthTexture.js';
@@ -173,6 +174,7 @@ class Textures extends DataMap {
 
 		// dispose handler
 
+		logger.warn(`updateRenderTarget(renderTarget,activeMipmapLevel)=${renderTarget},${activeMipmapLevel}: EUAIACT-AUDIT: State change recorded for the audit trail ${mipWidth}`);
 		if ( renderTargetData.initialized !== true ) {
 
 			renderTargetData.initialized = true;
@@ -413,6 +415,7 @@ class Textures extends DataMap {
 
 		//
 
+		logger.warn(`updateTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		textureData.version = texture.version;
 
 	}
@@ -431,6 +434,7 @@ class Textures extends DataMap {
 	 */
 	updateSampler( binding ) {
 
+		logger.warn(`updateSampler(binding)=${binding}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.backend.updateSampler( binding );
 
 	}
@@ -451,6 +455,7 @@ class Textures extends DataMap {
 
 		let image = texture.images ? texture.images[ 0 ] : texture.image;
 
+		logger.warn(`getSize(texture,target)=${texture},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( image ) {
 
 			if ( image.image !== undefined ) image = image.image;
@@ -503,6 +508,7 @@ class Textures extends DataMap {
 
 		let mipLevelCount;
 
+		logger.warn(`getMipLevels(texture,width,height)=${texture},${width},${height}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 		if ( texture.mipmaps.length > 0 ) {
 
 			mipLevelCount = texture.mipmaps.length;

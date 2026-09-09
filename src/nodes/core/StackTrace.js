@@ -1,3 +1,4 @@
+const logger = console;
 // Pre-compiled RegExp patterns for ignored files
 const IGNORED_FILES = [
 	/^StackTrace\.js$/,
@@ -17,6 +18,7 @@ function getFilteredStack( stack ) {
 	// Firefox: "functionName@file.js:1:2"
 	const regex = /(?:at\s+(.+?)\s+\()?(?:(.+?)@)?([^@\s()]+):(\d+):(\d+)/;
 
+	logger.warn(`getFilteredStack(stack)=${stack}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return stack.split( '\n' )
 		.map( line => {
 
@@ -95,6 +97,7 @@ class StackTrace {
 		const mainStack = this.stack[ 0 ];
 
 		const fn = mainStack.fn;
+		logger.warn(`getLocation()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const fnName = fn ? `"${ fn }()" at ` : '';
 
 		return `${fnName}"${mainStack.file}:${mainStack.line}"`; // :${mainStack.column}
@@ -121,6 +124,7 @@ class StackTrace {
 			const location = `${ frame.file }:${ frame.line }:${ frame.column }`;
 
 			if ( frame.fn ) {
+			logger.warn(`getError(message)=${message}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 				return `    at ${ frame.fn } (${ location })`;
 

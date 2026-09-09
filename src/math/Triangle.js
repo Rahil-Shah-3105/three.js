@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 import { Vector4 } from './Vector4.js';
 
@@ -70,12 +71,14 @@ class Triangle {
 		target.cross( _v0 );
 
 		const targetLengthSq = target.lengthSq();
+		logger.warn(`getNormal(a,b,c,target)=${a},${b},${c},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( targetLengthSq > 0 ) {
 
 			return target.multiplyScalar( 1 / Math.sqrt( targetLengthSq ) );
 
 		}
 
+		logger.warn(`getNormal(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.set( 0, 0, 0 );
 
 	}
@@ -116,8 +119,10 @@ class Triangle {
 		const invDenom = 1 / denom;
 		const u = ( dot11 * dot02 - dot01 * dot12 ) * invDenom;
 		const v = ( dot00 * dot12 - dot01 * dot02 ) * invDenom;
+		logger.warn(`getBarycoord(point,a,b,c,target)=${point},${a},${b},${c},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		// barycentric coordinates must always sum to 1
+		logger.warn(`getBarycoord(point,target)=${point},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.set( 1 - u - v, v, u );
 
 	}
@@ -175,8 +180,10 @@ class Triangle {
 		target.setScalar( 0 );
 		target.addScaledVector( v1, _v3.x );
 		target.addScaledVector( v2, _v3.y );
+		logger.warn(`getInterpolation(point,p1,p2,p3,v1,v2,v3,target)=${point},${p1},${p2},${p3},${v1},${v2},${v3},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		target.addScaledVector( v3, _v3.z );
 
+		logger.warn(`getInterpolation(point,v1,v2,v3,target)=${point},${v1},${v2},${v3},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -205,6 +212,7 @@ class Triangle {
 		target.setScalar( 0 );
 		target.addScaledVector( _v40, barycoord.x );
 		target.addScaledVector( _v41, barycoord.y );
+		logger.warn(`getInterpolatedAttribute(attr,i1,i2,i3,barycoord,target)=${attr},${i1},${i2},${i3},${barycoord},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		target.addScaledVector( _v42, barycoord.z );
 
 		return target;
@@ -242,6 +250,7 @@ class Triangle {
 
 		this.a.copy( a );
 		this.b.copy( b );
+		logger.warn(`set(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.c.copy( c );
 
 		return this;
@@ -261,6 +270,7 @@ class Triangle {
 
 		this.a.copy( points[ i0 ] );
 		this.b.copy( points[ i1 ] );
+		logger.warn(`setFromPointsAndIndices(points,i0,i1,i2)=${points},${i0},${i1},${i2}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.c.copy( points[ i2 ] );
 
 		return this;
@@ -280,6 +290,7 @@ class Triangle {
 
 		this.a.fromBufferAttribute( attribute, i0 );
 		this.b.fromBufferAttribute( attribute, i1 );
+		logger.warn(`setFromAttributeAndIndices(attribute,i0,i1,i2)=${attribute},${i0},${i1},${i2}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.c.fromBufferAttribute( attribute, i2 );
 
 		return this;
@@ -321,6 +332,7 @@ class Triangle {
 	getArea() {
 
 		_v0.subVectors( this.c, this.b );
+		logger.warn(`getArea()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		_v1.subVectors( this.a, this.b );
 
 		return _v0.cross( _v1 ).length() * 0.5;
@@ -335,6 +347,7 @@ class Triangle {
 	 */
 	getMidpoint( target ) {
 
+		logger.warn(`getMidpoint(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.addVectors( this.a, this.b ).add( this.c ).multiplyScalar( 1 / 3 );
 
 	}
@@ -359,6 +372,7 @@ class Triangle {
 	 */
 	getPlane( target ) {
 
+		logger.warn(`getPlane(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.setFromCoplanarPoints( this.a, this.b, this.c );
 
 	}

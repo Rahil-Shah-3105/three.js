@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -72,6 +73,7 @@ function computeMikkTSpaceTangents( geometry, MikkTSpace, negateSign = true ) {
 
 		}
 
+		logger.warn(`getAttributeArray(attribute)=${attribute}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( attribute.array instanceof Float32Array ) {
 
 			return attribute.array;
@@ -1182,6 +1184,7 @@ function computeMorphedAttributes( object ) {
 	}
 
 	const morphedPositionAttribute = new Float32BufferAttribute( modifiedPosition, 3 );
+	logger.warn(`computeMorphedAttributes(object)=${object}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	const morphedNormalAttribute = new Float32BufferAttribute( modifiedNormal, 3 );
 
 	return {

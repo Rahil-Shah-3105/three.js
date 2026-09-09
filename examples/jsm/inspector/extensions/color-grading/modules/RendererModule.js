@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import {
 	NoToneMapping,
@@ -114,6 +115,7 @@ export class RendererModule extends Module {
 			this.params.exposure = val;
 			if ( this.onRendererChange ) this.onRendererChange( this );
 
+		logger.warn(`onExpChange(val)=${val}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		};
 
 		this.exposureSlider.oninput = () => {
@@ -183,6 +185,7 @@ export class RendererModule extends Module {
 	applyPixel( r, g, b, target = _tempRgb ) {
 
 		target[ 0 ] = r;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = g;
 		target[ 2 ] = b;
 		return target;
@@ -193,6 +196,7 @@ export class RendererModule extends Module {
 
 		this.params.toneMapping = this.defaultToneMapping;
 		this.params.exposure = this.defaultExposure;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 
 		if ( this.onRendererChange ) this.onRendererChange( this );
@@ -202,6 +206,7 @@ export class RendererModule extends Module {
 	updateUI() {
 
 		this.toneMappingSelect.value = String( this.params.toneMapping );
+		logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.exposureNumInput.value = this.params.exposure.toFixed( 2 );
 		this.exposureSlider.value = String( this.params.exposure );
 

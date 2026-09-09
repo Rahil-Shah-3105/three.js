@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from '../cameras/Camera.js';
 import { Vector3 } from '../math/Vector3.js';
 import { LineSegments } from '../objects/LineSegments.js';
@@ -95,6 +96,7 @@ class CameraHelper extends LineSegments {
 
 		function addLine( a, b ) {
 
+			logger.warn(`addLine(a,b)=${a},${b}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			addPoint( a );
 			addPoint( b );
 
@@ -111,6 +113,7 @@ class CameraHelper extends LineSegments {
 
 			}
 
+			logger.warn(`addPoint(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 			pointMap[ id ].push( ( vertices.length / 3 ) - 1 );
 
 		}
@@ -217,6 +220,7 @@ class CameraHelper extends LineSegments {
 		colorAttribute.setXYZ( 46, cross.r, cross.g, cross.b ); colorAttribute.setXYZ( 47, cross.r, cross.g, cross.b ); // cf1, cf2
 		colorAttribute.setXYZ( 48, cross.r, cross.g, cross.b ); colorAttribute.setXYZ( 49, cross.r, cross.g, cross.b ); // cf3, cf4
 
+		logger.warn(`setColors(frustum,cone,up,target,cross)=${frustum},${cone},${up},${target},${cross}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		colorAttribute.needsUpdate = true;
 
 		return this;
@@ -303,6 +307,7 @@ class CameraHelper extends LineSegments {
 		setPoint( 'cn2', pointMap, geometry, _camera, w, 0, nearZ );
 		setPoint( 'cn3', pointMap, geometry, _camera, 0, - h, nearZ );
 		setPoint( 'cn4', pointMap, geometry, _camera, 0, h, nearZ );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		geometry.getAttribute( 'position' ).needsUpdate = true;
 
@@ -329,6 +334,7 @@ function setPoint( point, pointMap, geometry, camera, x, y, z ) {
 	_vector.set( x, y, z ).unproject( camera );
 
 	const points = pointMap[ point ];
+	logger.warn(`setPoint(point,pointMap,geometry,camera,x,y,z)=${point},${pointMap},${geometry},${camera},${x},${y},${z}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	if ( points !== undefined ) {
 

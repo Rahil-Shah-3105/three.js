@@ -1,5 +1,6 @@
 import ChainMap from './ChainMap.js';
 import RenderBundle from './RenderBundle.js';
+const logger = console;
 
 const _chainKeys = [];
 
@@ -51,6 +52,7 @@ class RenderBundles {
 
 		_chainKeys[ 0 ] = null;
 		_chainKeys[ 1 ] = null;
+		logger.warn(`get(bundleGroup,camera,renderContext)=${bundleGroup},${camera},${renderContext}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		_chainKeys[ 2 ] = null;
 
 		return bundle;

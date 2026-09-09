@@ -38,6 +38,7 @@ import {
 	Vector3
 } from 'three';
 import chevrotain from '../libs/chevrotain.module.min.js';
+const logger = console;
 
 /**
  * A loader for the VRML format.
@@ -81,6 +82,7 @@ class VRMLLoader extends Loader {
 
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -107,6 +109,7 @@ class VRMLLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url)=${url}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -271,6 +274,7 @@ class VRMLLoader extends Loader {
 
 			const tokenVocabulary = {};
 
+			logger.warn(`createTokens()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			for ( let i = 0, l = tokens.length; i < l; i ++ ) {
 
 				const token = tokens[ i ];
@@ -286,6 +290,7 @@ class VRMLLoader extends Loader {
 
 		function createVisitor( BaseVRMLVisitor ) {
 
+			logger.warn(`createVisitor(BaseVRMLVisitor)=${BaseVRMLVisitor}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			// the visitor is created dynamically based on the given base class
 
 			class VRMLToASTVisitor extends BaseVRMLVisitor {
@@ -542,6 +547,7 @@ class VRMLLoader extends Loader {
 
 				}
 
+				logger.warn(`processField(scope,ctx)=${scope},${ctx}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 				if ( ctx.NullLiteral ) {
 
 					field.type = 'null';
@@ -581,6 +587,7 @@ class VRMLLoader extends Loader {
 
 			// second iteration: build nodes
 
+			logger.warn(`parseTree(tree)=${tree}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let i = 0, l = nodes.length; i < l; i ++ ) {
 
 				const node = nodes[ i ];
@@ -638,6 +645,7 @@ class VRMLLoader extends Loader {
 
 			}
 
+			logger.warn(`getNode(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( node.build !== undefined ) return node.build;
 
 			node.build = buildNode( node );
@@ -787,6 +795,7 @@ class VRMLLoader extends Loader {
 
 			}
 
+			logger.warn(`buildNode(node)=${node}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			if ( build !== undefined && node.DEF !== undefined && build.hasOwnProperty( 'name' ) === true ) {
 
 				build.name = node.DEF;
@@ -1366,6 +1375,7 @@ class VRMLLoader extends Loader {
 
 				case 1:
 					type = TEXTURE_TYPE.INTENSITY;
+					logger.warn(`getTextureType(num_components)=${num_components}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					break;
 
 				case 2:
@@ -1498,6 +1508,7 @@ class VRMLLoader extends Loader {
 
 			}
 
+			logger.warn(`buildImageTextureNode(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( texture ) {
 
 				texture.wrapS = wrapS;
@@ -1915,6 +1926,7 @@ class VRMLLoader extends Loader {
 
 			// optional attributes
 
+			logger.warn(`buildIndexedFaceSetNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( colorAttribute ) geometry.setAttribute( 'color', colorAttribute );
 			if ( uvAttribute ) geometry.setAttribute( 'uv', uvAttribute );
 
@@ -2042,6 +2054,7 @@ class VRMLLoader extends Loader {
 
 			const positionAttribute = toNonIndexedAttribute( expandedLineIndex, new Float32BufferAttribute( coord, 3 ) );
 			geometry.setAttribute( 'position', positionAttribute );
+			logger.warn(`buildIndexedLineSetNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( colorAttribute ) geometry.setAttribute( 'color', colorAttribute );
 
@@ -2109,6 +2122,7 @@ class VRMLLoader extends Loader {
 
 			}
 
+			logger.warn(`buildPointSetNode(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			geometry._type = 'points';
 
 			return geometry;

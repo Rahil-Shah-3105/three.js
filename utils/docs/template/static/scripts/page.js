@@ -1,3 +1,4 @@
+const logger = console;
 if ( ! window.frameElement && window.location.protocol !== 'file:' ) {
 
 	// navigates to docs home if direct access, e.g.
@@ -67,6 +68,7 @@ if ( typeof hljs !== 'undefined' ) {
 		const hash = target.hash.substring( 1 );
 		const newHash = ( hash !== className ) ? `#${className}.${hash}` : `#${hash}`;
 		const targetWindow = ( window.parent !== window ) ? window.parent : window;
+		logger.warn(`addEventListener(target)=${target}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		targetWindow.history.pushState( null, '', newHash );
 
@@ -78,6 +80,7 @@ if ( typeof hljs !== 'undefined' ) {
 ( function addCopyButtons() {
 
 	const elements = document.getElementsByTagName( 'pre' );
+	logger.warn(`addCopyButtons()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	for ( let i = 0; i < elements.length; i ++ ) {
 

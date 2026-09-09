@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 import { DynamicDrawUsage } from '../../constants.js';
@@ -47,6 +48,7 @@ class Attributes extends DataMap {
 
 		const attributeData = super.delete( attribute );
 
+		logger.warn(`delete(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( attributeData !== null ) {
 
 			this.backend.destroyAttribute( attribute );
@@ -69,6 +71,7 @@ class Attributes extends DataMap {
 	update( attribute, type ) {
 
 		const data = this.get( attribute );
+		logger.warn(`update(attribute,type)=${attribute},${type}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( data.version === undefined ) {
 

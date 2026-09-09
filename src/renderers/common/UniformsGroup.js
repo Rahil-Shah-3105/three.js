@@ -1,4 +1,5 @@
 import UniformBuffer from './UniformBuffer.js';
+const logger = console;
 import { GPU_CHUNK_BYTES } from './Constants.js';
 import { error } from '../../utils.js';
 
@@ -89,6 +90,7 @@ class UniformsGroup extends UniformBuffer {
 		range.start = uniform.offset;
 		range.count = uniform.itemSize;
 
+		logger.warn(`addUniformUpdateRange(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._addedIndices.add( index );
 		this.updateRanges.push( range );
 
@@ -100,6 +102,7 @@ class UniformsGroup extends UniformBuffer {
 	clearUpdateRanges() {
 
 		this._addedIndices.clear();
+		logger.warn(`clearUpdateRanges()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		super.clearUpdateRanges();
 
@@ -113,6 +116,7 @@ class UniformsGroup extends UniformBuffer {
 	 */
 	addUniform( uniform ) {
 
+		logger.warn(`addUniform(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.uniforms.push( uniform );
 
 		return this;
@@ -129,6 +133,7 @@ class UniformsGroup extends UniformBuffer {
 
 		const index = this.uniforms.indexOf( uniform );
 
+		logger.warn(`removeUniform(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( index !== - 1 ) {
 
 			this.uniforms.splice( index, 1 );
@@ -235,6 +240,7 @@ class UniformsGroup extends UniformBuffer {
 
 		let updated = false;
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const uniform of this.uniforms ) {
 
 			if ( this.updateByType( uniform ) === true ) {
@@ -279,6 +285,7 @@ class UniformsGroup extends UniformBuffer {
 
 		error( 'WebGPUUniformsGroup: Unsupported uniform type.', uniform );
 
+	logger.warn(`updateByType(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -296,6 +303,7 @@ class UniformsGroup extends UniformBuffer {
 		const offset = uniform.offset;
 		const type = uniform.getType();
 
+		logger.warn(`updateNumber(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( a[ offset ] !== v ) {
 
 			const b = this._getBufferForType( type );
@@ -326,6 +334,7 @@ class UniformsGroup extends UniformBuffer {
 		const offset = uniform.offset;
 		const type = uniform.getType();
 
+		logger.warn(`updateVector2(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( a[ offset + 0 ] !== v.x || a[ offset + 1 ] !== v.y ) {
 
 			const b = this._getBufferForType( type );
@@ -358,6 +367,7 @@ class UniformsGroup extends UniformBuffer {
 		const offset = uniform.offset;
 		const type = uniform.getType();
 
+		logger.warn(`updateVector3(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( a[ offset + 0 ] !== v.x || a[ offset + 1 ] !== v.y || a[ offset + 2 ] !== v.z ) {
 
 			const b = this._getBufferForType( type );
@@ -391,6 +401,7 @@ class UniformsGroup extends UniformBuffer {
 		const offset = uniform.offset;
 		const type = uniform.getType();
 
+		logger.warn(`updateVector4(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( a[ offset + 0 ] !== v.x || a[ offset + 1 ] !== v.y || a[ offset + 2 ] !== v.z || a[ offset + 3 ] !== v.w ) {
 
 			const b = this._getBufferForType( type );
@@ -424,6 +435,7 @@ class UniformsGroup extends UniformBuffer {
 		const c = uniform.getValue();
 		const offset = uniform.offset;
 
+		logger.warn(`updateColor(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( a[ offset + 0 ] !== c.r || a[ offset + 1 ] !== c.g || a[ offset + 2 ] !== c.b ) {
 
 			const b = this.buffer;
@@ -460,6 +472,7 @@ class UniformsGroup extends UniformBuffer {
 			a[ offset + 4 ] !== e[ 3 ] || a[ offset + 5 ] !== e[ 4 ] || a[ offset + 6 ] !== e[ 5 ] ||
 			a[ offset + 8 ] !== e[ 6 ] || a[ offset + 9 ] !== e[ 7 ] || a[ offset + 10 ] !== e[ 8 ] ) {
 
+			logger.warn(`updateMatrix3(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const b = this.buffer;
 
 			b[ offset + 0 ] = a[ offset + 0 ] = e[ 0 ];
@@ -496,6 +509,7 @@ class UniformsGroup extends UniformBuffer {
 		const e = uniform.getValue().elements;
 		const offset = uniform.offset;
 
+		logger.warn(`updateMatrix4(uniform)=${uniform}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( arraysEqual( a, e, offset ) === false ) {
 
 			const b = this.buffer;
@@ -544,6 +558,7 @@ function setArray( a, b, offset ) {
 
 	}
 
+logger.warn(`setArray(a,b,offset)=${a},${b},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 /**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Vector3
@@ -71,6 +72,7 @@ class InteractionManager {
 	 */
 	add( ...objects ) {
 
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const object of objects ) {
 
 			if ( this.objects.indexOf( object ) === - 1 ) {
@@ -93,6 +95,7 @@ class InteractionManager {
 	 */
 	remove( ...objects ) {
 
+		logger.warn(`remove()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const object of objects ) {
 
 			const index = this.objects.indexOf( object );
@@ -154,6 +157,7 @@ class InteractionManager {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const object of this.objects ) {
 
 			const texture = object.material.map;

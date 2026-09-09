@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { vectorComponents } from '../core/constants.js';
 
 const _stringVectorComponents = vectorComponents.join( '' );
@@ -66,6 +67,7 @@ class SplitNode extends Node {
 
 		let vectorLength = this.components.length;
 
+		logger.warn(`getVectorLength()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const c of this.components ) {
 
 			vectorLength = Math.max( vectorComponents.indexOf( c ) + 1, vectorLength );
@@ -84,6 +86,7 @@ class SplitNode extends Node {
 	 */
 	getComponentType( builder ) {
 
+		logger.warn(`getComponentType(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return builder.getComponentType( this.node.getNodeType( builder ) );
 
 	}

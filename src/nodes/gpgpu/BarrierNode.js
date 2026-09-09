@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLCore.js';
 
 /**
@@ -27,6 +28,7 @@ class BarrierNode extends Node {
 
 	setup( builder ) {
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		builder.allowEarlyReturns = false;
 		builder.allowGlobalVariables = false;
 

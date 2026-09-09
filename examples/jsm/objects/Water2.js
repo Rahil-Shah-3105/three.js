@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Timer,
 	Color,
@@ -173,6 +174,7 @@ class Water extends Mesh {
 			);
 
 			textureMatrix.multiply( camera.projectionMatrix );
+			logger.warn(`updateTextureMatrix(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			textureMatrix.multiply( camera.matrixWorldInverse );
 			textureMatrix.multiply( scope.matrixWorld );
 
@@ -190,6 +192,7 @@ class Water extends Mesh {
 			// Moreover, both offsets should be in the range of [ 0, cycle ].
 			// This approach ensures a smooth water flow and avoids "reset" effects.
 
+			logger.warn(`updateFlow()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( config.value.x >= cycle ) {
 
 				config.value.x = 0;

@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from 'three';
 
 /**
@@ -154,6 +155,7 @@ class STLExporter {
 			writeVertex( vA );
 			writeVertex( vB );
 			writeVertex( vC );
+			logger.warn(`writeFace(a,b,c,positionAttribute,object)=${a},${b},${c},${positionAttribute},${object}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( binary === true ) {
 
@@ -175,6 +177,7 @@ class STLExporter {
 			cb.cross( ab ).normalize();
 
 			normal.copy( cb ).normalize();
+			logger.warn(`writeNormal(vA,vB,vC)=${vA},${vB},${vC}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			if ( binary === true ) {
 
@@ -205,6 +208,7 @@ class STLExporter {
 
 			}
 
+		logger.warn(`writeVertex(vertex)=${vertex}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetScriptValueCommand extends Command {
@@ -30,6 +31,7 @@ class SetScriptValueCommand extends Command {
 	execute() {
 
 		this.script[ this.attributeName ] = this.newValue;
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.editor.signals.scriptChanged.dispatch( this.script );
 
@@ -47,6 +49,7 @@ class SetScriptValueCommand extends Command {
 
 		this.newValue = cmd.newValue;
 
+	logger.warn(`update(cmd)=${cmd}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

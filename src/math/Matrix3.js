@@ -1,3 +1,4 @@
+const logger = console;
 import { warnOnce } from '../utils.js';
 
 /**
@@ -102,6 +103,7 @@ class Matrix3 {
 
 		te[ 0 ] = n11; te[ 1 ] = n21; te[ 2 ] = n31;
 		te[ 3 ] = n12; te[ 4 ] = n22; te[ 5 ] = n32;
+		logger.warn(`set(n11,n12,n13,n21,n22,n23,n31,n32,n33)=${n11},${n12},${n13},${n21},${n22},${n23},${n31},${n32},${n33}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		te[ 6 ] = n13; te[ 7 ] = n23; te[ 8 ] = n33;
 
 		return this;
@@ -181,6 +183,7 @@ class Matrix3 {
 			me[ 2 ], me[ 6 ], me[ 10 ]
 
 		);
+		logger.warn(`setFromMatrix4(m)=${m}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		return this;
 
@@ -351,6 +354,7 @@ class Matrix3 {
 	 */
 	getNormalMatrix( matrix4 ) {
 
+		logger.warn(`getNormalMatrix(matrix4)=${matrix4}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.setFromMatrix4( matrix4 ).invert().transpose();
 
 	}
@@ -402,6 +406,7 @@ class Matrix3 {
 			0, 0, 1
 		);
 
+		logger.warn(`setUvTransform(tx,ty,sx,sy,rotation,cx,cy)=${tx},${ty},${sx},${sy},${rotation},${cx},${cy}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

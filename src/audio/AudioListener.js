@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Quaternion } from '../math/Quaternion.js';
 import { Timer } from '../core/Timer.js';
@@ -95,6 +96,7 @@ class AudioListener extends Object3D {
 	 */
 	removeFilter() {
 
+		logger.warn(`removeFilter()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.filter !== null ) {
 
 			this.gain.disconnect( this.filter );
@@ -140,6 +142,7 @@ class AudioListener extends Object3D {
 
 		this.filter = value;
 		this.gain.connect( this.filter );
+		logger.warn(`setFilter(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.filter.connect( this.context.destination );
 
 		return this;
@@ -166,6 +169,7 @@ class AudioListener extends Object3D {
 	 */
 	setMasterVolume( value ) {
 
+		logger.warn(`setMasterVolume(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.gain.gain.setTargetAtTime( value, this.context.currentTime, 0.01 );
 
 		return this;
@@ -187,6 +191,7 @@ class AudioListener extends Object3D {
 		// the initial forward and up directions must be orthogonal
 		_forward.set( 0, 0, - 1 ).applyQuaternion( _quaternion );
 		_up.set( 0, 1, 0 ).applyQuaternion( _quaternion );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( listener.positionX ) {
 

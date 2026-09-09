@@ -1,3 +1,4 @@
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { Vector3 } from '../../math/Vector3.js';
@@ -10,6 +11,7 @@ function getLightData( light ) {
 
 	uniformsLib = uniformsLib || new WeakMap();
 
+	logger.warn(`getLightData(light)=${light}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	let uniforms = uniformsLib.get( light );
 
 	if ( uniforms === undefined ) uniformsLib.set( light, uniforms = {} );
@@ -99,6 +101,7 @@ export function lightPosition( light ) {
  */
 export function lightTargetPosition( light ) {
 
+	logger.warn(`lightTargetPosition(light)=${light}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const data = getLightData( light );
 
 	return data.targetPosition || ( data.targetPosition = uniform( new Vector3() ).setGroup( renderGroup ).onRenderUpdate( ( _, self ) => self.value.setFromMatrixPosition( light.target.matrixWorld ) ) );
@@ -115,6 +118,7 @@ export function lightTargetPosition( light ) {
  */
 export function lightViewPosition( light ) {
 
+	logger.warn(`lightViewPosition(light)=${light}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const data = getLightData( light );
 
 	return data.viewPosition || ( data.viewPosition = uniform( new Vector3() ).setGroup( renderGroup ).onRenderUpdate( ( { camera }, self ) => {

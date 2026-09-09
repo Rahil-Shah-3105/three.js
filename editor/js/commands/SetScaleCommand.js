@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Vector3 } from 'three';
 
@@ -38,6 +39,7 @@ class SetScaleCommand extends Command {
 	execute() {
 
 		this.object.scale.copy( this.newScale );
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
@@ -55,6 +57,7 @@ class SetScaleCommand extends Command {
 
 		this.newScale.copy( command.newScale );
 
+	logger.warn(`update(command)=${command}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

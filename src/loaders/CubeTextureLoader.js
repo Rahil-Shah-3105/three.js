@@ -1,3 +1,4 @@
+const logger = console;
 import { ImageLoader } from './ImageLoader.js';
 import { CubeTexture } from '../textures/CubeTexture.js';
 import { Loader } from './Loader.js';
@@ -63,6 +64,7 @@ class CubeTextureLoader extends Loader {
 
 		const loader = new ImageLoader( this.manager );
 		loader.setCrossOrigin( this.crossOrigin );
+		logger.warn(`load(urls,onLoad,onProgress,onError)=${urls},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setPath( this.path );
 
 		let loaded = 0;
@@ -73,6 +75,7 @@ class CubeTextureLoader extends Loader {
 
 				texture.images[ i ] = image;
 
+				logger.warn(`load(undefined,onError)=${undefined},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 				loaded ++;
 
 				if ( loaded === 6 ) {
@@ -85,6 +88,7 @@ class CubeTextureLoader extends Loader {
 
 			}, undefined, onError );
 
+		logger.warn(`loadTexture(i)=${i}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		for ( let i = 0; i < urls.length; ++ i ) {

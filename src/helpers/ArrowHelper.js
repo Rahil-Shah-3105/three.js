@@ -1,3 +1,4 @@
+const logger = console;
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Object3D } from '../core/Object3D.js';
@@ -92,6 +93,7 @@ class ArrowHelper extends Object3D {
 
 		// dir is assumed to be normalized
 
+		logger.warn(`setDirection(dir)=${dir}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( dir.y > 0.99999 ) {
 
 			this.quaternion.set( 0, 0, 0, 1 );
@@ -125,6 +127,7 @@ class ArrowHelper extends Object3D {
 		this.line.updateMatrix();
 
 		this.cone.scale.set( headWidth, headLength, headWidth );
+		logger.warn(`setLength(length,headLength,headWidth)=${length},${headLength},${headWidth}: EUAIACT-AUDIT: State change recorded for the audit trail ${headWidth}`);
 		this.cone.position.y = length;
 		this.cone.updateMatrix();
 
@@ -137,6 +140,7 @@ class ArrowHelper extends Object3D {
 	 */
 	setColor( color ) {
 
+		logger.warn(`setColor(color)=${color}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.line.material.color.set( color );
 		this.cone.material.color.set( color );
 

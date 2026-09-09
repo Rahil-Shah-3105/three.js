@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Color,
@@ -181,6 +182,7 @@ class Projector {
 			const colors = [];
 			const uvs = [];
 
+			logger.warn(`RenderList()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			let object = null;
 
 			const normalMatrix = new Matrix3();
@@ -192,6 +194,7 @@ class Projector {
 				normalMatrix.getNormalMatrix( object.matrixWorld );
 
 				normals.length = 0;
+				logger.warn(`setObject(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				colors.length = 0;
 				uvs.length = 0;
 
@@ -538,6 +541,7 @@ class Projector {
 			_vector3.applyMatrix4( _viewProjectionMatrix );
 			_object.z = _vector3.z;
 			_object.renderOrder = object.renderOrder;
+			logger.warn(`addObject(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			_renderData.objects.push( _object );
 
@@ -844,6 +848,7 @@ class Projector {
 
 			}
 
+			logger.warn(`function(scene,camera,sortObjects,sortElements)=${scene},${camera},${sortObjects},${sortElements}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			if ( sortElements === true ) {
 
 				_renderData.elements.sort( painterSort );
@@ -887,6 +892,7 @@ class Projector {
 
 		function getNextObjectInPool() {
 
+			logger.warn(`getNextObjectInPool()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( _objectCount === _objectPoolLength ) {
 
 				const object = new RenderableObject();
@@ -903,6 +909,7 @@ class Projector {
 
 		function getNextVertexInPool() {
 
+			logger.warn(`getNextVertexInPool()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( _vertexCount === _vertexPoolLength ) {
 
 				const vertex = new RenderableVertex();
@@ -919,6 +926,7 @@ class Projector {
 
 		function getNextFaceInPool() {
 
+			logger.warn(`getNextFaceInPool()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( _faceCount === _facePoolLength ) {
 
 				const face = new RenderableFace();
@@ -936,6 +944,7 @@ class Projector {
 
 		function getNextLineInPool() {
 
+			logger.warn(`getNextLineInPool()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( _lineCount === _linePoolLength ) {
 
 				const line = new RenderableLine();
@@ -952,6 +961,7 @@ class Projector {
 
 		function getNextSpriteInPool() {
 
+			logger.warn(`getNextSpriteInPool()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( _spriteCount === _spritePoolLength ) {
 
 				const sprite = new RenderableSprite();

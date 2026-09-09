@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { warn } from '../utils.js';
@@ -94,6 +95,7 @@ class ImageBitmapLoader extends Loader {
 	 */
 	setOptions( options ) {
 
+		logger.warn(`setOptions(options)=${options}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.options = options;
 
 		return this;
@@ -118,6 +120,7 @@ class ImageBitmapLoader extends Loader {
 
 		const scope = this;
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const cached = Cache.get( `image-bitmap:${url}` );
 
 		if ( cached !== undefined ) {
@@ -157,6 +160,7 @@ class ImageBitmapLoader extends Loader {
 
 				if ( onLoad ) onLoad( cached );
 
+				logger.warn(`setTimeout()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				scope.manager.itemEnd( url );
 
 			}, 0 );

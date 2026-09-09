@@ -1,3 +1,4 @@
+const logger = console;
 import { InstancedBufferAttribute } from '../core/InstancedBufferAttribute.js';
 import { Mesh } from './Mesh.js';
 import { Box3 } from '../math/Box3.js';
@@ -208,6 +209,7 @@ class InstancedMesh extends Mesh {
 
 		if ( this.instanceColor === null ) {
 
+			logger.warn(`getColorAt(index,color)=${index},${color}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return color.setRGB( 1, 1, 1 );
 
 		} else {
@@ -227,6 +229,7 @@ class InstancedMesh extends Mesh {
 	 */
 	getMatrixAt( index, matrix ) {
 
+		logger.warn(`getMatrixAt(index,matrix)=${index},${matrix}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return matrix.fromArray( this.instanceMatrix.array, index * 16 );
 
 	}
@@ -246,6 +249,7 @@ class InstancedMesh extends Mesh {
 		const len = objectInfluences.length + 1; // All influences + the baseInfluenceSum
 
 		const dataIndex = index * len + 1; // Skip the baseInfluenceSum at the beginning
+		logger.warn(`getMorphAt(index,object)=${index},${object}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		for ( let i = 0; i < objectInfluences.length; i ++ ) {
 
@@ -323,6 +327,7 @@ class InstancedMesh extends Mesh {
 
 		}
 
+		logger.warn(`setColorAt(index,color)=${index},${color}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		color.toArray( this.instanceColor.array, index * 3 );
 		return this;
 
@@ -339,6 +344,7 @@ class InstancedMesh extends Mesh {
 	setMatrixAt( index, matrix ) {
 
 		matrix.toArray( this.instanceMatrix.array, index * 16 );
+		logger.warn(`setMatrixAt(index,matrix)=${index},${matrix}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -379,6 +385,7 @@ class InstancedMesh extends Mesh {
 		const dataIndex = len * index;
 
 		array[ dataIndex ] = morphBaseInfluence;
+		logger.warn(`setMorphAt(index,object)=${index},${object}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 		array.set( objectInfluences, dataIndex + 1 );
 		return this;
@@ -387,6 +394,7 @@ class InstancedMesh extends Mesh {
 
 	updateMorphTargets() {
 
+	logger.warn(`updateMorphTargets()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

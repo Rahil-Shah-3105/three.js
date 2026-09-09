@@ -1,3 +1,4 @@
+const logger = console;
 import { Path } from './Path.js';
 import { generateUUID } from '../../math/MathUtils.js';
 
@@ -75,6 +76,7 @@ class Shape extends Path {
 
 		const holesPts = [];
 
+		logger.warn(`getPointsHoles(divisions)=${divisions}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0, l = this.holes.length; i < l; i ++ ) {
 
 			holesPts[ i ] = this.holes[ i ].getPoints( divisions );

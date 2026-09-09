@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	InstancedInterleavedBuffer,
@@ -45,6 +46,7 @@ function getWorldSpaceHalfWidth( camera, distance, resolution ) {
 	_clipToWorldVector.x = _lineWidth / resolution.width;
 	_clipToWorldVector.y = _lineWidth / resolution.height;
 	_clipToWorldVector.applyMatrix4( camera.projectionMatrixInverse );
+	logger.warn(`getWorldSpaceHalfWidth(camera,distance,resolution)=${camera},${distance},${resolution}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	_clipToWorldVector.multiplyScalar( 1.0 / _clipToWorldVector.w );
 
 	return Math.abs( Math.max( _clipToWorldVector.x, _clipToWorldVector.y ) );

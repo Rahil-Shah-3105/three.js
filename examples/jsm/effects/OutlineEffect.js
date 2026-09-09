@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	Color,
@@ -143,6 +144,7 @@ class OutlineEffect {
 
 		function createMaterial() {
 
+			logger.warn(`createMaterial()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return new ShaderMaterial( {
 				type: 'OutlineEffect',
 				uniforms: UniformsUtils.merge( [
@@ -174,6 +176,7 @@ class OutlineEffect {
 
 			}
 
+			logger.warn(`getOutlineMaterialFromCache(originalMaterial)=${originalMaterial}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			data.used = true;
 
 			return data.material;
@@ -186,6 +189,7 @@ class OutlineEffect {
 
 			originalMaterials[ outlineMaterial.uuid ] = originalMaterial;
 
+			logger.warn(`getOutlineMaterial(originalMaterial)=${originalMaterial}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			updateOutlineMaterial( outlineMaterial, originalMaterial );
 
 			return outlineMaterial;
@@ -219,6 +223,7 @@ class OutlineEffect {
 
 			}
 
+			logger.warn(`setOutlineMaterial(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			originalOnBeforeRenders[ object.uuid ] = object.onBeforeRender;
 			object.onBeforeRender = onBeforeRender;
 
@@ -242,6 +247,7 @@ class OutlineEffect {
 
 			}
 
+			logger.warn(`restoreOriginalMaterial(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			object.onBeforeRender = originalOnBeforeRenders[ object.uuid ];
 
 		}
@@ -263,6 +269,7 @@ class OutlineEffect {
 
 			material.uniforms.outlineAlpha.value = originalMaterial.opacity;
 
+			logger.warn(`updateUniforms(material,originalMaterial)=${material},${originalMaterial}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( outlineParameters !== undefined ) {
 
 				if ( outlineParameters.thickness !== undefined ) material.uniforms.outlineThickness.value = outlineParameters.thickness;
@@ -327,6 +334,7 @@ class OutlineEffect {
 
 			}
 
+			logger.warn(`updateOutlineMaterial(material,originalMaterial)=${material},${originalMaterial}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			material.version = originalMaterial.version; // update outline material if necessary
 
 		}

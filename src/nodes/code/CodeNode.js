@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 
 /**
@@ -78,6 +79,7 @@ class CodeNode extends Node {
 	 */
 	setIncludes( includes ) {
 
+		logger.warn(`setIncludes(includes)=${includes}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.includes = includes;
 
 		return this;

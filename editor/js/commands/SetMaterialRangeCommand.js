@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetMaterialRangeCommand extends Command {
@@ -38,6 +39,7 @@ class SetMaterialRangeCommand extends Command {
 		material[ this.attributeName ] = [ ...this.newRange ];
 		material.needsUpdate = true;
 
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.editor.signals.objectChanged.dispatch( this.object );
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
@@ -59,6 +61,7 @@ class SetMaterialRangeCommand extends Command {
 
 		this.newRange = [ ...cmd.newRange ];
 
+	logger.warn(`update(cmd)=${cmd}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

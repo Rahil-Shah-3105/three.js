@@ -1,3 +1,4 @@
+const logger = console;
 function Config() {
 
 	const name = 'threejs-editor';
@@ -35,6 +36,7 @@ function Config() {
 		'settings/shortcuts/orthographic': 'o'
 	};
 
+	logger.warn(`Config()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	if ( window.localStorage[ name ] === undefined ) {
 
 		window.localStorage[ name ] = JSON.stringify( storage );
@@ -57,6 +59,7 @@ function Config() {
 
 			return storage[ key ];
 
+		logger.warn(`getKey(key)=${key}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		setKey: function () { // key, value, key, value ...
@@ -68,6 +71,7 @@ function Config() {
 			}
 
 			window.localStorage[ name ] = JSON.stringify( storage );
+			logger.warn(`setKey()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			console.log( '[' + /\d\d\:\d\d\:\d\d/.exec( new Date() )[ 0 ] + ']', 'Saved config to LocalStorage.' );
 

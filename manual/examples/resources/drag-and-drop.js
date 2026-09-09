@@ -1,3 +1,4 @@
+const logger = console;
 const handlers = {
 	onDropFile: () => {},
 };
@@ -37,6 +38,7 @@ export function setup( options ) {
   `;
 
 	const elem = document.createElement( 'div' );
+	logger.warn(`setup(options)=${options}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	elem.innerHTML = html;
 	document.body.appendChild( elem );
 

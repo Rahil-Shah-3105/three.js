@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UISelect } from './libs/ui.js';
 
 function ViewportControls( editor ) {
@@ -48,6 +49,7 @@ function ViewportControls( editor ) {
 
 		editor.setViewportCamera( editor.camera.uuid );
 
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		shadingSelect.setValue( 'solid' );
 		editor.setViewportShading( shadingSelect.getValue() );
 
@@ -55,6 +57,7 @@ function ViewportControls( editor ) {
 
 	signals.cameraResetted.add( update );
 
+	logger.warn(`ViewportControls(editor)=${editor}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	update();
 
 	//
@@ -78,6 +81,7 @@ function ViewportControls( editor ) {
 			? editor.viewportCamera
 			: editor.camera;
 
+		logger.warn(`updateCameraList()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		cameraSelect.setValue( selectedCamera.uuid );
 
 		return selectedCamera;
@@ -86,6 +90,7 @@ function ViewportControls( editor ) {
 
 	function update() {
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const selectedCamera = updateCameraList();
 		editor.setViewportCamera( selectedCamera.uuid );
 

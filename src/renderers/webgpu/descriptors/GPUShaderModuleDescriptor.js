@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createShaderModule()`.
  *
@@ -36,6 +37,7 @@ class GPUShaderModuleDescriptor {
 	reset() {
 
 		this.label = '';
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.code = '';
 		this.compilationHints.length = 0;
 

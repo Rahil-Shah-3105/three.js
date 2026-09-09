@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { addMethodChaining } from '../tsl/TSLCore.js';
 import { warn } from '../../utils.js';
 
@@ -94,6 +95,7 @@ class ContextNode extends Node {
 
 		const children = [];
 
+		logger.warn(`getFlowContextData()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.traverse( ( node ) => {
 
 			if ( node.isContextNode === true ) {
@@ -117,6 +119,7 @@ class ContextNode extends Node {
 	 */
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.node.getMemberType( builder, name );
 
 	}
@@ -143,6 +146,7 @@ class ContextNode extends Node {
 
 		const node = this.node.build( builder );
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		builder.setContext( previousContext );
 
 		return node;

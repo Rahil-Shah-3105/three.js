@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUCommandEncoder.beginRenderPass()`.
  *
@@ -62,6 +63,7 @@ class GPURenderPassDescriptor {
 		this.colorAttachments.length = 0;
 		this.depthStencilAttachment = undefined;
 		this.occlusionQuerySet = undefined;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.timestampWrites = undefined;
 		this.maxDrawCount = 50000000;
 

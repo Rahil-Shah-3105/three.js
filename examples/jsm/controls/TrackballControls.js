@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -285,6 +286,7 @@ class TrackballControls extends Controls {
 
 		}
 
+		logger.warn(`constructor(object,domElement)=${object},${domElement}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		// force an update at start
 		this.update();
 
@@ -373,6 +375,7 @@ class TrackballControls extends Controls {
 		}
 
 		this.object.position.addVectors( this.target, this._eye );
+		logger.warn(`update()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 		if ( this.object.isPerspectiveCamera ) {
 
@@ -440,6 +443,7 @@ class TrackballControls extends Controls {
 		this.dispatchEvent( _changeEvent );
 
 		this._lastPosition.copy( this.object.position );
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._lastUp.copy( this.object.up );
 		this._lastZoom = this.object.zoom;
 

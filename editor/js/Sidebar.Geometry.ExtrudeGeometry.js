@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UICheckbox, UIButton, UINumber } from './libs/ui.js';
 
@@ -129,6 +130,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`updateBevelRow(enabled)=${enabled}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function refreshUI() {
@@ -156,6 +158,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`add(mesh)=${mesh}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -178,6 +181,7 @@ function GeometryParametersPanel( editor, object ) {
 			}
 		) ) );
 
+	logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function toShape() {

@@ -1,4 +1,5 @@
 import TextureNode from '../accessors/TextureNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { screenUV } from './ScreenNode.js';
@@ -130,6 +131,7 @@ class ViewportTextureNode extends TextureNode {
 
 		}
 
+		logger.warn(`getTextureForReference(reference)=${reference}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( cacheTextures.has( reference ) === false ) {
 
 			const framebufferTexture = defaultFramebuffer.clone();
@@ -150,6 +152,7 @@ class ViewportTextureNode extends TextureNode {
 
 		const reference = renderTarget ? renderTarget : canvasTarget;
 
+		logger.warn(`updateReference(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.value = this.getTextureForReference( reference );
 
 		return this.value;
@@ -196,6 +199,7 @@ class ViewportTextureNode extends TextureNode {
 		framebufferTexture.generateMipmaps = this.generateMipmaps;
 
 		renderer.copyFramebufferToTexture( framebufferTexture );
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		framebufferTexture.generateMipmaps = currentGenerateMipmaps;
 

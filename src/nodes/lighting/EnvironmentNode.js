@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { isolate } from '../core/IsolateNode.js';
 import { roughness, clearcoatRoughness } from '../core/PropertyNode.js';
 import { cameraWorldMatrix } from '../accessors/Camera.js';
@@ -91,6 +92,7 @@ class EnvironmentNode extends LightingNode {
 		//
 
 		const clearcoatRadiance = builder.context.lightingModel.clearcoatRadiance;
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( clearcoatRadiance ) {
 
@@ -170,6 +172,7 @@ const createIrradianceContext = ( normalWorldNode ) => {
 		},
 		getTextureLevel: () => {
 
+			logger.warn(`createIrradianceContext(normalWorldNode)=${normalWorldNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return float( 1.0 );
 
 		}

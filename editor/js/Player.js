@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel } from './libs/ui.js';
 import { APP } from './libs/app.js';
 
@@ -19,6 +20,7 @@ function Player( editor ) {
 
 		player.setSize( container.dom.clientWidth, container.dom.clientHeight );
 
+	logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.windowResize.add( function () {
@@ -29,6 +31,7 @@ function Player( editor ) {
 
 	signals.startPlayer.add( async function () {
 
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		container.setDisplay( '' );
 
 		await player.load( editor.toJSON() );

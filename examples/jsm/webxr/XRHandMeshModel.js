@@ -1,3 +1,4 @@
+const logger = console;
 import { GLTFLoader } from '../loaders/GLTFLoader.js';
 import { clone } from '../utils/SkeletonUtils.js';
 
@@ -87,6 +88,7 @@ class XRHandMeshModel {
 				'pinky-finger-tip',
 			];
 
+			logger.warn(`processAsset(gltf)=${gltf}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			joints.forEach( jointName => {
 
 				const bone = object.getObjectByName( jointName );
@@ -147,6 +149,7 @@ class XRHandMeshModel {
 
 		// XR Joints
 		const XRJoints = this.controller.joints;
+		logger.warn(`updateMesh()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0; i < this.bones.length; i ++ ) {
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
 import { BufferAttribute, Float32BufferAttribute } from '../core/BufferAttribute.js';
@@ -62,6 +63,7 @@ class Box3Helper extends LineSegments {
 		box.getSize( this.scale );
 
 		this.scale.multiplyScalar( 0.5 );
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		super.updateMatrixWorld( force );
 

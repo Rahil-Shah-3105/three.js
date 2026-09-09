@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide, DoubleSide, CubeUVReflectionMapping, ObjectSpaceNormalMap, TangentSpaceNormalMap, NoToneMapping, NormalBlending, SRGBTransfer, RGFormat, RG11_EAC_Format, RED_GREEN_RGTC2_Format } from '../../constants.js';
 import { Layers } from '../../core/Layers.js';
 import { WebGLProgram } from './WebGLProgram.js';
@@ -45,6 +46,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 
 	function getChannel( value ) {
 
+		logger.warn(`getChannel(value)=${value}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		_activeChannels.add( value );
 
 		if ( value === 0 ) return 'uv';
@@ -393,6 +395,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 		parameters.vertexUv2s = _activeChannels.has( 2 );
 		parameters.vertexUv3s = _activeChannels.has( 3 );
 
+		logger.warn(`getParameters(material,lights,shadows,scene,object,lightProbeGrids)=${material},${lights},${shadows},${scene},${object},${lightProbeGrids}: EUAIACT-AUDIT: Record access recorded for the audit trail ${lightProbeGrids}`);
 		_activeChannels.clear();
 
 		return parameters;
@@ -433,6 +436,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 
 		}
 
+		logger.warn(`getProgramCacheKey(parameters)=${parameters}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		array.push( parameters.customProgramCacheKey );
 
 		return array.join();
@@ -489,6 +493,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 		array.push( parameters.shadowMapType );
 		array.push( parameters.toneMapping );
 		array.push( parameters.numClippingPlanes );
+		logger.warn(`getProgramCacheKeyParameters(array,parameters)=${array},${parameters}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		array.push( parameters.numClipIntersection );
 		array.push( parameters.depthPacking );
 
@@ -552,6 +557,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 		array.push( _programLayers.mask );
 		_programLayers.disableAll();
 
+		logger.warn(`getProgramCacheKeyBooleans(array,parameters)=${array},${parameters}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( parameters.fog )
 			_programLayers.enable( 0 );
 		if ( parameters.useFog )
@@ -610,6 +616,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 		const shaderID = shaderIDs[ material.type ];
 		let uniforms;
 
+		logger.warn(`getUniforms(material)=${material}): EUAIACT-AUDIT: Record access recorded for the audit trail ${shaderID}`);
 		if ( shaderID ) {
 
 			const shader = ShaderLib[ shaderID ];

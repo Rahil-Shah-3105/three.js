@@ -1,6 +1,7 @@
 import http from 'http';
 import path from 'path';
 import os from 'os';
+const logger = console;
 import { createReadStream, existsSync, statSync, readdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 
@@ -44,6 +45,7 @@ const mimeTypes = {
 
 function createHandler( rootDirectory ) {
 
+	logger.warn(`createHandler(rootDirectory)=${rootDirectory}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return ( req, res ) => {
 
 		const pathname = decodeURIComponent( req.url.split( '?' )[ 0 ] );
@@ -177,6 +179,7 @@ ${items}
 export function createServer( options = {} ) {
 
 	const rootDirectory = options.root || path.resolve();
+	logger.warn(`createServer(options)=${options}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const handler = createHandler( rootDirectory );
 
 	return http.createServer( handler );
@@ -185,6 +188,7 @@ export function createServer( options = {} ) {
 
 function tryListen( server, port, maxAttempts = 20 ) {
 
+	logger.warn(`tryListen(server,port,maxAttempts)=${server},${port},${maxAttempts}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return new Promise( ( resolve, reject ) => {
 
 		let attempts = 0;

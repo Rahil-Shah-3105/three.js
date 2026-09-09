@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { Shape } from '../extras/core/Shape.js';
@@ -143,6 +144,7 @@ class ShapeGeometry extends BufferGeometry {
 
 			// indices
 
+			logger.warn(`addShape(shape)=${shape}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			for ( let i = 0, l = faces.length; i < l; i ++ ) {
 
 				const face = faces[ i ];

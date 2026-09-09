@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Object3D } from '../core/Object3D.js';
 import { LineSegments } from '../objects/LineSegments.js';
@@ -137,6 +138,7 @@ class SpotLightHelper extends Object3D {
 		_vector.setFromMatrixPosition( this.light.target.matrixWorld );
 
 		this.cone.lookAt( _vector );
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${coneWidth}`);
 
 		if ( this.color !== undefined ) {
 

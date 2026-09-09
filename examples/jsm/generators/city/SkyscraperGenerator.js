@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferAttribute,
@@ -184,6 +185,7 @@ function bakeGroups( groups ) {
 
 function createRandom( seed ) {
 
+	logger.warn(`createRandom(seed)=${seed}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
@@ -261,6 +263,7 @@ class SkyscraperGenerator {
 
 	setParameters( parameters ) {
 
+		logger.warn(`setParameters(parameters)=${parameters}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		Object.assign( this.parameters, parameters );
 
 		return this;
@@ -610,6 +613,7 @@ function boxMatrix( frame, u, v, w, sizeU, sizeV, sizeN ) {
 
 function addWall( target, frame, vBottom, vTop, thickness = 0.8, front = 0 ) {
 
+	logger.warn(`addWall(target,frame,vBottom,vTop,thickness,front)=${target},${frame},${vBottom},${vTop},${thickness},${front}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const h = vTop - vBottom;
 	target.push( boxMatrix( frame, frame.length / 2, vBottom + h / 2, front - thickness / 2, frame.length + thickness * 2, h, thickness ) );
 
@@ -629,6 +633,7 @@ function addSpandrelBands( target, frame, vBottom, height, p ) {
 	// pull the ends in by the band depth so a band doesn't poke its end-cap
 	// into the plane of the perpendicular face at the corners ( overdraw )
 	const bandLength = Math.max( 0.2, frame.length - 0.6 );
+	logger.warn(`addSpandrelBands(target,frame,vBottom,height,p)=${target},${frame},${vBottom},${height},${p}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	for ( let f = 0; f <= floors; f ++ ) {
 
@@ -696,6 +701,7 @@ function slab( footprint, y, thickness ) {
 /** A two-step projecting cornice / string-course band wrapping a face. */
 function addCornice( target, frame, vBottom, height, depth ) {
 
+	logger.warn(`addCornice(target,frame,vBottom,height,depth)=${target},${frame},${vBottom},${height},${depth}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	target.push( boxMatrix( frame, frame.length / 2, vBottom + height * 0.275, depth / 2, frame.length, height * 0.55, depth ) );
 	target.push( boxMatrix( frame, frame.length / 2, vBottom + height * 0.775, depth * 0.85, frame.length, height * 0.45, depth * 1.7 ) );
 
@@ -704,6 +710,7 @@ function addCornice( target, frame, vBottom, height, depth ) {
 /** A low parapet wall capping the crown. */
 function addParapet( target, frame, vTop, p ) {
 
+	logger.warn(`addParapet(target,frame,vTop,p)=${target},${frame},${vTop},${p}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	const height = 1.4;
 	target.push( boxMatrix( frame, frame.length / 2, vTop + height / 2, p.pierDepth * 0.4, frame.length, height, p.pierDepth * 0.8 ) );
 
@@ -755,6 +762,7 @@ function addArcade( target, frame, height, p ) {
 	// a dark plane set behind the openings so the recesses read
 
 	const back = new PlaneGeometry( frame.length, height );
+	logger.warn(`addArcade(target,frame,height,p)=${target},${frame},${height},${p}: EUAIACT-AUDIT: State change recorded for the audit trail ${archWidth}`);
 	back.applyMatrix4( frame.matrix( frame.length / 2, height / 2, - thickness - 0.4 ) );
 	target.push( back );
 
@@ -770,6 +778,7 @@ function addPiers( frame, vBottom, height, p, addPier ) {
 	// the next face, which places its own pier there, so emitting both would
 	// stack two piers at each corner
 
+	logger.warn(`addPiers(frame,vBottom,height,p,addPier)=${frame},${vBottom},${height},${p},${addPier}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < count; i ++ ) {
 
 		addPier( frame, margin + i * width, vBottom, height );
@@ -795,6 +804,7 @@ function addWindows( frame, windows, glass, glassRooms, acUnits, vBottom, height
 	// a real ~0.66 m unit looks lost in a wide opening, so only fit ACs where it still spans a
 	// fair share of the window — in practice, the narrower ( older-style ) windows
 	const acFits = acW >= ( width - p.pierWidth ) * 0.34;
+	logger.warn(`addWindows(frame,windows,glass,glassRooms,acUnits,vBottom,height,p)=${frame},${windows},${glass},${glassRooms},${acUnits},${vBottom},${height},${p}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	for ( let f = 0; f < floors; f ++ ) {
 
@@ -847,6 +857,7 @@ function addFinials( frame, finials, vBottom, height, p ) {
 	// skip the far-end bay edge: it is the shared corner the next face also
 	// caps, so emitting both would stack two finials at each corner
 
+	logger.warn(`addFinials(frame,finials,vBottom,height,p)=${frame},${finials},${vBottom},${height},${p}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 0; i < count; i ++ ) {
 
 		finials.push( new Matrix4().setPosition( frame.point( margin + i * width, top, p.pierDepth * 0.5, _point ) ) );
@@ -1388,6 +1399,7 @@ function createSkyscraperMaterial( buildingBase = color( 0xc6c0b2 ) ) {
 	material.roughnessNode = select( isGlass, float( 0.18 ), select( isOrnament, float( 0.8 ), select( isAC, acRough, rough ) ) ); // glass kept smooth for a sky reflection, but soft enough not to alias over the interior
 	material.metalnessNode = float( 0 ); // all dielectric — stone, glass and the plastic AC shells
 	material.emissiveNode = select( isGlass, room.xyz.mul( room.w ).mul( 4 ).mul( grime.mul( 0.6 ).oneMinus() ), color( 0x000000 ) ); // room.w = emissive weight ( 0 unlit, < 1 behind curtains ), muted further by grime
+	logger.warn(`createSkyscraperMaterial(buildingBase)=${buildingBase}): EUAIACT-AUDIT: State change recorded for the audit trail ${partId}`);
 	material.normalNode = bumpNormal( select( isGlass.or( isFrame ).or( isOrnament ), float( 0 ), select( isAC, acRelief, reliefHeight ) ) ); // glass / frames / ornament stay flat; AC has its own louvers
 
 	return material;

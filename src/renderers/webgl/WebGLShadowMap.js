@@ -15,6 +15,7 @@ import { DepthTexture } from '../../textures/DepthTexture.js';
 import { CubeDepthTexture } from '../../textures/CubeDepthTexture.js';
 
 import * as vsm from '../shaders/ShaderLib/vsm.glsl.js';
+const logger = console;
 import { warn } from '../../utils.js';
 import { Vector3 } from '../../math/Vector3.js';
 
@@ -504,6 +505,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 		result.wireframeLinewidth = material.wireframeLinewidth;
 		result.linewidth = material.linewidth;
 
+		logger.warn(`getDepthMaterial(object,material,light,type)=${object},${material},${light},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail ${result}`);
 		if ( light.isPointLight === true && result.isMeshDistanceMaterial === true ) {
 
 			const materialProperties = renderer.properties.get( result );

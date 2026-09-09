@@ -1,3 +1,4 @@
+const logger = console;
 import { LightShadow } from './LightShadow.js';
 import { OrthographicCamera } from '../cameras/OrthographicCamera.js';
 import { Frustum } from '../math/Frustum.js';
@@ -110,6 +111,7 @@ class SunLightShadow extends LightShadow {
 	 */
 	getCamera( cascadeIndex = 0 ) {
 
+		logger.warn(`getCamera(cascadeIndex)=${cascadeIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._cameras[ cascadeIndex ];
 
 	}
@@ -122,6 +124,7 @@ class SunLightShadow extends LightShadow {
 	 */
 	getMatrix( cascadeIndex = 0 ) {
 
+		logger.warn(`getMatrix(cascadeIndex)=${cascadeIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._matrices[ cascadeIndex ];
 
 	}
@@ -135,6 +138,7 @@ class SunLightShadow extends LightShadow {
 	 */
 	getFrustum( cascadeIndex = 0 ) {
 
+		logger.warn(`getFrustum(cascadeIndex)=${cascadeIndex}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this._frustums[ cascadeIndex ];
 
 	}
@@ -232,6 +236,7 @@ class SunLightShadow extends LightShadow {
 		globalMaxZ += cameraFar;
 
 		const shadowNear = camera.near;
+		logger.warn(`updateMatrices(light,viewCamera)=${light},${viewCamera}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( let i = 0; i < _cascadeCount; i ++ ) {
 

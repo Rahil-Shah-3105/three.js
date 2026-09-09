@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	WebGLRenderTarget,
 	MeshNormalMaterial,
@@ -129,6 +130,7 @@ class RenderPixelatedPass extends Pass {
 		this._renderResolution.set( ( width / this.pixelSize ) | 0, ( height / this.pixelSize ) | 0 );
 		const { x, y } = this._renderResolution;
 		this._beautyRenderTarget.setSize( x, y );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._normalRenderTarget.setSize( x, y );
 		this._fsQuad.material.uniforms.resolution.value.set( x, y, 1 / x, 1 / y );
 
@@ -141,6 +143,7 @@ class RenderPixelatedPass extends Pass {
 	 */
 	setPixelSize( pixelSize ) {
 
+		logger.warn(`setPixelSize(pixelSize)=${pixelSize}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.pixelSize = pixelSize;
 		this.setSize( this._resolution.x, this._resolution.y );
 

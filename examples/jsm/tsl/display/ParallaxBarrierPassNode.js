@@ -1,6 +1,7 @@
 import { NodeMaterial } from 'three/webgpu';
 import { Fn, vec4, uv, If, mod, screenCoordinate, context } from 'three/tsl';
 import StereoCompositePassNode from './StereoCompositePassNode.js';
+const logger = console;
 
 /**
  * A render pass node that creates a parallax barrier effect.
@@ -68,6 +69,7 @@ class ParallaxBarrierPassNode extends StereoCompositePassNode {
 		const material = this._material || ( this._material = new NodeMaterial() );
 		material.contextNode = context( builder.getSharedContext() );
 		material.fragmentNode = parallaxBarrier();
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		material.needsUpdate = true;
 
 		return super.setup( builder );

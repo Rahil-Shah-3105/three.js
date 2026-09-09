@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This class is an alternative to {@link Clock} with a different API design and behavior.
  * The goal is to avoid the conceptual flaws that became apparent in `Clock` over time.
@@ -114,6 +115,7 @@ class Timer {
 	 */
 	setTimescale( timescale ) {
 
+		logger.warn(`setTimescale(timescale)=${timescale}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._timescale = timescale;
 
 		return this;
@@ -127,6 +129,7 @@ class Timer {
 	 */
 	reset() {
 
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._currentTime = performance.now() - this._startTime;
 
 		return this;
@@ -155,6 +158,7 @@ class Timer {
 	 */
 	update( timestamp ) {
 
+		logger.warn(`update(timestamp)=${timestamp}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this._pageVisibilityHandler !== null && this._document.hidden === true ) {
 
 			this._delta = 0;
@@ -179,6 +183,7 @@ function handleVisibilityChange() {
 
 	if ( this._document.hidden === false ) this.reset();
 
+logger.warn(`handleVisibilityChange()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 export { Timer };

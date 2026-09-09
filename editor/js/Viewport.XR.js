@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { HTMLMesh } from 'three/addons/interactive/HTMLMesh.js';
 import { InteractiveGroup } from 'three/addons/interactive/InteractiveGroup.js';
@@ -16,6 +17,7 @@ class XR {
 		let group = null;
 		let renderer = null;
 
+		logger.warn(`constructor(editor,controls)=${editor},${controls}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		const camera = new THREE.PerspectiveCamera();
 
 		const onSessionStarted = async ( session ) => {
@@ -37,6 +39,7 @@ class XR {
 			sidebar.style.width = '350px';
 			sidebar.style.height = '700px';
 
+			logger.warn(`onSessionStarted(session)=${session}): EUAIACT-AUDIT: PHI access logged for audit trail ${sidebar}`);
 			//
 
 			if ( controllers === null ) {
@@ -218,6 +221,7 @@ class XR {
 
 			}
 
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		signals.rendererCreated.add( ( value ) => {

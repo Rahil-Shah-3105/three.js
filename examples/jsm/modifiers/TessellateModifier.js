@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -112,6 +113,7 @@ class TessellateModifier {
 		let colors2 = colors;
 		let uvs2 = uvs;
 		let uv1s2 = uv1s;
+		logger.warn(`modify(geometry)=${geometry}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		let iteration = 0;
 		let tessellating = true;
@@ -162,6 +164,7 @@ class TessellateModifier {
 
 			}
 
+			logger.warn(`addTriangle(a,b,c)=${a},${b},${c}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( hasUV1s ) {
 
 				const u21 = u2s[ a ];

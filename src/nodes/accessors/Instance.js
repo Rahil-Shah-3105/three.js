@@ -1,3 +1,4 @@
+const logger = console;
 
 import { vec3, mat4, Fn } from '../tsl/TSLBase.js';
 import { OnAfterObjectUpdate, OnBeforeFrameUpdate } from '../utils/EventNode.js';
@@ -32,6 +33,7 @@ function createInstanceMatrixNode( builder, instanceMatrix ) {
 
 	const isStorageMatrix = instanceMatrix.isStorageInstancedBufferAttribute === true;
 
+	logger.warn(`createInstanceMatrixNode(builder,instanceMatrix)=${builder},${instanceMatrix}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( isStorageMatrix ) {
 
 		instanceMatrixNode = storage( instanceMatrix, 'mat4', matrixCount ).element( instanceIndex );
@@ -87,6 +89,7 @@ function getPreviousInstance( instancedMesh, instanceMatrix, builder ) {
 
 	let data = _previousInstanceMatrices.get( instancedMesh );
 
+	logger.warn(`getPreviousInstance(instancedMesh,instanceMatrix,builder)=${instancedMesh},${instanceMatrix},${builder}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( data === undefined ) {
 
 		const previousInstanceMatrix = instanceMatrix.clone();

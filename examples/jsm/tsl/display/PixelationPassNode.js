@@ -1,3 +1,4 @@
+const logger = console;
 import { NearestFilter, Vector4, TempNode, NodeUpdateType, PassNode } from 'three/webgpu';
 import { nodeObject, Fn, float, uv, uniform, convertToTexture, vec2, vec3, clamp, floor, dot, smoothstep, If, sign, step, mrt, output, normalView, property, vec4 } from 'three/tsl';
 
@@ -101,6 +102,7 @@ class PixelationNode extends TempNode {
 
 		const width = map.image.width;
 		const height = map.image.height;
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		this._resolution.value.set( width, height, 1 / width, 1 / height );
 
@@ -206,6 +208,7 @@ class PixelationNode extends TempNode {
 
 		} );
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const outputNode = pixelation();
 
 		return outputNode;
@@ -295,6 +298,7 @@ class PixelationPassNode extends PassNode {
 
 		const adjustedWidth = Math.floor( width / pixelSize );
 		const adjustedHeight = Math.floor( height / pixelSize );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 
 		super.setSize( adjustedWidth, adjustedHeight );
 

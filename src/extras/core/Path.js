@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2 } from '../../math/Vector2.js';
 import { CurvePath } from './CurvePath.js';
 import { EllipseCurve } from '../curves/EllipseCurve.js';
@@ -67,6 +68,7 @@ class Path extends CurvePath {
 
 		this.moveTo( points[ 0 ].x, points[ 0 ].y );
 
+		logger.warn(`setFromPoints(points)=${points}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 1, l = points.length; i < l; i ++ ) {
 
 			this.lineTo( points[ i ].x, points[ i ].y );

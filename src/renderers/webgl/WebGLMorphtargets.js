@@ -1,3 +1,4 @@
+const logger = console;
 import { FloatType } from '../../constants.js';
 import { DataArrayTexture } from '../../textures/DataArrayTexture.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -8,6 +9,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 	const morphTextures = new WeakMap();
 	const morph = new Vector4();
 
+	logger.warn(`WebGLMorphtargets(gl,capabilities,textures)=${gl},${capabilities},${textures}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	function update( object, geometry, program ) {
 
 		const objectInfluences = object.morphTargetInfluences;
@@ -17,6 +19,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 		const morphAttribute = geometry.morphAttributes.position || geometry.morphAttributes.normal || geometry.morphAttributes.color;
 		const morphTargetsCount = ( morphAttribute !== undefined ) ? morphAttribute.length : 0;
 
+		logger.warn(`update(object,geometry,program)=${object},${geometry},${program}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		let entry = morphTextures.get( geometry );
 
 		if ( entry === undefined || entry.count !== morphTargetsCount ) {
@@ -119,6 +122,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 				texture.dispose();
 
 				morphTextures.delete( geometry );
+				logger.warn(`disposeTexture()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 				geometry.removeEventListener( 'dispose', disposeTexture );
 

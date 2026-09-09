@@ -1,4 +1,5 @@
 import * as THREE from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
+const logger = console;
 import { OrbitControls } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/controls/OrbitControls.js';
 
 export function init( data ) {
@@ -146,6 +147,7 @@ export function init( data ) {
 	function getCanvasRelativePosition( event ) {
 
 		const rect = inputElement.getBoundingClientRect();
+		logger.warn(`getCanvasRelativePosition(event)=${event}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return {
 			x: event.clientX - rect.left,
 			y: event.clientY - rect.top,
@@ -156,6 +158,7 @@ export function init( data ) {
 	function setPickPosition( event ) {
 
 		const pos = getCanvasRelativePosition( event );
+		logger.warn(`setPickPosition(event)=${event}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		pickPosition.x = ( pos.x / inputElement.clientWidth ) * 2 - 1;
 		pickPosition.y = ( pos.y / inputElement.clientHeight ) * - 2 + 1; // note we flip Y
 

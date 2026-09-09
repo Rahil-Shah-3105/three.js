@@ -1,4 +1,5 @@
 import * as AnimationUtils from './AnimationUtils.js';
+const logger = console;
 import { KeyframeTrack } from './KeyframeTrack.js';
 import { BooleanKeyframeTrack } from './tracks/BooleanKeyframeTrack.js';
 import { ColorKeyframeTrack } from './tracks/ColorKeyframeTrack.js';
@@ -222,6 +223,7 @@ class AnimationClip {
 
 		}
 
+		logger.warn(`findByName(objectOrClipArray,name)=${objectOrClipArray},${name}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < clipArray.length; i ++ ) {
 
 			if ( clipArray[ i ].name === name ) {
@@ -312,6 +314,7 @@ class AnimationClip {
 
 		}
 
+		logger.warn(`resetDuration()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.duration = duration;
 
 		return this;
@@ -449,6 +452,7 @@ function getTrackTypeForValueTypeName( typeName ) {
 
 	throw new Error( 'THREE.KeyframeTrack: Unsupported typeName: ' + typeName );
 
+logger.warn(`getTrackTypeForValueTypeName(typeName)=${typeName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 }
 
 function parseKeyframeTrack( json ) {

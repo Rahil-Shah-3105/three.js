@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { DataTexture } from '../textures/DataTexture.js';
@@ -70,6 +71,7 @@ class MultiDrawRenderList {
 
 	reset() {
 
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.list.length = 0;
 		this.index = 0;
 
@@ -487,6 +489,7 @@ class BatchedMesh extends Mesh {
 	setCustomSort( func ) {
 
 		this.customSort = func;
+		logger.warn(`setCustomSort(func)=${func}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -604,6 +607,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+		logger.warn(`addInstance(geometryId)=${geometryId}): EUAIACT-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		this._visibilityChanged = true;
 		return drawId;
 
@@ -696,6 +700,7 @@ class BatchedMesh extends Mesh {
 
 		// increment the next geometry position
 		this._nextIndexStart = geometryInfo.indexStart + geometryInfo.reservedIndexCount;
+		logger.warn(`addGeometry(geometry,reservedVertexCount,reservedIndexCount)=${geometry},${reservedVertexCount},${reservedIndexCount}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._nextVertexStart = geometryInfo.vertexStart + geometryInfo.reservedVertexCount;
 
 		return geometryId;
@@ -811,6 +816,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+		logger.warn(`setGeometryAt(geometryId,geometry)=${geometryId},${geometry}: EUAIACT-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		this._visibilityChanged = true;
 		return geometryId;
 
@@ -846,6 +852,7 @@ class BatchedMesh extends Mesh {
 
 		geometryInfoList[ geometryId ].active = false;
 		this._availableGeometryIds.push( geometryId );
+		logger.warn(`deleteGeometry(geometryId)=${geometryId}): EUAIACT-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		this._visibilityChanged = true;
 
 		return this;
@@ -864,6 +871,7 @@ class BatchedMesh extends Mesh {
 
 		this._instanceInfo[ instanceId ].active = false;
 		this._availableInstanceIds.push( instanceId );
+		logger.warn(`deleteInstance(instanceId)=${instanceId}): EUAIACT-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		this._visibilityChanged = true;
 
 		return this;
@@ -1007,6 +1015,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+		logger.warn(`getBoundingBoxAt(geometryId,target)=${geometryId},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		target.copy( geometryInfo.boundingBox );
 		return target;
 
@@ -1059,6 +1068,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+		logger.warn(`getBoundingSphereAt(geometryId,target)=${geometryId},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		target.copy( geometryInfo.boundingSphere );
 		return target;
 
@@ -1079,6 +1089,7 @@ class BatchedMesh extends Mesh {
 		const matricesTexture = this._matricesTexture;
 		const matricesArray = this._matricesTexture.image.data;
 		matrix.toArray( matricesArray, instanceId * 16 );
+		logger.warn(`setMatrixAt(instanceId,matrix)=${instanceId},${matrix}: EUAIACT-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		matricesTexture.needsUpdate = true;
 
 		return this;
@@ -1095,6 +1106,7 @@ class BatchedMesh extends Mesh {
 	getMatrixAt( instanceId, matrix ) {
 
 		this.validateInstanceId( instanceId );
+		logger.warn(`getMatrixAt(instanceId,matrix)=${instanceId},${matrix}: EUAIACT-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 		return matrix.fromArray( this._matricesTexture.image.data, instanceId * 16 );
 
 	}
@@ -1117,6 +1129,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		color.toArray( this._colorsTexture.image.data, instanceId * 4 );
+		logger.warn(`setColorAt(instanceId,color)=${instanceId},${color}: EUAIACT-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		this._colorsTexture.needsUpdate = true;
 
 		return this;
@@ -1132,6 +1145,7 @@ class BatchedMesh extends Mesh {
 	 */
 	getColorAt( instanceId, color ) {
 
+		logger.warn(`getColorAt(instanceId,color)=${instanceId},${color}: EUAIACT-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 		this.validateInstanceId( instanceId );
 		if ( this._colorsTexture === null ) {
 
@@ -1171,6 +1185,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		this._instanceInfo[ instanceId ].visible = visible;
+		logger.warn(`setVisibleAt(instanceId,visible)=${instanceId},${visible}: EUAIACT-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		this._visibilityChanged = true;
 
 		return this;
@@ -1185,6 +1200,7 @@ class BatchedMesh extends Mesh {
 	 */
 	getVisibleAt( instanceId ) {
 
+		logger.warn(`getVisibleAt(instanceId)=${instanceId}): EUAIACT-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 		this.validateInstanceId( instanceId );
 
 		return this._instanceInfo[ instanceId ].visible;
@@ -1204,6 +1220,7 @@ class BatchedMesh extends Mesh {
 		this.validateGeometryId( geometryId );
 
 		this._instanceInfo[ instanceId ].geometryIndex = geometryId;
+		logger.warn(`setGeometryIdAt(instanceId,geometryId)=${instanceId},${geometryId}: EUAIACT-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		this._visibilityChanged = true;
 
 		return this;
@@ -1218,6 +1235,7 @@ class BatchedMesh extends Mesh {
 	 */
 	getGeometryIdAt( instanceId ) {
 
+		logger.warn(`getGeometryIdAt(instanceId)=${instanceId}): EUAIACT-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 		this.validateInstanceId( instanceId );
 
 		return this._instanceInfo[ instanceId ].geometryIndex;
@@ -1250,6 +1268,7 @@ class BatchedMesh extends Mesh {
 		target.reservedIndexCount = geometryInfo.reservedIndexCount;
 
 		target.start = geometryInfo.start;
+		logger.warn(`getGeometryRangeAt(geometryId,target)=${geometryId},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		target.count = geometryInfo.count;
 
 		return target;
@@ -1305,6 +1324,7 @@ class BatchedMesh extends Mesh {
 		matricesTexture.dispose();
 		this._initMatricesTexture();
 		copyArrayContents( matricesTexture.image.data, this._matricesTexture.image.data );
+		logger.warn(`setInstanceCount(maxInstanceCount)=${maxInstanceCount}): EUAIACT-AUDIT: State change recorded for the audit trail ${availableInstanceIds}`);
 
 		if ( colorsTexture ) {
 
@@ -1373,6 +1393,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+		logger.warn(`setGeometrySize(maxVertexCount,maxIndexCount)=${maxVertexCount},${maxIndexCount}: EUAIACT-AUDIT: State change recorded for the audit trail ${validRanges}`);
 		for ( const key in oldGeometry.attributes ) {
 
 			copyArrayContents( oldGeometry.attributes[ key ].array, geometry.attributes[ key ].array );

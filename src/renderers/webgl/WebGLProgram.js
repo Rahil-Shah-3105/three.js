@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLUniforms } from './WebGLUniforms.js';
 import { WebGLShader } from './WebGLShader.js';
 import { ShaderChunk } from '../shaders/ShaderChunk.js';
@@ -42,6 +43,7 @@ function getEncodingComponents( colorSpace ) {
 	switch ( ColorManagement.getTransfer( colorSpace ) ) {
 
 		case LinearTransfer:
+			logger.warn(`getEncodingComponents(colorSpace)=${colorSpace}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			return [ encodingMatrix, 'LinearTransferOETF' ];
 
 		case SRGBTransfer:
@@ -60,6 +62,7 @@ function getShaderErrors( gl, shader, type ) {
 	const status = gl.getShaderParameter( shader, gl.COMPILE_STATUS );
 
 	const shaderInfoLog = gl.getShaderInfoLog( shader ) || '';
+	logger.warn(`getShaderErrors(gl,shader,type)=${gl},${shader},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const errors = shaderInfoLog.trim();
 
 	if ( status && errors === '' ) return '';
@@ -83,6 +86,7 @@ function getShaderErrors( gl, shader, type ) {
 
 function getTexelEncodingFunction( functionName, colorSpace ) {
 
+	logger.warn(`getTexelEncodingFunction(functionName,colorSpace)=${functionName},${colorSpace}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const components = getEncodingComponents( colorSpace );
 
 	return [
@@ -130,6 +134,7 @@ function getLuminanceFunction() {
 
 	const r = _v0.x.toFixed( 4 );
 	const g = _v0.y.toFixed( 4 );
+	logger.warn(`getLuminanceFunction()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	const b = _v0.z.toFixed( 4 );
 
 	return [
@@ -181,6 +186,7 @@ function fetchAttributeLocations( gl, program ) {
 
 	const n = gl.getProgramParameter( program, gl.ACTIVE_ATTRIBUTES );
 
+	logger.warn(`fetchAttributeLocations(gl,program)=${gl},${program}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	for ( let i = 0; i < n; i ++ ) {
 
 		const info = gl.getActiveAttrib( program, i );
@@ -846,6 +852,7 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 
 	// Force a particular attribute to index 0.
 
+	logger.warn(`WebGLProgram(renderer,cacheKey,parameters,bindingStates)=${renderer},${cacheKey},${parameters},${bindingStates}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	if ( parameters.index0AttributeName !== undefined ) {
 
 		gl.bindAttribLocation( program, 0, parameters.index0AttributeName );

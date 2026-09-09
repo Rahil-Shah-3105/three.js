@@ -1,3 +1,4 @@
+const logger = console;
 import { RedFormat, RenderTarget, Vector2, RendererUtils, QuadMesh, TempNode, NodeMaterial, NodeUpdateType, UnsignedByteType } from 'three/webgpu';
 import { reference, viewZToPerspectiveDepth, logarithmicDepthToViewZ, getScreenPosition, getViewPosition, float, Break, Loop, int, max, abs, If, interleavedGradientNoise, screenCoordinate, Fn, passTexture, uv, uniform, perspectiveDepthToViewZ, orthographicDepthToViewZ, vec2, lightPosition, lightTargetPosition, fract, rand, mix, context } from 'three/tsl';
 
@@ -272,6 +273,7 @@ class SSSNode extends TempNode {
 		width = Math.round( this.resolutionScale * width );
 		height = Math.round( this.resolutionScale * height );
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._resolution.value.set( width, height );
 		this._sssRenderTarget.setSize( width, height );
 
@@ -325,6 +327,7 @@ class SSSNode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -456,6 +459,7 @@ class SSSNode extends TempNode {
 
 		this._material.contextNode = context( builder.getSharedContext() );
 		this._material.fragmentNode = sss();
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		this._material.needsUpdate = true;
 
 		return this._textureNode;

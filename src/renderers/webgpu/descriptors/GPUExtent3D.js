@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUExtent3D` in its dictionary form, used by
  * `GPUQueue.writeTexture()`, `GPUQueue.copyExternalImageToTexture()` and
@@ -41,6 +42,7 @@ class GPUExtent3D {
 	reset() {
 
 		this.width = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.height = 1;
 		this.depthOrArrayLayers = 1;
 

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This class can be used to analyse audio data.
  *
@@ -82,6 +83,7 @@ class AudioAnalyser {
 		let value = 0;
 		const data = this.getFrequencyData();
 
+		logger.warn(`getAverageFrequency()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0; i < data.length; i ++ ) {
 
 			value += data[ i ];

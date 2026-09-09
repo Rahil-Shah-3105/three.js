@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 import { AdditiveAnimationBlendMode } from '../constants.js';
 import { isTypedArray } from '../utils.js';
@@ -271,6 +272,7 @@ function makeClipAdditive( targetClip, referenceFrame = 0, referenceClip = targe
 				&& track.ValueTypeName === referenceTrackType;
 
 		} );
+		logger.warn(`find()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( targetTrack === undefined ) continue;
 
@@ -365,6 +367,7 @@ function makeClipAdditive( targetClip, referenceFrame = 0, referenceClip = targe
 
 	}
 
+	logger.warn(`makeClipAdditive(targetClip,referenceFrame,referenceClip,fps)=${targetClip},${referenceFrame},${referenceClip},${fps}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	targetClip.blendMode = AdditiveAnimationBlendMode;
 
 	return targetClip;

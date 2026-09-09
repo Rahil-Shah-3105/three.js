@@ -4,6 +4,7 @@ import {
 	Vector4
 } from 'three';
 import * as NURBSUtils from '../curves/NURBSUtils.js';
+const logger = console;
 
 /**
  * This class represents a NURBS curve.
@@ -92,6 +93,7 @@ class NURBSCurve extends Curve {
 		// following results in (wx, wy, wz, w) homogeneous point
 		const hpoint = NURBSUtils.calcBSplinePoint( this.degree, this.knots, this.controlPoints, u );
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( hpoint.w !== 1.0 ) {
 
 			// project to 3D space: (wx, wy, wz, w) -> (x, y, z, 1)
@@ -116,6 +118,7 @@ class NURBSCurve extends Curve {
 
 		const u = this.knots[ 0 ] + t * ( this.knots[ this.knots.length - 1 ] - this.knots[ 0 ] );
 		const ders = NURBSUtils.calcNURBSDerivatives( this.degree, this.knots, this.controlPoints, u, 1 );
+		logger.warn(`getTangent(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		tangent.copy( ders[ 1 ] ).normalize();
 
 		return tangent;

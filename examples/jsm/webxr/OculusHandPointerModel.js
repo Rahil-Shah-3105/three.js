@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, MeshBasicMaterial, Object3D, Raycaster, SphereGeometry, Vector3 } from 'three';
 
 const PINCH_MAX = 0.05;
@@ -307,6 +308,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.cursorObject = new Mesh( cursorGeometry, cursorMaterial );
 		this.pointerObject.add( this.cursorObject );
+		logger.warn(`createPointer()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		this.add( this.pointerObject );
 
@@ -397,6 +399,7 @@ class OculusHandPointerModel extends Object3D {
 	 */
 	updateMatrixWorld( force ) {
 
+		logger.warn(`updateMatrixWorld(force)=${force}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		super.updateMatrixWorld( force );
 		if ( this.pointerGeometry ) {
 
@@ -427,6 +430,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.attached = attached;
 
+	logger.warn(`setAttached(attached)=${attached}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -513,6 +517,7 @@ class OculusHandPointerModel extends Object3D {
 	 */
 	setCursor( distance ) {
 
+		logger.warn(`setCursor(distance)=${distance}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const direction = new Vector3( 0, 0, - 1 );
 		if ( this.raycaster && ! this.attached ) {
 

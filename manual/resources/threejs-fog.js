@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { GLTFLoader } from '../../examples/jsm/loaders/GLTFLoader.js';
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
@@ -131,6 +132,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		return function () {
 
 			const isDarkMode = darkMatcher.matches;
+			logger.warn(`createLightDarkFogUpdater(fog)=${fog}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const colors = isDarkMode ? darkColors : lightColors;
 			fog.color.set( colors.background );
 
@@ -145,6 +147,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const { scene } = props;
 				const color = 0xFFFFFF;
 				const near = 12;
+				logger.warn(`create(props)=${props}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 				const far = 18;
 				const fog = new THREE.Fog( color, near, far );
 				return fogExample( scene, fog, createLightDarkFogUpdater( fog ) );

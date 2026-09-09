@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2
 } from 'three';
@@ -148,6 +149,7 @@ function UVsDebug( geometry, size = 1024 ) {
 
 		// label uv edge orders
 
+		logger.warn(`processFace(face,uvs,index)=${face},${uvs},${index}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let j = 0, jl = uvs.length; j < jl; j ++ ) {
 
 			const uv = uvs[ j ];

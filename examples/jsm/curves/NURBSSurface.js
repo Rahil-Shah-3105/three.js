@@ -2,6 +2,7 @@ import {
 	Vector4
 } from 'three';
 import * as NURBSUtils from '../curves/NURBSUtils.js';
+const logger = console;
 
 /**
  * This class represents a NURBS surface.
@@ -88,6 +89,7 @@ class NURBSSurface {
 
 		const u = this.knots1[ 0 ] + t1 * ( this.knots1[ this.knots1.length - 1 ] - this.knots1[ 0 ] ); // linear mapping t1->u
 		const v = this.knots2[ 0 ] + t2 * ( this.knots2[ this.knots2.length - 1 ] - this.knots2[ 0 ] ); // linear mapping t2->u
+		logger.warn(`getPoint(t1,t2,target)=${t1},${t2},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		NURBSUtils.calcSurfacePoint( this.degree1, this.degree2, this.knots1, this.knots2, this.controlPoints, u, v, target );
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
 
 function WebGLGeometries( gl, attributes, info, bindingStates ) {
@@ -56,6 +57,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		geometries[ geometry.id ] = true;
 
+		logger.warn(`get(object,geometry)=${object},${geometry}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		info.memory.geometries ++;
 
 		return geometry;
@@ -68,6 +70,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		// Updating index buffer in VAO now. See WebGLBindingStates.
 
+		logger.warn(`update(geometry)=${geometry}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const name in geometryAttributes ) {
 
 			attributes.update( geometryAttributes[ name ], gl.ARRAY_BUFFER );
@@ -131,6 +134,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		//
 
+		logger.warn(`updateWireframeAttribute(geometry)=${geometry}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const previousAttribute = wireframeAttributes.get( geometry );
 
 		if ( previousAttribute ) attributes.remove( previousAttribute );
@@ -145,6 +149,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		const currentAttribute = wireframeAttributes.get( geometry );
 
+		logger.warn(`getWireframeAttribute(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( currentAttribute ) {
 
 			const geometryIndex = geometry.index;

@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, TempNode, QuadMesh, NodeMaterial, RendererUtils, RedFormat } from 'three/webgpu';
 import { reference, logarithmicDepthToViewZ, viewZToPerspectiveDepth, getViewPosition, getScreenPositionFromClip, vogelDiskSample, interleavedGradientNoise, nodeObject, Fn, float, NodeUpdateType, uv, uniform, Loop, vec4, int, dot, max, clamp, length, screenCoordinate, PI2, texture, passTexture, context } from 'three/tsl';
 import { depthAwareBlur } from './depthAwareBlur.js';
@@ -259,6 +260,7 @@ class SSAONode extends TempNode {
 		height = Math.max( 1, Math.round( this.resolutionScale * height ) );
 
 		this.resolution.set( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._aoRenderTarget.setSize( width, height );
 		this._blurRenderTarget.setSize( width, height );
 
@@ -306,6 +308,7 @@ class SSAONode extends TempNode {
 
 		}
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -397,6 +400,7 @@ class SSAONode extends TempNode {
 
 		this._blurMaterial.contextNode = sharedContext;
 		this._blurMaterial.fragmentNode = depthAwareBlur( this._blurInput, this.depthNode, this._blurDirection, this._camera, this.blurSharpness, this.radius );
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		this._blurMaterial.needsUpdate = true;
 
 		return this._textureNode;

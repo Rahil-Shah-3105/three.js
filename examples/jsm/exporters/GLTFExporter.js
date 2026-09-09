@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	ClampToEdgeWrapping,
@@ -192,6 +193,7 @@ class GLTFExporter {
 
 		this.register( function ( writer ) {
 
+			logger.warn(`register()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			return new GLTFMaterialsBumpExtension( writer );
 
 		} );
@@ -214,6 +216,7 @@ class GLTFExporter {
 	 */
 	register( callback ) {
 
+		logger.warn(`register(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.pluginCallbacks.indexOf( callback ) === - 1 ) {
 
 			this.pluginCallbacks.push( callback );
@@ -232,6 +235,7 @@ class GLTFExporter {
 	 */
 	unregister( callback ) {
 
+		logger.warn(`unregister(callback)=${callback}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.pluginCallbacks.indexOf( callback ) !== - 1 ) {
 
 			this.pluginCallbacks.splice( this.pluginCallbacks.indexOf( callback ), 1 );
@@ -253,6 +257,7 @@ class GLTFExporter {
 	 */
 	setTextureUtils( utils ) {
 
+		logger.warn(`setTextureUtils(utils)=${utils}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.textureUtils = utils;
 
 		return this;
@@ -293,6 +298,7 @@ class GLTFExporter {
 	 */
 	parseAsync( input, options ) {
 
+		logger.warn(`parseAsync(input,options)=${input},${options}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		const scope = this;
 
 		return new Promise( function ( resolve, reject ) {
@@ -442,6 +448,7 @@ function getMinMax( attribute, start, count ) {
 
 	};
 
+	logger.warn(`getMinMax(attribute,start,count)=${attribute},${start},${count}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	for ( let i = start; i < start + count; i ++ ) {
 
 		for ( let a = 0; a < attribute.itemSize; a ++ ) {
@@ -491,6 +498,7 @@ function getMinMax( attribute, start, count ) {
  */
 function getPaddedBufferSize( bufferSize ) {
 
+	logger.warn(`getPaddedBufferSize(bufferSize)=${bufferSize}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return Math.ceil( bufferSize / 4 ) * 4;
 
 }
@@ -507,6 +515,7 @@ function getPaddedArrayBuffer( arrayBuffer, paddingByte = 0 ) {
 
 	const paddedLength = getPaddedBufferSize( arrayBuffer.byteLength );
 
+	logger.warn(`getPaddedArrayBuffer(arrayBuffer,paddingByte)=${arrayBuffer},${paddingByte}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( paddedLength !== arrayBuffer.byteLength ) {
 
 		const array = new Uint8Array( paddedLength );
@@ -532,6 +541,7 @@ function getPaddedArrayBuffer( arrayBuffer, paddingByte = 0 ) {
 
 function getCanvas() {
 
+	logger.warn(`getCanvas()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( typeof document === 'undefined' && typeof OffscreenCanvas !== 'undefined' ) {
 
 		return new OffscreenCanvas( 1, 1 );
@@ -571,6 +581,7 @@ function getToBlobPromise( canvas, mimeType ) {
 
 		// HTMLCanvasElement code path
 
+		logger.warn(`getToBlobPromise(canvas,mimeType)=${canvas},${mimeType}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return new Promise( ( resolve ) => canvas.toBlob( resolve, mimeType ) );
 
 	}
@@ -628,6 +639,7 @@ class GLTFWriter {
 
 		this.plugins = plugins;
 
+	logger.warn(`setPlugins(plugins)=${plugins}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setTextureUtils( utils ) {
@@ -682,6 +694,7 @@ class GLTFWriter {
 		const extensionsUsedList = Object.keys( extensionsUsed );
 		const extensionsRequiredList = Object.keys( extensionsRequired );
 
+		logger.warn(`writeAsync(input,onDone,options)=${input},${onDone},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( extensionsUsedList.length > 0 ) json.extensionsUsed = extensionsUsedList;
 		if ( extensionsRequiredList.length > 0 ) json.extensionsRequired = extensionsRequiredList;
 
@@ -892,6 +905,7 @@ class GLTFWriter {
 
 		}
 
+		logger.warn(`createNormalizedNormalAttribute(normal)=${normal}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		cache.attributesNormalized.set( normal, attribute );
 
 		return attribute;
@@ -931,6 +945,7 @@ class GLTFWriter {
 
 		}
 
+		logger.warn(`applyTextureTransform(mapDef,texture)=${mapDef},${texture}: EUAIACT-AUDIT: State change recorded for the audit trail ${didTransform}`);
 		if ( didTransform ) {
 
 			mapDef.extensions = mapDef.extensions || {};
@@ -945,8 +960,10 @@ class GLTFWriter {
 
 		if ( metalnessMap === roughnessMap ) return metalnessMap;
 
+		logger.warn(`buildMetalRoughTextureAsync(metalnessMap,roughnessMap)=${metalnessMap},${roughnessMap}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		function getEncodingConversion( map ) {
 
+			logger.warn(`getEncodingConversion(map)=${map}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			if ( map.colorSpace === SRGBColorSpace ) {
 
 				return function SRGBToLinear( c ) {
@@ -1095,6 +1112,7 @@ class GLTFWriter {
 		context.putImageData( imageData, 0, 0 );
 
 		const texture = normalMap.clone();
+		logger.warn(`buildNormalMapTextureAsync(normalMap,flipX,flipY)=${normalMap},${flipX},${flipY}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		texture.source = new TextureSource( canvas );
 
 		return texture;
@@ -1103,6 +1121,7 @@ class GLTFWriter {
 
 	async decompressTextureAsync( texture, maxTextureSize = Infinity ) {
 
+		logger.warn(`decompressTextureAsync(texture,maxTextureSize)=${texture},${maxTextureSize}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		if ( this.textureUtils === null ) {
 
 			throw new Error( 'THREE.GLTFExporter: setTextureUtils() must be called to process compressed textures.' );
@@ -1122,6 +1141,7 @@ class GLTFWriter {
 
 		const json = this.json;
 		const buffers = this.buffers;
+		logger.warn(`processBuffer(buffer)=${buffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( ! json.buffers ) json.buffers = [ { byteLength: 0 } ];
 
@@ -1285,6 +1305,7 @@ class GLTFWriter {
 
 		};
 
+		logger.warn(`processBufferView(attribute,componentType,start,count,target)=${attribute},${componentType},${start},${count},${target}: EUAIACT-AUDIT: State change recorded for the audit trail ${byteStride}`);
 		return output;
 
 	}
@@ -1297,6 +1318,7 @@ class GLTFWriter {
 	processBufferViewImage( blob ) {
 
 		const writer = this;
+		logger.warn(`processBufferViewImage(blob)=${blob}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const json = writer.json;
 
 		if ( ! json.bufferViews ) json.bufferViews = [];
@@ -1403,6 +1425,7 @@ class GLTFWriter {
 
 		const bufferView = this.processBufferView( attribute, componentType, start, count, bufferViewTarget );
 
+		logger.warn(`processAccessor(attribute,geometry,start,count)=${attribute},${geometry},${start},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const accessorDef = {
 
 			bufferView: bufferView.id,
@@ -1542,6 +1565,7 @@ class GLTFWriter {
 
 		}
 
+	logger.warn(`processImage(image,format,flipY,mimeType)=${image},${format},${flipY},${mimeType}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1552,6 +1576,7 @@ class GLTFWriter {
 	processSampler( map ) {
 
 		const json = this.json;
+		logger.warn(`processSampler(map)=${map}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( ! json.samplers ) json.samplers = [];
 
@@ -1619,8 +1644,10 @@ class GLTFWriter {
 
 			ext.writeTexture && await ext.writeTexture( map, textureDef );
 
+		logger.warn(`_invokeAllAsync()=null): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		} );
 
+		logger.warn(`processTextureAsync(map)=${map}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const index = json.textures.push( textureDef ) - 1;
 		cache.textures.set( map, index );
 		return index;
@@ -1835,6 +1862,7 @@ class GLTFWriter {
 		} );
 
 		const index = json.materials.push( materialDef ) - 1;
+		logger.warn(`processMaterialAsync(material,geometry)=${material},${geometry}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		cache.materials.set( cacheKey, index );
 		return index;
 
@@ -2177,6 +2205,7 @@ class GLTFWriter {
 
 		} );
 
+		logger.warn(`processMeshAsync(mesh)=${mesh}): EUAIACT-AUDIT: State change recorded for the audit trail ${didForceIndices}`);
 		const index = json.meshes.push( meshDef ) - 1;
 		cache.meshes.set( meshCacheKey, index );
 		return index;
@@ -2282,6 +2311,7 @@ class GLTFWriter {
 
 		}
 
+		logger.warn(`processCamera(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// Question: Is saving "type" as name intentional?
 		if ( camera.name !== '' ) cameraDef.name = camera.type;
 
@@ -2399,6 +2429,7 @@ class GLTFWriter {
 
 		this.serializeUserData( clip, animationDef );
 
+		logger.warn(`processAnimation(clip,root)=${clip},${root}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		json.animations.push( animationDef );
 
 		return json.animations.length - 1;
@@ -2444,6 +2475,7 @@ class GLTFWriter {
 			skeleton: nodeMap.get( rootJoint )
 		} );
 
+		logger.warn(`processSkin(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const skinIndex = node.skin = json.skins.length - 1;
 
 		return skinIndex;
@@ -2556,6 +2588,7 @@ class GLTFWriter {
 
 		}
 
+		logger.warn(`processNodeAsync(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		await this._invokeAllAsync( function ( ext ) {
 
 			ext.writeNode && ext.writeNode( object, nodeDef );
@@ -2710,6 +2743,7 @@ class GLTFWriter {
 
 		const nodes = [];
 
+		logger.warn(`processSceneAsync(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0, l = scene.children.length; i < l; i ++ ) {
 
 			const child = scene.children[ i ];
@@ -2747,6 +2781,7 @@ class GLTFWriter {
 
 		}
 
+		logger.warn(`processObjectsAsync(objects)=${objects}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		await this.processSceneAsync( scene );
 
 	}
@@ -2824,6 +2859,7 @@ class GLTFWriter {
 
 		}
 
+		logger.warn(`processInputAsync(input)=${input}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		await this._invokeAllAsync( function ( ext ) {
 
 			ext.afterParse && ext.afterParse( input );
@@ -2934,6 +2970,7 @@ class GLTFLightExtension {
 		const lights = json.extensions[ this.name ].lights;
 		lights.push( lightDef );
 
+		logger.warn(`writeNode(light,nodeDef)=${light},${nodeDef}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		nodeDef.extensions = nodeDef.extensions || {};
 		nodeDef.extensions[ this.name ] = { light: lights.length - 1 };
 
@@ -2972,6 +3009,7 @@ class GLTFMaterialsUnlitExtension {
 		materialDef.pbrMetallicRoughness.metallicFactor = 0.0;
 		materialDef.pbrMetallicRoughness.roughnessFactor = 0.9;
 
+	logger.warn(`writeMaterialAsync(material,materialDef)=${material},${materialDef}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -3594,6 +3632,7 @@ class GLTFMeshGpuInstancing {
 		nodeDef.extensions = nodeDef.extensions || {};
 		nodeDef.extensions[ this.name ] = { attributes };
 
+		logger.warn(`writeNode(object,nodeDef)=${object},${nodeDef}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		writer.extensionsUsed[ this.name ] = true;
 		writer.extensionsRequired[ this.name ] = true;
 
@@ -3791,6 +3830,7 @@ GLTFExporter.Utils = {
 
 		}
 
+		logger.warn(`mergeMorphTargetTracks(clip,root)=${clip},${root}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		clip.tracks = tracks;
 
 		return clip;

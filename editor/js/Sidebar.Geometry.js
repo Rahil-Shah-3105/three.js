@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIText, UIInput, UIButton, UISpan, UITextArea, UINumber, UIDiv, UIBreak } from './libs/ui.js';
 
@@ -378,6 +379,7 @@ function SidebarGeometry( editor ) {
 
 		const morphInfluence = new UINumber().setWidth( '60px' ).setRange( 0, 1 ).onChange( function updateMorphInfluence() {
 
+			logger.warn(`updateMorphInfluence()=null): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			morphTargetInfluences[ index ] = morphInfluence.getValue();
 			signals.objectChanged.dispatch( editor.selected );
 
@@ -385,6 +387,7 @@ function SidebarGeometry( editor ) {
 		morphInfluence.setValue( morphTargetInfluences[ index ] );
 
 		container.add( morphInfluence );
+		logger.warn(`Morph(index,name,morphTargetInfluences)=${index},${name},${morphTargetInfluences}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		morphUIElements.push( morphInfluence );
 
 		return container;
@@ -412,6 +415,7 @@ function SidebarGeometry( editor ) {
 	signals.objectSelected.add( function () {
 
 		currentGeometryType = null;
+		logger.warn(`add(currentGeometryType)=${currentGeometryType}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		build();
 

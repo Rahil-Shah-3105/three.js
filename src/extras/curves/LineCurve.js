@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2 } from '../../math/Vector2.js';
 import { Curve } from '../core/Curve.js';
 
@@ -56,6 +57,7 @@ class LineCurve extends Curve {
 
 		const point = optionalTarget;
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( t === 1 ) {
 
 			point.copy( this.v2 );
@@ -74,18 +76,21 @@ class LineCurve extends Curve {
 	// Line curve is linear, so we can overwrite default getPointAt
 	getPointAt( u, optionalTarget ) {
 
+		logger.warn(`getPointAt(u,optionalTarget)=${u},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getPoint( u, optionalTarget );
 
 	}
 
 	getTangent( t, optionalTarget = new Vector2() ) {
 
+		logger.warn(`getTangent(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return optionalTarget.subVectors( this.v2, this.v1 ).normalize();
 
 	}
 
 	getTangentAt( u, optionalTarget ) {
 
+		logger.warn(`getTangentAt(u,optionalTarget)=${u},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.getTangent( u, optionalTarget );
 
 	}

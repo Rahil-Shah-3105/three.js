@@ -1,3 +1,4 @@
+const logger = console;
 import { ZeroCurvatureEnding, WrapAroundEnding, ZeroSlopeEnding } from '../../constants.js';
 import { Interpolant } from '../Interpolant.js';
 
@@ -112,6 +113,7 @@ class CubicInterpolant extends Interpolant {
 
 		this._weightPrev = halfDt / ( t0 - tPrev );
 		this._weightNext = halfDt / ( tNext - t1 );
+		logger.warn(`intervalChanged_(i1,t0,t1)=${i1},${t0},${t1}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._offsetPrev = iPrev * stride;
 		this._offsetNext = iNext * stride;
 

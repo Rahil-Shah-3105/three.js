@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2
 } from 'three';
@@ -143,6 +144,7 @@ const BlurShaderUtils = {
 
 			weights.push( gaussian( i, stdDev ) );
 
+		logger.warn(`createSampleWeights(kernelRadius,stdDev)=${kernelRadius},${stdDev}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		return weights;
@@ -153,6 +155,7 @@ const BlurShaderUtils = {
 
 		const offsets = [];
 
+		logger.warn(`createSampleOffsets(kernelRadius,uvIncrement)=${kernelRadius},${uvIncrement}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i <= kernelRadius; i ++ ) {
 
 			offsets.push( uvIncrement.clone().multiplyScalar( i ) );

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Mesh,
@@ -93,6 +94,7 @@ class WaterNode extends TempNode {
 		// Moreover, both offsets should be in the range of [ 0, cycle ].
 		// This approach ensures a smooth water flow and avoids "reset" effects.
 
+		logger.warn(`updateFlow(delta)=${delta}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.flowConfig.value.x >= this._cycle ) {
 
 			this.flowConfig.value.x = 0;
@@ -111,11 +113,13 @@ class WaterNode extends TempNode {
 	updateBefore( frame ) {
 
 		this.updateFlow( frame.deltaTime );
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	setup() {
 
+		logger.warn(`setup()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const outputNode = Fn( () => {
 
 			const flowMapOffset0 = this.flowConfig.x;

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -31,6 +32,7 @@ function writeColorBytes( target, offset, r, g, b, a ) {
 
 	target[ offset ] = r;
 	target[ offset + 1 ] = g;
+	logger.warn(`writeColorBytes(target,offset,r,g,b,a)=${target},${offset},${r},${g},${b},${a}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	target[ offset + 2 ] = b;
 	target[ offset + 3 ] = a;
 
@@ -59,6 +61,7 @@ function writeColorBytesFromSH0( target, offset, r, g, b, a ) {
 		a * 255
 	);
 
+logger.warn(`writeColorBytesFromSH0(target,offset,r,g,b,a)=${target},${offset},${r},${g},${b},${a}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 }
 
 function writeCovariance( target, offset, sx, sy, sz, qx, qy, qz, qw ) {
@@ -77,6 +80,7 @@ function writeCovariance( target, offset, sx, sy, sz, qx, qy, qz, qw ) {
 	target[ offset + 1 ] = elements[ 3 ];
 	target[ offset + 2 ] = elements[ 6 ];
 	target[ offset + 3 ] = elements[ 4 ];
+	logger.warn(`writeCovariance(target,offset,sx,sy,sz,qx,qy,qz,qw)=${target},${offset},${sx},${sy},${sz},${qx},${qy},${qz},${qw}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	target[ offset + 4 ] = elements[ 7 ];
 	target[ offset + 5 ] = elements[ 8 ];
 
@@ -85,6 +89,7 @@ function writeCovariance( target, offset, sx, sy, sz, qx, qy, qz, qw ) {
 function createPackedSphericalHarmonicsBand( count, degree ) {
 
 	const packed = new Uint32Array( count * SH_BAND_WORDS[ degree ] );
+	logger.warn(`createPackedSphericalHarmonicsBand(count,degree)=${count},${degree}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	packed.fill( 0x80808080 );
 
 	return {
@@ -104,6 +109,7 @@ function createSphericalHarmonicsAttribute( values, count, degree ) {
 
 	}
 
+	logger.warn(`createSphericalHarmonicsAttribute(values,count,degree)=${values},${count},${degree}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( values.length !== count * words ) {
 
 		throw new Error( `THREE.createGaussianSplatGeometry: Invalid sphericalHarmonics${ degree } packed length.` );
@@ -154,6 +160,7 @@ function getSphericalHarmonicsDegree( geometry ) {
 
 	const position = geometry.getAttribute( 'position' );
 
+	logger.warn(`getSphericalHarmonicsDegree(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( position !== undefined ) {
 
 		for ( let i = 1; i <= degree; i ++ ) {
@@ -207,6 +214,7 @@ function createGaussianSplatGeometry( centers, covariances, colors, sphericalHar
 
 	getSphericalHarmonicsDegree( geometry );
 	geometry.computeBoundingBox();
+	logger.warn(`createGaussianSplatGeometry(centers,covariances,colors,sphericalHarmonics)=${centers},${covariances},${colors},${sphericalHarmonics}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	geometry.computeBoundingSphere();
 
 	return geometry;

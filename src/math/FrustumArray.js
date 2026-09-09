@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem } from '../constants.js';
 import { Frustum } from './Frustum.js';
 import { Matrix4 } from './Matrix4.js';
@@ -69,6 +70,7 @@ class FrustumArray {
 
 		}
 
+		logger.warn(`setFromArrayCamera(cameraArray)=${cameraArray}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._count = cameras.length;
 
 		return this;

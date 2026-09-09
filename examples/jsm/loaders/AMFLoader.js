@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -55,6 +56,7 @@ class AMFLoader extends Loader {
 		const loader = new FileLoader( scope.manager );
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setRequestHeader( scope.requestHeader );
 		loader.setWithCredentials( scope.withCredentials );
 		loader.load( url, function ( text ) {
@@ -81,6 +83,7 @@ class AMFLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -136,6 +139,7 @@ class AMFLoader extends Loader {
 			const fileText = new TextDecoder().decode( view );
 			const xmlData = new DOMParser().parseFromString( fileText, 'application/xml' );
 
+			logger.warn(`loadDocument(data)=${data}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			if ( xmlData.documentElement.nodeName.toLowerCase() !== 'amf' ) {
 
 				console.log( 'THREE.AMFLoader: Error loading AMF - no AMF document found.' );
@@ -172,6 +176,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadDocumentScale(node)=${node}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			console.log( 'THREE.AMFLoader: Unit scale: ' + scale );
 			return scale;
 
@@ -211,6 +216,7 @@ class AMFLoader extends Loader {
 				name: matName
 			} );
 
+			logger.warn(`loadMaterials(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail ${matId}`);
 			if ( color.a !== 1.0 ) {
 
 				loadedMaterial.transparent = true;
@@ -226,6 +232,7 @@ class AMFLoader extends Loader {
 
 			const color = { r: 1.0, g: 1.0, b: 1.0, a: 1.0 };
 
+			logger.warn(`loadColor(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			for ( let i = 0; i < node.childNodes.length; i ++ ) {
 
 				const matColor = node.childNodes[ i ];
@@ -266,6 +273,7 @@ class AMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadMeshVolume(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			while ( currVolumeNode ) {
 
 				if ( currVolumeNode.nodeName === 'metadata' ) {
@@ -304,6 +312,7 @@ class AMFLoader extends Loader {
 			const normalArray = [];
 			let currVerticesNode = node.firstElementChild;
 
+			logger.warn(`loadMeshVertices(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			while ( currVerticesNode ) {
 
 				if ( currVerticesNode.nodeName === 'vertex' ) {
@@ -351,6 +360,7 @@ class AMFLoader extends Loader {
 			let currColor = null;
 			let currObjNode = node.firstElementChild;
 
+			logger.warn(`loadObject(node)=${node}): EUAIACT-AUDIT: Record access recorded for the audit trail ${objId}`);
 			while ( currObjNode ) {
 
 				if ( currObjNode.nodeName === 'metadata' ) {

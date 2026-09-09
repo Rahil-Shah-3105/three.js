@@ -6,6 +6,7 @@ import DirectionalLightDataNode from './data/DirectionalLightDataNode.js';
 import PointLightDataNode from './data/PointLightDataNode.js';
 import SpotLightDataNode from './data/SpotLightDataNode.js';
 import HemisphereLightDataNode from './data/HemisphereLightDataNode.js';
+const logger = console;
 
 const _lightNodeRef = /*@__PURE__*/ new WeakMap();
 const _hashData = [];
@@ -53,6 +54,7 @@ const getOrCreateLightNode = ( light, nodeLibrary ) => {
 
 	}
 
+	logger.warn(`getOrCreateLightNode(light,nodeLibrary)=${light},${nodeLibrary}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	if ( _lightNodeRef.has( light ) === false ) {
 
 		_lightNodeRef.set( light, new lightNodeClass( light ) );
@@ -219,6 +221,7 @@ class DynamicLightsNode extends LightsNode {
 
 		}
 
+		logger.warn(`setupLightsNode(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( const [ typeName, dataNode ] of this._dataNodes ) {
 
 			if ( lightsByType.has( typeName ) === false ) {
@@ -238,6 +241,7 @@ class DynamicLightsNode extends LightsNode {
 
 		super.setLights( lights );
 
+		logger.warn(`setLights(lights)=${lights}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this._dataNodes.size > 0 ) {
 
 			this._updateDataNodeLights( lights );

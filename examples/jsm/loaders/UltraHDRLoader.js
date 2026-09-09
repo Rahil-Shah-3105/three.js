@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DataTexture,
@@ -97,6 +98,7 @@ class UltraHDRLoader extends Loader {
 	 */
 	setDataType( value ) {
 
+		logger.warn(`setDataType(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.type = value;
 
 		return this;
@@ -501,6 +503,7 @@ class UltraHDRLoader extends Loader {
 		loader.setRequestHeader( this.requestHeader );
 		loader.setPath( this.path );
 		loader.setWithCredentials( this.withCredentials );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.load( url, ( buffer ) => {
 
 			try {

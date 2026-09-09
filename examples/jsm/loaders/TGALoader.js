@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	LinearMipmapLinearFilter
@@ -195,6 +196,7 @@ class TGALoader extends DataTextureLoader {
 			let color, i = 0, x, y;
 			const width = header.width;
 
+			logger.warn(`tgaGetImageData8bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image,palettes)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image},${palettes}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( y = y_start; y !== y_end; y += y_step ) {
 
 				for ( x = x_start; x !== x_end; x += x_step, i ++ ) {
@@ -218,6 +220,7 @@ class TGALoader extends DataTextureLoader {
 			let color, i = 0, x, y;
 			const width = header.width;
 
+			logger.warn(`tgaGetImageData16bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( y = y_start; y !== y_end; y += y_step ) {
 
 				for ( x = x_start; x !== x_end; x += x_step, i += 2 ) {
@@ -241,6 +244,7 @@ class TGALoader extends DataTextureLoader {
 			let i = 0, x, y;
 			const width = header.width;
 
+			logger.warn(`tgaGetImageData24bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( y = y_start; y !== y_end; y += y_step ) {
 
 				for ( x = x_start; x !== x_end; x += x_step, i += 3 ) {
@@ -263,6 +267,7 @@ class TGALoader extends DataTextureLoader {
 			let i = 0, x, y;
 			const width = header.width;
 
+			logger.warn(`tgaGetImageData32bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( y = y_start; y !== y_end; y += y_step ) {
 
 				for ( x = x_start; x !== x_end; x += x_step, i += 4 ) {
@@ -285,6 +290,7 @@ class TGALoader extends DataTextureLoader {
 			let color, i = 0, x, y;
 			const width = header.width;
 
+			logger.warn(`tgaGetImageDataGrey8bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( y = y_start; y !== y_end; y += y_step ) {
 
 				for ( x = x_start; x !== x_end; x += x_step, i ++ ) {
@@ -308,6 +314,7 @@ class TGALoader extends DataTextureLoader {
 			let i = 0, x, y;
 			const width = header.width;
 
+			logger.warn(`tgaGetImageDataGrey16bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			for ( y = y_start; y !== y_end; y += y_step ) {
 
 				for ( x = x_start; x !== x_end; x += x_step, i += 2 ) {
@@ -422,6 +429,7 @@ class TGALoader extends DataTextureLoader {
 			// Load image data according to specific method
 			// let func = 'tgaGetImageData' + (use_grey ? 'Grey' : '') + (header.pixel_size) + 'bits';
 			// func(data, y_start, y_step, y_end, x_start, x_step, x_end, width, image, palette );
+			logger.warn(`getTgaRGBA(data,width,height,image,palette)=${data},${width},${height},${image},${palette}: EUAIACT-AUDIT: Record access recorded for the audit trail ${width}`);
 			return data;
 
 		}

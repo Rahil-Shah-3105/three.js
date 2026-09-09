@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CubeTexture,
 	DataTexture,
@@ -90,6 +91,7 @@ class HDRCubeTextureLoader extends Loader {
 
 		}
 
+		logger.warn(`load(urls,onLoad,onProgress,onError)=${urls},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const scope = this;
 
 		let loaded = 0;
@@ -102,10 +104,12 @@ class HDRCubeTextureLoader extends Loader {
 				.setWithCredentials( scope.withCredentials )
 				.load( urls[ i ], function ( buffer ) {
 
+					logger.warn(`loadHDRData(i,onLoad,onProgress,onError)=${i},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					loaded ++;
 
 					const texData = scope.hdrLoader.parse( buffer );
 
+					logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 					if ( ! texData ) return;
 
 					if ( texData.data !== undefined ) {
@@ -153,6 +157,7 @@ class HDRCubeTextureLoader extends Loader {
 	setDataType( value ) {
 
 		this.type = value;
+		logger.warn(`setDataType(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.hdrLoader.setDataType( value );
 
 		return this;

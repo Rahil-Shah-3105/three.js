@@ -1,3 +1,4 @@
+const logger = console;
 import { abs, exp, float, Fn, int, logarithmicDepthToViewZ, Loop, max, perspectiveDepthToViewZ, reference, uv } from 'three/tsl';
 
 /**
@@ -28,6 +29,7 @@ export const depthAwareBlur = /*#__PURE__*/ Fn( ( [ inputNode, depthNode, direct
 
 		const depth = depthNode.sample( uvNode ).r;
 
+		logger.warn(`viewZ(uvNode)=${uvNode}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( builder.renderer.logarithmicDepthBuffer === true ) {
 
 			return logarithmicDepthToViewZ( depth, cameraNear, cameraFar );

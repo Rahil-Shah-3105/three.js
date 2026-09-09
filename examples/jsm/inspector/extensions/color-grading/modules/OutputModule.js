@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -74,6 +75,7 @@ export class OutputModule extends Module {
 	applyPixel( r, g, b, target = _tempRgb ) {
 
 		target[ 0 ] = r;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 1 ] = g;
 		target[ 2 ] = b;
 		return target;
@@ -83,6 +85,7 @@ export class OutputModule extends Module {
 	reset() {
 
 		this.params.fileName = 'My Color Grading';
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -96,6 +99,7 @@ export class OutputModule extends Module {
 
 		}
 
+	logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { createElementNS, warn } from '../utils.js';
 import { SRGBToLinear } from '../math/ColorManagement.js';
 
@@ -33,6 +34,7 @@ class ImageUtils {
 
 		let canvas;
 
+		logger.warn(`getDataURL(image,type)=${image},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( image instanceof HTMLCanvasElement ) {
 
 			canvas = image;

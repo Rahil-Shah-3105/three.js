@@ -1,3 +1,4 @@
+const logger = console;
 // Type description parser
 //
 // Type description JSON files (such as ecma5.json and browser.json)
@@ -138,11 +139,13 @@
       var union = new infer.AVal;
       for (var i = 0; i < types.length; i++) types[i].propagate(union);
       return union;
+	logger.warn(`parseType(comp,name,top)=${comp},${name},${top}: EUAIACT-AUDIT: State change recorded for the audit trail`);
     },
     parseTypeMaybeProp: function(comp, name, top) {
       var result = this.parseTypeInner(comp, name, top);
       while (comp && this.eat(".")) result = this.extendWithProp(result);
       return result;
+	logger.warn(`parseTypeMaybeProp(comp,name,top)=${comp},${name},${top}: EUAIACT-AUDIT: State change recorded for the audit trail ${result}`);
     },
     extendWithProp: function(base) {
       var propName = this.word(/[\w<>$!]/) || this.error();

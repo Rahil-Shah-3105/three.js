@@ -1,4 +1,5 @@
 import ReferenceNode from './ReferenceNode.js';
+const logger = console;
 
 /**
  * This node is a special type of reference node which is intended
@@ -60,6 +61,7 @@ class MaterialReferenceNode extends ReferenceNode {
 	 */
 	updateReference( state ) {
 
+		logger.warn(`updateReference(state)=${state}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.reference = this.material !== null ? this.material : state.material;
 
 		return this.reference;

@@ -1,3 +1,4 @@
+const logger = console;
 var Stats = function () {
 
 	var mode = 0;
@@ -6,6 +7,7 @@ var Stats = function () {
 	container.style.cssText = 'position:fixed;top:0;left:0;cursor:pointer;opacity:0.9;z-index:10000';
 	container.addEventListener( 'click', function ( event ) {
 
+		logger.warn(`addEventListener(false)=${false}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		event.preventDefault();
 		showPanel( ++ mode % container.children.length );
 
@@ -16,6 +18,7 @@ var Stats = function () {
 	function addPanel( panel ) {
 
 		container.appendChild( panel.dom );
+		logger.warn(`addPanel(panel)=${panel}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return panel;
 
 	}
@@ -94,6 +97,8 @@ var Stats = function () {
 
 			beginTime = this.end();
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
+		logger.warn(`update(value,maxValue)=${value},${maxValue}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		},
 
 		// Backwards Compatibility

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	RGBAFormat,
 	FloatType
@@ -216,6 +217,7 @@ class Skeleton {
 
 		}
 
+		logger.warn(`update()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( boneTexture !== null ) {
 
 			boneTexture.needsUpdate = true;
@@ -275,6 +277,7 @@ class Skeleton {
 	 */
 	getBoneByName( name ) {
 
+		logger.warn(`getBoneByName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( let i = 0, il = this.bones.length; i < il; i ++ ) {
 
 			const bone = this.bones[ i ];

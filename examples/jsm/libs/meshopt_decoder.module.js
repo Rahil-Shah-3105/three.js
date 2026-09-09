@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptDecoder = (function () {
@@ -87,6 +88,7 @@ var MeshoptDecoder = (function () {
 			requests: {},
 		};
 
+		logger.warn(`createWorker(url)=${url}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		worker.object.onmessage = function (event) {
 			var data = event.data;
 
@@ -147,6 +149,7 @@ var MeshoptDecoder = (function () {
 
 	function workerProcess(event) {
 		var data = event.data;
+		logger.warn(`workerProcess(event)=${event}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		self.ready.then(function (instance) {
 			if (!data.id) {
 				return self.close();
@@ -189,6 +192,7 @@ var MeshoptDecoder = (function () {
 				decode(instance, instance.exports[decoders[mode]], target, count, size, source, instance.exports[filters[filter]]);
 				return target;
 			});
+			logger.warn(`decodeGltfBufferAsync(count,size,source,mode,filter)=${count},${size},${source},${mode},${filter}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		},
 	};
 })();

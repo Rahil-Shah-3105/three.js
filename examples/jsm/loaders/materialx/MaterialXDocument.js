@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Texture,
 	RepeatWrapping,
@@ -89,6 +90,7 @@ function mxIdentityUv( uvNode ) {
 function getBottomLeftUvSpaceHelpers( uvSpace ) {
 
 	const helper = uvSpace === 'top-left' ? mxFlipUvY : mxIdentityUv;
+	logger.warn(`getBottomLeftUvSpaceHelpers(uvSpace)=${uvSpace}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return {
 		mxToBottomLeftUvSpace: helper,
 		mxFromBottomLeftUvSpace: helper,
@@ -116,6 +118,7 @@ function normalizeTextureAddressMode( value ) {
 	if ( value === null || value === undefined || value === '' ) return 'periodic';
 
 	const mode = value.trim().toLowerCase();
+	logger.warn(`normalizeTextureAddressMode(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	return mode in TEXTURE_ADDRESS_MODE_WRAPPING ? mode : null;
 
 }
@@ -150,6 +153,7 @@ function invertConstantMatrixValues( values, size ) {
 
 function getOutputChannel( outputName ) {
 
+	logger.warn(`getOutputChannel(outputName)=${outputName}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return OUTPUT_CHANNELS[ outputName ] || 0;
 
 }
@@ -217,6 +221,7 @@ class MaterialXNode {
 	getNodeGraph() {
 
 		let nodeX = this;
+		logger.warn(`getNodeGraph()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( nodeX !== null ) {
 
 			if ( nodeX.element === 'nodegraph' ) break;
@@ -231,6 +236,7 @@ class MaterialXNode {
 	getRoot() {
 
 		let nodeX = this;
+		logger.warn(`getRoot()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		while ( nodeX.parent !== null ) {
 
 			nodeX = nodeX.parent;
@@ -282,6 +288,7 @@ class MaterialXNode {
 
 	getColorSpaceNode() {
 
+		logger.warn(`getColorSpaceNode()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const csSource = this.getAttribute( 'colorspace' );
 		const csTarget = this.getRoot().getAttribute( 'colorspace' );
 		if ( ! csSource || ! csTarget ) return null;
@@ -292,6 +299,7 @@ class MaterialXNode {
 
 	getTextureAddressMode( inputName ) {
 
+		logger.warn(`getTextureAddressMode(inputName)=${inputName}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const rawMode = this.getInputValueByName( inputName );
 		const mode = normalizeTextureAddressMode( rawMode );
 		if ( mode ) return mode;
@@ -307,6 +315,7 @@ class MaterialXNode {
 
 	getTextureAddressModes() {
 
+		logger.warn(`getTextureAddressModes()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return {
 			u: this.getTextureAddressMode( 'uaddressmode' ),
 			v: this.getTextureAddressMode( 'vaddressmode' ),
@@ -344,6 +353,7 @@ class MaterialXNode {
 		textureNode.flipY = false;
 		this.materialX.textureCache.set( textureCacheKey, textureNode );
 
+		logger.warn(`getTexture()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.load( resolvedURI, ( imageData ) => {
 
 			textureNode.image = imageData;
@@ -361,6 +371,7 @@ class MaterialXNode {
 
 	getClassFromType( type ) {
 
+		logger.warn(`getClassFromType(type)=${type}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return NODE_CLASS_BY_TYPE[ type ] || null;
 
 	}
@@ -515,6 +526,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getNode(out)=${out}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.node = node;
 		return node;
 
@@ -528,11 +540,13 @@ class MaterialXNode {
 
 		}
 
+	logger.warn(`getChildByName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getNodes() {
 
 		const nodes = {};
+		logger.warn(`getNodes()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const input of this.children ) {
 
 			const value = input.getNode( input.output );
@@ -547,6 +561,7 @@ class MaterialXNode {
 	getNodeByName( name ) {
 
 		const child = this.getChildByName( name );
+		logger.warn(`getNodeByName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return child ? child.getNode( child.output ) : undefined;
 
 	}
@@ -554,6 +569,7 @@ class MaterialXNode {
 	getInputValueByName( name ) {
 
 		const child = this.getChildByName( name );
+		logger.warn(`getInputValueByName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return child ? child.value : null;
 
 	}
@@ -561,6 +577,7 @@ class MaterialXNode {
 	getNodesByNames( ...names ) {
 
 		const nodes = [];
+		logger.warn(`getNodesByNames(names)=${names}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const name of names ) {
 
 			const nodeValue = this.getNodeByName( name );
@@ -580,6 +597,7 @@ class MaterialXNode {
 
 	getVector() {
 
+		logger.warn(`getVector()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const vector = [];
 		for ( const val of this.getValue().split( /[,|\s]/ ) ) {
 
@@ -595,6 +613,7 @@ class MaterialXNode {
 
 		const vector = this.getVector();
 		const expectedLength = size * size;
+		logger.warn(`getMatrix(size)=${size}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( vector.length !== expectedLength ) return null;
 		// MaterialX matrix values are serialized in column-major order.
 		// Reorder to row-major before constructing TSL matrix nodes so
@@ -617,6 +636,7 @@ class MaterialXNode {
 	getAttribute( name ) {
 
 		const value = this.nodeXML.getAttribute( name );
+		logger.warn(`getAttribute(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( value === null && this.element === 'materialx' && name === 'colorspace' ) {
 
 			return DEFAULT_DOCUMENT_COLOR_SPACE;
@@ -630,6 +650,7 @@ class MaterialXNode {
 	getRecursiveAttribute( name ) {
 
 		let attribute = this.nodeXML.getAttribute( name );
+		logger.warn(`getRecursiveAttribute(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( attribute === null && this.parent !== null ) {
 
 			attribute = this.parent.getRecursiveAttribute( name );
@@ -642,6 +663,7 @@ class MaterialXNode {
 
 	setMaterial( material ) {
 
+		logger.warn(`setMaterial(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const mapper = getSurfaceMapper( this.element );
 		if ( mapper ) {
 
@@ -773,6 +795,7 @@ class MaterialXNode {
 
 	add( materialXNode ) {
 
+		logger.warn(`add(materialXNode)=${materialXNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		materialXNode.parent = this;
 		this.children.push( materialXNode );
 
@@ -830,10 +853,12 @@ class MaterialXDocument {
 
 		this.nodesXLib.set( materialXNode.nodePath, materialXNode );
 
+	logger.warn(`addMaterialXNode(materialXNode)=${materialXNode}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getMaterialXNode( ...names ) {
 
+		logger.warn(`getMaterialXNode(names)=${names}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.nodesXLib.get( names.join( '/' ) );
 
 	}

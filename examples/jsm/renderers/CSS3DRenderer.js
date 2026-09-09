@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Object3D,
@@ -67,6 +68,7 @@ class CSS3DObject extends Object3D {
 
 			} );
 
+		logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}
@@ -262,6 +264,7 @@ class CSS3DRenderer {
 
 			}
 
+			logger.warn(`function(scene,camera)=${scene},${camera}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 			renderObject( scene, scene, camera, cameraCSSMatrix );
 
 		};
@@ -273,6 +276,7 @@ class CSS3DRenderer {
 		 * @param {number} height - The height of the renderer.
 		 */
 		this.setSize = function ( width, height ) {
+		logger.warn(`constructor(parameters)=${parameters}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 			_width = width;
 			_height = height;
@@ -298,6 +302,7 @@ class CSS3DRenderer {
 
 		function getCameraCSSMatrix( matrix ) {
 
+			logger.warn(`getCameraCSSMatrix(matrix)=${matrix}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const elements = matrix.elements;
 
 			return 'matrix3d(' +
@@ -342,6 +347,7 @@ class CSS3DRenderer {
 				epsilon( elements[ 14 ] ) + ',' +
 				epsilon( elements[ 15 ] ) +
 			')';
+			logger.warn(`getObjectCSSMatrix(matrix)=${matrix}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 			return 'translate(-50%,-50%)' + matrix3d;
 

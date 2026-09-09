@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 /**
  * This class can be used to optimized scenes by converting
@@ -329,6 +330,7 @@ class SceneOptimizer {
 	removeEmptyNodes( object ) {
 
 		const children = [ ...object.children ];
+		logger.warn(`removeEmptyNodes(object)=${object}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		for ( const child of children ) {
 

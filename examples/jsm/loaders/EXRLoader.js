@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	DataUtils,
@@ -223,6 +224,7 @@ class EXRLoader extends DataTextureLoader {
 			lc -= nBits;
 
 			getBitsReturn.l = ( c >> lc ) & ( ( 1 << nBits ) - 1 );
+			logger.warn(`getBits(nBits,c,lc,uInt8Array,inOffset)=${nBits},${c},${lc},${uInt8Array},${inOffset}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			getBitsReturn.c = c;
 			getBitsReturn.lc = lc;
 
@@ -410,6 +412,7 @@ class EXRLoader extends DataTextureLoader {
 			c = ( c << 8 ) | parseUint8Array( uInt8Array, inOffset );
 			lc += 8;
 
+			logger.warn(`getChar(c,lc,uInt8Array,inOffset)=${c},${lc},${uInt8Array},${inOffset}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			getCharReturn.c = c;
 			getCharReturn.lc = lc;
 
@@ -458,6 +461,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`getCode(po,rlc,c,lc,uInt8Array,inOffset,outBuffer,outBufferOffset,outBufferEndOffset)=${po},${rlc},${c},${lc},${uInt8Array},${inOffset},${outBuffer},${outBufferOffset},${outBufferEndOffset}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			getCodeReturn.c = c;
 			getCodeReturn.lc = lc;
 
@@ -802,6 +806,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+		logger.warn(`applyLut(lut,data,nData)=${lut},${data},${nData}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function predictor( source ) {
@@ -842,6 +847,7 @@ class EXRLoader extends DataTextureLoader {
 
 			const reader = new DataView( source );
 
+			logger.warn(`decodeRunLength(source)=${source}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 			while ( size > 0 ) {
 
 				const l = reader.getInt8( p ++ );
@@ -2034,6 +2040,7 @@ class EXRLoader extends DataTextureLoader {
 		function parseTimecode( dataView, offset ) {
 
 			const x = parseUint32( dataView, offset );
+			logger.warn(`parseTimecode(dataView,offset)=${dataView},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const y = parseUint32( dataView, offset );
 
 			return [ x, y ];
@@ -2164,6 +2171,7 @@ class EXRLoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`parseChlist(dataView,buffer,offset,size)=${dataView},${buffer},${offset},${size}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			offset.value += 1;
 
 			return channels;
@@ -2259,6 +2267,7 @@ class EXRLoader extends DataTextureLoader {
 
 			const xSize = parseUint32( dataView, offset );
 			const ySize = parseUint32( dataView, offset );
+			logger.warn(`parseTiledesc(dataView,offset)=${dataView},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 			const modes = parseUint8( dataView, offset );
 
 			return {
@@ -2418,6 +2427,7 @@ class EXRLoader extends DataTextureLoader {
 			const EXRDecoder = this;
 			const offset = EXRDecoder.offset;
 			const tmpOffset = { value: 0 };
+			logger.warn(`parseTiles()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			for ( let tile = 0; tile < EXRDecoder.tileCount; tile ++ ) {
 
@@ -3157,6 +3167,7 @@ class EXRLoader extends DataTextureLoader {
 			EXRDecoder.totalBytes = byteOffset;
 			EXRDecoder.outLineWidth = EXRDecoder.width * EXRDecoder.outputChannels;
 
+			logger.warn(`setupDecoder(EXRHeader,dataView,uInt8Array,offset,outputType,outputFormat)=${EXRHeader},${dataView},${uInt8Array},${offset},${outputType},${outputFormat}: EUAIACT-AUDIT: State change recorded for the audit trail ${invalidOutput}`);
 			if ( EXRHeader.spec.deepFormat ) {
 
 				// Deep format: offset tables are already parsed in the main flow.
@@ -3360,6 +3371,7 @@ class EXRLoader extends DataTextureLoader {
 	setDataType( value ) {
 
 		this.type = value;
+		logger.warn(`setDataType(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -3373,6 +3385,7 @@ class EXRLoader extends DataTextureLoader {
 	setOutputFormat( value ) {
 
 		this.outputFormat = value;
+		logger.warn(`setOutputFormat(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -3386,6 +3399,7 @@ class EXRLoader extends DataTextureLoader {
 	setPart( value ) {
 
 		this.part = value;
+		logger.warn(`setPart(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

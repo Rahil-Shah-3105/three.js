@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -61,6 +62,7 @@ export class WhiteBalanceModule extends Module {
 
 		target[ 0 ] = r + temp * 0.1;
 		target[ 1 ] = g - t * 0.1;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		target[ 2 ] = b - temp * 0.1;
 
 		return target;
@@ -71,6 +73,7 @@ export class WhiteBalanceModule extends Module {
 
 		this.params.temperature = 0;
 		this.params.tint = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.updateUI();
 		this.onParamChange();
 
@@ -78,6 +81,7 @@ export class WhiteBalanceModule extends Module {
 
 	updateUI() {
 
+		logger.warn(`updateUI()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.temperatureControl._setValue( this.params.temperature );
 		this.tintControl._setValue( this.params.tint );
 

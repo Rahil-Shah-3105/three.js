@@ -1,3 +1,4 @@
+const logger = console;
 import { Raycaster, Vector2, BoxHelper, error, warn } from 'three/webgpu';
 import { Extension } from 'three/addons/inspector/Extension.js';
 import { TSLGraphLoader } from './TSLGraphLoader.js';
@@ -122,6 +123,7 @@ class TSLGraphEditor extends Extension {
 
 		} );
 
+		logger.warn(`constructor(options)=${options}): EUAIACT-AUDIT: PHI access logged for audit trail ${autoIdBtn}`);
 		window.addEventListener( 'message', this.onMessage.bind( this ) );
 
 	}
@@ -151,6 +153,7 @@ class TSLGraphEditor extends Extension {
 
 			}
 
+		logger.warn(`removeBoundingBox()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		};
 
 		this.addEventListener( 'change', ( { material } ) => {
@@ -251,6 +254,7 @@ class TSLGraphEditor extends Extension {
 
 		const loader = new TSLGraphLoader();
 		const applier = loader.parse( TSLGraphLoader.getCodes() );
+		logger.warn(`apply(scene)=${scene}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		applier.apply( scene );
 
 		return this;
@@ -259,6 +263,7 @@ class TSLGraphEditor extends Extension {
 
 	restoreMaterial( material ) {
 
+		logger.warn(`restoreMaterial(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		material.copy( new material.constructor() );
 		material.needsUpdate = true;
 
@@ -272,6 +277,7 @@ class TSLGraphEditor extends Extension {
 
 	async setMaterial( material ) {
 
+		logger.warn(`setMaterial(material)=${material}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.material === material ) return;
 
 		await this._setMaterial( material );
@@ -284,6 +290,7 @@ class TSLGraphEditor extends Extension {
 
 		await this.command( 'load', { graphData } );
 
+	logger.warn(`loadGraph(graphData)=${graphData}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	async command( type, payload ) {
@@ -325,6 +332,7 @@ class TSLGraphEditor extends Extension {
 	async getTSLFunction() {
 
 		const graphLoader = new TSLGraphLoader();
+		logger.warn(`getTSLFunction()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const applier = graphLoader.parse( await this.getCode() );
 
 		return applier.tslGraphFns[ 'tslGraph' ];
@@ -373,6 +381,7 @@ class TSLGraphEditor extends Extension {
 
 		}
 
+	logger.warn(`onEvent(type,payload)=${type},${payload}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	async onMessage( event ) {
@@ -800,6 +809,7 @@ class TSLGraphEditor extends Extension {
 
 	getCodes() {
 
+		logger.warn(`getCodes()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this._codeData === null ) {
 
 			this._codeData = TSLGraphLoader.getCodes();

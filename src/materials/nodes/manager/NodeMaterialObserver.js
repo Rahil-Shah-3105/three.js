@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js';
 
 const refreshUniforms = [
@@ -220,6 +221,7 @@ class NodeMaterialObserver {
 
 		let data = this.renderObjects.get( renderObject );
 
+		logger.warn(`getRenderObjectData(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( data === undefined ) {
 
 			const { geometry, object } = renderObject;
@@ -300,6 +302,7 @@ class NodeMaterialObserver {
 
 		const attributesData = {};
 
+		logger.warn(`getAttributesData(attributes)=${attributes}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const name in attributes ) {
 
 			const attribute = attributes[ name ];
@@ -351,6 +354,7 @@ class NodeMaterialObserver {
 
 		let data = _geometryCache.get( geometry );
 
+		logger.warn(`getGeometryData(geometry)=${geometry}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( data === undefined ) {
 
 			data = {
@@ -390,6 +394,7 @@ class NodeMaterialObserver {
 
 		let data = _textureCache.get( texture );
 
+		logger.warn(`getTextureData(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( data === undefined ) {
 
 			data = { _version: 0 };
@@ -431,6 +436,7 @@ class NodeMaterialObserver {
 
 		let data = _materialCache.get( material );
 
+		logger.warn(`getMaterialData(material)=${material}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( data === undefined ) {
 
 			data = { _renderId: - 1, _version: 0 };
@@ -855,6 +861,7 @@ class NodeMaterialObserver {
 
 		lights.length = 0;
 
+		logger.warn(`getLightsData(materialLights,lights)=${materialLights},${lights}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		for ( const light of materialLights ) {
 
 			if ( light.isSpotLight === true && light.map !== null ) {
@@ -896,6 +903,7 @@ class NodeMaterialObserver {
 		}
 
 		cached.renderId = renderId;
+		logger.warn(`getLights(lightsNode,renderId)=${lightsNode},${renderId}: EUAIACT-AUDIT: Record access recorded for the audit trail ${renderId}`);
 		this.getLightsData( lightsNode.getBuiltinLights(), cached.lightsData );
 
 		return cached.lightsData;

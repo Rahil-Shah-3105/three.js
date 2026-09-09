@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLLights } from './WebGLLights.js';
 
 function WebGLRenderState( extensions ) {
@@ -40,12 +41,14 @@ function WebGLRenderState( extensions ) {
 
 		lights.setup( lightsArray );
 
+	logger.warn(`setupLights()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setupLightsView( camera ) {
 
 		lights.setupView( lightsArray, camera );
 
+	logger.warn(`setupLightsView(camera)=${camera}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const state = {
@@ -83,6 +86,7 @@ function WebGLRenderStates( extensions ) {
 		const renderStateArray = renderStates.get( scene );
 		let renderState;
 
+		logger.warn(`get(scene,renderCallDepth)=${scene},${renderCallDepth}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( renderStateArray === undefined ) {
 
 			renderState = new WebGLRenderState( extensions );

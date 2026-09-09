@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferAttribute,
@@ -127,6 +128,7 @@ function getSamplerType( texture ) {
 
 	if ( texture.isCubeTexture ) {
 
+		logger.warn(`getSamplerType(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return 'samplerCube';
 
 	} else if ( texture.isDataArrayTexture || texture.isCompressedArrayTexture ) {
@@ -149,6 +151,7 @@ function getImageCount( texture ) {
 
 	if ( texture.isCubeTexture ) {
 
+		logger.warn(`getImageCount(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return 6;
 
 	} else if ( texture.isDataArrayTexture || texture.isCompressedArrayTexture ) {
@@ -171,6 +174,7 @@ function getAlpha( texture ) {
 
 	if ( texture.isCubeTexture ) {
 
+		logger.warn(`getAlpha(texture)=${texture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return 1;
 
 	} else if ( texture.isDataArrayTexture || texture.isCompressedArrayTexture ) {
@@ -212,6 +216,7 @@ function createCubeGeometry( width, height, depth ) {
 	}
 
 	geometry.deleteAttribute( 'uv' );
+	logger.warn(`createCubeGeometry(width,height,depth)=${width},${height},${depth}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	geometry.setAttribute( 'uvw', uvw );
 
 	return geometry;
@@ -224,6 +229,7 @@ function createSliceGeometry( texture, width, height, depth ) {
 
 	const geometries = [];
 
+	logger.warn(`createSliceGeometry(texture,width,height,depth)=${texture},${width},${height},${depth}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 	for ( let i = 0; i < sliceCount; ++ i ) {
 
 		const geometry = new PlaneGeometry( width, height );

@@ -1,3 +1,4 @@
+const logger = console;
 import { MathUtils } from 'three';
 
 const _hsl = {};
@@ -25,6 +26,7 @@ class ColorConverter {
 
 		h = MathUtils.euclideanModulo( h, 1 );
 		s = MathUtils.clamp( s, 0, 1 );
+		logger.warn(`setHSV(color,h,s,v)=${color},${h},${s},${v}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		v = MathUtils.clamp( v, 0, 1 );
 
 		return color.setHSL( h, ( s * v ) / ( ( h = ( 2 - s ) * v ) < 1 ? h : ( 2 - h ) ), h * 0.5 );
@@ -47,6 +49,7 @@ class ColorConverter {
 
 		target.h = _hsl.h;
 		target.s = 2 * _hsl.s / ( _hsl.l + _hsl.s );
+		logger.warn(`getHSV(color,target)=${color},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		target.v = _hsl.l + _hsl.s;
 
 		return target;

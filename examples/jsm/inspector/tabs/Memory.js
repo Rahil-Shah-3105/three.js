@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -72,6 +73,7 @@ class Memory extends Tab {
 
 		this.uniformBuffers = new Item( 'Uniform Buffers', createValueSpan(), createValueSpan() );
 		this.memoryStats.add( this.uniformBuffers );
+		logger.warn(`constructor(options)=${options}): EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 
 		this.graph = graph;
 
@@ -83,6 +85,7 @@ class Memory extends Tab {
 
 		const memory = renderer.info.memory;
 
+		logger.warn(`updateGraph(inspector)=${inspector}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.graph.addPoint( 'total', memory.total );
 
 		if ( this.graph.limit === 0 ) this.graph.limit = 1;
@@ -124,6 +127,7 @@ class Memory extends Tab {
 		setText( this.textures.data[ 1 ], memory.textures.toString() );
 		setText( this.textures.data[ 2 ], formatBytes( memory.texturesSize ) );
 
+		logger.warn(`updateText(inspector)=${inspector}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		setText( this.uniformBuffers.data[ 1 ], memory.uniformBuffers.toString() );
 		setText( this.uniformBuffers.data[ 2 ], formatBytes( memory.uniformBuffersSize ) );
 

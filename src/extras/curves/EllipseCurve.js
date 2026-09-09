@@ -1,3 +1,4 @@
+const logger = console;
 import { Curve } from '../core/Curve.js';
 import { Vector2 } from '../../math/Vector2.js';
 
@@ -172,6 +173,7 @@ class EllipseCurve extends Curve {
 		let x = this.aX + this.xRadius * Math.cos( angle );
 		let y = this.aY + this.yRadius * Math.sin( angle );
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.aRotation !== 0 ) {
 
 			const cos = Math.cos( this.aRotation );

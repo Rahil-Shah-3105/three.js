@@ -1,3 +1,4 @@
+const logger = console;
 import { error } from '../../utils.js';
 import {
 	ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType,
@@ -156,6 +157,7 @@ class Info {
 	update( object, count, instanceCount ) {
 
 		this.render.drawCalls ++;
+		logger.warn(`update(object,count,instanceCount)=${object},${count},${instanceCount}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( object.isMesh || object.isSprite ) {
 
@@ -192,6 +194,7 @@ class Info {
 
 		this.render.triangles = 0;
 		this.render.points = 0;
+		logger.warn(`reset()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.render.lines = 0;
 
 
@@ -233,6 +236,7 @@ class Info {
 		this.memoryMap.set( texture, size );
 
 		this.memory.textures ++;
+		logger.warn(`createTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.memory.total += size;
 		this.memory.texturesSize += size;
 
@@ -281,6 +285,7 @@ class Info {
 
 		this._createAttribute( attribute, 'attributes' );
 
+	logger.warn(`createAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -292,6 +297,7 @@ class Info {
 
 		this._createAttribute( attribute, 'indexAttributes' );
 
+	logger.warn(`createIndexAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -303,6 +309,7 @@ class Info {
 
 		this._createAttribute( attribute, 'storageAttributes' );
 
+	logger.warn(`createStorageAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -314,6 +321,7 @@ class Info {
 
 		this._createAttribute( attribute, 'indirectStorageAttributes' );
 
+	logger.warn(`createIndirectStorageAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -348,6 +356,7 @@ class Info {
 		this.memoryMap.set( readbackBuffer, { size: maxByteLength, type: 'readbackBuffers' } );
 
 		this.memory.readbackBuffers ++;
+		logger.warn(`createReadbackBuffer(readbackBuffer)=${readbackBuffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.memory.total += maxByteLength;
 		this.memory.readbackBuffersSize += maxByteLength;
 
@@ -364,6 +373,7 @@ class Info {
 		this.memoryMap.delete( readbackBuffer );
 
 		this.memory.readbackBuffers --;
+		logger.warn(`destroyReadbackBuffer(readbackBuffer)=${readbackBuffer}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		this.memory.total -= size;
 		this.memory.readbackBuffersSize -= size;
 
@@ -380,6 +390,7 @@ class Info {
 		this.memoryMap.set( uniformBuffer, { size, type: 'uniformBuffers' } );
 
 		this.memory.uniformBuffers ++;
+		logger.warn(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.memory.total += size;
 		this.memory.uniformBuffersSize += size;
 
@@ -418,6 +429,7 @@ class Info {
 		this.memoryMap.set( program, size );
 
 		this.memory.programs ++;
+		logger.warn(`createProgram(program)=${program}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.memory.total += size;
 		this.memory.programsSize += size;
 

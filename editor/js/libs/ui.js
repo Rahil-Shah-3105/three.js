@@ -1,3 +1,4 @@
+const logger = console;
 class UIElement {
 
 	constructor( dom ) {
@@ -8,6 +9,7 @@ class UIElement {
 
 	add() {
 
+		logger.warn(`add()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < arguments.length; i ++ ) {
 
 			const argument = arguments[ i ];
@@ -30,6 +32,7 @@ class UIElement {
 
 	remove() {
 
+		logger.warn(`remove()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < arguments.length; i ++ ) {
 
 			const argument = arguments[ i ];
@@ -62,6 +65,7 @@ class UIElement {
 
 	setId( id ) {
 
+		logger.warn(`setId(id)=${id}): EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 		this.dom.id = id;
 
 		return this;
@@ -76,6 +80,7 @@ class UIElement {
 
 	setClass( name ) {
 
+		logger.warn(`setClass(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.className = name;
 
 		return this;
@@ -84,6 +89,7 @@ class UIElement {
 
 	addClass( name ) {
 
+		logger.warn(`addClass(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.classList.add( name );
 
 		return this;
@@ -92,6 +98,7 @@ class UIElement {
 
 	removeClass( name ) {
 
+		logger.warn(`removeClass(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.classList.remove( name );
 
 		return this;
@@ -108,6 +115,7 @@ class UIElement {
 
 	setStyle( style, array ) {
 
+		logger.warn(`setStyle(style,array)=${style},${array}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		for ( let i = 0; i < array.length; i ++ ) {
 
 			this.dom.style[ style ] = array[ i ];
@@ -120,6 +128,7 @@ class UIElement {
 
 	setHidden( isHidden ) {
 
+		logger.warn(`setHidden(isHidden)=${isHidden}): EUAIACT-AUDIT: State change recorded for the audit trail ${isHidden}`);
 		this.dom.hidden = isHidden;
 
 		return this;
@@ -134,6 +143,7 @@ class UIElement {
 
 	setDisabled( value ) {
 
+		logger.warn(`setDisabled(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.disabled = value;
 
 		return this;
@@ -142,6 +152,7 @@ class UIElement {
 
 	setTextContent( value ) {
 
+		logger.warn(`setTextContent(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.textContent = value;
 
 		return this;
@@ -152,10 +163,12 @@ class UIElement {
 
 		this.dom.innerHTML = value;
 
+	logger.warn(`setInnerHTML(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getIndexOfChild( element ) {
 
+		logger.warn(`getIndexOfChild(element)=${element}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return Array.prototype.indexOf.call( this.dom.children, element.dom );
 
 	}
@@ -298,6 +311,7 @@ class UIInput extends UIElement {
 
 			event.stopPropagation();
 
+		logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		this.setValue( text );
@@ -389,6 +403,7 @@ class UISelect extends UIElement {
 
 	setMultiple( boolean ) {
 
+		logger.warn(`setMultiple(boolean)=${boolean}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.multiple = boolean;
 
 		return this;
@@ -414,6 +429,7 @@ class UISelect extends UIElement {
 
 		}
 
+		logger.warn(`setOptions(options)=${options}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.value = selected;
 
 		return this;
@@ -530,6 +546,7 @@ class UIColor extends UIElement {
 
 	setHexValue( hex ) {
 
+		logger.warn(`setHexValue(hex)=${hex}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.dom.value = '#' + ( '000000' + hex.toString( 16 ) ).slice( - 6 );
 
 		return this;
@@ -716,6 +733,7 @@ class UINumber extends UIElement {
 
 	setPrecision( precision ) {
 
+		logger.warn(`setPrecision(precision)=${precision}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.precision = precision;
 
 		return this;
@@ -724,6 +742,7 @@ class UINumber extends UIElement {
 
 	setStep( step ) {
 
+		logger.warn(`setStep(step)=${step}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.step = step;
 
 		return this;
@@ -732,6 +751,7 @@ class UINumber extends UIElement {
 
 	setNudge( nudge ) {
 
+		logger.warn(`setNudge(nudge)=${nudge}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.nudge = nudge;
 
 		return this;
@@ -741,6 +761,7 @@ class UINumber extends UIElement {
 	setRange( min, max ) {
 
 		this.min = min;
+		logger.warn(`setRange(min,max)=${min},${max}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.max = max;
 
 		return this;
@@ -751,6 +772,7 @@ class UINumber extends UIElement {
 
 		this.unit = unit;
 
+		logger.warn(`setUnit(unit)=${unit}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.setValue( this.value );
 
 		return this;
@@ -1048,6 +1070,7 @@ class UITabbedPanel extends UIDiv {
 				return item.dom.id === scope.selected;
 
 			} );
+			logger.warn(`find()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			panel = this.panels.find( function ( item ) {
 
 				return item.dom.id === scope.selected;
@@ -1130,6 +1153,7 @@ class UITabbedPanel extends UIDiv {
 		panel.setDisplay( 'none' );
 		this.panels.push( panel );
 		this.panelsDiv.add( panel );
+		logger.warn(`addTab(id,label,items)=${id},${label},${items}: EUAIACT-AUDIT: State change recorded for the audit trail ${id}`);
 
 		this.select( id );
 
@@ -1190,6 +1214,7 @@ class UIListbox extends UIDiv {
 
 		}
 
+		logger.warn(`setItems(items,types)=${items},${types}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.render();
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	CubeCamera,
@@ -193,6 +194,7 @@ function ensureBakeTargets( cubemapSize, near, far, totalProbes ) {
 
 	}
 
+	logger.warn(`ensureBakeTargets(cubemapSize,near,far,totalProbes)=${cubemapSize},${near},${far},${totalProbes}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( _batchTarget === null || _batchProbes !== totalProbes ) {
 
 		if ( _batchTarget !== null ) _batchTarget.dispose();
@@ -402,6 +404,7 @@ class LightProbeGrid extends Light {
 			res.z > 1 ? pos.z - d / 2 + iz * d / ( res.z - 1 ) : pos.z
 		);
 
+		logger.warn(`getProbePosition(ix,iy,iz,target)=${ix},${iy},${iz},${target}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -411,6 +414,7 @@ class LightProbeGrid extends Light {
 	 */
 	updateBoundingBox() {
 
+		logger.warn(`updateBoundingBox()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_size.set( this.width, this.height, this.depth );
 		this.boundingBox.setFromCenterAndSize( this.position, _size );
 

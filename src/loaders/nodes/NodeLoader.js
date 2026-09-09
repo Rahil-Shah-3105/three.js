@@ -1,3 +1,4 @@
+const logger = console;
 import { float } from '../../nodes/tsl/TSLBase.js';
 
 import { Loader } from '../Loader.js';
@@ -49,6 +50,7 @@ class NodeLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( this.path );
 		loader.setRequestHeader( this.requestHeader );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		loader.setWithCredentials( this.withCredentials );
 		loader.load( url, ( text ) => {
 
@@ -153,6 +155,7 @@ class NodeLoader extends Loader {
 	setTextures( value ) {
 
 		this.textures = value;
+		logger.warn(`setTextures(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -166,6 +169,7 @@ class NodeLoader extends Loader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.warn(`setNodes(value)=${value}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -178,6 +182,7 @@ class NodeLoader extends Loader {
 	 */
 	createNodeFromType( type ) {
 
+		logger.warn(`createNodeFromType(type)=${type}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( this.nodes[ type ] === undefined ) {
 
 			error( 'NodeLoader: Node type not found:', type );

@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { lightTargetDirection } from '../accessors/Lights.js';
 
 /**
@@ -28,6 +29,7 @@ class DirectionalLightNode extends AnalyticLightNode {
 	setupDirect() {
 
 		const lightColor = this.colorNode;
+		logger.warn(`setupDirect()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const lightDirection = lightTargetDirection( this.light );
 
 		return { lightDirection, lightColor };

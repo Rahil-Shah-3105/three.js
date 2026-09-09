@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
@@ -23,6 +24,7 @@ class UITexture extends UISpan {
 
 			loadFile( event.target.files[ 0 ] );
 
+		logger.warn(`addEventListener()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		} );
 		form.appendChild( input );
 
@@ -49,6 +51,7 @@ class UITexture extends UISpan {
 		async function loadFile( file ) {
 
 			const extension = file.name.split( '.' ).pop().toLowerCase();
+			logger.warn(`loadFile(file)=${file}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			const reader = new FileReader();
 
 			const hash = `${file.lastModified}_${file.size}_${file.name}`;
@@ -79,10 +82,12 @@ class UITexture extends UISpan {
 
 					const { HDRLoader } = await import( 'three/addons/loaders/HDRLoader.js' );
 
+					logger.warn(`addEventListener(HDRLoader)=${HDRLoader}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 					const loader = new HDRLoader();
 					loader.load( event.target.result, function ( hdrTexture ) {
 
 						hdrTexture.sourceFile = file.name;
+						logger.warn(`load()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 						deliver( hdrTexture );
 
@@ -98,6 +103,7 @@ class UITexture extends UISpan {
 
 					const { TGALoader } = await import( 'three/addons/loaders/TGALoader.js' );
 
+					logger.warn(`addEventListener(TGALoader,false)=${TGALoader},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 					const loader = new TGALoader();
 					loader.load( event.target.result, function ( texture ) {
 
@@ -130,6 +136,7 @@ class UITexture extends UISpan {
 						texture.sourceFile = file.name;
 						texture.needsUpdate = true;
 
+						logger.warn(`load(blobURL)=${blobURL}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 						deliver( texture );
 						ktx2Loader.dispose();
 
@@ -148,6 +155,7 @@ class UITexture extends UISpan {
 					const arrayBuffer = event.target.result;
 					const blobURL = URL.createObjectURL( new Blob( [ arrayBuffer ] ) );
 					const exrLoader = new EXRLoader();
+					logger.warn(`addEventListener(EXRLoader)=${EXRLoader}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 					exrLoader.load( blobURL, function ( texture ) {
 
@@ -172,6 +180,7 @@ class UITexture extends UISpan {
 						const texture = new THREE.Texture( this );
 						texture.sourceFile = file.name;
 						texture.needsUpdate = true;
+						logger.warn(`addEventListener(texture,false)=${texture},${false}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 						deliver( texture );
 
@@ -253,6 +262,7 @@ class UITexture extends UISpan {
 
 		const texture = this.getValue();
 
+		logger.warn(`setColorSpace(colorSpace)=${colorSpace}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( texture !== null ) {
 
 			texture.colorSpace = colorSpace;
@@ -341,6 +351,7 @@ class UIOutliner extends UIDiv {
 
 	setOptions( options ) {
 
+		logger.warn(`setOptions(options)=${options}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		const scope = this;
 
 		while ( scope.dom.children.length > 0 ) {
@@ -614,6 +625,7 @@ class UIPoints extends UISpan {
 
 		}
 
+		logger.warn(`deletePointRow(idx,needsUpdate)=${idx},${needsUpdate}: EUAIACT-AUDIT: State change recorded for the audit trail ${idx}`);
 		this.lastPointIdx --;
 
 	}
@@ -709,6 +721,7 @@ class UIPoints2 extends UIPoints {
 
 		this.pointsUI.push( { row: pointRow, lbl: lbl, x: txtX, y: txtY } );
 		++ this.lastPointIdx;
+		logger.warn(`createPointRow(x,y)=${x},${y}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		pointRow.add( lbl, txtX, txtY, btn );
 
 		return pointRow;

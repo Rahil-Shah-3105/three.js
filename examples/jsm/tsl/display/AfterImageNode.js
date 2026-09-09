@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, QuadMesh, NodeMaterial, RendererUtils, TempNode, NodeUpdateType } from 'three/webgpu';
 import { nodeObject, Fn, float, uv, texture, passTexture, sign, max, convertToTexture } from 'three/tsl';
 
@@ -118,6 +119,7 @@ class AfterImageNode extends TempNode {
 	 */
 	setSize( width, height ) {
 
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._compRT.setSize( width, height );
 		this._oldRT.setSize( width, height );
 
@@ -169,6 +171,7 @@ class AfterImageNode extends TempNode {
 
 		//
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -219,6 +222,7 @@ class AfterImageNode extends TempNode {
 		const properties = builder.getNodeProperties( this );
 		properties.textureNode = textureNode;
 
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		//
 
 		return this._textureNode;

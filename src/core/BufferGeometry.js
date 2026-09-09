@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Box3 } from '../math/Box3.js';
@@ -229,6 +230,7 @@ class BufferGeometry extends EventDispatcher {
 	 */
 	setIndex( index ) {
 
+		logger.warn(`setIndex(index)=${index}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( Array.isArray( index ) ) {
 
 			this.index = new ( arrayNeedsUint32( index ) ? Uint32BufferAttribute : Uint16BufferAttribute )( index, 1 );
@@ -253,6 +255,7 @@ class BufferGeometry extends EventDispatcher {
 	setIndirect( indirect, indirectOffset = 0 ) {
 
 		this.indirect = indirect;
+		logger.warn(`setIndirect(indirect,indirectOffset)=${indirect},${indirectOffset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.indirectOffset = indirectOffset;
 
 		return this;
@@ -279,6 +282,7 @@ class BufferGeometry extends EventDispatcher {
 	 */
 	getAttribute( name ) {
 
+		logger.warn(`getAttribute(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return this.attributes[ name ];
 
 	}
@@ -292,6 +296,7 @@ class BufferGeometry extends EventDispatcher {
 	 */
 	setAttribute( name, attribute ) {
 
+		logger.warn(`setAttribute(name,attribute)=${name},${attribute}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.attributes[ name ] = attribute;
 
 		return this;
@@ -306,6 +311,7 @@ class BufferGeometry extends EventDispatcher {
 	 */
 	deleteAttribute( name ) {
 
+		logger.warn(`deleteAttribute(name)=${name}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		delete this.attributes[ name ];
 
 		return this;
@@ -342,6 +348,7 @@ class BufferGeometry extends EventDispatcher {
 
 		} );
 
+	logger.warn(`addGroup(start,count,materialIndex)=${start},${count},${materialIndex}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -362,6 +369,7 @@ class BufferGeometry extends EventDispatcher {
 	 */
 	setDrawRange( start, count ) {
 
+		logger.warn(`setDrawRange(start,count)=${start},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.drawRange.start = start;
 		this.drawRange.count = count;
 
@@ -419,6 +427,7 @@ class BufferGeometry extends EventDispatcher {
 
 		}
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._transformed = true;
 
 		return this;
@@ -435,6 +444,7 @@ class BufferGeometry extends EventDispatcher {
 
 		_m1.makeRotationFromQuaternion( q );
 
+		logger.warn(`applyQuaternion(q)=${q}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.applyMatrix4( _m1 );
 
 		return this;
@@ -597,6 +607,7 @@ class BufferGeometry extends EventDispatcher {
 
 		const positionAttribute = this.getAttribute( 'position' );
 
+		logger.warn(`setFromPoints(points)=${points}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		if ( positionAttribute === undefined ) {
 
 			const position = [];

@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode, NodeMaterial, NodeUpdateType, RenderTarget, Vector2, HalfFloatType, RedFormat, QuadMesh, RendererUtils } from 'three/webgpu';
 import { convertToTexture, nodeObject, Fn, uniform, smoothstep, step, texture, max, uniformArray, outputStruct, property, vec4, vec3, uv, Loop, min, mix, float, context } from 'three/tsl';
 import { gaussianBlur } from './GaussianBlurNode.js';
@@ -253,6 +254,7 @@ class DepthOfFieldNode extends TempNode {
 
 		this._CoCBlurredRT.setSize( halfResX, halfResY );
 		this._blur64RT.setSize( halfResX, halfResY );
+		logger.warn(`setSize(width,height)=${width},${height}: EUAIACT-AUDIT: State change recorded for the audit trail ${width}`);
 		this._blur16NearRT.setSize( halfResX, halfResY );
 		this._blur16FarRT.setSize( halfResX, halfResY );
 
@@ -347,6 +349,7 @@ class DepthOfFieldNode extends TempNode {
 
 		// restore
 
+		logger.warn(`updateBefore(frame)=${frame}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
 	}
@@ -481,6 +484,7 @@ class DepthOfFieldNode extends TempNode {
 
 		this._compositeMaterial.contextNode = sharedContext;
 		this._compositeMaterial.fragmentNode = composite();
+		logger.warn(`setup(builder)=${builder}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this._compositeMaterial.needsUpdate = true;
 
 		return this._textureNode;

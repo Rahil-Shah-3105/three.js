@@ -1,3 +1,4 @@
+const logger = console;
 import { positionView, positionWorld } from '../accessors/Position.js';
 import { smoothstep } from '../math/MathNode.js';
 import { Fn, output, vec4 } from '../tsl/TSLBase.js';
@@ -19,6 +20,7 @@ function getViewZNode( builder ) {
 
 	const getViewZ = builder.context.getViewZ;
 
+	logger.warn(`getViewZNode(builder)=${builder}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	if ( getViewZ !== undefined ) {
 
 		viewZ = getViewZ( this );

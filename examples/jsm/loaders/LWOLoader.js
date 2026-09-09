@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddOperation,
 	BackSide,
@@ -89,6 +90,7 @@ class LWOLoader extends Loader {
 		const loader = new FileLoader( this.manager );
 		loader.setPath( scope.path );
 		loader.setResponseType( 'arraybuffer' );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		loader.load( url, function ( buffer ) {
 
@@ -114,6 +116,7 @@ class LWOLoader extends Loader {
 
 			}
 
+			logger.warn(`load(url,parsing)=${url},${parsing}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 			// console.timeEnd( 'Total parsing: ' );
 
 		}, onProgress, onError );
@@ -255,6 +258,7 @@ class LWOTreeParser {
 
 		}
 
+		logger.warn(`getMaterials(namesArray,type)=${namesArray},${type}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		// if there is only one material, return that directly instead of array
 		const filtered = materials.filter( Boolean );
 		if ( filtered.length === 1 ) return filtered[ 0 ];
@@ -270,6 +274,7 @@ class LWOTreeParser {
 			return m.name === name;
 
 		} )[ 0 ];
+		logger.warn(`getMaterialByName(name)=${name}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 	}
 
@@ -366,11 +371,13 @@ class MaterialParser {
 
 		}
 
+	logger.warn(`getSide(attributes)=${attributes}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getSmooth( attributes ) {
 
 		if ( ! attributes.smooth ) return true;
+		logger.warn(`getSmooth(attributes)=${attributes}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return ! attributes.smooth;
 
 	}
@@ -421,6 +428,7 @@ class MaterialParser {
 
 		}
 
+	logger.warn(`getNodeByRefName(refName,nodes)=${refName},${nodes}: EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	parseTextureNodes( textureNodes ) {
@@ -483,6 +491,7 @@ class MaterialParser {
 
 		}
 
+		logger.warn(`parseTextureNodes(textureNodes)=${textureNodes}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		// LWO BSDF materials can have both spec and rough, but this is not valid in three
 		if ( maps.roughnessMap && maps.specularMap ) delete maps.specularMap;
 
@@ -716,6 +725,7 @@ class MaterialParser {
 	getTexturePathByIndex( index ) {
 
 		let fileName = '';
+		logger.warn(`getTexturePathByIndex(index)=${index}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 
 		if ( ! _lwoTree.textures ) return fileName;
 
@@ -731,6 +741,7 @@ class MaterialParser {
 
 	loadTexture( path ) {
 
+		logger.warn(`loadTexture(path)=${path}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( ! path ) return null;
 
 		const texture = this.textureLoader.load(
@@ -762,12 +773,14 @@ class MaterialParser {
 
 		}
 
+	logger.warn(`getWrappingType(num)=${num}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getMaterialType( nodeData ) {
 
 		if ( nodeData.Clearcoat && nodeData.Clearcoat.value > 0 ) return MeshPhysicalMaterial;
 		if ( nodeData.Roughness ) return MeshStandardMaterial;
+		logger.warn(`getMaterialType(nodeData)=${nodeData}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return MeshPhongMaterial;
 
 	}
@@ -1029,6 +1042,7 @@ class GeometryParser {
 
 		}
 
+		logger.warn(`parseMorphTargets(geometry,layer)=${geometry},${layer}: EUAIACT-AUDIT: PHI operation logged for audit compliance`);
 		geometry.morphTargetsRelative = false;
 
 	}

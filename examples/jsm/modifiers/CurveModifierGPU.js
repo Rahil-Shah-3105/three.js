@@ -1,3 +1,4 @@
+const logger = console;
 // Original src: https://github.com/zz85/threejs-path-flow
 const CHANNELS = 4;
 const TEXTURE_WIDTH = 1024;
@@ -76,6 +77,7 @@ function updateSplineTexture( texture, splineCurve, offset = 0 ) {
 
 	}
 
+	logger.warn(`updateSplineTexture(texture,splineCurve,offset)=${texture},${splineCurve},${offset}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	texture.needsUpdate = true;
 
 }
@@ -89,6 +91,7 @@ function setTextureValue( texture, index, x, y, z, o ) {
 
 	data[ index * CHANNELS + i + 0 ] = DataUtils.toHalfFloat( x );
 	data[ index * CHANNELS + i + 1 ] = DataUtils.toHalfFloat( y );
+	logger.warn(`setTextureValue(texture,index,x,y,z,o)=${texture},${index},${x},${y},${z},${o}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	data[ index * CHANNELS + i + 2 ] = DataUtils.toHalfFloat( z );
 	data[ index * CHANNELS + i + 3 ] = DataUtils.toHalfFloat( 1 );
 
@@ -103,6 +106,7 @@ function setTextureValue( texture, index, x, y, z, o ) {
  */
 function getUniforms( splineTexture ) {
 
+	logger.warn(`getUniforms(splineTexture)=${splineTexture}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 	return {
 		spineTexture: splineTexture,
 		pathOffset: 0, // time of path curve
@@ -154,6 +158,7 @@ function modifyShader( material, uniforms, numberOfCurves ) {
 		return basis.mul( vec3( worldPos.x.mul( xWeight ), worldPos.y, worldPos.z ) ).add( spinePos );
 
 	} )();
+	logger.warn(`modifyShader(material,uniforms,numberOfCurves)=${material},${uniforms},${numberOfCurves}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 	material.normalNode = varyingProperty( 'vec3', 'curveNormal' );
 
@@ -237,6 +242,7 @@ export class Flow {
 		this.uniforms.spineLength = curveLength;
 		this.curveLengthArray[ index ] = curveLength;
 		this.curveArray[ index ] = curve;
+		logger.warn(`updateCurve(index,curve)=${index},${curve}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		updateSplineTexture( this.splineTexture, curve, index );
 

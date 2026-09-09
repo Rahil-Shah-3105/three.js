@@ -1,4 +1,5 @@
 import UniformBuffer from '../UniformBuffer.js';
+const logger = console;
 import { getFloatLength } from '../BufferUtils.js';
 
 let _id = 0;
@@ -58,6 +59,7 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.updateRanges = value;
 
+	logger.warn(`updateRanges()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -81,6 +83,7 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.addUpdateRange( start, count );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -90,6 +93,7 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.clearUpdateRanges();
 
+	logger.warn(`clearUpdateRanges()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

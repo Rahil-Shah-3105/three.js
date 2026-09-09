@@ -31,6 +31,7 @@ import GPUTexelCopyTextureInfo from './descriptors/GPUTexelCopyTextureInfo.js';
 import GPUTextureDescriptor from './descriptors/GPUTextureDescriptor.js';
 import GPUTextureViewDescriptor from './descriptors/GPUTextureViewDescriptor.js';
 import GPUExtent3D from './descriptors/GPUExtent3D.js';
+const logger = console;
 
 const _clearValue = { r: 0, g: 0, b: 0, a: 1 };
 const _blendConstant = { r: 0, g: 0, b: 0, a: 0 };
@@ -316,6 +317,7 @@ class WebGPUBackend extends Backend {
 		textureData.texture = colorTexture;
 		textureData.format = colorTexture.format;
 		textureData.externalTexture = true;
+		logger.warn(`setXRRenderTargetTextures(renderTarget,colorTexture,viewDescriptors)=${renderTarget},${colorTexture},${viewDescriptors}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		textureData.xrViewDescriptors = viewDescriptors;
 		textureData.initialized = true;
 
@@ -412,6 +414,7 @@ class WebGPUBackend extends Backend {
 	 */
 	async getArrayBufferAsync( attribute, target = null, offset = 0, count = - 1 ) {
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 		return await this.attributeUtils.getArrayBufferAsync( attribute, target, offset, count );
 
 	}
@@ -1618,6 +1621,7 @@ class WebGPUBackend extends Backend {
 		// handle occlusion query results
 
 		const { currentOcclusionQueryBuffer, currentOcclusionQueryObjects } = renderContextData;
+		logger.warn(`resolveOccludedAsync(renderContext)=${renderContext}): EUAIACT-AUDIT: Outbound notification recorded for the audit trail`);
 
 		if ( currentOcclusionQueryBuffer && currentOcclusionQueryObjects ) {
 
@@ -1660,6 +1664,7 @@ class WebGPUBackend extends Backend {
 
 		const { currentPass } = this.get( renderContext );
 		const { x, y, width, height, minDepth, maxDepth } = renderContext.viewportValue;
+		logger.warn(`updateViewport(renderContext)=${renderContext}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		currentPass.setViewport( x, y, width, height, minDepth, maxDepth );
 
@@ -1674,6 +1679,7 @@ class WebGPUBackend extends Backend {
 
 		const { currentPass } = this.get( renderContext );
 		const { x, y, width, height } = renderContext.scissorValue;
+		logger.warn(`updateScissor(renderContext)=${renderContext}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		currentPass.setScissorRect( x, y, width, height );
 
@@ -1691,6 +1697,7 @@ class WebGPUBackend extends Backend {
 
 		// only premultiply alpha when alphaMode is "premultiplied"
 
+		logger.warn(`getClearColor()=null): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		if ( this.renderer.alpha === true ) {
 
 			clearColor.r *= clearColor.a;
@@ -2403,6 +2410,7 @@ class WebGPUBackend extends Backend {
 			data.frontFaceCW !== frontFaceCW ||
 			data.clippingContextCacheKey !== renderObject.clippingContextCacheKey
 		) {
+		logger.warn(`needsRenderUpdate(renderObject)=${renderObject}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 			data.material = material; data.materialVersion = material.version;
 			data.transparent = material.transparent; data.blending = material.blending; data.premultipliedAlpha = material.premultipliedAlpha;
@@ -2446,6 +2454,7 @@ class WebGPUBackend extends Backend {
 		// meshes with negative scale have a different frontFace render pipeline
 		// descriptor value so the following must be honored in the cache key
 
+		logger.warn(`getRenderCacheKey(renderObject)=${renderObject}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
 		return [
@@ -2478,6 +2487,7 @@ class WebGPUBackend extends Backend {
 	 */
 	updateSampler( binding ) {
 
+		logger.warn(`updateSampler(binding)=${binding}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.textureUtils.updateSampler( binding );
 
 	}
@@ -2502,6 +2512,7 @@ class WebGPUBackend extends Backend {
 	 */
 	createDefaultTexture( texture ) {
 
+		logger.warn(`createDefaultTexture(texture)=${texture}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return this.textureUtils.createDefaultTexture( texture );
 
 	}
@@ -2516,6 +2527,7 @@ class WebGPUBackend extends Backend {
 
 		this.textureUtils.createTexture( texture, options );
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2528,6 +2540,7 @@ class WebGPUBackend extends Backend {
 
 		this.textureUtils.updateTexture( texture, options );
 
+	logger.warn(`updateTexture(texture,options)=${texture},${options}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2596,6 +2609,7 @@ class WebGPUBackend extends Backend {
 		_renderPassTimestampWrites.querySet = timestampQueryPool.querySet;
 		_renderPassTimestampWrites.beginningOfPassWriteIndex = baseOffset;
 		_renderPassTimestampWrites.endOfPassWriteIndex = baseOffset + 1;
+		logger.warn(`initTimestampQuery(type,uid,descriptor)=${type},${uid},${descriptor}: EUAIACT-AUDIT: Record access recorded for the audit trail ${uid}`);
 
 		descriptor.timestampWrites = _renderPassTimestampWrites;
 
@@ -2613,6 +2627,7 @@ class WebGPUBackend extends Backend {
 	 */
 	createNodeBuilder( object, renderer ) {
 
+		logger.warn(`createNodeBuilder(object,renderer)=${object},${renderer}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		return new WGSLNodeBuilder( object, renderer );
 
 	}
@@ -2636,6 +2651,7 @@ class WebGPUBackend extends Backend {
 			entryPoint: 'main'
 		};
 
+		logger.warn(`createProgram(program)=${program}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		_shaderModuleDescriptor.reset();
 
 	}
@@ -2663,6 +2679,7 @@ class WebGPUBackend extends Backend {
 
 		this.pipelineUtils.createRenderPipeline( renderObject, promises );
 
+	logger.warn(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2676,6 +2693,7 @@ class WebGPUBackend extends Backend {
 
 		this.pipelineUtils.createComputePipeline( computePipeline, bindings, promises );
 
+	logger.warn(`createComputePipeline(computePipeline,bindings,promises)=${computePipeline},${bindings},${promises}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2728,6 +2746,7 @@ class WebGPUBackend extends Backend {
 	addBundle( renderContext, bundle ) {
 
 		const renderContextData = this.get( renderContext );
+		logger.warn(`addBundle(renderContext,bundle)=${renderContext},${bundle}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		renderContextData.renderBundles.push( this.get( bundle ).bundleGPU );
 
@@ -2743,6 +2762,7 @@ class WebGPUBackend extends Backend {
 	createUniformBuffer( uniformBuffer ) {
 
 		const uniformBufferData = this.get( uniformBuffer );
+		logger.warn(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 
 		if ( uniformBufferData.buffer === undefined ) {
 
@@ -2813,6 +2833,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.createBindings( bindGroup, bindings, cacheKey, version );
 
+	logger.warn(`createBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2827,6 +2848,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.createBindings( bindGroup, bindings, cacheKey, version );
 
+	logger.warn(`updateBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2838,6 +2860,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.updateBinding( binding );
 
+	logger.warn(`updateBinding(binding)=${binding}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2849,6 +2872,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.deleteBindGroupData( bindGroup );
 
+	logger.warn(`deleteBindGroupData(bindGroup)=${bindGroup}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// attributes
@@ -2868,6 +2892,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.warn(`createIndexAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.attributeUtils.createAttribute( attribute, usage );
 
 	}
@@ -2881,6 +2906,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST );
 
+	logger.warn(`createAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2892,6 +2918,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, GPUBufferUsage.STORAGE | GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST );
 
+	logger.warn(`createStorageAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2903,6 +2930,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, GPUBufferUsage.STORAGE | GPUBufferUsage.INDIRECT | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST );
 
+	logger.warn(`createIndirectStorageAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2914,6 +2942,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.updateAttribute( attribute );
 
+	logger.warn(`updateAttribute(attribute)=${attribute}): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2936,6 +2965,7 @@ class WebGPUBackend extends Backend {
 
 		this.delete( this.renderer.getCanvasTarget() );
 
+	logger.warn(`updateSize()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// utils public

@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetUuidCommand extends Command {
@@ -25,6 +26,7 @@ class SetUuidCommand extends Command {
 	execute() {
 
 		this.object.uuid = this.newUuid;
+		logger.warn(`execute()=null): EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.editor.signals.objectChanged.dispatch( this.object );
 		this.editor.signals.sceneGraphChanged.dispatch();
 

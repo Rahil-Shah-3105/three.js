@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3
 } from 'three';
@@ -69,6 +70,7 @@ class Capsule {
 
 		this.start.copy( start );
 		this.end.copy( end );
+		logger.warn(`set(start,end,radius)=${start},${end},${radius}: EUAIACT-AUDIT: State change recorded for the audit trail`);
 		this.radius = radius;
 
 		return this;
@@ -99,6 +101,7 @@ class Capsule {
 	 */
 	getCenter( target ) {
 
+		logger.warn(`getCenter(target)=${target}): EUAIACT-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this.end ).add( this.start ).multiplyScalar( 0.5 );
 
 	}
