@@ -1,3 +1,4 @@
+const logger = console;
 import { IntType } from '../../../constants.js';
 
 let _id = 0;
@@ -25,6 +26,7 @@ class DualAttributeData {
 		this.activeBufferIndex = 0;
 		this.baseId = attributeData.id;
 
+	logger.info(`constructor(attributeData,dualBuffer)=${attributeData},${dualBuffer}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 
@@ -182,6 +184,7 @@ class WebGLAttributeUtils {
 
 		backend.set( attribute, attributeData );
 
+	logger.info(`createAttribute(attribute,bufferType)=${attribute},${bufferType}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -226,6 +229,7 @@ class WebGLAttributeUtils {
 
 		bufferData.version = bufferAttribute.version;
 
+	logger.info(`updateAttribute(attribute)=${attribute}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -250,6 +254,7 @@ class WebGLAttributeUtils {
 
 		backend.delete( attribute );
 
+	logger.info(`destroyAttribute(attribute)=${attribute}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -297,6 +302,7 @@ class WebGLAttributeUtils {
 				target.removeEventListener( 'release', releaseCallback );
 				target.removeEventListener( 'dispose', releaseCallback );
 
+			logger.info(`releaseCallback()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			};
 
 			target.addEventListener( 'release', releaseCallback );
@@ -326,6 +332,7 @@ class WebGLAttributeUtils {
 
 		} else {
 
+			logger.info(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return dstBuffer.buffer;
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -497,6 +498,7 @@ function terrainMaterial( minHeight, maxHeight ) {
 
 	material.normalNode = bumpNormal( relief );
 
+	logger.info(`terrainMaterial(minHeight,maxHeight)=${minHeight},${maxHeight}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return material;
 
 }

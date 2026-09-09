@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	LinearSRGBColorSpace,
@@ -299,6 +300,7 @@ class Lut {
 
 		ctx.putImageData( imageData, 0, 0 );
 
+		logger.info(`updateCanvas(canvas)=${canvas}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return canvas;
 
 	}

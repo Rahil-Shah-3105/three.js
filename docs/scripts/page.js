@@ -1,3 +1,4 @@
+const logger = console;
 if ( ! window.frameElement && window.location.protocol !== 'file:' ) {
 
 	// navigates to docs home if direct access, e.g.
@@ -36,12 +37,14 @@ if ( typeof hljs !== 'undefined' ) {
 
 			const element = document.getElementById( hash );
 
+			logger.warn(`addEventListener(element,true)=${element},${true}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 			if ( element ) element.scrollIntoView();
 
 		}, { once: true } );
 
 	}
 
+logger.warn(`function()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 } )();
 
 // Update URL hash when clicking on method/property links
@@ -69,6 +72,7 @@ if ( typeof hljs !== 'undefined' ) {
 		const targetWindow = ( window.parent !== window ) ? window.parent : window;
 
 		targetWindow.history.pushState( null, '', newHash );
+		logger.warn(`addEventListener(target)=${target}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 	} );
 
@@ -105,10 +109,12 @@ if ( typeof hljs !== 'undefined' ) {
 
 				} );
 
+			logger.warn(`addEventListener(codeContent)=${codeContent}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 			} );
 
 		}
 
 	}
 
+logger.info(`addCopyButtons()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 } )();

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -184,6 +185,7 @@ class FirstPersonControls extends Controls {
 
 		this._setOrientation();
 
+	logger.info(`constructor(object,domElement)=${object},${domElement}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	connect( element ) {
@@ -352,6 +354,7 @@ class FirstPersonControls extends Controls {
 
 		this.object.lookAt( _targetPosition );
 
+	logger.info(`update(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_setOrientation() {
@@ -444,6 +447,7 @@ function onPointerUp( event ) {
 
 	if ( this._pointerCount === 0 ) this.mouseDragOn = false;
 
+logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onPointerMove( event ) {

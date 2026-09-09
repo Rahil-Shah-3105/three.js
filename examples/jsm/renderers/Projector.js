@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Color,
@@ -253,12 +254,14 @@ class Projector {
 				_points3[ 1 ] = v2.positionScreen;
 				_points3[ 2 ] = v3.positionScreen;
 
+				logger.info(`checkTriangleVisibility(v1,v2,v3)=${v1},${v2},${v3}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 				return _clipBox.intersectsBox( _boundingBox.setFromPoints( _points3 ) );
 
 			}
 
 			function checkBackfaceCulling( v1, v2, v3 ) {
 
+				logger.info(`checkBackfaceCulling(v1,v2,v3)=${v1},${v2},${v3}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 				return ( ( v3.positionScreen.x - v1.positionScreen.x ) *
 					    ( v2.positionScreen.y - v1.positionScreen.y ) -
 					    ( v3.positionScreen.y - v1.positionScreen.y ) *

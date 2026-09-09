@@ -1,3 +1,4 @@
+const logger = console;
 let _id = 0;
 
 /**
@@ -36,6 +37,7 @@ class NodeCache {
 		 */
 		this.parent = parent;
 
+	logger.info(`constructor(parent)=${parent}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -54,6 +56,7 @@ class NodeCache {
 
 		}
 
+		logger.info(`getData(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}

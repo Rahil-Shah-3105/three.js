@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from 'three/addons/inspector/ui/Tab.js';
 import { getItem, setItem } from './Inspector.js';
 
@@ -51,6 +52,7 @@ export class Extension extends Tab {
 
 		}
 
+	logger.info(`init(inspector)=${inspector}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	serialize() {
@@ -61,6 +63,7 @@ export class Extension extends Tab {
 
 	deserialize( /* data */ ) {
 
+	logger.info(`deserialize()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	save() {

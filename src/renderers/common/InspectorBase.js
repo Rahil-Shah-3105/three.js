@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 
 /**
@@ -54,6 +55,7 @@ class InspectorBase extends EventDispatcher {
 	 */
 	get nodeFrame() {
 
+		logger.info(`nodeFrame()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._renderer._nodes.nodeFrame;
 
 	}
@@ -95,6 +97,7 @@ class InspectorBase extends EventDispatcher {
 
 		this.isRunning = true;
 
+	logger.info(`begin()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**

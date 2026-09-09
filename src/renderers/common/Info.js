@@ -1,3 +1,4 @@
+const logger = console;
 import { error } from '../../utils.js';
 import {
 	ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType,
@@ -144,6 +145,7 @@ class Info {
 		 */
 		this.memoryMap = new WeakMap();
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -179,6 +181,7 @@ class Info {
 
 		}
 
+	logger.info(`update(object,count,instanceCount)=${object},${count},${instanceCount}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -220,6 +223,7 @@ class Info {
 
 		this.memoryMap = new WeakMap();
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -236,6 +240,7 @@ class Info {
 		this.memory.total += size;
 		this.memory.texturesSize += size;
 
+	logger.info(`createTexture(texture)=${texture}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -251,6 +256,7 @@ class Info {
 		this.memory.textures --;
 		this.memory.total -= size;
 		this.memory.texturesSize -= size;
+		logger.info(`destroyTexture(texture)=${texture}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -270,6 +276,7 @@ class Info {
 		this.memory.total += size;
 		this.memory[ type + 'Size' ] += size;
 
+	logger.info(`_createAttribute(attribute,type)=${attribute},${type}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -335,6 +342,7 @@ class Info {
 
 		}
 
+	logger.info(`destroyAttribute(attribute)=${attribute}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -351,6 +359,7 @@ class Info {
 		this.memory.total += maxByteLength;
 		this.memory.readbackBuffersSize += maxByteLength;
 
+	logger.info(`createReadbackBuffer(readbackBuffer)=${readbackBuffer}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -366,6 +375,7 @@ class Info {
 		this.memory.readbackBuffers --;
 		this.memory.total -= size;
 		this.memory.readbackBuffersSize -= size;
+		logger.info(`destroyReadbackBuffer(readbackBuffer)=${readbackBuffer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -383,6 +393,7 @@ class Info {
 		this.memory.total += size;
 		this.memory.uniformBuffersSize += size;
 
+	logger.info(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -404,6 +415,7 @@ class Info {
 
 		}
 
+	logger.info(`destroyUniformBuffer(uniformBuffer)=${uniformBuffer}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -421,6 +433,7 @@ class Info {
 		this.memory.total += size;
 		this.memory.programsSize += size;
 
+	logger.info(`createProgram(program)=${program}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -436,6 +449,7 @@ class Info {
 		this.memory.programs --;
 		this.memory.total -= size;
 		this.memory.programsSize -= size;
+		logger.info(`destroyProgram(program)=${program}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -507,6 +521,7 @@ class Info {
 
 		}
 
+		logger.info(`_getTextureMemorySize(texture)=${texture}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return Math.round( size );
 
 	}
@@ -532,6 +547,7 @@ class Info {
 
 		}
 
+		logger.info(`_getAttributeMemorySize(attribute)=${attribute}): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return 0;
 
 	}

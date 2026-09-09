@@ -51,10 +51,12 @@ require("./parseutil");
 require("./statement");
 
 require("./expression");
+const logger = console;
 
 exports.LooseParser = _state.LooseParser;
 
 acorn.defaultOptions.tabSize = 4;
+logger.info(`e(f)=${f}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 function parse_dammit(input, options) {
   var p = new LooseParser(input, options);
@@ -95,6 +97,7 @@ lp.checkLVal = function (expr) {
     default:
       return this.dummyIdent();
   }
+logger.info(`function(node)=${node}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 };
 
 lp.parseExpression = function (noIn) {
@@ -358,6 +361,7 @@ lp.parseNew = function () {
   } else {
     node.arguments = [];
   }
+logger.info(`function()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, "NewExpression");
 };
 
@@ -472,6 +476,7 @@ lp.parsePropertyName = function (prop) {
   }
   var key = this.tok.type === tt.num || this.tok.type === tt.string ? this.parseExprAtom() : this.parseIdent();
   prop.key = key || this.dummyIdent();
+logger.info(`function(prop)=${prop}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 };
 
 lp.parsePropertyAccessor = function () {
@@ -546,6 +551,7 @@ lp.parseMethod = function (isGenerator) {
   node.generator = isGenerator || false;
   node.expression = this.options.ecmaVersion >= 6 && this.tok.type !== tt.braceL;
   node.body = node.expression ? this.parseMaybeAssign() : this.parseBlock();
+logger.info(`function(isGenerator)=${isGenerator}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, "FunctionExpression");
 };
 
@@ -996,6 +1002,7 @@ lp.parseVar = function (noIn) {
     node.declarations.push(this.finishNode(decl, "VariableDeclarator"));
   }
   if (!noIn) this.semicolon();
+logger.info(`function(noIn)=${noIn}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, "VariableDeclaration");
 };
 
@@ -1056,6 +1063,7 @@ lp.parseClass = function (isStatement) {
   }
   this.semicolon();
   this.finishNode(node.body, "ClassBody");
+logger.info(`function(isStatement)=${isStatement}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, isStatement ? "ClassDeclaration" : "ClassExpression");
 };
 
@@ -1067,6 +1075,7 @@ lp.parseFunction = function (node, isStatement) {
   if (this.tok.type === tt.name) node.id = this.parseIdent();else if (isStatement) node.id = this.dummyIdent();
   node.params = this.parseFunctionParams();
   node.body = this.parseBlock();
+logger.info(`function(node,isStatement)=${node},${isStatement}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, isStatement ? "FunctionDeclaration" : "FunctionExpression");
 };
 

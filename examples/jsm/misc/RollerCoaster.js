@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -81,6 +82,7 @@ class RollerCoasterGeometry extends BufferGeometry {
 
 		const vector = new Vector3();
 		const normal = new Vector3();
+		logger.info(`constructor(curve,divisions)=${curve},${divisions}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		function drawShape( shape, color ) {
 
@@ -191,6 +193,7 @@ class RollerCoasterGeometry extends BufferGeometry {
 
 			}
 
+		logger.info(`extrudeShape(shape,offset,color)=${shape},${offset},${color}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		const offset = new Vector3();
@@ -369,6 +372,7 @@ class RollerCoasterLiftersGeometry extends BufferGeometry {
 
 			}
 
+		logger.info(`extrudeShape(shape,fromPoint,toPoint)=${shape},${fromPoint},${toPoint}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		const fromPoint = new Vector3();

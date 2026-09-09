@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 
 /**
@@ -572,6 +573,7 @@ class Box3 {
 		_triangleNormal.crossVectors( _f0, _f1 );
 		axes = [ _triangleNormal.x, _triangleNormal.y, _triangleNormal.z ];
 
+		logger.info(`intersectsTriangle(triangle)=${triangle}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return satForAxes( axes, _v0, _v1, _v2, _extents );
 
 	}

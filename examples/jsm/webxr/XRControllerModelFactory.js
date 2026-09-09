@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Mesh,
 	MeshBasicMaterial,
@@ -131,6 +132,7 @@ class XRControllerModel extends Object3D {
 
 		} );
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }
@@ -210,6 +212,7 @@ function findNodes( motionController, scene ) {
 
 	} );
 
+logger.info(`findNodes(motionController,scene)=${motionController},${scene}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 function addAssetSceneToControllerModel( controllerModel, scene ) {
@@ -236,6 +239,7 @@ function addAssetSceneToControllerModel( controllerModel, scene ) {
 	// Add the glTF scene to the controllerModel.
 	controllerModel.add( scene );
 
+logger.info(`addAssetSceneToControllerModel(controllerModel,scene)=${controllerModel},${scene}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 /**
@@ -406,6 +410,7 @@ class XRControllerModelFactory {
 
 		} );
 
+		logger.info(`createControllerModel(controller)=${controller}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return controllerModel;
 
 	}

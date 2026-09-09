@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { DEG2RAD } from '../math/MathUtils.js';
 import { PerspectiveCamera } from './PerspectiveCamera.js';
@@ -75,6 +76,7 @@ class StereoCamera {
 			eyeSep: null
 		};
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -142,6 +144,7 @@ class StereoCamera {
 		this.cameraR.matrix.copy( camera.matrixWorld ).multiply( _eyeRight );
 		this.cameraR.matrixWorldNeedsUpdate = true;
 
+	logger.info(`update(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

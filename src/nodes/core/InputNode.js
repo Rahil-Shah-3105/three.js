@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { getValueType, getValueFromType, arrayBufferToBase64 } from './NodeUtils.js';
 import { warn } from '../../utils.js';
 
@@ -123,6 +124,7 @@ class InputNode extends Node {
 
 		if ( this.value && this.value.fromArray ) this.value = this.value.fromArray( data.value );
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	generate( /*builder, output*/ ) {

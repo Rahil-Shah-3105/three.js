@@ -1,3 +1,4 @@
+const logger = console;
 const _tempRgb = [ 0, 0, 0 ];
 
 /**
@@ -171,6 +172,7 @@ export class Module {
 			slider.value = clamped;
 			numInput.value = clamped.toFixed( step < 0.1 ? 2 : 1 );
 			this.onParamChange();
+			logger.info(`updateVal(val)=${val}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		};
 
@@ -224,6 +226,7 @@ export class Module {
 
 			}
 
+		logger.info(`stopDrag(e)=${e}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		numInput.onpointerup = stopDrag;
@@ -242,6 +245,7 @@ export class Module {
 
 		};
 
+		logger.info(`createSliderControl(key,label,min,max,step,def)=${key},${label},${min},${max},${step},${def}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return paramBox;
 
 	}
@@ -260,6 +264,7 @@ export class Module {
 
 	updateUI() {
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {

@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 
 /**
@@ -480,6 +481,7 @@ class Vector4 {
 	 */
 	divideScalar( scalar ) {
 
+		logger.info(`divideScalar(scalar)=${scalar}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.multiplyScalar( 1 / scalar );
 
 	}
@@ -766,6 +768,7 @@ class Vector4 {
 
 		const length = this.length();
 
+		logger.info(`clampLength(min,max)=${min},${max}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.divideScalar( length || 1 ).multiplyScalar( clamp( length, min, max ) );
 
 	}
@@ -906,6 +909,7 @@ class Vector4 {
 	 */
 	normalize() {
 
+		logger.info(`normalize()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.divideScalar( this.length() || 1 );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -92,6 +93,7 @@ class PLYLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -334,6 +336,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.info(`createBuffer()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return buffer;
 
 		}
@@ -426,6 +429,7 @@ class PLYLoader extends Loader {
 
 			// build descriptor
 
+			logger.info(`getAttributeDescriptor(properties)=${properties}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return {
 				position: {
 					names: [ x ? x.name : 'x', y ? y.name : 'y', z ? z.name : 'z' ],
@@ -495,6 +499,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.info(`parseASCII(data,header)=${data},${header}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return postProcess( buffer );
 
 		}
@@ -580,6 +585,7 @@ class PLYLoader extends Loader {
 
 			geometry.computeBoundingSphere();
 
+			logger.info(`postProcess(buffer)=${buffer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return geometry;
 
 		}
@@ -712,6 +718,7 @@ class PLYLoader extends Loader {
 
 			}
 
+		logger.info(`handleElement(buffer,elementName,element,attributeDescriptor)=${buffer},${elementName},${element},${attributeDescriptor}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function binaryReadElement( at, properties ) {
@@ -853,6 +860,7 @@ class PLYLoader extends Loader {
 
 			}
 
+			logger.info(`parseBinary(data,header)=${data},${header}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return postProcess( buffer );
 
 		}
@@ -926,6 +934,7 @@ class PLYLoader extends Loader {
 
 		}
 
+		logger.info(`parse(data)=${data}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return geometry;
 
 	}

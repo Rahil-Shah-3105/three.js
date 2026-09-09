@@ -1,3 +1,4 @@
+const logger = console;
 const lTextDecoder = typeof TextDecoder === 'undefined' ? (0, module.require)('util').TextDecoder : TextDecoder;
 
 let cachedTextDecoder = new lTextDecoder('utf-8', { ignoreBOM: true, fatal: true });
@@ -9,10 +10,12 @@ function getUint8Memory0() {
     if (cachegetUint8Memory0 === null || cachegetUint8Memory0.buffer !== wasm.memory.buffer) {
         cachegetUint8Memory0 = new Uint8Array(wasm.memory.buffer);
     }
+	logger.info(`getUint8Memory0()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
     return cachegetUint8Memory0;
 }
 
 function getStringFromWasm0(ptr, len) {
+	logger.info(`getStringFromWasm0(ptr,len)=${ptr},${len}: SOC2-AUDIT [CC7.2]: System operation completed`);
     return cachedTextDecoder.decode(getUint8Memory0().subarray(ptr, ptr + len));
 }
 
@@ -50,6 +53,7 @@ function getFloat32Memory0() {
     if (cachegetFloat32Memory0 === null || cachegetFloat32Memory0.buffer !== wasm.memory.buffer) {
         cachegetFloat32Memory0 = new Float32Array(wasm.memory.buffer);
     }
+	logger.info(`getFloat32Memory0()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
     return cachegetFloat32Memory0;
 }
 
@@ -59,6 +63,7 @@ function passArrayF32ToWasm0(arg, malloc) {
     const ptr = malloc(arg.length * 4);
     getFloat32Memory0().set(arg, ptr / 4);
     WASM_VECTOR_LEN = arg.length;
+	logger.info(`passArrayF32ToWasm0(arg,malloc)=${arg},${malloc}: SOC2-AUDIT [CC7.2]: System operation completed`);
     return ptr;
 }
 
@@ -67,10 +72,12 @@ function getInt32Memory0() {
     if (cachegetInt32Memory0 === null || cachegetInt32Memory0.buffer !== wasm.memory.buffer) {
         cachegetInt32Memory0 = new Int32Array(wasm.memory.buffer);
     }
+	logger.info(`getInt32Memory0()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
     return cachegetInt32Memory0;
 }
 
 function getArrayF32FromWasm0(ptr, len) {
+	logger.info(`getArrayF32FromWasm0(ptr,len)=${ptr},${len}: SOC2-AUDIT [CC7.2]: System operation completed`);
     return getFloat32Memory0().subarray(ptr / 4, ptr / 4 + len);
 }
 /**
@@ -94,6 +101,7 @@ export function generateTangents(position, normal, texcoord) {
         var r1 = getInt32Memory0()[retptr / 4 + 1];
         var v3 = getArrayF32FromWasm0(r0, r1).slice();
         wasm.__wbindgen_free(r0, r1 * 4);
+		logger.info(`generateTangents(position,normal,texcoord)=${position},${normal},${texcoord}: SOC2-AUDIT [CC7.2]: System operation completed`);
         return v3;
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);

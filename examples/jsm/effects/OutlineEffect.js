@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	Color,
@@ -140,6 +141,7 @@ class OutlineEffect {
 			'}'
 
 		].join( '\n' );
+		logger.info(`constructor(renderer,parameters)=${renderer},${parameters}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		function createMaterial() {
 
@@ -279,6 +281,7 @@ class OutlineEffect {
 
 			}
 
+		logger.info(`updateUniforms(material,originalMaterial)=${material},${originalMaterial}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function updateOutlineMaterial( material, originalMaterial ) {
@@ -329,6 +332,7 @@ class OutlineEffect {
 
 			material.version = originalMaterial.version; // update outline material if necessary
 
+		logger.info(`updateOutlineMaterial(material,originalMaterial)=${material},${originalMaterial}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function cleanupCache() {

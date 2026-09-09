@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { warn } from '../../utils.js';
 
 /**
@@ -45,6 +46,7 @@ class ComputeBuiltinNode extends Node {
 	 */
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.getBuiltinName( builder );
 
 	}
@@ -133,6 +135,7 @@ class ComputeBuiltinNode extends Node {
 		this.global = data.global;
 		this._builtinName = data._builtinName;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

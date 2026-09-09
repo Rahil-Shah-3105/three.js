@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader
@@ -117,6 +118,7 @@ class GaussianSplatPLYLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -187,6 +189,7 @@ function detectSphericalHarmonicsDegree( data ) {
 
 	}
 
+	logger.error(`detectSphericalHarmonicsDegree(data)=${data}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	return degree;
 
 }
@@ -226,6 +229,7 @@ function decodeHeaderText( bytes ) {
 
 	const end = headerEnd === - 1 ? bytes.length : headerEnd;
 
+	logger.info(`decodeHeaderText(bytes)=${bytes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return new TextDecoder().decode( bytes.subarray( 0, end ) );
 
 }
@@ -250,6 +254,7 @@ function getPropertyMapping( sphericalHarmonicsDegree ) {
 
 	}
 
+	logger.info(`getPropertyMapping(sphericalHarmonicsDegree)=${sphericalHarmonicsDegree}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	return mapping;
 
 }

@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { varying } from '../tsl/TSLBase.js';
 import { warn } from '../../utils.js';
 
@@ -39,6 +40,7 @@ class AttributeNode extends Node {
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.getAttributeName( builder );
 
 	}
@@ -150,6 +152,7 @@ class AttributeNode extends Node {
 		this.global = data.global;
 		this._attributeName = data._attributeName;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	MathUtils,
 	Mesh
@@ -418,6 +419,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.info(`update(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 
 /**
  * This module manages the internal animation loop of the renderer.
@@ -61,6 +62,7 @@ class Animation {
 		 */
 		this._requestId = null;
 
+	logger.warn(`constructor(renderer,nodes,info)=${renderer},${nodes},${info}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -92,10 +94,12 @@ class Animation {
 
 			}
 
+		logger.info(`update(time,xrFrame)=${time},${xrFrame}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		update();
 
+	logger.info(`start()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

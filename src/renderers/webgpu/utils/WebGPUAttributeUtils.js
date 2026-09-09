@@ -2,6 +2,7 @@ import { GPUInputStepMode } from './WebGPUConstants.js';
 import { submit } from './WebGPUUtils.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from '../descriptors/GPUCommandEncoderDescriptor.js';
+const logger = console;
 
 import { Float16BufferAttribute } from '../../../core/BufferAttribute.js';
 import { isTypedArray, error } from '../../../utils.js';
@@ -175,6 +176,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+	logger.info(`createAttribute(attribute,usage)=${attribute},${usage}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -273,6 +275,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+	logger.info(`updateAttribute(attribute)=${attribute}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -358,6 +361,7 @@ class WebGPUAttributeUtils {
 
 		backend.delete( attribute );
 
+	logger.info(`destroyAttribute(attribute)=${attribute}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -414,6 +418,7 @@ class WebGPUAttributeUtils {
 
 					readBufferGPU.unmap();
 
+				logger.info(`releaseCallback()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				};
 
 				const disposeCallback = () => {
@@ -427,6 +432,7 @@ class WebGPUAttributeUtils {
 
 					target.removeEventListener( 'release', releaseCallback );
 					target.removeEventListener( 'dispose', disposeCallback );
+					logger.info(`disposeCallback()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 				};
 
@@ -474,6 +480,7 @@ class WebGPUAttributeUtils {
 		// map the data to the CPU
 		await readBufferGPU.mapAsync( GPUMapMode.READ, 0, byteLength );
 
+		logger.info(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( target === null ) {
 
 			// return a new array buffer and clean up the gpu handles

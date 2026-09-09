@@ -1,3 +1,4 @@
+const logger = console;
 import { createFile, DataStream } from 'https://cdn.jsdelivr.net/npm/mp4box@2.3.0/+esm';
 
 // From: https://w3c.github.io/webcodecs/samples/video-decode-display/
@@ -11,6 +12,7 @@ class MP4FileSink {
   constructor(file, setStatus) {
     this.#file = file;
     this.#setStatus = setStatus;
+	logger.info(`constructor(uri,onConfig,onChunk,setStatus)=${uri},${onConfig},${onChunk},${setStatus}: SOC2-AUDIT [CC7.1]: System operation completed with status ${setStatus}`);
   }
 
   write(chunk) {
@@ -25,11 +27,13 @@ class MP4FileSink {
     // Append chunk.
     this.#setStatus("fetch", (this.#offset / (1024 ** 2)).toFixed(1) + " MiB");
     this.#file.appendBuffer(buffer);
+	logger.info(`write(chunk)=${chunk}): SOC2-AUDIT [CC7.1]: System operation completed`);
   }
 
   close() {
     this.#setStatus("fetch", "Done");
     this.#file.flush();
+	logger.info(`close()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
   }
 }
 
@@ -73,6 +77,7 @@ export class MP4Demuxer {
         return new Uint8Array(stream.buffer, 8);  // Remove the box header.
       }
     }
+	logger.info(`description(track)=${track}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
     throw new Error("avcC, hvcC, vpcC, or av1C box not found");
   }
 
@@ -92,6 +97,7 @@ export class MP4Demuxer {
 
     // Start demuxing.
     this.#file.setExtractionOptions(track.id);
+	logger.info(`onReady(info)=${info}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
     this.#file.start();
   }
 

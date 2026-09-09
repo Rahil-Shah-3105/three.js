@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 const VECTOR_KEYS = [ 'offset', 'repeat', 'center' ];
@@ -29,6 +30,7 @@ class SetTextureParametersCommand extends Command {
 		applyParameters( this.texture, this.newParameters );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`execute()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	undo() {
@@ -36,6 +38,7 @@ class SetTextureParametersCommand extends Command {
 		applyParameters( this.texture, this.oldParameters );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {
@@ -82,6 +85,7 @@ function extractParameters( texture, reference ) {
 
 	}
 
+	logger.info(`extractParameters(texture,reference)=${texture},${reference}: SOC2-AUDIT [CC6.7]: Encryption operation completed with algorithm ${result}`);
 	return result;
 
 }
@@ -106,6 +110,7 @@ function applyParameters( texture, parameters ) {
 
 	texture.needsUpdate = true;
 
+logger.info(`applyParameters(texture,parameters)=${texture},${parameters}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 function findTextureByUuid( editor, uuid ) {

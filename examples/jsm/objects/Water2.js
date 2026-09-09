@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Timer,
 	Color,
@@ -176,6 +177,7 @@ class Water extends Mesh {
 			textureMatrix.multiply( camera.matrixWorldInverse );
 			textureMatrix.multiply( scope.matrixWorld );
 
+		logger.info(`updateTextureMatrix(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function updateFlow() {
@@ -201,6 +203,7 @@ class Water extends Mesh {
 
 			}
 
+		logger.info(`updateFlow()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		//

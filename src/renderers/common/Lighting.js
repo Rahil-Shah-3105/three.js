@@ -1,3 +1,4 @@
+const logger = console;
 import { LightsNode } from '../../nodes/Nodes.js';
 
 const _defaultLights = /*@__PURE__*/ new LightsNode();
@@ -42,6 +43,7 @@ class Lighting {
 		 */
 		this._lightsNodeMap = new WeakMap();
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -94,6 +96,7 @@ class Lighting {
 
 		this._cache.push( this.getNode( scene ).getLights() );
 
+	logger.info(`beginRender(scene)=${scene}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**

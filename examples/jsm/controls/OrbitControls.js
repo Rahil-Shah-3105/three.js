@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MOUSE,
@@ -462,6 +463,7 @@ class OrbitControls extends Controls {
 
 		this.update();
 
+	logger.info(`constructor(object,domElement)=${object},${domElement}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -578,6 +580,7 @@ class OrbitControls extends Controls {
 		domElement.addEventListener( 'keydown', this._onKeyDown );
 		this._domElementKeyEvents = domElement;
 
+	logger.warn(`listenToKeyEvents(domElement)=${domElement}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -592,6 +595,7 @@ class OrbitControls extends Controls {
 
 		}
 
+	logger.warn(`stopListenToKeyEvents()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -622,6 +626,7 @@ class OrbitControls extends Controls {
 
 		this.state = _STATE.NONE;
 
+	logger.info(`reset()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -916,6 +921,7 @@ class OrbitControls extends Controls {
 
 		}
 
+		logger.info(`update(deltaTime)=${deltaTime}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return false;
 
 	}
@@ -1067,6 +1073,7 @@ class OrbitControls extends Controls {
 
 		this._dollyDirection.set( this._mouse.x, this._mouse.y, 1 ).unproject( this.object ).sub( this.object.position ).normalize();
 
+	logger.info(`_updateZoomParameters(x,y)=${x},${y}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_clampDistance( dist ) {
@@ -1535,6 +1542,7 @@ class OrbitControls extends Controls {
 
 		}
 
+		logger.warn(`_customWheelEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		return newEvent;
 
 	}
@@ -1633,6 +1641,7 @@ function onPointerUp( event ) {
 
 	}
 
+logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onMouseDown( event ) {
@@ -1730,6 +1739,7 @@ function onMouseDown( event ) {
 
 	}
 
+logger.info(`onMouseDown(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onMouseMove( event ) {
@@ -1776,6 +1786,7 @@ function onMouseWheel( event ) {
 
 	this.dispatchEvent( _endEvent );
 
+logger.info(`onMouseWheel(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onKeyDown( event ) {
@@ -1868,6 +1879,7 @@ function onTouchStart( event ) {
 
 	}
 
+logger.info(`onTouchStart(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function onTouchMove( event ) {

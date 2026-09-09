@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from '../../math/Matrix3.js';
 import { Plane } from '../../math/Plane.js';
 
@@ -106,6 +107,7 @@ function WebGLClipping( properties ) {
 
 	};
 
+	logger.info(`WebGLClipping(properties)=${properties}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	function resetGlobalState() {
 
 		if ( uniform.value !== globalState ) {

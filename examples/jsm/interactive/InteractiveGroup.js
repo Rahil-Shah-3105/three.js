@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Raycaster,
@@ -104,6 +105,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.warn(`onPointerEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	onXRControllerEvent( event ) {
@@ -128,6 +130,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.warn(`onXRControllerEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -151,6 +154,7 @@ class InteractiveGroup extends Group {
 		this.element.addEventListener( 'mousemove', this._onPointerEvent );
 		this.element.addEventListener( 'click', this._onPointerEvent );
 
+	logger.warn(`listenToPointerEvents(renderer,camera)=${renderer},${camera}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -170,6 +174,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.warn(`disconnectionPointerEvents()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -186,6 +191,7 @@ class InteractiveGroup extends Group {
 		controller.addEventListener( 'selectstart', this._onXRControllerEvent );
 		controller.addEventListener( 'selectend', this._onXRControllerEvent );
 
+	logger.warn(`listenToXRControllerEvents(controller)=${controller}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -202,6 +208,7 @@ class InteractiveGroup extends Group {
 
 		}
 
+	logger.warn(`disconnectXrControllerEvents()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**

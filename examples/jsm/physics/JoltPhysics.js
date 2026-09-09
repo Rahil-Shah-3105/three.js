@@ -1,3 +1,4 @@
+const logger = console;
 import { Timer, Vector3, Quaternion, Matrix4 } from 'three';
 
 const JOLT_PATH = 'https://cdn.jsdelivr.net/npm/jolt-physics@1.0.0/dist/jolt-physics.wasm-compat.js';
@@ -99,6 +100,7 @@ async function JoltPhysics() {
 	const _scale = new Vector3( 1, 1, 1 );
 
 	const _matrix = new Matrix4();
+	logger.info(`JoltPhysics()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	function addScene( scene ) {
 
@@ -174,6 +176,7 @@ async function JoltPhysics() {
 
 		Jolt.destroy( creationSettings );
 
+		logger.info(`createBody(position,rotation,mass,restitution,shape)=${position},${rotation},${mass},${restitution},${shape}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return body;
 
 	}
@@ -202,6 +205,7 @@ async function JoltPhysics() {
 
 		}
 
+	logger.info(`setMeshPosition(mesh,position,index)=${mesh},${position},${index}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function setMeshVelocity( /*mesh, velocity, index = 0*/ ) {

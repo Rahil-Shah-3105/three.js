@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, Vector2, RenderTarget, RendererUtils, QuadMesh, NodeMaterial, TempNode, NodeUpdateType, Matrix4, DepthTexture, FloatType } from 'three/webgpu';
 import { add, float, If, Fn, max, texture, uniform, uv, vec2, vec4, luminance, convertToTexture, passTexture, velocity, getViewPosition, viewZToPerspectiveDepth, struct, ivec2, mix, logarithmicDepthToViewZ, viewZToOrthographicDepth, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 
@@ -432,6 +433,7 @@ class TRAANode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -483,6 +485,7 @@ class TRAANode extends TempNode {
 
 			const { x: near, y: far } = this._cameraNearFar;
 			const viewZ = logarithmicDepthToViewZ( depth, near, far );
+			logger.warn(`logarithmicToPerspectiveDepth(depth)=${depth}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 			return viewZToPerspectiveDepth( viewZ, near, far );
 
 		};
@@ -712,6 +715,7 @@ class TRAANode extends TempNode {
 		this._resolveMaterial.contextNode = context( builder.getSharedContext() );
 		this._resolveMaterial.colorNode = resolve();
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this._textureNode;
 
 	}

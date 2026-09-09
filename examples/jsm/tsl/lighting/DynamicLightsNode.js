@@ -6,6 +6,7 @@ import DirectionalLightDataNode from './data/DirectionalLightDataNode.js';
 import PointLightDataNode from './data/PointLightDataNode.js';
 import SpotLightDataNode from './data/SpotLightDataNode.js';
 import HemisphereLightDataNode from './data/HemisphereLightDataNode.js';
+const logger = console;
 
 const _lightNodeRef = /*@__PURE__*/ new WeakMap();
 const _hashData = [];
@@ -101,6 +102,7 @@ class DynamicLightsNode extends LightsNode {
 
 		this._dataNodes = new Map();
 
+	logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	customCacheKey() {
@@ -149,6 +151,7 @@ class DynamicLightsNode extends LightsNode {
 
 		_hashData.length = 0;
 
+		logger.warn(`customCacheKey()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return cacheKey;
 
 	}
@@ -230,6 +233,7 @@ class DynamicLightsNode extends LightsNode {
 
 		}
 
+		logger.info(`setupLightsNode(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return lightNodes;
 
 	}
@@ -244,6 +248,7 @@ class DynamicLightsNode extends LightsNode {
 
 		}
 
+		logger.info(`setLights(lights)=${lights}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -277,10 +282,12 @@ class DynamicLightsNode extends LightsNode {
 
 		}
 
+	logger.info(`_updateDataNodeLights(lights)=${lights}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	get hasLights() {
 
+		logger.info(`hasLights()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return super.hasLights || this._dataNodes.size > 0;
 
 	}

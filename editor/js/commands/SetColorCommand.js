@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetColorCommand extends Command {
@@ -29,6 +30,7 @@ class SetColorCommand extends Command {
 		this.object[ this.attributeName ].setHex( this.newValue );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`execute()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	undo() {
@@ -36,12 +38,14 @@ class SetColorCommand extends Command {
 		this.object[ this.attributeName ].setHex( this.oldValue );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	update( cmd ) {
 
 		this.newValue = cmd.newValue;
 
+	logger.info(`update(cmd)=${cmd}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Color,
@@ -441,6 +442,7 @@ class OutlinePass extends Pass {
 
 		}
 
+	logger.info(`render(renderer,writeBuffer,readBuffer,deltaTime,maskActive)=${renderer},${writeBuffer},${readBuffer},${deltaTime},${maskActive}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	// internals
@@ -448,6 +450,7 @@ class OutlinePass extends Pass {
 	_updateSelectionCache() {
 
 		const cache = this._selectionCache;
+		logger.info(`_updateSelectionCache()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		function gatherSelectedMeshesCallBack( object ) {
 
@@ -545,6 +548,7 @@ class OutlinePass extends Pass {
 		this.textureMatrix.multiply( this.renderCamera.projectionMatrix );
 		this.textureMatrix.multiply( this.renderCamera.matrixWorldInverse );
 
+	logger.info(`_updateTextureMatrix()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_getPrepareMaskMaterial() {

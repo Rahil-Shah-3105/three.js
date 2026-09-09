@@ -1,3 +1,4 @@
+const logger = console;
 let _id = 0;
 
 class WebGLShaderCache {
@@ -27,6 +28,7 @@ class WebGLShaderCache {
 
 		}
 
+		logger.info(`update(material,vertexShaderStage,fragmentShaderStage)=${material},${vertexShaderStage},${fragmentShaderStage}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}

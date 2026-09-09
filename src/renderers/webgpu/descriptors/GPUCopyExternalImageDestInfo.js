@@ -1,4 +1,5 @@
 import GPUTexelCopyTextureInfo from './GPUTexelCopyTextureInfo.js';
+const logger = console;
 
 /**
  * Reusable descriptor for `GPUCopyExternalImageDestInfo`, the destination
@@ -29,6 +30,7 @@ class GPUCopyExternalImageDestInfo extends GPUTexelCopyTextureInfo {
 		 */
 		this.premultipliedAlpha = false;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

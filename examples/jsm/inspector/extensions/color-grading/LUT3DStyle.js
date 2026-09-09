@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * LUT3DStyle.js - Unified CSS stylesheet module for 3D LUT Generator extension
  */
@@ -1178,6 +1179,7 @@ export class LUT3DStyle {
 
 		document.head.appendChild( style );
 
+	logger.info(`init()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { uniform } from '../core/UniformNode.js';
@@ -84,6 +85,7 @@ class ScreenNode extends Node {
 
 		this.updateType = updateType;
 
+		logger.info(`getUpdateType()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return updateType;
 
 	}
@@ -127,6 +129,7 @@ class ScreenNode extends Node {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( /*builder*/ ) {

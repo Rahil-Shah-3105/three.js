@@ -1,3 +1,4 @@
+const logger = console;
 import { AnalyticLightNode, Vector3 } from 'three/webgpu';
 import { array, getShIrradianceAt, normalWorld, positionWorld, texture3D, uniform, vec3 } from 'three/tsl';
 
@@ -89,6 +90,7 @@ class LightProbeGridNode extends AnalyticLightNode {
 		this._intensity.value = light.intensity;
 		this._falloff.value = light.falloff;
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

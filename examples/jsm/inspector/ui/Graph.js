@@ -1,3 +1,4 @@
+const logger = console;
 export class Graph {
 
 	constructor( maxPoints = 512 ) {
@@ -92,6 +93,7 @@ export class Graph {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	draw() {

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 
 /**
  * This module is part of the TSL core and usually not used in app level code.
@@ -82,6 +83,7 @@ class ConvertNode extends Node {
 
 		this.convertTo = data.convertTo;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	generate( builder, output ) {

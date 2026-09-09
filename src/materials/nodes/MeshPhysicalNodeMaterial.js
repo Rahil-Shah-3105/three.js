@@ -5,6 +5,7 @@ import getRoughness from '../../nodes/functions/material/getRoughness.js';
 import { TBNViewMatrix } from '../../nodes/accessors/AccessorsUtils.js';
 import PhysicalLightingModel from '../../nodes/functions/PhysicalLightingModel.js';
 import MeshStandardNodeMaterial from './MeshStandardNodeMaterial.js';
+const logger = console;
 import { mix, pow2, min } from '../../nodes/math/MathNode.js';
 import { subBuild } from '../../nodes/core/SubBuildNode.js';
 
@@ -281,6 +282,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 
 		this.setValues( parameters );
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -303,6 +305,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	get useIridescence() {
 
+		logger.info(`useIridescence()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.iridescence > 0 || this.iridescenceNode !== null;
 
 	}
@@ -390,6 +393,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.info(`setupLightingModel()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new PhysicalLightingModel( this.useClearcoat, this.useSheen, this.useIridescence, this.useAnisotropy, this.useTransmission, this.useDispersion, this.useRetroreflection );
 
 	}
@@ -502,6 +506,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 
 		}
 
+	logger.info(`setupVariants(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

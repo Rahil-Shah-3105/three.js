@@ -1,3 +1,4 @@
+const logger = console;
 import { StereoCamera, Vector2, PassNode, RendererUtils } from 'three/webgpu';
 
 const _size = /*@__PURE__*/ new Vector2();
@@ -101,6 +102,7 @@ class StereoPassNode extends PassNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

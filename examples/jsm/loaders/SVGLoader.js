@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box2,
 	BufferGeometry,
@@ -133,6 +134,7 @@ class SVGLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -293,6 +295,7 @@ class SVGLoader extends Loader {
 
 			}
 
+		logger.info(`parseNode(node,style)=${node},${style}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function parsePathNode( node ) {
@@ -1115,6 +1118,7 @@ class SVGLoader extends Loader {
 
 			}
 
+			logger.info(`parseGradients(xml)=${xml}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			function inherit( id, visited ) {
 
 				const entry = parsed[ id ];
@@ -1619,6 +1623,7 @@ class SVGLoader extends Loader {
 
 			}
 
+			logger.info(`parseFloatWithUnits(string)=${string}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return scale * parseFloat( string );
 
 		}
@@ -1906,6 +1911,7 @@ class SVGLoader extends Loader {
 
 				}
 
+			logger.info(`transfEllipseGeneric(curve)=${curve}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			}
 
 			function transfEllipseNoSkew( curve ) {
@@ -1999,6 +2005,7 @@ class SVGLoader extends Loader {
 
 			}
 
+		logger.info(`transformPath(path,m)=${path},${m}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function isTransformFlipped( m ) {
@@ -2786,6 +2793,7 @@ class SVGLoader extends Loader {
 
 		}
 
+		logger.info(`pointsToStrokeWithBuffers(points,style,arcDivisions,minDistance,vertices,normals,uvs,vertexOffset)=${points},${style},${arcDivisions},${minDistance},${vertices},${normals},${uvs},${vertexOffset}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return numVertices;
 
 		// -- End of algorithm

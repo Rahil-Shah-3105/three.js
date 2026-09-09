@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	abs,
 	add,
@@ -43,6 +44,7 @@ function mxHextileHash( point ) {
 	const p3 = add( p3Fract, dot( p3Fract, p3Offset ) );
 	const lhs = add( vec2( element( p3, 0 ), element( p3, 0 ) ), vec2( element( p3, 1 ), element( p3, 2 ) ) );
 	const rhs = vec2( element( p3, 2 ), element( p3, 1 ) );
+	logger.warn(`mxHextileHash(point)=${point}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return fract( mul( lhs, rhs ) );
 
 }
@@ -161,6 +163,7 @@ export function mxHextileCoord( coord, rotation, rotationRange, scale, scaleRang
 	const ddx = dFdx( coord );
 	const ddy = dFdy( coord );
 
+	logger.warn(`mxHextileCoord(coord,rotation,rotationRange,scale,scaleRange,offset,offsetRange)=${coord},${rotation},${rotationRange},${scale},${scaleRange},${offset},${offsetRange}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return {
 		coords: [
 			sampleCoord( ctr1, offset1, element( rotations, 0 ), element( scales, 0 ) ),

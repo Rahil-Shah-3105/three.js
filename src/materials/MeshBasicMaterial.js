@@ -1,3 +1,4 @@
+const logger = console;
 import { Material } from './Material.js';
 import { MultiplyOperation } from '../constants.js';
 import { Color } from '../math/Color.js';
@@ -232,6 +233,7 @@ class MeshBasicMaterial extends Material {
 
 		this.setValues( parameters );
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	copy( source ) {

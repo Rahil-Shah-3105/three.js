@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, TempNode, NodeUpdateType, QuadMesh, RendererUtils, NodeMaterial } from 'three/webgpu';
 import { convertToTexture, nodeObject, Fn, passTexture, uv, vec2, vec3, vec4, max, float, sub, int, Loop, fract, pow, distance, context } from 'three/tsl';
 
@@ -190,6 +191,7 @@ class LensflareNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

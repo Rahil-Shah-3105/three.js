@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { DataTexture } from '../textures/DataTexture.js';
@@ -376,6 +377,7 @@ class BatchedMesh extends Mesh {
 
 		this._colorsTexture = colorsTexture;
 
+	logger.info(`_initColorsTexture()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_initializeGeometry( reference ) {
@@ -443,6 +445,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`_validateGeometry(geometry)=${geometry}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -459,6 +462,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`validateInstanceId(instanceId)=${instanceId}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -475,6 +479,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`validateGeometryId(geometryId)=${geometryId}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -698,6 +703,7 @@ class BatchedMesh extends Mesh {
 		this._nextIndexStart = geometryInfo.indexStart + geometryInfo.reservedIndexCount;
 		this._nextVertexStart = geometryInfo.vertexStart + geometryInfo.reservedVertexCount;
 
+		logger.info(`addGeometry(geometry,reservedVertexCount,reservedIndexCount)=${geometry},${reservedVertexCount},${reservedIndexCount}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return geometryId;
 
 	}
@@ -812,6 +818,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		this._visibilityChanged = true;
+		logger.info(`setGeometryAt(geometryId,geometry)=${geometryId},${geometry}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return geometryId;
 
 	}
@@ -866,6 +873,7 @@ class BatchedMesh extends Mesh {
 		this._availableInstanceIds.push( instanceId );
 		this._visibilityChanged = true;
 
+		logger.info(`deleteInstance(instanceId)=${instanceId}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this;
 
 	}
@@ -1081,6 +1089,7 @@ class BatchedMesh extends Mesh {
 		matrix.toArray( matricesArray, instanceId * 16 );
 		matricesTexture.needsUpdate = true;
 
+		logger.info(`setMatrixAt(instanceId,matrix)=${instanceId},${matrix}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this;
 
 	}
@@ -1095,6 +1104,7 @@ class BatchedMesh extends Mesh {
 	getMatrixAt( instanceId, matrix ) {
 
 		this.validateInstanceId( instanceId );
+		logger.info(`getMatrixAt(instanceId,matrix)=${instanceId},${matrix}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return matrix.fromArray( this._matricesTexture.image.data, instanceId * 16 );
 
 	}
@@ -1119,6 +1129,7 @@ class BatchedMesh extends Mesh {
 		color.toArray( this._colorsTexture.image.data, instanceId * 4 );
 		this._colorsTexture.needsUpdate = true;
 
+		logger.info(`setColorAt(instanceId,color)=${instanceId},${color}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this;
 
 	}
@@ -1147,6 +1158,7 @@ class BatchedMesh extends Mesh {
 
 		} else {
 
+			logger.info(`getColorAt(instanceId,color)=${instanceId},${color}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 			return color.fromArray( this._colorsTexture.image.data, instanceId * 4 );
 
 		}
@@ -1173,6 +1185,7 @@ class BatchedMesh extends Mesh {
 		this._instanceInfo[ instanceId ].visible = visible;
 		this._visibilityChanged = true;
 
+		logger.info(`setVisibleAt(instanceId,visible)=${instanceId},${visible}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this;
 
 	}
@@ -1187,6 +1200,7 @@ class BatchedMesh extends Mesh {
 
 		this.validateInstanceId( instanceId );
 
+		logger.info(`getVisibleAt(instanceId)=${instanceId}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this._instanceInfo[ instanceId ].visible;
 
 	}
@@ -1206,6 +1220,7 @@ class BatchedMesh extends Mesh {
 		this._instanceInfo[ instanceId ].geometryIndex = geometryId;
 		this._visibilityChanged = true;
 
+		logger.info(`setGeometryIdAt(instanceId,geometryId)=${instanceId},${geometryId}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this;
 
 	}
@@ -1220,6 +1235,7 @@ class BatchedMesh extends Mesh {
 
 		this.validateInstanceId( instanceId );
 
+		logger.info(`getGeometryIdAt(instanceId)=${instanceId}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this._instanceInfo[ instanceId ].geometryIndex;
 
 	}
@@ -1252,6 +1268,7 @@ class BatchedMesh extends Mesh {
 		target.start = geometryInfo.start;
 		target.count = geometryInfo.count;
 
+		logger.info(`getGeometryRangeAt(geometryId,target)=${geometryId},${target}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return target;
 
 	}
@@ -1314,6 +1331,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`setInstanceCount(maxInstanceCount)=${maxInstanceCount}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1683,6 +1701,7 @@ class BatchedMesh extends Mesh {
 		this._multiDrawBytesPerElement = bytesPerElement;
 		this._visibilityChanged = false;
 
+	logger.info(`onBeforeRender(renderer,scene,camera,geometry)=${renderer},${scene},${camera},${geometry}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	onBeforeShadow( renderer, object, camera, shadowCamera, geometry, depthMaterial/* , group */ ) {

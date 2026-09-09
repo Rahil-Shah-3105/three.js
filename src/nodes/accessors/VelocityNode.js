@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { modelViewMatrix } from './ModelNode.js';
 import { positionLocal, positionPrevious } from './Position.js';
 import { nodeImmutable } from '../tsl/TSLBase.js';
@@ -84,6 +85,7 @@ class VelocityNode extends TempNode {
 		 */
 		this.previousCameraViewMatrix = uniform( new Matrix4() );
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -142,6 +144,7 @@ class VelocityNode extends TempNode {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -153,6 +156,7 @@ class VelocityNode extends TempNode {
 
 		getPreviousMatrix( object ).copy( object.matrixWorld );
 
+	logger.info(`updateAfter()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

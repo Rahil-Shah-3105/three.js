@@ -1,3 +1,4 @@
+const logger = console;
 import { DataTexture, FloatType, RGBAFormat, Vector2, Vector3, LightsNode, NodeUpdateType } from 'three/webgpu';
 
 import {
@@ -184,6 +185,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		this._zSliceRangesTexture.needsUpdate = true;
 
+	logger.info(`updateLightsTexture(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateBefore( frame ) {
@@ -201,6 +203,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		renderer.compute( this._compute );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setLights( lights ) {
@@ -372,6 +375,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		}, 'void' )();
 
+	logger.info(`setupLights(builder,lightNodes)=${builder},${lightNodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getBufferFitSize( value ) {
@@ -414,6 +418,7 @@ class ClusteredLightsNode extends LightsNode {
 
 		}
 
+	logger.info(`updateProgram(renderer)=${renderer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	create( width, height ) {
@@ -593,6 +598,7 @@ class ClusteredLightsNode extends LightsNode {
 		this._zSliceRangesTexture = zSliceRangesTexture;
 		this._zSliceRangesData = zSliceRangesData;
 
+	logger.info(`create(width,height)=${width},${height}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 }

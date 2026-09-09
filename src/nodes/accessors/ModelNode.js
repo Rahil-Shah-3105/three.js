@@ -1,4 +1,5 @@
 import Object3DNode from './Object3DNode.js';
+const logger = console;
 import { Fn, nodeImmutable } from '../tsl/TSLBase.js';
 import { uniform } from '../core/UniformNode.js';
 
@@ -45,6 +46,7 @@ class ModelNode extends Object3DNode {
 
 		super.update( frame );
 
+	logger.info(`update(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

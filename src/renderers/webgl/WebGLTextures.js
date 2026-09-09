@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, RGBAFormat, DepthFormat, DepthStencilFormat, UnsignedIntType, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, UnsignedByteType, NoColorSpace, LinearSRGBColorSpace, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, SRGBTransfer, LinearTransfer, UnsignedShortType, UnsignedInt248Type } from '../../constants.js';
 import { createElementNS, warn, error } from '../../utils.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -22,6 +23,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 	let useOffscreenCanvas = false;
 
+	logger.info(`WebGLTextures(_gl,extensions,state,properties,capabilities,utils,info)=${_gl},${extensions},${state},${properties},${capabilities},${utils},${info}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	try {
 
 		useOffscreenCanvas = typeof OffscreenCanvas !== 'undefined'
@@ -404,6 +406,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		info.memory.textures --;
 
+	logger.info(`deleteTexture(texture)=${texture}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	function deallocateRenderTarget( renderTarget ) {
@@ -485,6 +488,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		properties.remove( renderTarget );
 
+	logger.info(`deallocateRenderTarget(renderTarget)=${renderTarget}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	//
@@ -583,6 +587,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_2D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.info(`setTexture2D(texture,slot)=${texture},${slot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function setTexture2DArray( texture, slot ) {
@@ -602,6 +607,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_2D_ARRAY, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.info(`setTexture2DArray(texture,slot)=${texture},${slot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function setTexture3D( texture, slot ) {
@@ -617,6 +623,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_3D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.info(`setTexture3D(texture,slot)=${texture},${slot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function setTextureCube( texture, slot ) {
@@ -632,6 +639,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_CUBE_MAP, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.info(`setTextureCube(texture,slot)=${texture},${slot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	const wrappingToGL = {
@@ -784,6 +792,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.info(`initTexture(textureProperties,texture)=${textureProperties},${texture}: SOC2-AUDIT [CC7.2]: System operation completed`);
 		return forceUpload;
 
 	}
@@ -895,6 +904,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.info(`updateTexture(texture,image,glFormat,glType)=${texture},${image},${glFormat},${glType}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	function uploadTexture( textureProperties, texture, slot ) {
@@ -1400,6 +1410,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.info(`uploadTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		textureProperties.__version = texture.version;
 
 	}
@@ -1638,6 +1649,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		}
 
 		textureProperties.__version = texture.version;
+		logger.info(`uploadCubeTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1890,6 +1902,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 					delete renderTargetProperties.__depthDisposeCallback;
 					depthTexture.removeEventListener( 'dispose', disposeEvent );
 
+				logger.warn(`disposeEvent()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 				};
 
 				depthTexture.addEventListener( 'dispose', disposeEvent );
@@ -2247,6 +2260,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.info(`setupRenderTarget(renderTarget)=${renderTarget}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	function updateRenderTargetMipmap( renderTarget ) {
@@ -2270,6 +2284,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.info(`updateRenderTargetMipmap(renderTarget)=${renderTarget}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	const invalidationArrayRead = [];
@@ -2399,6 +2414,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.info(`updateMultisampleRenderTarget(renderTarget)=${renderTarget}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	function getRenderTargetSamples( renderTarget ) {
@@ -2428,6 +2444,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.info(`updateVideoTexture(texture)=${texture}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function verifyColorSpace( texture, image ) {
@@ -2460,6 +2477,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.info(`verifyColorSpace(texture,image)=${texture},${image}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return image;
 
 	}

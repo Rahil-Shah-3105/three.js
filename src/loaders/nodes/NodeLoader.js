@@ -1,3 +1,4 @@
+const logger = console;
 import { float } from '../../nodes/tsl/TSLBase.js';
 
 import { Loader } from '../Loader.js';
@@ -34,6 +35,7 @@ class NodeLoader extends Loader {
 		 */
 		this.nodes = {};
 
+	logger.info(`constructor(manager)=${manager}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -74,6 +76,7 @@ class NodeLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -112,6 +115,7 @@ class NodeLoader extends Loader {
 
 		}
 
+		logger.info(`parseNodes(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return nodes;
 
 	}
@@ -140,6 +144,7 @@ class NodeLoader extends Loader {
 
 		delete json.meta;
 
+		logger.info(`parse(json)=${json}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return node;
 
 	}
@@ -166,6 +171,7 @@ class NodeLoader extends Loader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.info(`setNodes(value)=${value}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -185,6 +191,7 @@ class NodeLoader extends Loader {
 
 		}
 
+		logger.info(`createNodeFromType(type)=${type}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new this.nodes[ type ]();
 
 	}

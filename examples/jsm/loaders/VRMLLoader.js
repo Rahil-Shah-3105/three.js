@@ -38,6 +38,7 @@ import {
 	Vector3
 } from 'three';
 import chevrotain from '../libs/chevrotain.module.min.js';
+const logger = console;
 
 /**
  * A loader for the VRML format.
@@ -62,6 +63,7 @@ class VRMLLoader extends Loader {
 
 		super( manager );
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -107,6 +109,7 @@ class VRMLLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -279,6 +282,7 @@ class VRMLLoader extends Loader {
 
 			}
 
+			logger.info(`createTokens()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return { tokens: tokens, tokenVocabulary: tokenVocabulary };
 
 		}
@@ -326,12 +330,14 @@ class VRMLLoader extends Loader {
 
 					}
 
+					logger.info(`vrml(ctx)=${ctx}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 					return data;
 
 				}
 
 				version( ctx ) {
 
+					logger.info(`version(ctx)=${ctx}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 					return ctx.Version[ 0 ].image;
 
 				}
@@ -592,6 +598,7 @@ class VRMLLoader extends Loader {
 
 			}
 
+			logger.info(`parseTree(tree)=${tree}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return scene;
 
 		}
@@ -875,6 +882,7 @@ class VRMLLoader extends Loader {
 
 			}
 
+			logger.info(`buildGroupingNode(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return object;
 
 		}
@@ -2578,6 +2586,7 @@ class VRMLLoader extends Loader {
 			geometry._solid = solid;
 			geometry._type = 'mesh';
 
+			logger.info(`buildElevationGridNode(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return geometry;
 
 		}

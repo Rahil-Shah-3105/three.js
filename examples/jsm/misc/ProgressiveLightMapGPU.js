@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, FloatType, HalfFloatType, PlaneGeometry, Mesh, RenderTarget, Scene, MeshPhongNodeMaterial, NodeMaterial } from 'three/webgpu';
 import { add, float, mix, output, sub, texture, uniform, uv, vec2, vec4 } from 'three/tsl';
 
@@ -235,6 +236,7 @@ class ProgressiveLightMap {
 		// Restore the original Render Target
 		this.renderer.setRenderTarget( currentRenderTarget );
 
+	logger.info(`update(camera,blendWindow,blurEdges)=${camera},${blendWindow},${blurEdges}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

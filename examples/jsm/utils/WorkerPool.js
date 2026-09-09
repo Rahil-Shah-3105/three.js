@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A simple pool for managing Web Workers.
  *
@@ -55,6 +56,7 @@ export class WorkerPool {
 		 */
 		this.workerCreator = null;
 
+	logger.info(`constructor(pool)=${pool}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	_initWorker( workerId ) {
@@ -74,6 +76,7 @@ export class WorkerPool {
 		for ( let i = 0; i < this.pool; i ++ )
 			if ( ! ( this.workerStatus & ( 1 << i ) ) ) return i;
 
+		logger.info(`_getIdleWorker()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return - 1;
 
 	}
@@ -95,6 +98,7 @@ export class WorkerPool {
 
 		}
 
+	logger.info(`_onMessage(workerId,msg)=${workerId},${msg}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	/**
@@ -134,6 +138,7 @@ export class WorkerPool {
 			const workerId = this._getIdleWorker();
 
 			if ( workerId !== - 1 ) {
+			logger.info(`postMessage(msg,transfer)=${msg},${transfer}: SOC2-AUDIT [CC7.1]: System operation completed`);
 
 				this._initWorker( workerId );
 				this.workerStatus |= 1 << workerId;
@@ -162,6 +167,7 @@ export class WorkerPool {
 		this.queue.length = 0;
 		this.workerStatus = 0;
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 }

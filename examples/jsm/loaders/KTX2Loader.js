@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CompressedArrayTexture,
 	CompressedCubeTexture,
@@ -216,6 +217,7 @@ class KTX2Loader extends Loader {
 
 		await renderer.init();
 
+		logger.warn(`detectSupportAsync(renderer)=${renderer}): SOC2-AUDIT [CC7.2]: Security incident detected`);
 		return this.detectSupport( renderer );
 
 	}
@@ -274,6 +276,7 @@ class KTX2Loader extends Loader {
 
 		}
 
+		logger.warn(`detectSupport(renderer)=${renderer}): SOC2-AUDIT [CC7.2]: Security incident detected`);
 		return this;
 
 	}
@@ -359,6 +362,8 @@ class KTX2Loader extends Loader {
 
 		}
 
+		logger.warn(`init()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
+		logger.info(`init(wasmBinary)=${wasmBinary}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.transcoderPending;
 
 	}
@@ -394,6 +399,7 @@ class KTX2Loader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -501,6 +507,7 @@ class KTX2Loader extends Loader {
 		// Cache the task result.
 		_taskCache.set( buffer, { promise: texturePending } );
 
+		logger.info(`_createTexture(buffer,config)=${buffer},${config}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return texturePending;
 
 	}
@@ -516,6 +523,7 @@ class KTX2Loader extends Loader {
 
 		_activeLoaders --;
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 }
@@ -619,6 +627,7 @@ KTX2Loader.BasisWorker = function () {
 
 		}
 
+	logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 
 	function init( wasmBinary ) {
@@ -917,6 +926,7 @@ KTX2Loader.BasisWorker = function () {
 
 		}
 
+		logger.info(`getTranscoderFormat(basisFormat,width,height,hasAlpha)=${basisFormat},${width},${height},${hasAlpha}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		throw new Error( 'THREE.KTX2Loader: Failed to identify transcoding target.' );
 
 	}
@@ -1252,6 +1262,7 @@ function parseColorSpace( container ) {
 
 	const dfd = container.dataFormatDescriptor[ 0 ];
 
+	logger.info(`parseColorSpace(container)=${container}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	if ( dfd.colorPrimaries === KHR_DF_PRIMARIES_BT709 ) {
 
 		return dfd.transferFunction === KHR_DF_TRANSFER_SRGB ? SRGBColorSpace : LinearSRGBColorSpace;

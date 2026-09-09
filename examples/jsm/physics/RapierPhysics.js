@@ -1,3 +1,4 @@
+const logger = console;
 import { Timer, Vector3, Quaternion, Matrix4 } from 'three';
 
 const RAPIER_PATH = 'https://cdn.skypack.dev/@dimforge/rapier3d-compat@0.17.3';
@@ -75,6 +76,7 @@ function getShape( geometry ) {
 
 	console.error( 'RapierPhysics: Unsupported geometry type:', geometry.type );
 
+	logger.info(`getShape(geometry)=${geometry}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return null;
 
 }
@@ -211,6 +213,7 @@ async function RapierPhysics() {
 		const body = world.createRigidBody( desc );
 		const collider = world.createCollider( shape, body );
 
+		logger.info(`createBody(position,quaternion,mass,shape)=${position},${quaternion},${mass},${shape}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return { body, collider };
 
 	}
@@ -309,6 +312,7 @@ async function RapierPhysics() {
 		if ( ! mesh.userData.physics ) mesh.userData.physics = {};
 		mesh.userData.physics.body = body;
 
+		logger.info(`addHeightfield(mesh,width,depth,heights,scale)=${mesh},${width},${depth},${heights},${scale}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return body;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { NearestFilter, Vector4, TempNode, NodeUpdateType, PassNode } from 'three/webgpu';
 import { nodeObject, Fn, float, uv, uniform, convertToTexture, vec2, vec3, clamp, floor, dot, smoothstep, If, sign, step, mrt, output, normalView, property, vec4 } from 'three/tsl';
 
@@ -104,6 +105,7 @@ class PixelationNode extends TempNode {
 
 		this._resolution.value.set( width, height, 1 / width, 1 / height );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

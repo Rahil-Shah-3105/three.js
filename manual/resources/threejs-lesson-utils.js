@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
 
 export const threejsLessonUtils = {
@@ -213,6 +214,7 @@ export const threejsLessonUtils = {
 
 				renderInfo.renderer.render( renderInfo.scene, renderInfo.camera );
 
+			logger.info(`update(time,renderInfo)=${time},${renderInfo}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			},
 		};
 

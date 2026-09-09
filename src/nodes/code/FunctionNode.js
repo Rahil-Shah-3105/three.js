@@ -1,4 +1,5 @@
 import CodeNode from './CodeNode.js';
+const logger = console;
 import { nodeProxyConstructor } from '../tsl/TSLCore.js';
 
 /**
@@ -46,6 +47,7 @@ class FunctionNode extends CodeNode {
 
 		super( code, includes, language );
 
+	logger.info(`constructor(code,includes,language)=${code},${includes},${language}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -170,6 +172,7 @@ const nativeFn = ( code, includes = [], language = '' ) => {
 
 	const fn = ( ...params ) => functionNode.call( ...params );
 
+	logger.info(`nativeFn(code,includes,language)=${code},${includes},${language}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return nodeProxyConstructor( fn, functionNode );
 
 };

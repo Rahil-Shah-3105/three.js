@@ -1,3 +1,4 @@
+const logger = console;
 // Original src: https://github.com/zz85/threejs-path-flow
 const CHANNELS = 4;
 const TEXTURE_WIDTH = 1024;
@@ -78,6 +79,7 @@ function updateSplineTexture( texture, splineCurve, offset = 0 ) {
 
 	texture.needsUpdate = true;
 
+logger.info(`updateSplineTexture(texture,splineCurve,offset)=${texture},${splineCurve},${offset}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 function setTextureValue( texture, index, x, y, z, o ) {
@@ -275,6 +277,7 @@ export class Flow {
 		this.curveArray[ index ] = curve;
 		updateSplineTexture( this.splineTexture, curve, index );
 
+	logger.info(`updateCurve(index,curve)=${index},${curve}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

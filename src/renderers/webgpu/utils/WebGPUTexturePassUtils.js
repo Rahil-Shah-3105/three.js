@@ -11,6 +11,7 @@ import GPURenderPipelineDescriptor from '../descriptors/GPURenderPipelineDescrip
 import GPUShaderModuleDescriptor from '../descriptors/GPUShaderModuleDescriptor.js';
 import GPUTextureDescriptor from '../descriptors/GPUTextureDescriptor.js';
 import GPUTextureViewDescriptor from '../descriptors/GPUTextureViewDescriptor.js';
+const logger = console;
 
 const _bindGroupDescriptor = new GPUBindGroupDescriptor();
 const _bufferDescriptor = new GPUBufferDescriptor();
@@ -46,6 +47,7 @@ class WebGPUTexturePassUtils extends DataMap {
 		 */
 		this.device = device;
 
+		logger.info(`constructor(device)=${device}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		const mipmapSource = `
 struct VarysStruct {
 	@builtin( position ) Position: vec4f,
@@ -215,6 +217,7 @@ fn main_cube( Varys: VarysStruct ) -> @location( 0 ) vec4<f32> {
 
 		}
 
+		logger.info(`getTransferPipeline(format,textureBindingViewDimension)=${format},${textureBindingViewDimension}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return pipeline;
 
 	}
@@ -306,6 +309,7 @@ fn main_cube( Varys: VarysStruct ) -> @location( 0 ) vec4<f32> {
 
 		tempTexture.destroy();
 
+	logger.info(`flipY(textureGPU,textureGPUDescriptor,baseArrayLayer)=${textureGPU},${textureGPUDescriptor},${baseArrayLayer}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -336,6 +340,7 @@ fn main_cube( Varys: VarysStruct ) -> @location( 0 ) vec4<f32> {
 
 		textureData.layers = passes;
 
+	logger.info(`generateMipmaps(textureGPU,encoder)=${textureGPU},${encoder}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -419,6 +424,7 @@ fn main_cube( Varys: VarysStruct ) -> @location( 0 ) vec4<f32> {
 
 		}
 
+		logger.info(`_mipmapCreateBundles(textureGPU)=${textureGPU}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return passes;
 
 	}
@@ -445,6 +451,7 @@ fn main_cube( Varys: VarysStruct ) -> @location( 0 ) vec4<f32> {
 
 		}
 
+	logger.info(`_mipmapRunBundles(commandEncoder,passes)=${commandEncoder},${passes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

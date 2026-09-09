@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { GLTFLoader } from '../../examples/jsm/loaders/GLTFLoader.js';
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
@@ -129,6 +130,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function createLightDarkFogUpdater( fog ) {
 
 		return function () {
+		logger.info(`createLightDarkFogUpdater(fog)=${fog}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 			const isDarkMode = darkMatcher.matches;
 			const colors = isDarkMode ? darkColors : lightColors;

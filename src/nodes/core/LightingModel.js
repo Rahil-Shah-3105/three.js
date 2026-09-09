@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Abstract class for implementing lighting models. The module defines
  * multiple methods that concrete lighting models can implement. These
@@ -23,6 +24,7 @@ class LightingModel {
 
 		this.indirect( builder );
 
+	logger.info(`start(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

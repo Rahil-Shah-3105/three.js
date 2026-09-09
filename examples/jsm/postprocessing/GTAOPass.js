@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -236,6 +237,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.info(`constructor(scene,camera,width,height,parameters,aoParameters,pdParameters)=${scene},${camera},${width},${height},${parameters},${aoParameters},${pdParameters}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -418,6 +420,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.info(`updateGtaoMaterial(parameters)=${parameters}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -482,6 +485,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.info(`updatePdMaterial(parameters)=${parameters}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

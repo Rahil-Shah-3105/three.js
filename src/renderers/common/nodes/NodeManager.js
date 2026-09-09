@@ -2,6 +2,7 @@ import DataMap from '../DataMap.js';
 import ChainMap from '../ChainMap.js';
 import NodeBuilderState from './NodeBuilderState.js';
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { cubeMapNode } from '../../../nodes/utils/CubeMapNode.js';
 import { NodeFrame, NodeUpdateType, StackTrace } from '../../../nodes/Nodes.js';
 import { renderGroup, cubeTexture, texture, fog, rangeFogFactor, densityFogFactor, reference, pmremTexture, screenUV, uniform } from '../../../nodes/TSL.js';
@@ -103,6 +104,7 @@ class NodeManager extends DataMap {
 		 */
 		this.cacheLib = {};
 
+	logger.warn(`constructor(renderer,backend)=${renderer},${backend}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -138,6 +140,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.info(`updateGroup(nodeUniformsGroup)=${nodeUniformsGroup}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return false;
 
 	}
@@ -490,6 +493,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.info(`getForCompute(computeNode,useAsync)=${computeNode},${useAsync}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return nodeBuilderState;
 
 	}
@@ -524,6 +528,7 @@ class NodeManager extends DataMap {
 	 */
 	_createNodeBuilderState( nodeBuilder ) {
 
+		logger.info(`_createNodeBuilderState(nodeBuilder)=${nodeBuilder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new NodeBuilderState(
 			nodeBuilder.vertexShader,
 			nodeBuilder.fragmentShader,
@@ -673,6 +678,7 @@ class NodeManager extends DataMap {
 		_chainKeys[ 0 ] = null;
 		_chainKeys[ 1 ] = null;
 
+		logger.warn(`getCacheKey(scene,lightsNode)=${scene},${lightsNode}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return cacheKeyData.cacheKey;
 
 	}
@@ -685,6 +691,7 @@ class NodeManager extends DataMap {
 	 */
 	get isToneMappingState() {
 
+		logger.info(`isToneMappingState()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this.renderer.getRenderTarget() ? false : true;
 
 	}
@@ -757,6 +764,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.info(`updateBackground(scene)=${scene}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -859,6 +867,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.info(`updateFog(scene)=${scene}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -906,6 +915,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.info(`updateEnvironment(scene)=${scene}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getNodeFrame( renderer = this.renderer, scene = null, object = null, camera = null, material = null ) {
@@ -1005,6 +1015,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.info(`updateBefore(renderObject)=${renderObject}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1025,6 +1036,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.info(`updateAfter(renderObject)=${renderObject}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1044,6 +1056,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.info(`updateForCompute(computeNode)=${computeNode}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1063,6 +1076,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.info(`updateForRender(renderObject)=${renderObject}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

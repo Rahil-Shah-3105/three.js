@@ -1,3 +1,4 @@
+const logger = console;
 import { DataTexture, RepeatWrapping, Vector2, Vector3, TempNode } from 'three/webgpu';
 import { texture, getNormalFromDepth, getViewPosition, convertToTexture, nodeObject, Fn, float, NodeUpdateType, uv, uniform, Loop, luminance, vec2, vec3, vec4, uniformArray, int, dot, max, pow, abs, If, textureSize, sin, cos, mat2, PI, property } from 'three/tsl';
 import { SimplexNoise } from '../../math/SimplexNoise.js';
@@ -144,6 +145,7 @@ class DenoiseNode extends TempNode {
 
 		this._resolution.value.set( map.image.width, map.image.height );
 
+	logger.info(`updateBefore()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

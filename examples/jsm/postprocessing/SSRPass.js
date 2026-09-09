@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -458,6 +459,7 @@ class SSRPass extends Pass {
 		this.fsQuad = new FullScreenQuad( null );
 
 		this.originalClearColor = new Color();
+		logger.info(`constructor(renderer,scene,camera,width,height,selects,bouncing,groundReflector)=${renderer},${scene},${camera},${width},${height},${selects},${bouncing},${groundReflector}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -827,6 +829,7 @@ class SSRPass extends Pass {
 		renderer.setClearAlpha( originalClearAlpha );
 		this.scene.background = originalBackground;
 		this.scene.fog = originalFog;
+		logger.info(`_renderMetalness(renderer,overrideMaterial,renderTarget,clearColor,clearAlpha)=${renderer},${overrideMaterial},${renderTarget},${clearColor},${clearAlpha}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 

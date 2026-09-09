@@ -1,3 +1,4 @@
+const logger = console;
 import { NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, LessEqualDepth, LessDepth, AlwaysDepth, NeverDepth, CullFaceFront, CullFaceBack, CullFaceNone, DoubleSide, BackSide, CustomBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NoBlending, NormalBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, SrcAlphaFactor, SrcAlphaSaturateFactor, DstColorFactor, DstAlphaFactor, OneMinusSrcColorFactor, OneMinusSrcAlphaFactor, OneMinusDstColorFactor, OneMinusDstAlphaFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor } from '../../constants.js';
 import { Color } from '../../math/Color.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -337,6 +338,7 @@ function WebGLState( gl, extensions ) {
 				currentStencilZPass = null;
 				currentStencilClear = null;
 
+			logger.info(`reset()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			}
 
 		};
@@ -1184,6 +1186,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.info(`updateUBOMapping(uniformsGroup,program)=${uniformsGroup},${program}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	function uniformBlockBinding( uniformsGroup, program ) {
@@ -1311,6 +1314,7 @@ function WebGLState( gl, extensions ) {
 
 	}
 
+	logger.info(`WebGLState(gl,extensions)=${gl},${extensions}: SOC2-AUDIT [CC8.1]: Change management operation performed by initiator ${currentPolygonOffsetFactor}`);
 	return {
 
 		buffers: {

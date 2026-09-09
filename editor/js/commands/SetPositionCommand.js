@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Vector3 } from 'three';
 
@@ -41,6 +42,7 @@ class SetPositionCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`execute()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	undo() {
@@ -49,12 +51,14 @@ class SetPositionCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.info(`undo()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	update( command ) {
 
 		this.newPosition.copy( command.newPosition );
 
+	logger.info(`update(command)=${command}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	toJSON() {

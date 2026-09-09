@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -247,6 +248,8 @@ class Rhino3dmLoader extends Loader {
 
 		} );
 
+		logger.info(`decodeObjects(buffer,url)=${buffer},${url}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
+		logger.info(`decodeObjects(buffer,url)=${buffer},${url}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return objectPending;
 
 	}
@@ -541,6 +544,7 @@ class Rhino3dmLoader extends Loader {
 
 		}
 
+		logger.info(`_createMaterial(material,renderEnvironment)=${material},${renderEnvironment}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return mat;
 
 	}
@@ -952,6 +956,7 @@ class Rhino3dmLoader extends Loader {
 
 				}
 
+				logger.info(`_createObject(obj,mat)=${obj},${mat}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				return light;
 
 		}
@@ -1076,6 +1081,7 @@ class Rhino3dmLoader extends Loader {
 		worker._taskLoad -= worker._taskCosts[ taskID ];
 		delete worker._callbacks[ taskID ];
 		delete worker._taskCosts[ taskID ];
+		logger.info(`_releaseTask(worker,taskID)=${worker},${taskID}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1475,6 +1481,7 @@ function Rhino3dmWorker() {
 
 		doc.delete();
 
+		logger.info(`decodeObjects(rhino,buffer,subdivisionLevel)=${rhino},${buffer},${subdivisionLevel}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return { objects, materials, layers, views, namedViews, groups, strings, settings, renderSettings, renderEnvironment };
 
 	}
@@ -1776,6 +1783,7 @@ function Rhino3dmWorker() {
 
 		}
 
+	logger.info(`extractObjectData(object,doc,subdivisionLevel)=${object},${doc},${subdivisionLevel}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function extractProperties( object ) {
@@ -1925,6 +1933,7 @@ function Rhino3dmWorker() {
 		}
 
 		rc = ts.map( t => curve.pointAt( t ) );
+		logger.info(`Rhino3dmWorker()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return rc;
 
 	}

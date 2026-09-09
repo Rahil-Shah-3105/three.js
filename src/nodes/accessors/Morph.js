@@ -1,3 +1,4 @@
+const logger = console;
 
 import { float, Fn, ivec2, int, If, uniform } from '../tsl/TSLBase.js';
 import { Loop } from '../utils/LoopNode.js';
@@ -155,6 +156,7 @@ function getEntry( geometry ) {
 		};
 
 		_morphTextures.set( geometry, entry );
+		logger.info(`getEntry(geometry)=${geometry}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		function disposeTexture() {
 

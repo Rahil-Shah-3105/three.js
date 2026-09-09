@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../../math/Color.js';
 import { Matrix4 } from '../../math/Matrix4.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -216,6 +217,7 @@ function WebGLLights( extensions ) {
 
 	const vector3 = new Vector3();
 	const matrix4 = new Matrix4();
+	logger.info(`WebGLLights(extensions)=${extensions}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	const matrix42 = new Matrix4();
 
 	function setup( lights ) {
@@ -501,6 +503,7 @@ function WebGLLights( extensions ) {
 			hash.numSpotMaps !== numSpotMaps ||
 			hash.numLightProbes !== numLightProbes ) {
 
+			logger.info(`setup(lights)=${lights}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			state.sun.length = sunLength;
 			state.directional.length = directionalLength;
 			state.spot.length = spotLength;

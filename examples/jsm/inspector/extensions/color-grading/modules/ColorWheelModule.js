@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { ColorWheel } from '../ColorWheel.js';
 
@@ -107,6 +108,7 @@ export class ColorWheelModule extends Module {
 
 		this.wheel.setValues( this.params.r, this.params.g, this.params.b, this.params.y );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
 
 function WebGLGeometries( gl, attributes, info, bindingStates ) {
@@ -45,6 +46,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 		//
 
 		info.memory.geometries --;
+		logger.info(`onGeometryDispose(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -58,6 +60,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		info.memory.geometries ++;
 
+		logger.info(`get(object,geometry)=${object},${geometry}: SOC2-AUDIT [CC7.2]: System operation completed`);
 		return geometry;
 
 	}
@@ -74,6 +77,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		}
 
+	logger.info(`update(geometry)=${geometry}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function updateWireframeAttribute( geometry ) {
@@ -139,6 +143,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		wireframeAttributes.set( geometry, attribute );
 
+	logger.info(`updateWireframeAttribute(geometry)=${geometry}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function getWireframeAttribute( geometry ) {
@@ -167,6 +172,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		}
 
+		logger.info(`getWireframeAttribute(geometry)=${geometry}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return wireframeAttributes.get( geometry );
 
 	}

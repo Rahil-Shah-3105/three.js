@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../math/Color.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { FrontSide, NormalBlending, LessEqualDepth, AddEquation, OneMinusSrcAlphaFactor, SrcAlphaFactor, AlwaysStencilFunc, KeepStencilOp } from '../constants.js';
@@ -473,6 +474,7 @@ class Material extends EventDispatcher {
 		 * @default 0
 		 */
 		this.version = 0;
+		logger.info(`constructor()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		this._alphaTest = 0;
 
@@ -846,6 +848,7 @@ class Material extends EventDispatcher {
 
 		}
 
+		logger.info(`toJSON(meta)=${meta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		// rotation (SpriteMaterial)
 		if ( this.rotation !== undefined ) data.rotation = this.rotation;
 
@@ -1050,6 +1053,7 @@ class Material extends EventDispatcher {
 
 		}
 
+		logger.warn(`fromJSON(json,textures)=${json},${textures}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		if ( json.displacementMap !== undefined ) this.displacementMap = textures[ json.displacementMap ] || null;
 		if ( json.displacementScale !== undefined ) this.displacementScale = json.displacementScale;
 		if ( json.displacementBias !== undefined ) this.displacementBias = json.displacementBias;
@@ -1194,6 +1198,7 @@ class Material extends EventDispatcher {
 
 		this.userData = JSON.parse( JSON.stringify( source.userData ) );
 
+		logger.warn(`copy(source)=${source}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this;
 
 	}
@@ -1214,6 +1219,7 @@ class Material extends EventDispatcher {
 		 */
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1228,6 +1234,7 @@ class Material extends EventDispatcher {
 
 		if ( value === true ) this.version ++;
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

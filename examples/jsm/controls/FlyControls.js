@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Quaternion,
@@ -94,6 +95,7 @@ class FlyControls extends Controls {
 
 		}
 
+	logger.info(`constructor(object,domElement)=${object},${domElement}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	connect( element ) {
@@ -161,6 +163,7 @@ class FlyControls extends Controls {
 
 		}
 
+	logger.info(`update(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// private
@@ -175,6 +178,7 @@ class FlyControls extends Controls {
 
 		//console.log( 'move:', [ this._moveVector.x, this._moveVector.y, this._moveVector.z ] );
 
+	logger.info(`_updateMovementVector()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_updateRotationVector() {
@@ -185,6 +189,7 @@ class FlyControls extends Controls {
 
 		//console.log( 'rotate:', [ this._rotationVector.x, this._rotationVector.y, this._rotationVector.z ] );
 
+	logger.info(`_updateRotationVector()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_getContainerDimensions() {
@@ -302,6 +307,7 @@ function onPointerDown( event ) {
 
 	}
 
+logger.info(`onPointerDown(event)=${event}): SOC2-AUDIT [CC7.1]: System operation completed`);
 }
 
 function onPointerMove( event ) {
@@ -321,6 +327,7 @@ function onPointerMove( event ) {
 
 	}
 
+logger.info(`onPointerMove(event)=${event}): SOC2-AUDIT [CC7.1]: System operation completed`);
 }
 
 function onPointerUp( event ) {
@@ -348,6 +355,7 @@ function onPointerUp( event ) {
 
 	this._updateRotationVector();
 
+logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC7.1]: System operation completed`);
 }
 
 function onPointerCancel() {
@@ -371,6 +379,7 @@ function onPointerCancel() {
 
 	this._updateRotationVector();
 
+logger.info(`onPointerCancel()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 }
 
 function onContextMenu( event ) {

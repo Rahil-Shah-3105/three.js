@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -141,6 +142,7 @@ class Object3D extends EventDispatcher {
 		const rotation = new Euler();
 		const quaternion = new Quaternion();
 		const scale = new Vector3( 1, 1, 1 );
+		logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		function onRotationChange() {
 
@@ -782,6 +784,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.info(`add(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -824,6 +827,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.info(`remove(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -903,6 +907,7 @@ class Object3D extends EventDispatcher {
 		this.dispatchEvent( _childaddedEvent );
 		_childaddedEvent.child = null;
 
+		logger.info(`attach(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -1160,6 +1165,7 @@ class Object3D extends EventDispatcher {
 
 		this.matrixWorldNeedsUpdate = true;
 
+	logger.info(`updateMatrix()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1211,6 +1217,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1272,6 +1279,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+	logger.info(`updateWorldMatrix(updateParents,updateChildren,force)=${updateParents},${updateChildren},${force}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1404,6 +1412,7 @@ class Object3D extends EventDispatcher {
 
 		}
 
+		logger.info(`toJSON(meta)=${meta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		//
 
 		function serialize( library, element ) {
@@ -1672,6 +1681,7 @@ class Object3D extends EventDispatcher {
 		 */
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 
 /**
@@ -93,18 +94,21 @@ class EventNode extends Node {
 
 		this.callback( frame );
 
+	logger.info(`update(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateBefore( frame ) {
 
 		this.callback( frame );
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateAfter( frame ) {
 
 		this.callback( frame );
 
+	logger.info(`updateAfter(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

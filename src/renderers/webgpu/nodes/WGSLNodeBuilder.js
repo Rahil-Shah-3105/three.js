@@ -15,6 +15,7 @@ import { NodeAccess } from '../../../nodes/core/constants.js';
 
 import VarNode from '../../../nodes/core/VarNode.js';
 import ExpressionNode from '../../../nodes/code/ExpressionNode.js';
+const logger = console;
 
 import { FloatType, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, Compatibility, ShortType, UnsignedShortType } from '../../../constants.js';
 import { warn, error } from '../../../utils.js';
@@ -505,6 +506,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				}
 
+			logger.info(`addWrapSnippet(wrap,axis)=${wrap},${axis}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			};
 
 			addWrapSnippet( texture.wrapS, 'x' );
@@ -528,6 +530,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		nodeCode.build( this );
 
+		logger.info(`generateWrapFunction(texture)=${texture}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return functionName;
 
 	}
@@ -1434,6 +1437,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.info(`getUniformFromNode(node,type,shaderStage,name)=${node},${type},${shaderStage},${name}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return uniformNode;
 
 	}
@@ -1765,6 +1769,7 @@ ${ flowData.code }
 		this.enableClipDistances();
 		this.getBuiltin( 'clip_distances', 'hw_clip_distances', `array<f32, ${ planeCount } >`, 'vertex' );
 
+	logger.info(`enableHardwareClipping(planeCount)=${planeCount}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	/**
@@ -2092,6 +2097,7 @@ ${ flowData.code }
 
 		const code = snippets.join( ',\n\t' );
 
+		logger.info(`getVaryings(shaderStage)=${shaderStage}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return shaderStage === 'vertex' ? this._getWGSLStruct( 'VaryingsStruct', '\t' + code ) : code;
 
 	}
@@ -2415,6 +2421,7 @@ ${ flowData.code }
 
 		}
 
+	logger.info(`buildCode()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2587,6 +2594,7 @@ ${ flowData.code }
 	 */
 	_getWGSLVertexCode( shaderData ) {
 
+		logger.info(`_getWGSLVertexCode(shaderData)=${shaderData}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return `${ this.getSignature() }
 // directives
 ${shaderData.directives}

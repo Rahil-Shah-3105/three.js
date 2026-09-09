@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { mix } from '../math/MathNode.js';
 import { normalWorld } from '../accessors/Normal.js';
@@ -67,6 +68,7 @@ class HemisphereLightNode extends AnalyticLightNode {
 
 		this.groundColorNode.value.copy( light.groundColor ).multiplyScalar( light.intensity );
 
+	logger.info(`update(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

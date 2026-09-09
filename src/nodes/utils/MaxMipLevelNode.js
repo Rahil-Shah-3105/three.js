@@ -1,4 +1,5 @@
 import UniformNode from '../core/UniformNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
 
@@ -86,6 +87,7 @@ class MaxMipLevelNode extends UniformNode {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

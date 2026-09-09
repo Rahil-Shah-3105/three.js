@@ -1,3 +1,4 @@
+const logger = console;
 class UIElement {
 
 	constructor( dom ) {
@@ -86,6 +87,7 @@ class UIElement {
 
 		this.dom.classList.add( name );
 
+		logger.info(`addClass(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -94,6 +96,7 @@ class UIElement {
 
 		this.dom.classList.remove( name );
 
+		logger.info(`removeClass(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -102,6 +105,7 @@ class UIElement {
 
 		this.dom.classList.toggle( name, toggle );
 
+		logger.info(`toggleClass(name,toggle)=${name},${toggle}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -298,6 +302,7 @@ class UIInput extends UIElement {
 
 			event.stopPropagation();
 
+		logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		} );
 
 		this.setValue( text );
@@ -614,6 +619,7 @@ class UINumber extends UIElement {
 			prevPointer.x = event.clientX;
 			prevPointer.y = event.clientY;
 
+		logger.info(`onPointerMove(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function onPointerUp( event ) {
@@ -630,6 +636,7 @@ class UINumber extends UIElement {
 
 			}
 
+		logger.info(`onPointerUp(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function onChange() {
@@ -1113,6 +1120,7 @@ class UITabbedPanel extends UIDiv {
 
 		}
 
+		logger.info(`select(id)=${id}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}

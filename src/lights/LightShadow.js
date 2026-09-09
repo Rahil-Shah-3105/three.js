@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -168,6 +169,7 @@ class LightShadow {
 
 		];
 
+	logger.info(`constructor(camera)=${camera}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -221,6 +223,7 @@ class LightShadow {
 		shadowCamera.updateMatrixWorld();
 		this._updateMatrix( shadowCamera, this.matrix, this._frustum );
 
+	logger.info(`updateMatrices(light)=${light}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -265,6 +268,7 @@ class LightShadow {
 
 		shadowMatrix.multiply( _projScreenMatrix );
 
+	logger.info(`_updateMatrix(shadowCamera,shadowMatrix,frustum,viewport)=${shadowCamera},${shadowMatrix},${frustum},${viewport}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -334,6 +338,7 @@ class LightShadow {
 
 		this.biasNode = source.biasNode;
 
+		logger.info(`copy(source)=${source}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -369,6 +374,7 @@ class LightShadow {
 		object.camera = this.camera.toJSON( false ).object;
 		delete object.camera.matrix;
 
+		logger.info(`toJSON()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return object;
 
 	}

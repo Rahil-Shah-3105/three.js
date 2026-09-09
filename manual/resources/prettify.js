@@ -1,3 +1,4 @@
+const logger = console;
 // Copyright (C) 2006 Google Inc.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -287,6 +288,7 @@ var prettyPrint;
       } else if (c1 === 'u' || c1 === 'x') {
         return parseInt(charsetPart.substring(2), 16);
       } else {
+		logger.info(`decodeEscape()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
         return charsetPart.charCodeAt(1);
       }
     }

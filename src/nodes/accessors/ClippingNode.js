@@ -1,5 +1,6 @@
 
 import Node from '../core/Node.js';
+const logger = console;
 import { Fn, bool, float } from '../tsl/TSLBase.js';
 import { positionView } from './Position.js';
 import { diffuseColor } from '../core/PropertyNode.js';
@@ -42,6 +43,7 @@ class ClippingNode extends Node {
 		 */
 		this.scope = scope;
 
+	logger.info(`constructor(scope)=${scope}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -207,6 +209,7 @@ class ClippingNode extends Node {
 			const hw_clip_distances = builtin( builder.getClipDistance() );
 
 			Loop( numUnionPlanes, ( { i } ) => {
+			logger.info(`setupHardwareClipping(unionPlanes,builder)=${unionPlanes},${builder}: SOC2-AUDIT [CC7.1]: System operation completed`);
 
 				const plane = clippingPlanes.element( i );
 

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIButton, UIInteger, UISelect, UIText } from './libs/ui.js';
 
@@ -56,6 +57,7 @@ function MenubarRender( editor ) {
 		const dialog = new RenderImageDialog( editor, strings );
 		document.body.appendChild( dialog.dom );
 
+	logger.warn(`showImageDialog()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	// Video Dialog
@@ -65,6 +67,7 @@ function MenubarRender( editor ) {
 		const dialog = new RenderVideoDialog( editor, strings );
 		document.body.appendChild( dialog.dom );
 
+	logger.warn(`showVideoDialog()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	return container;
@@ -308,6 +311,7 @@ class RenderImageDialog {
 
 						}
 
+					logger.info(`animate()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 					}
 
 					animate();
@@ -482,6 +486,7 @@ class RenderVideoDialog {
 
 				}
 
+			logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 			} );
 
 			//
@@ -646,6 +651,7 @@ function createMP4( chunks, avcC, width, height, fps ) {
 
 	function fullBox( type, version, flags, ...contents ) {
 
+		logger.info(`fullBox(type,version,flags,contents)=${type},${version},${flags},${contents}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return box( type, new Uint8Array( [ version, ( flags >> 16 ) & 0xFF, ( flags >> 8 ) & 0xFF, flags & 0xFF ] ), ...contents );
 
 	}

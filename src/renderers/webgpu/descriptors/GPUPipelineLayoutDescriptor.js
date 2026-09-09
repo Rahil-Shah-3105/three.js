@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createPipelineLayout()`.
  *
@@ -22,6 +23,7 @@ class GPUPipelineLayoutDescriptor {
 		 */
 		this.bindGroupLayouts = null;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

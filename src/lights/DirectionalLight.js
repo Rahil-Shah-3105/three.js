@@ -1,3 +1,4 @@
+const logger = console;
 import { Light } from './Light.js';
 import { DirectionalLightShadow } from './DirectionalLightShadow.js';
 import { Object3D } from '../core/Object3D.js';
@@ -76,6 +77,7 @@ class DirectionalLight extends Light {
 		 */
 		this.shadow = new DirectionalLightShadow();
 
+	logger.info(`constructor(color,intensity)=${color},${intensity}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {

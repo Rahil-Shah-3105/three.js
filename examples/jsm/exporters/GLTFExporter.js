@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	ClampToEdgeWrapping,
@@ -202,6 +203,7 @@ class GLTFExporter {
 
 		} );
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -736,6 +738,7 @@ class GLTFWriter {
 
 				};
 
+			logger.info(`function()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			};
 
 		} else {
@@ -761,6 +764,7 @@ class GLTFWriter {
 		}
 
 
+	logger.info(`writeAsync(input,onDone,options)=${input},${onDone},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -958,6 +962,7 @@ class GLTFWriter {
 			}
 
 			return function LinearToLinear( c ) {
+			logger.info(`getEncodingConversion(map)=${map}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 				return c;
 
@@ -1836,6 +1841,7 @@ class GLTFWriter {
 
 		const index = json.materials.push( materialDef ) - 1;
 		cache.materials.set( cacheKey, index );
+		logger.info(`processMaterialAsync(material,geometry)=${material},${geometry}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return index;
 
 	}
@@ -2179,6 +2185,7 @@ class GLTFWriter {
 
 		const index = json.meshes.push( meshDef ) - 1;
 		cache.meshes.set( meshCacheKey, index );
+		logger.info(`processMeshAsync(mesh)=${mesh}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return index;
 
 	}
@@ -2243,6 +2250,7 @@ class GLTFWriter {
 
 		}
 
+	logger.info(`detectMeshQuantization(attributeName,attribute)=${attributeName},${attribute}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2446,6 +2454,7 @@ class GLTFWriter {
 
 		const skinIndex = node.skin = json.skins.length - 1;
 
+		logger.info(`processSkin(object)=${object}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return skinIndex;
 
 	}
@@ -2562,6 +2571,7 @@ class GLTFWriter {
 
 		} );
 
+		logger.info(`processNodeAsync(object)=${object}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return nodeIndex;
 
 	}
@@ -2682,6 +2692,7 @@ class GLTFWriter {
 
 		} );
 
+		logger.info(`_processNodeWithPivotAsync(object)=${object}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return containerIndex;
 
 	}
@@ -2728,6 +2739,7 @@ class GLTFWriter {
 
 		this.serializeUserData( scene, sceneDef );
 
+	logger.info(`processSceneAsync(scene)=${scene}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

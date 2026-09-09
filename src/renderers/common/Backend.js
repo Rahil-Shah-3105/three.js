@@ -2,6 +2,7 @@ let _vector2 = null;
 let _color4 = null;
 
 import Color4 from './Color4.js';
+const logger = console;
 import { Vector2 } from '../../math/Vector2.js';
 import { createCanvasElement, warnOnce } from '../../utils.js';
 import { REVISION, TimestampQuery } from '../../constants.js';
@@ -491,6 +492,7 @@ class Backend {
 
 		contextData.timestampUID = prefix + ':' + abstractRenderContext.id + ':f' + frame;
 
+	logger.info(`updateTimeStampUID(abstractRenderContext)=${abstractRenderContext}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

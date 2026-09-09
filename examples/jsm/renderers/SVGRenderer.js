@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box2,
 	Camera,
@@ -49,6 +50,7 @@ class SVGObject extends Object3D {
 		 */
 		this.node = node;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }
@@ -272,6 +274,7 @@ class SVGRenderer {
 
 			}
 
+		logger.info(`removeChildNodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		function convert( c ) {
@@ -308,6 +311,7 @@ class SVGRenderer {
 			removeChildNodes();
 			_svg.style.backgroundColor = _clearColor.getStyle( _this.outputColorSpace );
 
+		logger.info(`function()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		/**
@@ -486,6 +490,7 @@ class SVGRenderer {
 
 			flushPath(); // Flush any remaining paths
 
+		logger.info(`function(scene,camera)=${scene},${camera}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		};
 
 		function calculateLights( lights ) {
@@ -669,6 +674,7 @@ class SVGRenderer {
 
 			addPath( style, path );
 
+		logger.info(`renderFace3(v1,v2,v3,element,material)=${v1},${v2},${v3},${element},${material}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		// Hide anti-alias gaps

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * SurfaceNets in JavaScript
  *
@@ -43,6 +44,7 @@ let surfaceNet = ( dims, potential, bounds ) => {
 			}
 			edge_table[i] = em;
 		}
+		logger.info(`function()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	})();
 
 	//Internal buffer, this may get resized at run time

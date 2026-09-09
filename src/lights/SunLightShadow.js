@@ -1,3 +1,4 @@
+const logger = console;
 import { LightShadow } from './LightShadow.js';
 import { OrthographicCamera } from '../cameras/OrthographicCamera.js';
 import { Frustum } from '../math/Frustum.js';
@@ -100,6 +101,7 @@ class SunLightShadow extends LightShadow {
 
 		while ( this._viewports.length < _cascadeCount ) this._viewports.push( new Vector4() );
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -308,6 +310,7 @@ class SunLightShadow extends LightShadow {
 
 		}
 
+	logger.info(`updateMatrices(light,viewCamera)=${light},${viewCamera}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

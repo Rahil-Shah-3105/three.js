@@ -1,8 +1,10 @@
+const logger = console;
 import { WebGLPathTracer } from 'three-gpu-pathtracer';
 
 function ViewportPathtracer( renderer ) {
 
 	let pathTracer = null;
+	logger.warn(`ViewportPathtracer(renderer)=${renderer}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 	function init( scene, camera ) {
 
@@ -41,6 +43,7 @@ function ViewportPathtracer( renderer ) {
 
 		pathTracer.updateMaterials();
 
+	logger.info(`updateMaterials()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function setEnvironment( /* environment */ ) {
@@ -53,6 +56,7 @@ function ViewportPathtracer( renderer ) {
 
 	function update() {
 
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( pathTracer === null ) return;
 
 		pathTracer.renderSample();

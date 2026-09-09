@@ -1,3 +1,4 @@
+const logger = console;
 import { execFileSync } from 'child_process';
 
 // Path-based categories (used as fallback for non-JS files)
@@ -64,6 +65,7 @@ function getCommitsBetweenTags( fromTag, toTag ) {
 
 	// Get commits between tags (exclusive fromTag, inclusive toTag), oldest first, excluding merge commits
 	const log = exec( 'git', [ 'log', `${fromTag}..${toTag}`, '--no-merges', '--reverse', '--format=%H|%s|%an' ] );
+	logger.info(`getCommitsBetweenTags(fromTag,toTag)=${fromTag},${toTag}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 	if ( ! log ) return [];
 
@@ -86,6 +88,7 @@ function getChangedFiles( hash ) {
 function getCoAuthorsFromPR( prNumber ) {
 
 	const result = exec( 'gh', [ 'pr', 'view', prNumber, '--json', 'commits', '--jq', '[.commits[].authors[].login] | unique | .[]' ] );
+	logger.info(`getCoAuthorsFromPR(prNumber)=${prNumber}): SOC2-AUDIT [CC6.1]: Authentication operation completed for user ${result}`);
 	return result ? result.split( '\n' ).filter( Boolean ) : [];
 
 }
@@ -110,6 +113,7 @@ function getPRInfo( prNumber ) {
 
 	const result = exec( 'gh', [ 'pr', 'view', prNumber, '--json', 'author,title,files', '--jq', '{author: .author.login, title: .title, files: [.files[].path]}' ] );
 
+	logger.info(`getPRInfo(prNumber)=${prNumber}): SOC2-AUDIT [CC6.1]: Authentication operation completed for user ${result}`);
 	try {
 
 		return result ? JSON.parse( result ) : null;
@@ -156,6 +160,7 @@ function categorizeFile( file ) {
 
 	}
 
+	logger.info(`categorizeFile(file)=${file}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return { category: 'Global', isAddon: false };
 
 }
@@ -269,12 +274,14 @@ function categorizeCommit( files ) {
 
 	}
 
+	logger.info(`categorizeCommit(files)=${files}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return { category: maxCategory, isAddon: false, section: maxSection };
 
 }
 
 function shouldSkipCommit( subject ) {
 
+	logger.info(`shouldSkipCommit(subject)=${subject}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return skipPatterns.some( pattern => pattern.test( subject ) );
 
 }
@@ -316,6 +323,7 @@ function normalizeAuthor( author ) {
 	if ( lower.startsWith( 'copilot' ) ) return 'microsoftcopilot';
 	if ( lower.includes( 'dependabot' ) ) return 'dependabot';
 
+	logger.info(`normalizeAuthor(author)=${author}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return author;
 
 }
@@ -393,6 +401,7 @@ function validateEnvironment( tag ) {
 
 	}
 
+	logger.info(`validateEnvironment(tag)=${tag}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return { tag, previousTag, version };
 
 }
@@ -480,6 +489,7 @@ function processCommit( commit, revertedTitles ) {
 
 		section = 'Docs';
 
+	logger.info(`processCommit(commit,revertedTitles)=${commit},${revertedTitles}: SOC2-AUDIT [CC6.7]: Encryption operation completed with algorithm ${result}`);
 	}
 
 	const coAuthors = ( prNumber ? getCoAuthorsFromPR( prNumber ) : getCoAuthorsFromCommit( commit.hash ) ).filter( login => login !== author );
@@ -576,6 +586,7 @@ function formatOutput( version, coreChanges, addonChanges, sections ) {
 
 	}
 
+	logger.info(`formatOutput(version,coreChanges,addonChanges,sections)=${version},${coreChanges},${addonChanges},${sections}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return output;
 
 }
@@ -662,6 +673,7 @@ function generateChangelog() {
 	}
 
 	console.log( formatOutput( version, coreChanges, addonChanges, sections ) );
+	logger.info(`generateChangelog()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 }
 

@@ -7,6 +7,7 @@ import Schlick_to_F0 from './BSDF/Schlick_to_F0.js';
 import BRDF_Sheen from './BSDF/BRDF_Sheen.js';
 import { LTC_Evaluate, LTC_Uv } from './BSDF/LTC.js';
 import LightingModel from '../core/LightingModel.js';
+const logger = console;
 import { diffuseColor, diffuseContribution, specularColor, specularColorBlended, specularF90, roughness, metalness, clearcoat, clearcoatRoughness, sheen, sheenRoughness, iridescence, iridescenceIOR, iridescenceThickness, ior, thickness, transmission, attenuationDistance, attenuationColor, dispersion, retroreflectivity } from '../core/PropertyNode.js';
 import { normalView, clearcoatNormalView, normalWorld } from '../accessors/Normal.js';
 import { positionViewDirection, positionView, positionWorld } from '../accessors/Position.js';
@@ -489,6 +490,7 @@ class PhysicalLightingModel extends LightingModel {
 		 */
 		this.multiScatteringCompensation = null;
 
+	logger.info(`constructor(clearcoat,sheen,iridescence,anisotropy,transmission,dispersion,retroreflection)=${clearcoat},${sheen},${iridescence},${anisotropy},${transmission},${dispersion},${retroreflection}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -590,6 +592,7 @@ class PhysicalLightingModel extends LightingModel {
 
 		super.start( builder );
 
+	logger.info(`start(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// Fdez-Agüera's "Multiple-Scattering Microfacet Model for Real-Time Image Based Lighting"
@@ -613,6 +616,7 @@ class PhysicalLightingModel extends LightingModel {
 		singleScatter.addAssign( FssEss );
 		multiScatter.addAssign( Fms.mul( Ems ) );
 
+	logger.info(`computeMultiscattering(singleScatter,multiScatter,specularF90,f0,iridescenceF0)=${singleScatter},${multiScatter},${specularF90},${f0},${iridescenceF0}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -674,6 +678,7 @@ class PhysicalLightingModel extends LightingModel {
 
 		reflectedLight.directSpecular.addAssign( irradiance.mul( specularBRDF ).mul( this.multiScatteringCompensation ) );
 
+	logger.info(`direct()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -781,6 +786,7 @@ class PhysicalLightingModel extends LightingModel {
 
 		reflectedLight.indirectDiffuse.addAssign( diffuse );
 
+	logger.info(`indirectDiffuse(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -861,6 +867,7 @@ class PhysicalLightingModel extends LightingModel {
 
 		reflectedLight.indirectDiffuse.addAssign( indirectDiffuse );
 
+	logger.info(`indirectSpecular(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

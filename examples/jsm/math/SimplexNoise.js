@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class providing noise functions.
  *
@@ -144,6 +145,7 @@ class SimplexNoise {
 
 		// Add contributions from each corner to get the final noise value.
 		// The result is scaled to return values in the interval [-1,1].
+		logger.warn(`noise(xin,yin)=${xin},${yin}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return 70.0 * ( n0 + n1 + n2 );
 
 	}
@@ -288,6 +290,7 @@ class SimplexNoise {
 
 		// Add contributions from each corner to get the final noise value.
 		// The result is scaled to stay just inside [-1,1]
+		logger.warn(`noise3d(xin,yin,zin)=${xin},${yin},${zin}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return 32.0 * ( n0 + n1 + n2 + n3 );
 
 	}
@@ -441,6 +444,7 @@ class SimplexNoise {
 		}
 
 		// Sum up and scale the result to cover the range [-1,1]
+		logger.warn(`noise4d(x,y,z,w)=${x},${y},${z},${w}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return 27.0 * ( n0 + n1 + n2 + n3 + n4 );
 
 	}

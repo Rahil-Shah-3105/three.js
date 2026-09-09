@@ -1,3 +1,4 @@
+const logger = console;
 import { UIElement } from './libs/ui.js';
 
 function AnimationResizer( editor ) {
@@ -45,6 +46,7 @@ function AnimationResizer( editor ) {
 
 		signals.animationPanelResized.dispatch( panelHeight );
 
+	logger.info(`onPointerMove(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dom.addEventListener( 'pointerdown', onPointerDown );

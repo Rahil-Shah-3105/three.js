@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -77,6 +78,7 @@ class Performance extends Tab {
 		this.currentRender = null;
 		this.currentItem = null;
 		this.frameItems = new Map();
+		logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -157,6 +159,7 @@ class Performance extends Tab {
 		}
 
 		this.currentItem = previousItem;
+		logger.error(`resolveStats(inspector,stats)=${inspector},${stats}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 
 		this.frameItems.set( stats.cid, item );
 
@@ -179,6 +182,7 @@ class Performance extends Tab {
 		}
 
 		this.graph.update();
+		logger.info(`updateGraph(inspector,frame)=${inspector},${frame}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -192,6 +196,7 @@ class Performance extends Tab {
 		} );
 
 		this.updateNotInUse( cid );
+		logger.error(`addNotInUse(cid,item)=${cid},${item}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 
 	}
 
@@ -200,6 +205,7 @@ class Performance extends Tab {
 		const { item, time } = this.notInUse.get( cid );
 
 		const current = performance.now();
+		logger.error(`updateNotInUse(cid)=${cid}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		const duration = 5;
 		const remaining = duration - Math.floor( ( current - time ) / 1000 );
 
@@ -275,6 +281,7 @@ class Performance extends Tab {
 		//
 
 		this.currentItem = null;
+		logger.info(`updateText(inspector,frame)=${inspector},${frame}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

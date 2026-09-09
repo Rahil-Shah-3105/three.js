@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node, Vector3 } from 'three/webgpu';
 import { Loop, NodeUpdateType, mix, normalWorld, renderGroup, uniform, uniformArray } from 'three/tsl';
 
@@ -76,6 +77,7 @@ class HemisphereLightDataNode extends Node {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

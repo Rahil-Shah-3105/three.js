@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	LinearMipmapLinearFilter
@@ -97,6 +98,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+		logger.info(`tgaCheckHeader(header)=${header}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		}
 
 		// parse tga image buffer

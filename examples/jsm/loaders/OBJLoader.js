@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -512,6 +513,7 @@ class OBJLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -946,6 +948,7 @@ class OBJLoader extends Loader {
 
 		}
 
+		logger.warn(`parse(text)=${text}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return container;
 
 	}

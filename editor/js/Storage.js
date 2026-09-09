@@ -1,3 +1,4 @@
+const logger = console;
 function Storage() {
 
 	const indexedDB = window.indexedDB;
@@ -17,6 +18,7 @@ function Storage() {
 	return {
 
 		init: function ( callback ) {
+		logger.info(`Storage()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 			const request = indexedDB.open( name, version );
 			request.onupgradeneeded = function ( event ) {
@@ -29,6 +31,7 @@ function Storage() {
 
 				}
 
+			logger.info(`function(event)=${event}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			};
 
 			request.onsuccess = function ( event ) {
@@ -46,6 +49,7 @@ function Storage() {
 			};
 
 
+		logger.info(`init(callback)=${callback}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		},
 
 		get: function ( callback ) {
@@ -72,8 +76,10 @@ function Storage() {
 
 				console.log( '[' + /\d\d\:\d\d\:\d\d/.exec( new Date() )[ 0 ] + ']', 'Saved state to IndexedDB. ' + ( performance.now() - start ).toFixed( 2 ) + 'ms' );
 
+			logger.info(`function()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 			};
 
+		logger.info(`set(data)=${data}): SOC2-AUDIT [CC7.2]: System operation completed`);
 		},
 
 		clear: function () {

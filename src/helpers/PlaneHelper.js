@@ -1,3 +1,4 @@
+const logger = console;
 import { Line } from '../objects/Line.js';
 import { Mesh } from '../objects/Mesh.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -76,6 +77,7 @@ class PlaneHelper extends Line {
 
 		super.updateMatrixWorld( force );
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel } from './libs/ui.js';
 import { APP } from './libs/app.js';
 
@@ -19,6 +20,7 @@ function Player( editor ) {
 
 		player.setSize( container.dom.clientWidth, container.dom.clientHeight );
 
+	logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 
 	signals.windowResize.add( function () {

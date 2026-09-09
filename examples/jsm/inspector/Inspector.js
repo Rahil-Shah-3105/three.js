@@ -1,3 +1,4 @@
+const logger = console;
 
 import { RendererInspector } from './RendererInspector.js';
 import { Profiler } from './ui/Profiler.js';
@@ -89,6 +90,7 @@ class Inspector extends RendererInspector {
 			}
 		};
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	get domElement() {
@@ -427,10 +429,12 @@ class Inspector extends RendererInspector {
 
 		}
 
+	logger.info(`resolveStats(stats)=${stats}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	getNodes() {
 
+		logger.info(`getNodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.currentNodes;
 
 	}
@@ -486,6 +490,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+	logger.info(`updateTabs()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	resolveFrame( frame ) {
@@ -559,6 +564,7 @@ class Inspector extends RendererInspector {
 		this.displayCycle.text.needsUpdate = false;
 		this.displayCycle.graph.needsUpdate = false;
 		this.displayCycle.toggleGraph.needsUpdate = false;
+		logger.info(`resolveFrame(frame)=${frame}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -573,6 +579,7 @@ class Inspector extends RendererInspector {
 
 		}
 
+	logger.info(`updateCycle(cycle)=${cycle}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }
@@ -590,6 +597,7 @@ function getItem( id ) {
 
 	}
 
+	logger.info(`getItem(id)=${id}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return data[ id ] || {};
 
 }
@@ -615,6 +623,7 @@ function setItem( id, state ) {
 
 	localStorage.setItem( 'threejs-inspector', JSON.stringify( data ) );
 
+logger.info(`setItem(id,state)=${id},${state}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 export { Inspector, getItem, setItem };

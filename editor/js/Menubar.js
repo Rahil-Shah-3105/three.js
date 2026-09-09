@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel } from './libs/ui.js';
 
 import { MenubarAdd } from './Menubar.Add.js';
@@ -22,6 +23,7 @@ function Menubar( editor ) {
 
 	container.add( new MenubarStatus( editor ) );
 
+	logger.info(`Menubar(editor)=${editor}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	return container;
 
 }

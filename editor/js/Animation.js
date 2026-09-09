@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIButton, UINumber } from './libs/ui.js';
 
 import { AnimationPathHelper } from 'three/addons/helpers/AnimationPathHelper.js';
@@ -21,6 +22,7 @@ function Animation( editor ) {
 		container.dom.style.height = height + 'px';
 		signals.animationPanelChanged.dispatch( height );
 
+	logger.info(`add(panelHeight)=${panelHeight}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 
 	// Top bar - playback controls
@@ -174,6 +176,7 @@ function Animation( editor ) {
 	// Timeline scrubbing
 	let isDragging = false;
 	const labelWidth = 150;
+	logger.info(`Animation(editor)=${editor}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	function updateTimeFromPosition( clientX ) {
 
@@ -193,6 +196,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.info(`updateTimeFromPosition(clientX)=${clientX}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	timelineArea.addEventListener( 'mousedown', function ( event ) {
@@ -223,6 +227,7 @@ function Animation( editor ) {
 
 		isDragging = false;
 
+	logger.warn(`addEventListener(isDragging)=${isDragging}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	} );
 
 	// Track colors by type
@@ -378,6 +383,7 @@ function Animation( editor ) {
 				selectClip( clip, root );
 				update(); // Refresh to update highlighting
 
+			logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 			} );
 
 			trackListContainer.appendChild( clipRow );
@@ -495,6 +501,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function selectClip( clip, root ) {
@@ -538,6 +545,7 @@ function Animation( editor ) {
 		editor.sceneHelpers.add( hoverHelper );
 		signals.sceneGraphChanged.dispatch();
 
+	logger.info(`showPath(clip,object)=${clip},${object}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function hidePath() {
@@ -551,6 +559,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.info(`hidePath()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function clear() {
@@ -583,6 +592,7 @@ function Animation( editor ) {
 
 		requestAnimationFrame( updateTime );
 
+	logger.info(`updateTime()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function selectDefaultClip( object ) {

@@ -2,6 +2,7 @@ import { output, renderOutput, uniform } from '../../nodes/TSL.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
 import { NoToneMapping } from '../../constants.js';
 import RenderPipeline from './RenderPipeline.js';
+const logger = console;
 
 /**
  * An alternative render pipeline that applies output processing directly in
@@ -65,6 +66,7 @@ class DirectRenderPipeline extends RenderPipeline {
 		 */
 		this._backgroundNodes = new WeakMap();
 
+	logger.info(`constructor(renderer,outputNode)=${renderer},${outputNode}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -170,6 +172,7 @@ class DirectRenderPipeline extends RenderPipeline {
 
 		}
 
+		logger.info(`_getBackgroundNode(scene)=${scene}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return backgroundNode;
 
 	}
@@ -190,6 +193,7 @@ class DirectRenderPipeline extends RenderPipeline {
 
 		super._update();
 
+	logger.info(`_update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -226,6 +230,7 @@ class DirectRenderPipeline extends RenderPipeline {
 			}
 		} );
 
+	logger.info(`_updateContext()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

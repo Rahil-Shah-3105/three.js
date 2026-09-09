@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { BufferAttribute } from './BufferAttribute.js';
 import { denormalize, normalize } from '../math/MathUtils.js';
@@ -103,6 +104,7 @@ class InterleavedBufferAttribute {
 
 		this.data.needsUpdate = value;
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

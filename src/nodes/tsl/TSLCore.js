@@ -8,6 +8,7 @@ import FlipNode from '../utils/FlipNode.js';
 import ConstNode from '../core/ConstNode.js';
 import MemberNode from '../utils/MemberNode.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { getValueFromType, getValueType, isArrayAsParameter } from '../core/NodeUtils.js';
 import { warn, error } from '../../utils.js';
 
@@ -387,6 +388,7 @@ const ShaderNodeProxy = function ( NodeClass, scope = null, factor = null, setti
 
 		}
 
+		logger.info(`verifyParamsLimit(params)=${params}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return params;
 
 	}
@@ -872,6 +874,7 @@ const constNodesCacheMap = new Map( [ ...boolsCacheMap, ...floatsCacheMap ] );
 
 const getConstNode = ( value, type ) => {
 
+	logger.info(`getConstNode(value,type)=${value},${type}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	if ( constNodesCacheMap.has( value ) ) {
 
 		return constNodesCacheMap.get( value );

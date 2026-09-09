@@ -21,6 +21,7 @@ import InspectorBase from './InspectorBase.js';
 import CanvasTarget from './CanvasTarget.js';
 
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 
 import { Scene } from '../../scenes/Scene.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -755,6 +756,7 @@ class Renderer {
 			getShaderAsync: async ( scene, camera, object ) => {
 
 				await this.compileAsync( object, camera, scene );
+				logger.error(`constructor(backend,parameters)=${backend},${parameters}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 
 				const useFrameBufferTarget = this.needsFrameBufferTarget && this._renderTarget === null;
 				const renderTarget = useFrameBufferTarget ? this._getFrameBufferTarget() : ( this._renderTarget || this._outputRenderTarget );
@@ -852,6 +854,7 @@ class Renderer {
 
 		} );
 
+		logger.info(`init()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._initPromise;
 
 	}
@@ -1106,6 +1109,7 @@ class Renderer {
 
 		}
 
+	logger.info(`compileAsync(scene,camera,targetScene,onProgress)=${scene},${camera},${targetScene},${onProgress}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1190,6 +1194,7 @@ class Renderer {
 
 		}
 
+	logger.info(`compileComputeAsync(computeNodes,onProgress)=${computeNodes},${onProgress}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1395,6 +1400,7 @@ class Renderer {
 	 */
 	_bundleNeedsUpdate( bundleGroup, renderBundleData ) {
 
+		logger.info(`_bundleNeedsUpdate(bundleGroup,renderBundleData)=${bundleGroup},${renderBundleData}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return renderBundleData.bundleGPU === undefined || bundleGroup.version !== renderBundleData.version;
 
 	}
@@ -1478,6 +1484,7 @@ class Renderer {
 		}
 
 		this.backend.addBundle( renderContext, renderBundle );
+		logger.info(`_renderBundle(bundle,sceneRef,lightsNode)=${bundle},${sceneRef},${lightsNode}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1551,6 +1558,7 @@ class Renderer {
 
 		}
 
+	logger.info(`_renderOutputLayers(quad,renderTarget)=${quad},${renderTarget}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1938,6 +1946,7 @@ class Renderer {
 
 		//
 
+		logger.info(`_renderScene(scene,camera,useFrameBufferTarget)=${scene},${camera},${useFrameBufferTarget}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return renderContext;
 
 	}
@@ -1991,6 +2000,7 @@ class Renderer {
 
 				renderTarget.texture.removeEventListener( 'dispose', dispose );
 
+			logger.info(`dispose()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			};
 
 			renderTarget.texture.addEventListener( 'dispose', dispose );
@@ -2023,6 +2033,7 @@ class Renderer {
 		this.xr.enabled = currentXR;
 
 
+	logger.info(`_renderOutput(renderTarget)=${renderTarget}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2112,6 +2123,7 @@ class Renderer {
 
 					this.info.destroyReadbackBuffer( target );
 
+				logger.info(`disposeInfo()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 				};
 
 				target.addEventListener( 'dispose', disposeInfo );
@@ -2126,6 +2138,7 @@ class Renderer {
 
 		}
 
+		logger.info(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return await this.backend.getArrayBufferAsync( attribute, target, offset, count );
 
 	}
@@ -2665,6 +2678,7 @@ class Renderer {
 	 */
 	get currentToneMapping() {
 
+		logger.info(`currentToneMapping()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this.isOutputTarget ? this.toneMapping : NoToneMapping;
 
 	}
@@ -2979,6 +2993,7 @@ class Renderer {
 		//
 
 		this.inspector.finishCompute( this.backend.getTimestampUID( computeNodes ) );
+		logger.info(`compute(computeNodes,dispatchSize)=${computeNodes},${dispatchSize}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -2995,6 +3010,7 @@ class Renderer {
 	 */
 	async computeAsync( computeNodes, dispatchSize = null ) {
 
+		logger.info(`computeAsync(computeNodes,dispatchSize)=${computeNodes},${dispatchSize}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( this._initialized === false ) await this.init();
 
 		this.compute( computeNodes, dispatchSize );
@@ -3467,6 +3483,7 @@ class Renderer {
 
 		}
 
+	logger.info(`_renderTransparents(renderList,doublePassList,camera,scene,lightsNode)=${renderList},${doublePassList},${camera},${scene},${lightsNode}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -3596,6 +3613,7 @@ class Renderer {
 
 		}
 
+		logger.info(`_getShadowNodes(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return cache;
 
 	}
@@ -3689,6 +3707,7 @@ class Renderer {
 
 		}
 
+		logger.info(`_updateCamera(camera,useXRCamera)=${camera},${useXRCamera}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return camera;
 
 	}

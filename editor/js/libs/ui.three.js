@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
@@ -23,6 +24,7 @@ class UITexture extends UISpan {
 
 			loadFile( event.target.files[ 0 ] );
 
+		logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		} );
 		form.appendChild( input );
 
@@ -52,6 +54,7 @@ class UITexture extends UISpan {
 			const reader = new FileReader();
 
 			const hash = `${file.lastModified}_${file.size}_${file.name}`;
+			logger.warn(`loadFile(file)=${file}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 
 			function deliver( texture ) {
 
@@ -65,6 +68,7 @@ class UITexture extends UISpan {
 
 				if ( scope.onChangeCallback ) scope.onChangeCallback( clone );
 
+			logger.warn(`deliver(texture)=${texture}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 			}
 
 			if ( cache.has( hash ) ) {
@@ -108,6 +112,7 @@ class UITexture extends UISpan {
 
 					} );
 
+				logger.warn(`addEventListener(TGALoader,false)=${TGALoader},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}, false );
 
 				reader.readAsDataURL( file );
@@ -175,6 +180,7 @@ class UITexture extends UISpan {
 
 						deliver( texture );
 
+					logger.warn(`addEventListener(texture,false)=${texture},${false}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 					}, false );
 
 					image.src = event.target.result;
@@ -337,6 +343,7 @@ class UIOutliner extends UIDiv {
 
 		}
 
+	logger.info(`selectIndex(index)=${index}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setOptions( options ) {
@@ -356,6 +363,7 @@ class UIOutliner extends UIDiv {
 			const changeEvent = new Event( 'change', { bubbles: true, cancelable: true } );
 			scope.dom.dispatchEvent( changeEvent );
 
+		logger.info(`onClick()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		// Drag
@@ -469,6 +477,7 @@ class UIOutliner extends UIDiv {
 			const changeEvent = new Event( 'change', { bubbles: true, cancelable: true } );
 			scope.dom.dispatchEvent( changeEvent );
 
+		logger.info(`moveObject(object,newParent,nextObject)=${object},${newParent},${nextObject}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		//

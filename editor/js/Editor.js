@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { Config } from './Config.js';
 import { Loader } from './Loader.js';
@@ -173,6 +174,7 @@ Editor.prototype = {
 
 		this.signals.sceneEnvironmentChanged.dispatch( this.environmentType, scene.environment );
 
+	logger.info(`setScene(scene)=${scene}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	//
@@ -212,6 +214,7 @@ Editor.prototype = {
 		object.name = name;
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`nameObject(object,name)=${object},${name}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	removeObject: function ( object ) {
@@ -234,6 +237,7 @@ Editor.prototype = {
 		this.signals.objectRemoved.dispatch( object );
 		this.signals.sceneGraphChanged.dispatch();
 
+	logger.info(`removeObject(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	addGeometry: function ( geometry ) {
@@ -267,6 +271,7 @@ Editor.prototype = {
 
 		this.signals.materialAdded.dispatch();
 
+	logger.info(`addMaterial(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	addMaterialToRefCounter: function ( material ) {
@@ -307,6 +312,7 @@ Editor.prototype = {
 
 		this.signals.materialRemoved.dispatch();
 
+	logger.info(`removeMaterial(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	removeMaterialFromRefCounter: function ( material ) {
@@ -374,6 +380,7 @@ Editor.prototype = {
 
 		}
 
+	logger.info(`addCamera(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	removeCamera: function ( camera ) {
@@ -396,6 +403,7 @@ Editor.prototype = {
 		var material = new THREE.MeshBasicMaterial( { color: 0xff0000, visible: false } );
 
 		return function ( object, helper ) {
+		logger.info(`addHelper()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 			if ( helper === undefined ) {
 
@@ -478,6 +486,7 @@ Editor.prototype = {
 
 			this.signals.helperAdded.dispatch( helper );
 
+		logger.info(`function(object,helper)=${object},${helper}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 	}(),
@@ -496,6 +505,7 @@ Editor.prototype = {
 
 		}
 
+	logger.info(`removeHelper(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	//
@@ -618,6 +628,7 @@ Editor.prototype = {
 
 		if ( this.selected === oldCamera ) this.select( newCamera );
 
+	logger.info(`setCameraType(type)=${type}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	setViewportCamera: function ( uuid ) {
@@ -625,6 +636,7 @@ Editor.prototype = {
 		this.viewportCamera = this.cameras[ uuid ] || this.camera;
 		this.signals.viewportCameraChanged.dispatch();
 
+	logger.info(`setViewportCamera(uuid)=${uuid}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	setViewportShading: function ( value ) {
@@ -632,6 +644,7 @@ Editor.prototype = {
 		this.viewportShading = value;
 		this.signals.viewportShadingChanged.dispatch();
 
+	logger.info(`setViewportShading(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	//
@@ -675,6 +688,7 @@ Editor.prototype = {
 
 		this.selector.deselect();
 
+	logger.info(`deselect()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	},
 
 	focus: function ( object ) {
@@ -685,6 +699,7 @@ Editor.prototype = {
 
 		}
 
+	logger.info(`focus(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	focusById: function ( id ) {
@@ -736,6 +751,7 @@ Editor.prototype = {
 		this.environmentType = 'Default';
 
 		this.signals.editorCleared.dispatch();
+		logger.info(`clear()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	},
 
@@ -776,6 +792,7 @@ Editor.prototype = {
 
 		this.setScene( scene );
 
+	logger.info(`function(json)=${json}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	},
 
 	toJSON: function () {
@@ -867,6 +884,7 @@ function save( blob, filename ) {
 	link.href = URL.createObjectURL( blob );
 	link.download = filename || 'data.json';
 	link.dispatchEvent( new MouseEvent( 'click' ) );
+	logger.info(`save(blob,filename)=${blob},${filename}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 }
 

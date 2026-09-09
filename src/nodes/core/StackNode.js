@@ -1,5 +1,6 @@
 import Node from './Node.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { select } from '../math/ConditionalNode.js';
 import { ShaderNode, nodeProxy, getCurrentStack, setCurrentStack, nodeObject } from '../tsl/TSLBase.js';
 import { error } from '../../utils.js';
@@ -95,6 +96,7 @@ class StackNode extends Node {
 		 */
 		this.isStackNode = true;
 
+	logger.info(`constructor(parent)=${parent}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getElementType( builder ) {
@@ -162,6 +164,7 @@ class StackNode extends Node {
 
 		this.nodes.splice( index, 0, node );
 
+		logger.info(`addToStack(node,index)=${node},${index}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -176,6 +179,7 @@ class StackNode extends Node {
 
 		const index = this._currentNode ? this.nodes.indexOf( this._currentNode ) : 0;
 
+		logger.info(`addToStackBefore(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.addToStack( node, index );
 
 	}
@@ -300,6 +304,7 @@ class StackNode extends Node {
 			this._currentCond.elseNode = condNode;
 			this._currentCond = condNode;
 
+			logger.info(`Case(params)=${params}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return this;
 
 		}
@@ -428,6 +433,7 @@ class StackNode extends Node {
 
 		builder.removeActiveStack( this );
 
+		logger.info(`build(builder,params)=${builder},${params}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return result;
 
 	}

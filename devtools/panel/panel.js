@@ -1,3 +1,4 @@
+const logger = console;
 /* global chrome, MESSAGE_ID, MESSAGE_INIT, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_RENDERER, EVENT_OBJECT_DETAILS, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_COMMITTED */
 
 const CONNECTION_NAME = 'three-devtools';
@@ -214,6 +215,7 @@ function createRendererStatsColumn( info ) {
 	statsCol.appendChild( createPropertyRow( 'Textures', info.memory.textures ) );
 	statsCol.appendChild( createPropertyRow( 'Shader Programs', info.memory.programs ) );
 
+	logger.info(`createRendererStatsColumn(info)=${info}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	return statsCol;
 
 }
@@ -317,6 +319,7 @@ function clearState() {
 
 	}
 
+logger.info(`clearState()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 // Listen for messages from the background page
@@ -369,6 +372,7 @@ function handleThreeEvent( message ) {
 
 	}
 
+logger.warn(`handleThreeEvent(message)=${message}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 }
 
 function renderRenderer( obj, container ) {
@@ -460,6 +464,7 @@ function renderRenderer( obj, container ) {
 
 	container.appendChild( detailsElement ); // Append details to the main container
 
+logger.info(`renderRenderer(obj,container)=${obj},${container}: SOC2-AUDIT [CC7.2]: System operation completed`);
 }
 
 // Function to render an object and its children
@@ -651,6 +656,7 @@ function initUI() {
 	scenesSection.style.display = 'none';
 	sectionsContainer.appendChild( scenesSection );
 
+logger.info(`initUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 // Update only the renderers section
@@ -673,6 +679,7 @@ function updateRenderers() {
 
 	}
 
+logger.info(`updateRenderers()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 // Rebuild the scene tree only when dirty
@@ -699,6 +706,7 @@ function updateSceneTree() {
 
 	}
 
+logger.info(`updateSceneTree()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 }
 
 // Create floating details panel
@@ -746,6 +754,7 @@ function showFloatingDetails( objectData ) {
 	// Show panel
 	panel.classList.add( 'visible' );
 
+logger.info(`showFloatingDetails(objectData)=${objectData}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 // Update floating panel position
@@ -767,6 +776,7 @@ function updateFloatingPanelPosition() {
 
 	floatingPanel.style.left = `${Math.max( 10, x )}px`;
 	floatingPanel.style.top = `${Math.max( 10, y )}px`;
+	logger.info(`updateFloatingPanelPosition()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 }
 

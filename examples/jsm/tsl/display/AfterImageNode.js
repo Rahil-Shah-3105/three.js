@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, QuadMesh, NodeMaterial, RendererUtils, TempNode, NodeUpdateType } from 'three/webgpu';
 import { nodeObject, Fn, float, uv, texture, passTexture, sign, max, convertToTexture } from 'three/tsl';
 
@@ -97,6 +98,7 @@ class AfterImageNode extends TempNode {
 		 */
 		this.updateBeforeType = NodeUpdateType.FRAME;
 
+	logger.info(`constructor(textureNode,damp)=${textureNode},${damp}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -170,6 +172,7 @@ class AfterImageNode extends TempNode {
 		//
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -221,6 +224,7 @@ class AfterImageNode extends TempNode {
 
 		//
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._textureNode;
 
 	}

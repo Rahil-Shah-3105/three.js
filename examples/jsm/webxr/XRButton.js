@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive XR sessions based on WebXR. The button can be created
@@ -26,10 +27,12 @@ class XRButton {
 	static createButton( renderer, sessionInit = {} ) {
 
 		const button = document.createElement( 'button' );
+		logger.info(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: SOC2-AUDIT [CC6.1]: Session management operation performed for user ${sessionInit}`);
 
 		function showStartXR( mode ) {
 
 			let currentSession = null;
+			logger.info(`showStartXR(mode)=${mode}): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${currentSession}`);
 
 			async function onSessionStarted( session ) {
 
@@ -41,6 +44,7 @@ class XRButton {
 
 				currentSession = session;
 
+			logger.info(`onSessionStarted(session)=${session}): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${session}`);
 			}
 
 			function onSessionEnded( /*event*/ ) {
@@ -51,6 +55,7 @@ class XRButton {
 
 				currentSession = null;
 
+			logger.info(`onSessionEnded()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			}
 
 			//
@@ -110,6 +115,7 @@ class XRButton {
 
 				}
 
+			logger.info(`function()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			};
 
 			if ( navigator.xr.offerSession !== undefined ) {
@@ -157,6 +163,7 @@ class XRButton {
 
 			button.textContent = 'XR NOT ALLOWED';
 
+		logger.info(`showXRNotAllowed(exception)=${exception}): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		}
 
 		function stylizeElement( element ) {
@@ -209,6 +216,7 @@ class XRButton {
 
 					}
 
+				logger.info(`then()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 				} ).catch( showXRNotAllowed );
 
 			return button;

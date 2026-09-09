@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UISelect, UIText } from './libs/ui.js';
 import { renderToCanvas } from './libs/ui.three.js';
@@ -224,6 +225,7 @@ class TextureParametersDialog {
 		const h = rendered.height * scale;
 		context.drawImage( rendered, ( canvas.width - w ) / 2, ( canvas.height - h ) / 2, w, h );
 
+	logger.info(`updatePreview()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	confirm() {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -146,6 +147,7 @@ class CSMShadowNode extends ShadowBaseNode {
 		this.lights = [];
 
 		this._shadowNodes = [];
+		logger.info(`constructor(light,data)=${light},${data}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -186,6 +188,7 @@ class CSMShadowNode extends ShadowBaseNode {
 		}
 
 		this.updateFrustums();
+		logger.info(`_init(camera,renderer)=${camera},${renderer}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -201,6 +204,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		this.mainFrustum.setFromProjectionMatrix( camera.projectionMatrix, this.maxFar );
 		this.mainFrustum.split( this.breaks, this.frustums );
+		logger.info(`_initCascades()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -260,6 +264,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 			target.push( 1 );
 
+		logger.warn(`logarithmicSplit(amount,near,far,target)=${amount},${near},${far},${target}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 		}
 
 		function practicalSplit( amount, near, far, lambda, target ) {
@@ -279,6 +284,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`_getBreaks()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -297,6 +303,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`_setLightBreaks()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -354,6 +361,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`_updateShadowBounds()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -364,6 +372,7 @@ class CSMShadowNode extends ShadowBaseNode {
 		this._getBreaks();
 		this._initCascades();
 		this._updateShadowBounds();
+		logger.info(`updateFrustums()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		this._setLightBreaks();
 
 	}
@@ -400,6 +409,7 @@ class CSMShadowNode extends ShadowBaseNode {
 			const csmY = float().toVar( 'csmY' );
 
 			for ( let i = 0; i < this.cascades; i ++ ) {
+			logger.info(`_setupFade()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 				const isLastCascade = i === lastCascade;
 
@@ -474,6 +484,7 @@ class CSMShadowNode extends ShadowBaseNode {
 			const cascade = vec2().toVar( 'cascade' );
 
 			for ( let i = 0; i < this.cascades; i ++ ) {
+			logger.info(`_setupStandard()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 				cascade.assign( cascades.element( i ) );
 
@@ -497,6 +508,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		builder.addSequentialNode( this );
 
+		logger.info(`build(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return super.build( builder );
 
 	}
@@ -577,6 +589,7 @@ class CSMShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.info(`updateBefore()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

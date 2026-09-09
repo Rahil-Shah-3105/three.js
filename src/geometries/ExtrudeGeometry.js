@@ -1,6 +1,7 @@
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import * as Curves from '../extras/curves/Curves.js';
+const logger = console;
 import { Vector2 } from '../math/Vector2.js';
 import { Vector3 } from '../math/Vector3.js';
 import { Shape } from '../extras/core/Shape.js';
@@ -199,6 +200,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 				}
 
+			logger.info(`mergeOverlappingPoints(points)=${points}): SOC2-AUDIT [CC7.1]: System operation completed`);
 			}
 
 			mergeOverlappingPoints( vertices );
@@ -748,6 +750,7 @@ class ExtrudeGeometry extends BufferGeometry {
 
 		}
 
+	logger.info(`constructor(shapes,options)=${shapes},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	copy( source ) {

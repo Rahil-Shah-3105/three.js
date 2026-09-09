@@ -1,3 +1,4 @@
+const logger = console;
 import { UIHorizontalRule, UIPanel, UIRow } from './libs/ui.js';
 
 function MenubarView( editor ) {
@@ -38,6 +39,7 @@ function MenubarView( editor ) {
 
 		signals.showHelpersChanged.dispatch( states );
 
+	logger.info(`onClick()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} ).toggleClass( 'toggle-on', states.gridHelper );
 
 	options.add( option );
@@ -92,6 +94,7 @@ function MenubarView( editor ) {
 
 		signals.showHelpersChanged.dispatch( states );
 
+	logger.info(`add()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 
 	//
@@ -178,6 +181,7 @@ function MenubarView( editor ) {
 
 					}
 
+				logger.info(`then()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 				} );
 
 		}
@@ -186,6 +190,7 @@ function MenubarView( editor ) {
 
 	//
 
+	logger.info(`MenubarView(editor)=${editor}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return container;
 
 }

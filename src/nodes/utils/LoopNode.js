@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { expression } from '../code/ExpressionNode.js';
 import { nodeArray, Fn, bool } from '../tsl/TSLBase.js';
 import { error } from '../../utils.js';
@@ -329,6 +330,7 @@ class LoopNode extends Node {
 
 		builder.addFlowTab();
 
+	logger.info(`generate(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

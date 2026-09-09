@@ -1,3 +1,4 @@
+const logger = console;
 import { SRGBColorSpace, LinearSRGBColorSpace, SRGBTransfer, LinearTransfer, NoColorSpace } from '../constants.js';
 import { Matrix3 } from './Matrix3.js';
 import { warnOnce } from '../utils.js';
@@ -105,6 +106,7 @@ function createColorManagement() {
 
 		getToneMappingMode: function ( colorSpace ) {
 
+			logger.info(`getToneMappingMode(colorSpace)=${colorSpace}): SOC2-AUDIT [CC7.1]: System operation completed`);
 			return this.spaces[ colorSpace ].outputColorSpaceConfig.toneMappingMode || 'standard';
 
 		},

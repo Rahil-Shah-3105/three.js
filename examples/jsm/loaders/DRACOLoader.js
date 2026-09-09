@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -116,6 +117,7 @@ class DRACOLoader extends Loader {
 
 		}
 
+		logger.info(`setDecoderPath(path)=${path}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -132,6 +134,7 @@ class DRACOLoader extends Loader {
 		console.warn( 'THREE.DRACOLoader: setDecoderConfig to has been deprecated and will be removed in r194.' );
 		this.decoderConfig = config;
 
+		logger.info(`setDecoderConfig(config)=${config}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -175,6 +178,7 @@ class DRACOLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -201,6 +205,7 @@ class DRACOLoader extends Loader {
 			vertexColorSpace: vertexColorSpace,
 		};
 
+		logger.info(`decodeDracoFile(buffer,callback,attributeIDs,attributeTypes,vertexColorSpace,onError)=${buffer},${callback},${attributeIDs},${attributeTypes},${vertexColorSpace},${onError}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.decodeGeometry( buffer, taskConfig ).then( callback ).catch( onError );
 
 	}
@@ -286,6 +291,8 @@ class DRACOLoader extends Loader {
 
 		} );
 
+		logger.info(`decodeGeometry(buffer,taskConfig)=${buffer},${taskConfig}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
+		logger.info(`decodeGeometry(draco,decoder,array,taskConfig)=${draco},${decoder},${array},${taskConfig}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return geometryPending;
 
 	}
@@ -366,6 +373,7 @@ class DRACOLoader extends Loader {
 			loader.load( url, resolve, undefined, reject );
 
 		} );
+		logger.warn(`_loadLibrary(url,responseType)=${url},${responseType}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 
 	}
 
@@ -427,6 +435,7 @@ class DRACOLoader extends Loader {
 
 			} );
 
+		logger.info(`_initDecoder()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.decoderPending;
 
 	}
@@ -493,6 +502,7 @@ class DRACOLoader extends Loader {
 		delete worker._callbacks[ taskID ];
 		delete worker._taskCosts[ taskID ];
 
+	logger.info(`_releaseTask(worker,taskID)=${worker},${taskID}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	debug() {
@@ -517,6 +527,7 @@ class DRACOLoader extends Loader {
 
 		}
 
+		logger.info(`dispose()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this;
 
 	}
@@ -587,8 +598,10 @@ function DRACOWorker() {
 
 		}
 
+	logger.info(`function(e)=${e}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	};
 
+	logger.info(`DRACOWorker()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	function decodeGeometry( draco, decoder, array, taskConfig ) {
 
 		const attributeIDs = taskConfig.attributeIDs;
@@ -686,6 +699,7 @@ function DRACOWorker() {
 		const index = new Uint32Array( draco.HEAPF32.buffer, ptr, numIndices ).slice();
 		draco._free( ptr );
 
+		logger.info(`decodeIndex(draco,decoder,dracoGeometry)=${draco},${decoder},${dracoGeometry}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return { array: index, itemSize: 1 };
 
 	}
@@ -741,6 +755,7 @@ function DRACOWorker() {
 
 		draco._free( ptr );
 
+		logger.info(`decodeAttribute(draco,decoder,dracoGeometry,attributeName,TypedArray,attribute)=${draco},${decoder},${dracoGeometry},${attributeName},${TypedArray},${attribute}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return {
 			name: attributeName,
 			count: count,

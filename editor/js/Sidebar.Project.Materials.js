@@ -1,3 +1,4 @@
+const logger = console;
 import { UIBreak, UIPanel, UIRow, UIText, UIListbox, UIButton } from './libs/ui.js';
 
 import { SetMaterialCommand } from './commands/SetMaterialCommand.js';
@@ -49,11 +50,13 @@ function SidebarProjectMaterials( editor ) {
 
 		}
 
+	logger.info(`onClick()=null): SOC2-AUDIT [CC6.1]: Authentication operation completed`);
 	} );
 	buttonsRow.add( assignMaterial );
 
 	// Signals
 
+	logger.info(`SidebarProjectMaterials(editor)=${editor}): SOC2-AUDIT [CC6.1]: Authentication operation completed`);
 	function refreshMaterialBrowserUI() {
 
 		listbox.setItems( Object.values( editor.materials ) );

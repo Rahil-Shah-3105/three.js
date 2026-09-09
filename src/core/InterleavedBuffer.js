@@ -1,3 +1,4 @@
+const logger = console;
 import { generateUUID } from '../math/MathUtils.js';
 import { StaticDrawUsage } from '../constants.js';
 
@@ -81,6 +82,7 @@ class InterleavedBuffer {
 		 * @readonly
 		 */
 		this.uuid = generateUUID();
+		logger.info(`constructor(array,stride)=${array},${stride}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -102,6 +104,7 @@ class InterleavedBuffer {
 
 		if ( value === true ) this.version ++;
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -128,6 +131,7 @@ class InterleavedBuffer {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.info(`addUpdateRange(start,count)=${start},${count}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -137,6 +141,7 @@ class InterleavedBuffer {
 
 		this.updateRanges.length = 0;
 
+	logger.info(`clearUpdateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

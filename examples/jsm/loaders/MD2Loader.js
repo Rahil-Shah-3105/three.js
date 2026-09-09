@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	BufferGeometry,
@@ -162,6 +163,7 @@ class MD2Loader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -426,6 +428,7 @@ class MD2Loader extends Loader {
 
 		geometry.animations = AnimationClip.CreateClipsFromMorphTargetSequences( frames, 10, false );
 
+		logger.info(`parse(buffer)=${buffer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return geometry;
 
 	}

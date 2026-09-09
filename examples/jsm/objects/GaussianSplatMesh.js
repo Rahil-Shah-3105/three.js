@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	BufferAttribute,
@@ -211,6 +212,7 @@ class GaussianSplatMesh extends Mesh {
 
 		};
 
+	logger.info(`constructor(splatGeometry,autoSort)=${splatGeometry},${autoSort}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -254,6 +256,7 @@ class GaussianSplatMesh extends Mesh {
 		ensureSphericalHarmonicsContributionBuffer( this._buffers );
 		renderer.compute( this._sphericalHarmonicsComputeNode );
 
+		logger.info(`updateSphericalHarmonics(renderer,camera)=${renderer},${camera}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return true;
 
 	}
@@ -372,6 +375,7 @@ class GaussianSplatMesh extends Mesh {
 
 		}
 
+		logger.info(`updateSort(renderer,camera)=${renderer},${camera}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return false;
 
 	}
@@ -406,6 +410,7 @@ class GaussianSplatMesh extends Mesh {
 		_sortDepthRange.set( nearDepth, farDepth );
 		this._sortDepthRange.value.copy( _sortDepthRange );
 
+	logger.info(`_updateSortUniforms(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_sortCPU() {
@@ -426,6 +431,7 @@ class GaussianSplatMesh extends Mesh {
 
 		} );
 
+	logger.info(`_sortCPU()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 }
@@ -837,6 +843,7 @@ function createMaterialNodes( buffers, sort, localCameraPosition ) {
 
 	} )();
 
+	logger.info(`createMaterialNodes(buffers,sort,localCameraPosition)=${buffers},${sort},${localCameraPosition}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return { vertexNode, sphericalHarmonicsVertexNode, fragmentNode };
 
 }

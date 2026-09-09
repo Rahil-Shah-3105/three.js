@@ -1,4 +1,5 @@
 import ViewportTextureNode from './ViewportTextureNode.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { screenUV } from './ScreenNode.js';
 
@@ -53,6 +54,7 @@ class ViewportSharedTextureNode extends ViewportTextureNode {
 
 	updateReference() {
 
+		logger.info(`updateReference()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}

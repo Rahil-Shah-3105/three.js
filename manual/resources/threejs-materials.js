@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -330,6 +331,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 						num.textContent = obj[ prop ].toFixed( 2 );
 
+					logger.info(`updateNum()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 					}
 
 					updateNum();

@@ -1,3 +1,4 @@
+const logger = console;
 import { Light } from './Light.js';
 import { SunLightShadow } from './SunLightShadow.js';
 import { Object3D } from '../core/Object3D.js';
@@ -57,6 +58,7 @@ class SunLight extends Light {
 		 */
 		this.shadow = new SunLightShadow();
 
+	logger.info(`constructor(color,intensity)=${color},${intensity}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	dispose() {

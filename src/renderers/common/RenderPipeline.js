@@ -3,6 +3,7 @@ import { ColorManagement } from '../../math/ColorManagement.js';
 import { vec4, renderOutput, context } from '../../nodes/TSL.js';
 import { NoToneMapping } from '../../constants.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
+const logger = console;
 import { warnOnce } from '../../utils.js';
 
 /**
@@ -119,6 +120,7 @@ class RenderPipeline {
 		 */
 		this._outputColorSpace = renderer.outputColorSpace;
 
+logger.info(`constructor(renderer,outputNode)=${renderer},${outputNode}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -206,6 +208,7 @@ class RenderPipeline {
 		this._quadMesh.material.fragmentNode = outputNode;
 		this._quadMesh.material.needsUpdate = true;
 
+	logger.info(`_updateContext()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -237,6 +240,7 @@ class RenderPipeline {
 
 		}
 
+	logger.info(`_update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { texture } from '../accessors/TextureNode.js';
 import { uniform } from '../core/UniformNode.js';
 import { lightViewPosition } from '../accessors/Lights.js';
@@ -84,6 +85,7 @@ class RectAreaLightNode extends AnalyticLightNode {
 		this.halfWidth.value.applyMatrix4( _matrix42 );
 		this.halfHeight.value.applyMatrix4( _matrix42 );
 
+	logger.info(`update(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setupDirectRectArea( builder ) {

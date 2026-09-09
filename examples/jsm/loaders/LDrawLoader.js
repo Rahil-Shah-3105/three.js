@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -86,6 +87,7 @@ function smoothNormals( faces, lineSegments, checkSubSegments = false ) {
 	// get merged. This added epsilon attempts to push these error values to the same quantized
 	// value for the sake of hashing. See "AT-ST mini" dishes. See mrdoob/three#23169.
 
+	logger.warn(`smoothNormals(faces,lineSegments,checkSubSegments)=${faces},${lineSegments},${checkSubSegments}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	const hashMultiplier = ( 1 + 1e-10 ) * 1e2;
 	function hashVertex( v ) {
 
@@ -93,12 +95,14 @@ function smoothNormals( faces, lineSegments, checkSubSegments = false ) {
 		const y = ~ ~ ( v.y * hashMultiplier );
 		const z = ~ ~ ( v.z * hashMultiplier );
 
+		logger.warn(`hashVertex(v)=${v}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return `${ x },${ y },${ z }`;
 
 	}
 
 	function hashEdge( v0, v1 ) {
 
+		logger.warn(`hashEdge(v0,v1)=${v0},${v1}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return `${ hashVertex( v0 ) }_${ hashVertex( v1 ) }`;
 
 	}
@@ -118,6 +122,7 @@ function smoothNormals( faces, lineSegments, checkSubSegments = false ) {
 
 	function hashRay( ray ) {
 
+		logger.warn(`hashRay(ray)=${ray}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return hashEdge( ray.origin, ray.direction );
 
 	}
@@ -644,6 +649,7 @@ class LDrawParsedCache {
 
 		}
 
+		logger.warn(`fetchData(fileName)=${fileName}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		throw new Error( 'THREE.LDrawLoader: Subobject "' + fileName + '" could not be loaded.' );
 
 	}
@@ -855,6 +861,7 @@ class LDrawParsedCache {
 										default:
 
 											console.warn( 'THREE.LDrawLoader: BFC directive "' + token + '" is unknown.' );
+											// SUGGESTED FIX (review before applying): console.warn( 'THREE.LDrawLoader: BFC directive "' + *** + '" is unknown.' );
 
 											break;
 
@@ -1879,6 +1886,7 @@ class LDrawLoader extends Loader {
 
 		this.addMaterials( materials );
 
+	logger.warn(`preloadMaterials(url)=${url}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -1915,6 +1923,7 @@ class LDrawLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**

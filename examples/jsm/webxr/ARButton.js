@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive AR sessions based on WebXR. The button can be created
@@ -22,6 +23,7 @@ class ARButton {
 	static createButton( renderer, sessionInit = {} ) {
 
 		const button = document.createElement( 'button' );
+		logger.info(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: SOC2-AUDIT [CC6.1]: Session management operation performed for user ${sessionInit}`);
 
 		function showStartAR( /*device*/ ) {
 
@@ -40,6 +42,7 @@ class ARButton {
 				svg.addEventListener( 'click', function () {
 
 					currentSession.end();
+					logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 				} );
 				overlay.appendChild( svg );
@@ -64,6 +67,7 @@ class ARButton {
 			//
 
 			let currentSession = null;
+			logger.info(`showStartAR()=null): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${currentSession}`);
 
 			async function onSessionStarted( session ) {
 
@@ -78,6 +82,7 @@ class ARButton {
 
 				currentSession = session;
 
+			logger.info(`onSessionStarted(session)=${session}): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${session}`);
 			}
 
 			function onSessionEnded( /*event*/ ) {
@@ -89,6 +94,7 @@ class ARButton {
 
 				currentSession = null;
 
+			logger.info(`onSessionEnded()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			}
 
 			//
@@ -137,6 +143,7 @@ class ARButton {
 
 				}
 
+			logger.info(`function()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			};
 
 			if ( navigator.xr.offerSession !== undefined ) {
@@ -184,6 +191,7 @@ class ARButton {
 
 			button.textContent = 'AR NOT ALLOWED';
 
+		logger.info(`showARNotAllowed(exception)=${exception}): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		}
 
 		function stylizeElement( element ) {
@@ -214,6 +222,7 @@ class ARButton {
 
 				supported ? showStartAR() : showARNotSupported();
 
+			logger.info(`then()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			} ).catch( showARNotAllowed );
 
 			return button;

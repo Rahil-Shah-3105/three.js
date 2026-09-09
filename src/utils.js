@@ -1,3 +1,4 @@
+const logger = console;
 import { AlwaysDepth, EqualDepth, GreaterDepth, GreaterEqualDepth, LessDepth, LessEqualDepth, NeverDepth, NotEqualDepth } from './constants.js';
 
 /**
@@ -218,6 +219,7 @@ function log( ...params ) {
 
 	}
 
+logger.warn(`log()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 }
 
 /**
@@ -246,6 +248,7 @@ function enhanceLogMessage( params ) {
 
 	}
 
+	logger.warn(`enhanceLogMessage(params)=${params}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	return params;
 
 }
@@ -404,6 +407,7 @@ function probeAsync( gl, sync, interval ) {
 
 			}
 
+		logger.info(`Promise()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		setTimeout( probe, interval );

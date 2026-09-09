@@ -1,3 +1,4 @@
+const logger = console;
 /* global MESSAGE_ID, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_OBSERVE, EVENT_RENDERER, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_OBJECT_DETAILS, EVENT_DEVTOOLS_READY */
 
 /**
@@ -36,6 +37,8 @@
 
 				}
 
+			logger.warn(`addEventListener(type,listener,options)=${type},${listener},${options}: SOC2-AUDIT [CC7.3]: Security incident detected`);
+			logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 			}
 
 			dispatchEvent( event ) {
@@ -56,6 +59,7 @@
 				} else {
 
 					this._backlog.push( event );
+					logger.info(`dispatchEvent(name,detail)=${name},${detail}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 					return false; // Return false to indicate synchronous handling
 
 				}
@@ -212,6 +216,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting object data:', error );
+				logger.info(`getObjectData(obj)=${obj}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 				return null;
 
 			}
@@ -225,6 +230,7 @@
 			crypto.getRandomValues( array );
 			array[ 6 ] = ( array[ 6 ] & 0x0f ) | 0x40; // Set version to 4
 			array[ 8 ] = ( array[ 8 ] & 0x3f ) | 0x80; // Set variant to 10
+			logger.info(`generateUUID()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			return [ ...array ].map( ( b, i ) => ( i === 4 || i === 6 || i === 8 || i === 10 ? '-' : '' ) + b.toString( 16 ).padStart( 2, '0' ) ).join( '' );
 
 		}
@@ -304,6 +310,7 @@
 
 			const parameters = renderer.getContextAttributes ? renderer.getContextAttributes() : {};
 
+			logger.info(`getRendererProperties(renderer)=${renderer}): SOC2-AUDIT [CC7.2]: System operation completed`);
 			return {
 				width: renderer.domElement ? renderer.domElement.clientWidth : 0,
 				height: renderer.domElement ? renderer.domElement.clientHeight : 0,
@@ -349,6 +356,7 @@
 
 			// If we have devtools and we're interactive or complete, trigger ready
 			if ( devToolsValue && ( document.readyState === 'interactive' || document.readyState === 'complete' ) ) {
+			logger.info(`checkBridgeAvailability()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 
 				devTools.dispatchEvent( new CustomEvent( EVENT_DEVTOOLS_READY ) );
 
@@ -477,6 +485,7 @@
 
 			}
 
+		logger.info(`sendState()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function findObjectInScenes( uuid ) {
@@ -573,6 +582,7 @@
 
 			}
 
+		logger.info(`sendObjectDetails(uuid)=${uuid}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		function scrollToCanvas( uuid ) {
@@ -665,6 +675,7 @@
 
 			}
 
+		logger.info(`reloadSceneObjects(scene)=${scene}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 	}

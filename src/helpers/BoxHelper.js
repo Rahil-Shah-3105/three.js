@@ -1,3 +1,4 @@
+const logger = console;
 import { Box3 } from '../math/Box3.js';
 import { LineSegments } from '../objects/LineSegments.js';
 import { LineBasicMaterial } from '../materials/LineBasicMaterial.js';
@@ -105,6 +106,7 @@ class BoxHelper extends LineSegments {
 
 		this.geometry.computeBoundingSphere();
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

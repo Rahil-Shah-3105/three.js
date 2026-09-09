@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	CubeCamera,
@@ -279,6 +280,7 @@ class LightProbeGridWebGL extends Object3D {
 		_size.set( this.width, this.height, this.depth );
 		this.boundingBox.setFromCenterAndSize( this.position, _size );
 
+	logger.info(`updateBoundingBox()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -452,6 +454,7 @@ class LightProbeGridWebGL extends Object3D {
 
 		this.visible = true;
 
+	logger.info(`bake(renderer,scene,options)=${renderer},${scene},${options}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -646,6 +649,7 @@ function _ensureRepackResources() {
 	// Texture 5: (c6.b, c7.r, c7.g, c7.b)
 	// Texture 6: (c8.r, c8.g, c8.b, 0.0)
 
+	logger.info(`_ensureRepackResources()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	const repackVertexShader = /* glsl */`
 		void main() {
 			gl_Position = vec4( position.xy, 0.0, 1.0 );
@@ -739,6 +743,7 @@ function _ensureBakeResources( options ) {
 
 	_ensureGPUResources( cubemapSize );
 
+	logger.info(`_ensureBakeResources(options)=${options}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	return { cubeRenderTarget: _cubeRenderTarget, cubeCamera: _cubeCamera };
 
 }

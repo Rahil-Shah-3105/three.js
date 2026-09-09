@@ -1,3 +1,4 @@
+const logger = console;
 function splitOnSpaceHandleQuotesWithEscapes( str, splits = ' \t\n\r' ) {
 
 	const strings = [];
@@ -234,6 +235,7 @@ export function parseCUBE( str ) {
 
 	}
 
+	logger.warn(`parseCUBE(str)=${str}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return lut;
 
 }

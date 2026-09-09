@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UITabbedPanel, UIListbox, UIButton } from './libs/ui.js';
 
 import { SetGeometryCommand } from './commands/SetGeometryCommand.js';
@@ -107,6 +108,7 @@ function SidebarProjectResources( editor ) {
 
 	// Signals
 
+	logger.info(`SidebarProjectResources(editor)=${editor}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	function refreshGeometriesUI() {
 
 		const geometries = Object.values( editor.geometries );

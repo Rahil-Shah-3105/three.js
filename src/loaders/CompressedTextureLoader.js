@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter } from '../constants.js';
 import { FileLoader } from './FileLoader.js';
 import { CompressedTexture } from '../textures/CompressedTexture.js';
@@ -53,6 +54,7 @@ class CompressedTextureLoader extends Loader {
 		loader.setWithCredentials( scope.withCredentials );
 
 		let loaded = 0;
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 
 		function loadTexture( i ) {
 

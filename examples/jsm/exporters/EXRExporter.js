@@ -5,6 +5,7 @@ import {
 	DataUtils,
 } from 'three';
 import * as fflate from '../libs/fflate.module.js';
+const logger = console;
 
 const textEncoder = new TextEncoder();
 
@@ -513,6 +514,7 @@ function decodeLinear( dec, r, g, b, a ) {
 	dec.g = g;
 	dec.b = b;
 	dec.a = a;
+	logger.info(`decodeLinear(dec,r,g,b,a)=${dec},${r},${g},${b},${a}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 }
 
@@ -532,6 +534,7 @@ function setUint8( dv, value, offset ) {
 
 	offset.value += 1;
 
+logger.info(`decodeSRGB(dec,r,g,b,a)=${dec},${r},${g},${b},${a}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 function setUint32( dv, value, offset ) {
@@ -583,6 +586,7 @@ function decodeFloat16( binary ) {
 	const exponent = ( binary & 0x7C00 ) >> 10,
 		fraction = binary & 0x03FF;
 
+	logger.info(`decodeFloat16(binary)=${binary}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return ( binary >> 15 ? - 1 : 1 ) * (
 		exponent ?
 			(

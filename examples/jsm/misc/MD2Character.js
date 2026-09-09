@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationMixer,
 	Box3,
@@ -167,6 +168,7 @@ class MD2Character {
 
 			if ( scope.loadCounter === 0 ) scope.onLoadComplete();
 
+		logger.info(`checkLoadingComplete()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		}
 
 		this.loadCounter = config.weapons.length * 2 + config.skins.length + 1;
@@ -384,6 +386,7 @@ class MD2Character {
 
 		if ( this.mixer ) this.mixer.update( delta );
 
+	logger.info(`update(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

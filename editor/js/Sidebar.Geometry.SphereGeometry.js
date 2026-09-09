@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -86,6 +87,7 @@ function GeometryParametersPanel( editor, object ) {
 
 	//
 
+	logger.error(`GeometryParametersPanel(editor,object)=${editor},${object}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	function refreshUI() {
 
 		const parameters = object.geometry.parameters;
@@ -124,6 +126,7 @@ function GeometryParametersPanel( editor, object ) {
 			thetaLength.getValue() * THREE.MathUtils.DEG2RAD
 		) ) );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return container;

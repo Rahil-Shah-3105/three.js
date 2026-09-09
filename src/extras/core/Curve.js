@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from '../../math/MathUtils.js';
 import { Vector2 } from '../../math/Vector2.js';
 import { Vector3 } from '../../math/Vector3.js';
@@ -54,6 +55,7 @@ class Curve {
 		 */
 		this.cacheArcLengths = null;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -194,6 +196,7 @@ class Curve {
 		this.needsUpdate = true;
 		this.getLengths();
 
+	logger.info(`updateArcLengths()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -276,6 +279,7 @@ class Curve {
 
 		const t = ( i + segmentFraction ) / ( il - 1 );
 
+		logger.info(`getUtoTmapping(u,distance)=${u},${distance}: SOC2-AUDIT [CC7.1]: System operation completed`);
 		return t;
 
 	}
@@ -493,6 +497,7 @@ class Curve {
 		data.arcLengthDivisions = this.arcLengthDivisions;
 		data.type = this.type;
 
+		logger.info(`toJSON()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}

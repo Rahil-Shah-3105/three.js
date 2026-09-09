@@ -1,3 +1,4 @@
+const logger = console;
 /*!
 fflate - fast JavaScript compression/decompression
 <https://101arrowz.github.io/fflate>
@@ -20,6 +21,7 @@ var wk = (function (c, id, msg, transfer, cb) {
         c + ';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'
     ], { type: 'text/javascript' }))));
     w.onmessage = function (e) {
+		logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
         var d = e.data, ed = d.$e$;
         if (ed) {
             var err = new Error(ed[0]);
@@ -773,9 +775,11 @@ var crc = function () {
         p: function (d) {
             // closures have awful performance
             var cr = c;
+			logger.info(`crc()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
             for (var i = 0; i < d.length; ++i)
                 cr = crct[(cr & 255) ^ d[i]] ^ (cr >>> 8);
             c = cr;
+			logger.info(`p(d)=${d}): SOC2-AUDIT [CC7.2]: System operation completed`);
         },
         d: function () { return ~c; }
     };
@@ -787,6 +791,7 @@ var adler = function () {
         p: function (d) {
             // closures have awful performance
             var n = a, m = b;
+			logger.info(`adler()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
             var l = d.length | 0;
             for (var i = 0; i != l;) {
                 var e = Math.min(i + 2655, l);
@@ -1898,6 +1903,7 @@ var wzf = function (o, b, c, d, e) {
     wbytes(o, b + 10, c);
     wbytes(o, b + 12, d);
     wbytes(o, b + 16, e);
+	logger.info(`wzf(o,b,c,d,e)=${o},${b},${c},${d},${e}: SOC2-AUDIT [CC7.2]: System operation completed`);
 };
 /**
  * A pass-through stream to keep data uncompressed in a ZIP archive.

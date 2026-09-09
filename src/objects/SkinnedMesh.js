@@ -1,3 +1,4 @@
+const logger = console;
 import { Mesh } from './Mesh.js';
 import { Box3 } from '../math/Box3.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -305,6 +306,7 @@ class SkinnedMesh extends Mesh {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

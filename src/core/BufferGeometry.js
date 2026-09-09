@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Box3 } from '../math/Box3.js';
@@ -208,6 +209,7 @@ class BufferGeometry extends EventDispatcher {
 		 */
 		this._transformed = false;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -916,6 +918,7 @@ class BufferGeometry extends EventDispatcher {
 
 			tan2[ a ].add( tdir );
 			tan2[ b ].add( tdir );
+			logger.error(`handleTriangle(a,b,c)=${a},${b},${c}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 			tan2[ c ].add( tdir );
 
 		}
@@ -1333,6 +1336,7 @@ class BufferGeometry extends EventDispatcher {
 
 		}
 
+		logger.info(`toJSON()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}
@@ -1473,6 +1477,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

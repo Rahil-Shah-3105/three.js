@@ -20,6 +20,7 @@ import GPUComputePipelineDescriptor from '../descriptors/GPUComputePipelineDescr
 import GPUPipelineLayoutDescriptor from '../descriptors/GPUPipelineLayoutDescriptor.js';
 import GPURenderBundleEncoderDescriptor from '../descriptors/GPURenderBundleEncoderDescriptor.js';
 import GPURenderPipelineDescriptor from '../descriptors/GPURenderPipelineDescriptor.js';
+const logger = console;
 
 const _computePipelineDescriptor = new GPUComputePipelineDescriptor();
 const _pipelineLayoutDescriptor = new GPUPipelineLayoutDescriptor();
@@ -339,6 +340,7 @@ class WebGPUPipelineUtils {
 
 		}
 
+	logger.info(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -366,6 +368,7 @@ class WebGPUPipelineUtils {
 
 		_renderBundleEncoderDescriptor.reset();
 
+		logger.info(`createBundleEncoder(renderContext,label)=${renderContext},${label}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return bundleEncoder;
 
 	}
@@ -496,6 +499,7 @@ class WebGPUPipelineUtils {
 
 		}
 
+	logger.info(`createComputePipeline(pipeline,bindings,promises)=${pipeline},${bindings},${promises}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -921,6 +925,7 @@ class WebGPUPipelineUtils {
 
 		descriptor.cullMode = ( material.side === DoubleSide ) ? GPUCullMode.None : GPUCullMode.Back;
 
+		logger.info(`_getPrimitiveState(object,geometry,material)=${object},${geometry},${material}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return descriptor;
 
 	}

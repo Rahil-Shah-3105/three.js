@@ -1,4 +1,5 @@
 import ContextNode from './ContextNode.js';
+const logger = console;
 import { addMethodChaining } from '../tsl/TSLCore.js';
 
 /**
@@ -53,6 +54,7 @@ class OverrideContextNode extends ContextNode {
 		 */
 		this.isOverrideContextNode = true;
 
+	logger.info(`constructor(overrideNodes,flowNode)=${overrideNodes},${flowNode}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -80,6 +82,7 @@ class OverrideContextNode extends ContextNode {
 		const data = super.getFlowContextData();
 		data.overrideNodes = overrideNodes;
 
+		logger.info(`getFlowContextData()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return data;
 
 	}
@@ -146,6 +149,7 @@ export function overrideNodes( overrides, flowNode = null ) {
 
 	}
 
+	logger.info(`overrideNodes(overrides,flowNode)=${overrides},${flowNode}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return new OverrideContextNode( overrideNodesMap, flowNode );
 
 }

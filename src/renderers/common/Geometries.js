@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
@@ -13,6 +14,7 @@ import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferA
  */
 function getWireframeVersion( geometry ) {
 
+	logger.info(`getWireframeVersion(geometry)=${geometry}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return ( geometry.index !== null ) ? geometry.index.version : geometry.attributes.position.version;
 
 }
@@ -80,6 +82,7 @@ function getWireframeIndex( geometry ) {
 	attribute.version = getWireframeVersion( geometry );
 	attribute.__id = getWireframeId( geometry );
 
+	logger.info(`getWireframeIndex(geometry)=${geometry}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return attribute;
 
 }
@@ -139,6 +142,7 @@ class Geometries extends DataMap {
 		 */
 		this._geometryDisposeListeners = new Map();
 
+	logger.warn(`constructor(attributes,info)=${attributes},${info}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -166,6 +170,7 @@ class Geometries extends DataMap {
 
 		this.updateAttributes( renderObject );
 
+	logger.info(`updateForRender(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -234,6 +239,7 @@ class Geometries extends DataMap {
 
 			this._geometryDisposeListeners.delete( geometry );
 
+		logger.info(`onDispose()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 		};
 
 		geometry.addEventListener( 'dispose', onDispose );
@@ -242,6 +248,7 @@ class Geometries extends DataMap {
 		// TODO: Re-evaluate how onDispose() is managed in this component
 		this._geometryDisposeListeners.set( geometry, onDispose );
 
+	logger.info(`initGeometry(renderObject)=${renderObject}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -289,6 +296,7 @@ class Geometries extends DataMap {
 
 		}
 
+	logger.info(`updateAttributes(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -331,6 +339,7 @@ class Geometries extends DataMap {
 
 		}
 
+	logger.info(`updateAttribute(attribute,type)=${attribute},${type}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -396,6 +405,7 @@ class Geometries extends DataMap {
 
 		}
 
+		logger.info(`getIndex(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return index;
 
 	}

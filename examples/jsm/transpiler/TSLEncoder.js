@@ -1,5 +1,6 @@
 import { REVISION } from 'three/webgpu';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 import { VariableDeclaration, Accessor } from './AST.js';
 import { isExpression, isPrimitive } from './TranspilerUtils.js';
@@ -376,6 +377,7 @@ class TSLEncoder {
 
 		}
 
+		logger.info(`emitExpression(node,output)=${node},${output}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return code;
 
 	}
@@ -824,6 +826,7 @@ ${ this.tab }} )`;
 
 		const prefix = this.iife === false ? 'export ' : '';
 
+		logger.info(`emitOverloadingFunction(nodes)=${nodes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return `${ prefix }const ${ name } = /*@__PURE__*/ overloadingFn( [ ${ nodes.map( node => node.name + '_' + nodes.indexOf( node ) ).join( ', ' ) } ] );\n`;
 
 	}
@@ -904,6 +907,7 @@ ${ this.tab }} )`;
 
 		const prefix = this.iife === false ? 'export ' : '';
 
+		logger.info(`emitFunction(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		let funcStr = `${ prefix }const ${ fnName } = /*@__PURE__*/ Fn( (${ paramsStr }) => {
 
 ${ bodyStr }

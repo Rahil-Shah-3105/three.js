@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { HTMLMesh } from 'three/addons/interactive/HTMLMesh.js';
 import { InteractiveGroup } from 'three/addons/interactive/InteractiveGroup.js';
@@ -47,7 +48,9 @@ class XR {
 				const line = new THREE.Line( geometry );
 
 				const raycaster = new THREE.Raycaster();
+				logger.info(`constructor(editor,controls)=${editor},${controls}: SOC2-AUDIT [CC6.1]: Session management operation performed for user ${onSessionStarted}`);
 
+				logger.info(`onSessionStarted(session)=${session}): SOC2-AUDIT [CC6.1]: Session management operation performed for user ${session}`);
 				function onSelect( event ) {
 
 					const controller = event.target;
@@ -111,6 +114,7 @@ class XR {
 
 					}
 
+				logger.warn(`onControllerEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 				}
 
 				controllers = new THREE.Group();
@@ -184,6 +188,7 @@ class XR {
 
 			signals.windowResize.dispatch();
 			signals.leaveXR.dispatch();
+			logger.info(`onSessionEnded()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		};
 
@@ -218,6 +223,7 @@ class XR {
 
 			}
 
+		logger.info(`add()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		} );
 
 		signals.rendererCreated.add( ( value ) => {

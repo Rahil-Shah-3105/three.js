@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 
 /**
@@ -52,6 +53,7 @@ export class Tab extends EventDispatcher {
 		this.profiler = null; // Reference to the profiler instance
 		this.onVisibilityChange = null; // Callback for visibility changes
 
+	logger.info(`constructor(title,options)=${title},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	get inspector() {
@@ -68,6 +70,7 @@ export class Tab extends EventDispatcher {
 
 		if ( ! isProfilerVisible ) return false;
 
+		logger.info(`isActive()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._isActive;
 
 	}
@@ -89,6 +92,7 @@ export class Tab extends EventDispatcher {
 
 		this.isActive = isActive;
 
+	logger.info(`setActive(isActive)=${isActive}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	show() {
@@ -200,6 +204,7 @@ export class Tab extends EventDispatcher {
 
 		}
 
+	logger.info(`showBuiltin()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	hideBuiltin() {
@@ -262,6 +267,7 @@ export class Tab extends EventDispatcher {
 
 		}
 
+	logger.info(`hideBuiltin()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	dispose() { }

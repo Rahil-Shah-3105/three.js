@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { createElementNS } from '../utils.js';
@@ -142,6 +143,7 @@ class ImageLoader extends Loader {
 			image.removeEventListener( 'load', onImageLoad, false );
 			image.removeEventListener( 'error', onImageError, false );
 
+		logger.warn(`removeEventListeners()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		}
 
 		image.addEventListener( 'load', onImageLoad, false );

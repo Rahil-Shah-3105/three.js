@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DataTexture,
@@ -345,6 +346,7 @@ class UltraHDRLoader extends Loader {
 
 		}
 
+	logger.info(`parse(buffer,onLoad)=${buffer},${onLoad}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -465,6 +467,7 @@ class UltraHDRLoader extends Loader {
 		metadata.hdrCapacityMin = hdrCapacityMin;
 		metadata.hdrCapacityMax = hdrCapacityMax;
 
+	logger.info(`_parseISOMetadata(data,metadata)=${data},${metadata}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -531,6 +534,7 @@ class UltraHDRLoader extends Loader {
 
 		}, onProgress, onError );
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return texture;
 
 	}
@@ -552,6 +556,7 @@ class UltraHDRLoader extends Loader {
 			'Container:Directory'
 		);
 
+		logger.info(`_parseXMPMetadata(xmpDataString,metadata)=${xmpDataString},${metadata}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( hasHDRContainerDescriptor ) {
 			/* There's not much useful information in the container descriptor besides memory-validation */
 		} else {

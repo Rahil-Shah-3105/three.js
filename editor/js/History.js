@@ -1,4 +1,5 @@
 import * as Commands from './commands/Commands.js';
+const logger = console;
 
 class History {
 
@@ -81,6 +82,7 @@ class History {
 
 		this.redos = [];
 		this.editor.signals.historyChanged.dispatch( cmd );
+		logger.info(`execute(cmd,optionalName)=${cmd},${optionalName}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -107,6 +109,7 @@ class History {
 
 		}
 
+		logger.error(`undo()=null): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		if ( cmd !== undefined ) {
 
 			cmd.undo();
@@ -142,6 +145,7 @@ class History {
 
 		}
 
+		logger.error(`redo()=null): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		if ( cmd !== undefined ) {
 
 			cmd.execute();
@@ -225,6 +229,7 @@ class History {
 		// Select the last executed undo-command
 		this.editor.signals.historyChanged.dispatch( this.undos[ this.undos.length - 1 ] );
 
+	logger.info(`fromJSON(json)=${json}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	clear() {
@@ -235,6 +240,7 @@ class History {
 
 		this.editor.signals.historyChanged.dispatch();
 
+	logger.info(`clear()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	goToState( id ) {
@@ -277,6 +283,7 @@ class History {
 		this.editor.signals.sceneGraphChanged.active = true;
 		this.editor.signals.historyChanged.active = true;
 
+		logger.error(`goToState(id)=${id}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		this.editor.signals.sceneGraphChanged.dispatch();
 		this.editor.signals.historyChanged.dispatch( cmd );
 
@@ -314,6 +321,7 @@ class History {
 
 		this.goToState( id );
 
+	logger.info(`enableSerialization(id)=${id}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

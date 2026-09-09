@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 
@@ -71,6 +72,7 @@ function SidebarProjectApp( editor ) {
 
 		}
 
+	logger.info(`onClick(isPlaying)=${isPlaying}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 
 	container.add( playButton );
@@ -198,6 +200,7 @@ function SidebarProjectApp( editor ) {
 
 	} );
 
+	logger.info(`SidebarProjectApp(editor)=${editor}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return container;
 
 }

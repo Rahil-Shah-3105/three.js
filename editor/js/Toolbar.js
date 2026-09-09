@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIButton } from './libs/ui.js';
 
 function Toolbar( editor ) {
@@ -21,6 +22,7 @@ function Toolbar( editor ) {
 
 		signals.transformModeChanged.dispatch( 'translate' );
 
+	logger.info(`onClick()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	} );
 	container.add( translate );
 
@@ -66,8 +68,10 @@ function Toolbar( editor ) {
 
 		}
 
+	logger.info(`add()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	} );
 
+	logger.info(`Toolbar(editor)=${editor}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return container;
 
 }

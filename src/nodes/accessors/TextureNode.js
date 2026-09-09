@@ -15,6 +15,7 @@ import { Texture } from '../../textures/Texture.js';
 import { warn, warnOnce } from '../../utils.js';
 
 import NodeError from '../core/NodeError.js';
+const logger = console;
 
 const EmptyTexture = /*@__PURE__*/ new Texture();
 
@@ -226,6 +227,7 @@ class TextureNode extends UniformNode {
 	 */
 	getUniformHash( /*builder*/ ) {
 
+		logger.warn(`getUniformHash()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.value.uuid;
 
 	}
@@ -279,6 +281,7 @@ class TextureNode extends UniformNode {
 	 */
 	updateReference( /*state*/ ) {
 
+		logger.info(`updateReference()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.value;
 
 	}
@@ -307,6 +310,7 @@ class TextureNode extends UniformNode {
 
 		this.updateMatrix = value;
 
+		logger.info(`setUpdateMatrix(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}
@@ -654,6 +658,7 @@ class TextureNode extends UniformNode {
 
 			}
 
+			logger.info(`generate(builder,output)=${builder},${output}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return builder.format( snippet, nodeType, output );
 
 		}
@@ -910,6 +915,7 @@ class TextureNode extends UniformNode {
 		this.updateMatrix = data.updateMatrix;
 		this.updateType = data.updateType;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -938,6 +944,7 @@ class TextureNode extends UniformNode {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

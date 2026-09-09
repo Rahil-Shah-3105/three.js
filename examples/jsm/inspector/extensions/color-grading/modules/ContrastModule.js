@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -77,6 +78,7 @@ export class ContrastModule extends Module {
 		this.contrastControl._setValue( this.params.contrast );
 		this.pivotControl._setValue( this.params.contrastPivot );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

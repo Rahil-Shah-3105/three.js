@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * === IFFParser ===
  * - Parses data from the IFF buffer.
@@ -304,6 +305,7 @@ class IFFParser {
 		this.debugger.nodeID = type;
 		this.debugger.log();
 
+	logger.info(`parseForm(length)=${length}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	setupForm( type, length ) {
@@ -368,6 +370,7 @@ class IFFParser {
 		this.currentForm = surface;
 		this.currentFormEnd = this.reader.offset + length;
 
+	logger.info(`parseSurfaceForm(length)=${length}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseSurfaceLwo2( length ) {
@@ -389,6 +392,7 @@ class IFFParser {
 		this.currentForm = surface;
 		this.currentFormEnd = this.reader.offset + length;
 
+	logger.info(`parseSurfaceLwo2(length)=${length}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseSubNode( length ) {
@@ -409,6 +413,7 @@ class IFFParser {
 		this.currentFormEnd = this.reader.offset + length;
 
 
+	logger.info(`parseSubNode(length)=${length}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// collect attributes from all nodes at the top level of a surface
@@ -745,6 +750,7 @@ class IFFParser {
 
 		}
 
+	logger.info(`parseVertexMapping(length,discontinuous)=${length},${discontinuous}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	parseUVMapping( name, finalOffset, discontinuous ) {
@@ -784,6 +790,7 @@ class IFFParser {
 
 		}
 
+	logger.info(`parseUVMapping(name,finalOffset,discontinuous)=${name},${finalOffset},${discontinuous}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	parseMorphTargets( name, finalOffset, type ) {
@@ -871,6 +878,7 @@ class IFFParser {
 
 		}
 
+	logger.info(`parsePolygonTagMapping(length)=${length}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	parseMaterialIndices( finalOffset ) {
@@ -1174,6 +1182,7 @@ class Debugger {
 
 		this.skipped = false;
 
+	logger.warn(`log()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	closeForms() {

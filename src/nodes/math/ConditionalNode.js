@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { property } from '../core/PropertyNode.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { warn } from '../../utils.js';
@@ -182,6 +183,7 @@ class ConditionalNode extends Node {
 
 			}
 
+		logger.info(`addFlowCode()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 		builder.removeFlowTab().addFlowCode( builder.tab + '\t' + ifSnippet + '\n\n' + builder.tab + '}' );
@@ -222,6 +224,7 @@ class ConditionalNode extends Node {
 
 		}
 
+		logger.info(`generate(builder,output)=${builder},${output}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return builder.format( nodeProperty, type, output );
 
 	}

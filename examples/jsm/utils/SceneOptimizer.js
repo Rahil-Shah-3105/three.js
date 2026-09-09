@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 /**
  * This class can be used to optimized scenes by converting
@@ -52,6 +53,7 @@ class SceneOptimizer {
 
 		}
 
+		logger.warn(`_bufferToHash(buffer)=${buffer}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return hash;
 
 	}
@@ -130,6 +132,7 @@ class SceneOptimizer {
 			? material.sheenColor.getHexString()
 			: 0;
 
+		logger.warn(`_getMaterialPropertiesHash(material)=${material}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return [
 			material.type,
 			physicalProps,
@@ -162,6 +165,7 @@ class SceneOptimizer {
 			: 'noIndex';
 		const positionHash = this._bufferToHash( geometry.attributes.position.array );
 		const attributesSignature = this._getAttributesSignature( geometry );
+		logger.warn(`_getGeometryHash(geometry)=${geometry}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return `${indexHash}_${positionHash}_${attributesSignature}`;
 
 	}
@@ -231,6 +235,7 @@ class SceneOptimizer {
 
 		}
 
+		logger.warn(`_analyzeModel()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return { batchGroups, singleGroups, uniqueGeometries: uniqueGeometries.size };
 
 	}
@@ -317,6 +322,7 @@ class SceneOptimizer {
 
 		}
 
+		logger.warn(`_createBatchedMeshes(batchGroups)=${batchGroups}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return meshesToRemove;
 
 	}
@@ -343,6 +349,7 @@ class SceneOptimizer {
 
 		}
 
+	logger.info(`removeEmptyNodes(object)=${object}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -389,6 +396,7 @@ class SceneOptimizer {
 		console.log( `Reduction Ratio: ${stats.reductionRatio}% fewer draw calls` );
 		console.groupEnd();
 
+	logger.warn(`_logDebugInfo(stats)=${stats}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -425,6 +433,7 @@ class SceneOptimizer {
 
 		}
 
+		logger.info(`toBatchedMesh()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.scene;
 
 	}

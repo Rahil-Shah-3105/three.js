@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2 } from '../math/Vector2.js';
 import { MeshStandardMaterial } from './MeshStandardMaterial.js';
 import { Color } from '../math/Color.js';
@@ -161,6 +162,7 @@ class MeshPhysicalMaterial extends MeshStandardMaterial {
 		Object.defineProperty( this, 'reflectivity', {
 			get: function () {
 
+				logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 				return ( clamp( 2.5 * ( this.ior - 1 ) / ( this.ior + 1 ), 0, 1 ) );
 
 			},
@@ -422,6 +424,7 @@ class MeshPhysicalMaterial extends MeshStandardMaterial {
 	 */
 	get iridescence() {
 
+		logger.info(`iridescence()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._iridescence;
 
 	}
@@ -597,6 +600,7 @@ class MeshPhysicalMaterial extends MeshStandardMaterial {
 		this.specularColor.copy( source.specularColor );
 		this.specularColorMap = source.specularColorMap;
 
+		logger.info(`copy(source)=${source}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}

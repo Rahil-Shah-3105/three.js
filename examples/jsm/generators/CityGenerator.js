@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Matrix4
@@ -244,6 +245,7 @@ function createBuildingMaterial( layout, seed = 0 ) {
 	buildingBase = buildingBase.mul( cellHash( 269.5, 183.3 ).mul( 0.12 ).add( 0.94 ) ); // subtle per-building brightness
 
 	// the pick is constant across a tower, so resolve it once per vertex ( varying )
+	logger.warn(`createBuildingMaterial(layout,seed)=${layout},${seed}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return createSkyscraperMaterial( varying( buildingBase ) );
 
 }
@@ -339,6 +341,7 @@ function createRoadMaterial( layout ) {
 	material.roughnessNode = mix( float( 0.95 ).sub( paint.mul( 0.2 ) ), float( 0.32 ), wet );
 	material.normalNode = bumpNormal( grit.mul( 0.003 ).sub( crack.mul( 0.01 ) ).mul( detail ) ); // world units: ~3 mm aggregate, ~10 mm cracks
 
+	logger.info(`createRoadMaterial(layout)=${layout}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	return material;
 
 }

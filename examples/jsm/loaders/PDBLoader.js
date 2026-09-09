@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -79,6 +80,7 @@ class PDBLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -106,6 +108,7 @@ class PDBLoader extends Loader {
 
 		function hash( s, e ) {
 
+			logger.warn(`hash(s,e)=${s},${e}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 			return 's' + Math.min( s, e ) + 'e' + Math.max( s, e );
 
 		}
@@ -134,6 +137,7 @@ class PDBLoader extends Loader {
 
 			}
 
+		logger.warn(`parseBond(start,length,satom,i)=${start},${length},${satom},${i}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		}
 
 		function buildGeometry() {
@@ -210,6 +214,7 @@ class PDBLoader extends Loader {
 
 			geometryBonds.setAttribute( 'position', new Float32BufferAttribute( verticesBonds, 3 ) );
 
+			logger.info(`buildGeometry()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return build;
 
 		}

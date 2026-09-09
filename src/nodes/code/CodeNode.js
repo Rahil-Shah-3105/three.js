@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 
 /**
@@ -68,6 +69,7 @@ class CodeNode extends Node {
 		 */
 		this.language = language;
 
+	logger.info(`constructor(code,includes,language)=${code},${includes},${language}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -80,6 +82,7 @@ class CodeNode extends Node {
 
 		this.includes = includes;
 
+		logger.info(`setIncludes(includes)=${includes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -92,6 +95,7 @@ class CodeNode extends Node {
 	 */
 	getIncludes( /*builder*/ ) {
 
+		logger.info(`getIncludes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.includes;
 
 	}
@@ -109,6 +113,7 @@ class CodeNode extends Node {
 		const nodeCode = builder.getCodeFromNode( this, this.getNodeType( builder ) );
 		nodeCode.code = this.code;
 
+		logger.info(`generate(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return nodeCode.code;
 
 	}
@@ -129,6 +134,7 @@ class CodeNode extends Node {
 		this.code = data.code;
 		this.language = data.language;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

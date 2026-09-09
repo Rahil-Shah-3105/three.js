@@ -1,3 +1,4 @@
+const logger = console;
 import { StorageBufferAttribute, DynamicDrawUsage } from 'three/webgpu';
 import { Fn, Loop, atomicAdd, atomicLoad, atomicStore, instanceIndex, storage, uint } from 'three/tsl';
 
@@ -134,6 +135,7 @@ class CountingSort {
 		this._prefixNode = null;
 		this._scatterNode = null;
 
+	logger.info(`constructor(count,binCount,workgroupSize)=${count},${binCount},${workgroupSize}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -249,6 +251,7 @@ class CountingSort {
 
 		}
 
+	logger.info(`computeCPU(binFn)=${binFn}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**

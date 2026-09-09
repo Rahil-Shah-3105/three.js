@@ -1,3 +1,4 @@
+const logger = console;
 import { abs, atan, bool, convertToTexture, cos, cross, Discard, dot, EPSILON, exp, float, Fn, getScreenPosition, getViewPosition, If, int, log, Loop, luminance, mat2, max, mix, nodeObject, NodeUpdateType, normalize, passTexture, PI, property, reflect, sin, smoothstep, sqrt, tan, texture, uniform, unpackRGBToNormal, uv, vec2, vec3, vec4, context } from 'three/tsl';
 import { HalfFloatType, MathUtils, Matrix4, NodeMaterial, QuadMesh, RendererUtils, RenderTarget, TempNode, Vector2 } from 'three/webgpu';
 import { bindAnalyticNoise } from '../utils/RNoise.js';
@@ -434,6 +435,7 @@ class RecurrentDenoiseNode extends TempNode {
 		this._material.name = 'RecurrentDenoise';
 
 		this._textureNode = passTexture( this, this._renderTarget.texture );
+		logger.info(`constructor(inputTexture,camera,options)=${inputTexture},${camera},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	}
 
@@ -510,6 +512,7 @@ class RecurrentDenoiseNode extends TempNode {
 		renderer.setRenderTarget( null );
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -868,6 +871,7 @@ class RecurrentDenoiseNode extends TempNode {
 
 				}
 
+			logger.info(`runDenoise()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 			};
 
 			If( depth.greaterThanEqual( 1.0 ), () => {
@@ -884,6 +888,7 @@ class RecurrentDenoiseNode extends TempNode {
 		this._material.fragmentNode = denoiseFn( uv() );
 		this._material.needsUpdate = true;
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._textureNode;
 
 	}

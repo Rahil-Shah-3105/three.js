@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	Vector3
@@ -189,6 +190,7 @@ class RoundedBoxGeometry extends BoxGeometry {
 
 		}
 
+	logger.info(`constructor(width,height,depth,segments,radius)=${width},${height},${depth},${segments},${radius}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**

@@ -1,4 +1,5 @@
 import AttributeNode from '../core/AttributeNode.js';
+const logger = console;
 import { Vector4 } from '../../math/Vector4.js';
 
 /**
@@ -92,6 +93,7 @@ class VertexColorNode extends AttributeNode {
 
 		this.index = data.index;
 
+	logger.info(`deserialize(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2019, Gregg Tavares.
  * All rights reserved.
@@ -155,6 +156,7 @@
 
 		}( OffscreenCanvas.prototype.getContext ) );
 
+	logger.info(`installWebGLLessonSetup()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	function installWebGLDebugContextCreator() {
@@ -222,6 +224,7 @@
 
 		}( OffscreenCanvas.prototype.getContext ) );
 
+	logger.info(`installWebGLDebugContextCreator()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	installWebGLLessonSetup();

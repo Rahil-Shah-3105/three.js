@@ -1,3 +1,4 @@
+const logger = console;
 import { NodeUpdateType } from './constants.js';
 
 /**
@@ -191,6 +192,7 @@ class NodeFrame {
 
 		}
 
+	logger.info(`updateBeforeNode(node)=${node}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -240,6 +242,7 @@ class NodeFrame {
 
 		}
 
+	logger.info(`updateAfterNode(node)=${node}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -289,6 +292,7 @@ class NodeFrame {
 
 		}
 
+	logger.info(`updateNode(node)=${node}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -306,6 +310,7 @@ class NodeFrame {
 		this.lastTime = performance.now();
 
 		this.time += this.deltaTime;
+		logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

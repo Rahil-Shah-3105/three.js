@@ -1,3 +1,4 @@
+const logger = console;
 import { Light } from './Light.js';
 import { SpotLightShadow } from './SpotLightShadow.js';
 import { Object3D } from '../core/Object3D.js';
@@ -122,6 +123,7 @@ class SpotLight extends Light {
 		 */
 		this.shadow = new SpotLightShadow();
 
+	logger.info(`constructor(color,intensity,distance,angle,penumbra,decay)=${color},${intensity},${distance},${angle},${penumbra},${decay}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

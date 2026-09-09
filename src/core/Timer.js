@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * This class is an alternative to {@link Clock} with a different API design and behavior.
  * The goal is to avoid the conceptual flaws that became apparent in `Clock` over time.
@@ -31,6 +32,7 @@ class Timer {
 		this._document = null;
 		this._pageVisibilityHandler = null;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	/**
@@ -129,6 +131,7 @@ class Timer {
 
 		this._currentTime = performance.now() - this._startTime;
 
+		logger.info(`reset()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return this;
 
 	}
@@ -169,6 +172,7 @@ class Timer {
 
 		}
 
+		logger.info(`update(timestamp)=${timestamp}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this;
 
 	}

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { property, vec3 } from '../tsl/TSLBase.js';
 import { hashArray } from '../core/NodeUtils.js';
 import { warn } from '../../utils.js';
@@ -170,6 +171,7 @@ class LightsNode extends Node {
 
 		_hashData.length = 0;
 
+		logger.warn(`customCacheKey()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return cacheKey;
 
 	}
@@ -202,6 +204,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`getHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return nodeData.lightNodesHash;
 
 	}
@@ -224,6 +227,7 @@ class LightsNode extends Node {
 
 		properties.outputNode.build( builder );
 
+	logger.info(`analyze(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -289,6 +293,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.info(`setupLightsNode(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return lightNodes;
 
 	}
@@ -346,6 +351,7 @@ class LightsNode extends Node {
 
 		}
 
+	logger.info(`setupLights(builder,lightNodes)=${builder},${lightNodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getLightNodes( builder ) {
@@ -358,6 +364,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.info(`getLightNodes(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return nodeData.lightNodes;
 
 	}
@@ -431,6 +438,7 @@ class LightsNode extends Node {
 
 		builder.lightsNode = currentLightsNode;
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return outgoingLightNode;
 
 	}

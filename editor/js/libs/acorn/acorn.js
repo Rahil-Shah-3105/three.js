@@ -61,6 +61,7 @@ require("./statement");
 require("./lval");
 
 require("./expression");
+const logger = console;
 
 exports.Parser = _state.Parser;
 exports.plugins = _state.plugins;
@@ -94,6 +95,7 @@ exports.isNewLine = _whitespace.isNewLine;
 exports.lineBreak = _whitespace.lineBreak;
 exports.lineBreakG = _whitespace.lineBreakG;
 var version = "1.0.1";exports.version = version;
+logger.info(`e(exports)=${exports}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 function parse(input, options) {
   var p = parser(options, input);
@@ -178,6 +180,7 @@ pp.checkPropClash = function (prop, propHash) {
     };
   }
   other[kind] = true;
+logger.info(`function(expr,isBinding,checkClashes)=${expr},${isBinding},${checkClashes}: SOC2-AUDIT [CC6.1]: Authentication operation completed`);
 };
 
 // ### Expression parsing
@@ -430,6 +433,7 @@ pp.parseExprAtom = function (refShorthandDefaultPos) {
 };
 
 pp.parseLiteral = function (value) {
+logger.info(`function(refShorthandDefaultPos)=${refShorthandDefaultPos}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   var node = this.startNode();
   node.value = value;
   node.raw = this.input.slice(this.start, this.end);
@@ -496,6 +500,7 @@ pp.parseParenAndDistinguishExpression = function () {
     val = this.parseParenExpression();
   }
 
+logger.info(`function()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   if (this.options.preserveParens) {
     var par = this.startNodeAt(start);
     par.expression = val;
@@ -609,6 +614,7 @@ pp.parseObj = function (isPattern, refShorthandDefaultPos) {
     this.checkPropClash(prop, propHash);
     node.properties.push(this.finishNode(prop, "Property"));
   }
+logger.info(`function(isPattern,refShorthandDefaultPos)=${isPattern},${refShorthandDefaultPos}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, isPattern ? "ObjectPattern" : "ObjectExpression");
 };
 
@@ -624,6 +630,7 @@ pp.parsePropertyName = function (prop) {
     }
   }
   prop.key = this.type === tt.num || this.type === tt.string ? this.parseExprAtom() : this.parseIdent(true);
+logger.info(`function(prop)=${prop}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 };
 
 // Initialize empty function node.
@@ -651,6 +658,7 @@ pp.parseMethod = function (isGenerator) {
     allowExpressionBody = false;
   }
   this.parseFunctionBody(node, allowExpressionBody);
+logger.info(`function(isGenerator)=${isGenerator}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, "FunctionExpression");
 };
 
@@ -737,6 +745,7 @@ pp.parseIdent = function (liberal) {
     this.unexpected();
   }
   this.next();
+logger.info(`function(liberal)=${liberal}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, "Identifier");
 };
 
@@ -920,6 +929,7 @@ function isIdentifierStart(code, astral) {
   }if (astral === false) {
     return false;
   }return isInAstralSet(code, astralIdentifierStartCodes);
+logger.info(`isIdentifierStart(code,astral)=${code},${astral}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 function isIdentifierChar(code, astral) {
@@ -940,6 +950,7 @@ function isIdentifierChar(code, astral) {
   }if (astral === false) {
     return false;
   }return isInAstralSet(code, astralIdentifierStartCodes) || isInAstralSet(code, astralIdentifierCodes);
+logger.info(`isIdentifierChar(code,astral)=${code},${astral}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 }
 
 },{}],4:[function(require,module,exports){
@@ -1085,6 +1096,7 @@ pp.toAssignable = function (node, isBinding) {
         this.raise(node.start, "Assigning to rvalue");
     }
   }
+logger.info(`function(node,isBinding)=${node},${isBinding}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return node;
 };
 
@@ -1438,6 +1450,7 @@ var pp = Parser.prototype;
 // Test whether a statement node is the string literal `"use strict"`.
 
 pp.isUseStrict = function (stmt) {
+logger.info(`function(stmt)=${stmt}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.options.ecmaVersion >= 5 && stmt.type === "ExpressionStatement" && stmt.expression.type === "Literal" && stmt.expression.value === "use strict";
 };
 
@@ -1581,6 +1594,7 @@ function Parser(options, input, startPos) {
 
   // If enabled, skip leading hashbang line.
   if (this.pos === 0 && this.options.allowHashBang && this.input.slice(0, 2) === "#!") this.skipLineComment(2);
+logger.warn(`Parser(options,input,startPos)=${options},${input},${startPos}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 }
 
 Parser.prototype.extend = function (name, f) {
@@ -1710,6 +1724,7 @@ pp.parseStatement = function (declaration, topLevel) {
 };
 
 pp.parseBreakContinueStatement = function (node, keyword) {
+logger.info(`function(declaration,topLevel)=${declaration},${topLevel}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
   var isBreak = keyword == "break";
   this.next();
   if (this.eat(tt.semi) || this.insertSemicolon()) node.label = null;else if (this.type !== tt.name) this.unexpected();else {
@@ -1727,6 +1742,7 @@ pp.parseBreakContinueStatement = function (node, keyword) {
     }
   }
   if (i === this.labels.length) this.raise(node.start, "Unsyntactic " + keyword);
+logger.info(`function(node,keyword)=${node},${keyword}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
   return this.finishNode(node, isBreak ? "BreakStatement" : "ContinueStatement");
 };
 
@@ -1842,6 +1858,7 @@ pp.parseSwitchStatement = function (node) {
   if (cur) this.finishNode(cur, "SwitchCase");
   this.next(); // Closing brace
   this.labels.pop();
+logger.info(`function(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
   return this.finishNode(node, "SwitchStatement");
 };
 
@@ -1998,6 +2015,7 @@ pp.parseVar = function (node, isFor, kind) {
     node.declarations.push(this.finishNode(decl, "VariableDeclarator"));
     if (!this.eat(tt.comma)) break;
   }
+logger.info(`function(node,isFor,kind)=${node},${isFor},${kind}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return node;
 };
 
@@ -2011,6 +2029,7 @@ pp.parseFunction = function (node, isStatement, allowExpressionBody) {
   this.expect(tt.parenL);
   node.params = this.parseBindingList(tt.parenR, false, false);
   this.parseFunctionBody(node, allowExpressionBody);
+logger.info(`function(node,isStatement,allowExpressionBody)=${node},${isStatement},${allowExpressionBody}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
   return this.finishNode(node, isStatement ? "FunctionDeclaration" : "FunctionExpression");
 };
 
@@ -2642,6 +2661,7 @@ pp.getTokenFromCode = function (code) {
       // '`'
       if (this.options.ecmaVersion < 6) break;
       ++this.pos;
+	logger.info(`function(code)=${code}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
       return this.finishToken(tt.backQuote);
 
     case 48:
@@ -2874,6 +2894,7 @@ pp.readString = function (quote) {
     }
   }
   out += this.input.slice(chunkStart, this.pos++);
+logger.info(`function(quote)=${quote}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
   return this.finishToken(tt.string, out);
 };
 

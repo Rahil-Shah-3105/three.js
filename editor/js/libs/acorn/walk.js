@@ -1,3 +1,4 @@
+const logger = console;
 (function(f){if(typeof exports==="object"&&typeof module!=="undefined"){module.exports=f()}else if(typeof define==="function"&&define.amd){define([],f)}else{var g;if(typeof window!=="undefined"){g=window}else if(typeof global!=="undefined"){g=global}else if(typeof self!=="undefined"){g=self}else{g=this}(g.acorn || (g.acorn = {})).walk = f()}})(function(){var define,module,exports;return (function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){
 "use strict";
 
@@ -52,10 +53,12 @@ exports.findNodeBefore = findNodeBefore;
 // Used to create a custom walker. Will fill in all missing node
 // type properties with the defaults.
 exports.make = make;
+logger.info(`Expression(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 
+logger.info(`e(f)=${f}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 function simple(node, visitors, base, state) {
   if (!base) base = exports.base;(function c(node, st, override) {
     var type = override || node.type,

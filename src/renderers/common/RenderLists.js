@@ -1,5 +1,6 @@
 import ChainMap from './ChainMap.js';
 import RenderList from './RenderList.js';
+const logger = console;
 
 const _chainKeys = [];
 
@@ -106,6 +107,7 @@ class RenderLists {
 
 		}
 
+	logger.info(`update(frameId)=${frameId}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

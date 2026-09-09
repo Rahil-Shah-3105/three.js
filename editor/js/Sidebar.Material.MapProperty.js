@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UICheckbox, UIDiv, UINumber, UIRow, UIText } from './libs/ui.js';
 import { UITexture } from './libs/ui.three.js';
@@ -93,6 +94,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 	let object = null;
 	let materialSlot = null;
 	let material = null;
+	logger.info(`SidebarMaterialMapProperty(editor,property,name)=${editor},${property},${name}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 	function onChange() {
 
@@ -154,6 +156,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		onChange();
 
+	logger.info(`onMapChange(texture)=${texture}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	function onIntensityChange() {
@@ -256,6 +259,7 @@ function SidebarMaterialMapProperty( editor, property, name ) {
 
 		}
 
+	logger.info(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	//

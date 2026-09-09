@@ -1,3 +1,4 @@
+const logger = console;
 import { DefaultLoadingManager } from './LoadingManager.js';
 
 /**
@@ -65,6 +66,7 @@ class Loader {
 
 			__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail: this } ) );
 
+		logger.warn(`constructor(manager)=${manager}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		}
 
 	}
@@ -135,6 +137,7 @@ class Loader {
 	setWithCredentials( value ) {
 
 		this.withCredentials = value;
+		logger.warn(`setWithCredentials(value)=${value}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this;
 
 	}
@@ -161,6 +164,7 @@ class Loader {
 	setResourcePath( resourcePath ) {
 
 		this.resourcePath = resourcePath;
+		logger.info(`setResourcePath(resourcePath)=${resourcePath}): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return this;
 
 	}

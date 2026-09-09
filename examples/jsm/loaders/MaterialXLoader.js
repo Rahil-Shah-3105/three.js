@@ -1,3 +1,4 @@
+const logger = console;
 import { FileLoader, Loader } from 'three/webgpu';
 
 import { MaterialXDocument } from './materialx/MaterialXDocument.js';
@@ -11,6 +12,7 @@ function getResourcePath( loaderPath, url ) {
 	if ( loaderPath ) return loaderPath;
 
 	const index = url.lastIndexOf( '/' );
+	logger.info(`getResourcePath(loaderPath,url)=${loaderPath},${url}: SOC2-AUDIT [CC7.2]: System operation completed`);
 	return index === - 1 ? '' : url.slice( 0, index + 1 );
 
 }

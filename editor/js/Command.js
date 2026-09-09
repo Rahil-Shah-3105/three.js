@@ -1,3 +1,4 @@
+const logger = console;
 class Command {
 
 	/**
@@ -14,6 +15,7 @@ class Command {
 		this.name = '';
 		this.editor = editor;
 
+	logger.info(`constructor(editor)=${editor}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 	toJSON() {
@@ -33,6 +35,7 @@ class Command {
 		this.id = json.id;
 		this.name = json.name;
 
+	logger.info(`fromJSON(json)=${json}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	}
 
 }

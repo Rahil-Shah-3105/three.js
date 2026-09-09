@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Line3,
@@ -154,6 +155,7 @@ class Octree {
 		this.subTrees = [];
 		this.triangles = [];
 
+	logger.info(`constructor(box)=${box}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

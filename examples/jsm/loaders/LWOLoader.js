@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddOperation,
 	BackSide,
@@ -190,6 +191,8 @@ class LWOTreeParser {
 
 		} );
 
+		logger.info(`forEach(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
+		logger.info(`forEach(k)=${k}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return finalMeshes;
 
 	}
@@ -331,6 +334,7 @@ class MaterialParser {
 
 		if ( materialType !== MeshPhongMaterial ) delete params.refractionRatio; // PBR materials do not support "refractionRatio"
 
+		logger.info(`parseMaterial(materialData,name,textures)=${materialData},${name},${textures}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return new materialType( params );
 
 	}
@@ -409,6 +413,7 @@ class MaterialParser {
 
 		} );
 
+		logger.info(`parseConnections(connections,nodes)=${connections},${nodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return materialConnections;
 
 	}
@@ -421,6 +426,7 @@ class MaterialParser {
 
 		}
 
+	logger.info(`getNodeByRefName(refName,nodes)=${refName},${nodes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	parseTextureNodes( textureNodes ) {
@@ -486,6 +492,7 @@ class MaterialParser {
 		// LWO BSDF materials can have both spec and rough, but this is not valid in three
 		if ( maps.roughnessMap && maps.specularMap ) delete maps.specularMap;
 
+		logger.info(`parseTextureNodes(textureNodes)=${textureNodes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return maps;
 
 	}
@@ -710,6 +717,7 @@ class MaterialParser {
 
 		}
 
+	logger.info(`parseEnvMap(connections,maps,attributes)=${connections},${maps},${attributes}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	// get texture defined at top level by its index
@@ -762,6 +770,7 @@ class MaterialParser {
 
 		}
 
+	logger.info(`getWrappingType(num)=${num}): SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	getMaterialType( nodeData ) {
@@ -837,6 +846,7 @@ class GeometryParser {
 
 		} );
 
+		logger.info(`splitIndices(indices,polygonDimensions)=${indices},${polygonDimensions}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return remappedIndices;
 
 	}

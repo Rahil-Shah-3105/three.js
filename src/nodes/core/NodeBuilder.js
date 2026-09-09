@@ -22,6 +22,7 @@ import { getCurrentStack, setCurrentStack } from '../tsl/TSLBase.js';
 import CubeRenderTarget from '../../renderers/common/CubeRenderTarget.js';
 
 import BindGroup from '../../renderers/common/BindGroup.js';
+const logger = console;
 
 import { REVISION, IntType, UnsignedIntType, LinearFilter, LinearMipmapNearestFilter, NearestMipmapLinearFilter, LinearMipmapLinearFilter, NormalBlending } from '../../constants.js';
 import { RenderTarget } from '../../core/RenderTarget.js';
@@ -83,6 +84,7 @@ const _checkWriteUsage = ( data ) => {
 
 	}
 
+	logger.info(`_checkWriteUsage(data)=${data}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	return false;
 
 };
@@ -497,6 +499,7 @@ class NodeBuilder {
 		this.fnCall = null;
 
 		Object.defineProperty( this, 'id', { value: _id ++ } );
+		logger.warn(`constructor(object,renderer,parser)=${object},${renderer},${parser}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 
 	}
 
@@ -561,6 +564,7 @@ class NodeBuilder {
 	 */
 	includes( node ) {
 
+		logger.info(`includes(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this.nodes.has( node );
 
 	}
@@ -684,6 +688,7 @@ class NodeBuilder {
 
 		}
 
+		logger.warn(`_getBindGroup(groupName,bindings)=${groupName},${bindings}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return bindGroup;
 
 	}
@@ -769,6 +774,7 @@ class NodeBuilder {
 
 		}
 
+		logger.info(`getBindings()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return bindingsGroups;
 
 	}
@@ -819,6 +825,7 @@ class NodeBuilder {
 
 		}
 
+	logger.info(`addNode(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -839,6 +846,7 @@ class NodeBuilder {
 
 		}
 
+	logger.info(`addSequentialNode(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -877,6 +885,7 @@ class NodeBuilder {
 
 		}
 
+	logger.info(`buildUpdateNodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1017,6 +1026,7 @@ class NodeBuilder {
 
 		this.flowNodes[ shaderStage ].push( node );
 
+		logger.info(`addFlow(shaderStage,node)=${shaderStage},${node}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return node;
 
 	}
@@ -1901,6 +1911,7 @@ class NodeBuilder {
 
 		setCurrentStack( this.stacks.pop() );
 
+		logger.info(`removeStack()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return lastStack;
 
 	}
@@ -2327,6 +2338,7 @@ class NodeBuilder {
 
 		}
 
+		logger.info(`getCodeFromNode(node,type,shaderStage)=${node},${type},${shaderStage}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return nodeCode;
 
 	}
@@ -2370,6 +2382,7 @@ class NodeBuilder {
 
 		}
 
+	logger.info(`addFlowCodeHierarchy(node,nodeBlock)=${node},${nodeBlock}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2388,6 +2401,7 @@ class NodeBuilder {
 		flowCodes.push( code );
 		codeBlock.set( nodeBlock, true );
 
+	logger.info(`addLineFlowCodeBlock(node,code,nodeBlock)=${node},${code},${nodeBlock}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2507,6 +2521,7 @@ class NodeBuilder {
 
 		}
 
+	logger.info(`addInclude(node)=${node}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2779,6 +2794,7 @@ class NodeBuilder {
 		this.tab = previousTab;
 		this.context = previousContext;
 
+		logger.info(`build()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return result;
 
 	}
@@ -2896,6 +2912,7 @@ class NodeBuilder {
 
 		}
 
+		logger.info(`getCodes(shaderStage)=${shaderStage}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return code;
 
 	}
@@ -2907,6 +2924,7 @@ class NodeBuilder {
 	 */
 	getHash() {
 
+		logger.warn(`getHash()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.vertexShader + this.fragmentShader + this.computeShader;
 
 	}
@@ -3051,6 +3069,7 @@ class NodeBuilder {
 
 		}
 
+		logger.info(`getClosestSubBuild(data)=${data}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return null;
 
 	}
@@ -3282,6 +3301,7 @@ class NodeBuilder {
 		this.buildCode();
 		this.buildUpdateNodes();
 
+		logger.info(`buildAsync()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}

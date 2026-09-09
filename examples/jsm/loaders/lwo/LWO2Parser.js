@@ -1,3 +1,4 @@
+const logger = console;
 class LWO2Parser {
 
 	constructor( IFFParser ) {
@@ -407,6 +408,7 @@ class LWO2Parser {
 
 		}
 
+	logger.info(`parseBlock()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

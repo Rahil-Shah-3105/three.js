@@ -1,3 +1,4 @@
+const logger = console;
 import { FloatType } from '../../constants.js';
 import { DataArrayTexture } from '../../textures/DataArrayTexture.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -19,6 +20,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 
 		let entry = morphTextures.get( geometry );
 
+		logger.info(`update(object,geometry,program)=${object},${geometry},${program}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		if ( entry === undefined || entry.count !== morphTargetsCount ) {
 
 			if ( entry !== undefined ) entry.texture.dispose();

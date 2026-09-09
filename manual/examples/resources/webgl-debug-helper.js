@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2012, Gregg Tavares.
  * All rights reserved.
@@ -554,6 +555,7 @@
 
 			} );
 
+		logger.info(`removeChecks()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		}
 
 		function checkMaxDrawCalls() {
@@ -566,6 +568,7 @@
 
 			-- sharedState.numDrawCallsRemaining;
 
+		logger.info(`checkMaxDrawCalls()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		}
 
 		function noop() {

@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLAttributes( gl ) {
 
 	const buffers = new WeakMap();
@@ -67,6 +68,7 @@ function WebGLAttributes( gl ) {
 
 		}
 
+		logger.info(`createBuffer(attribute,bufferType)=${attribute},${bufferType}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return {
 			buffer: buffer,
 			type: type,
@@ -149,6 +151,7 @@ function WebGLAttributes( gl ) {
 		}
 
 		attribute.onUploadCallback();
+		logger.info(`updateBuffer(buffer,attribute,bufferType)=${buffer},${attribute},${bufferType}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -221,6 +224,7 @@ function WebGLAttributes( gl ) {
 
 		}
 
+	logger.info(`update(attribute,bufferType)=${attribute},${bufferType}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	return {

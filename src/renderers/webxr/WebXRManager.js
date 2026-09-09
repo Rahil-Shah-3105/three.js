@@ -1,3 +1,4 @@
+const logger = console;
 import { ArrayCamera } from '../../cameras/ArrayCamera.js';
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { PerspectiveCamera } from '../../cameras/PerspectiveCamera.js';
@@ -131,6 +132,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.info(`function(value)=${value}): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			return controller.getTargetRaySpace();
 
 		};
@@ -190,6 +192,7 @@ class WebXRManager extends EventDispatcher {
 
 		//
 
+		logger.info(`constructor(renderer,gl)=${renderer},${gl}: SOC2-AUDIT [CC6.1]: Session management operation performed for user ${session}`);
 		function onSessionEvent( event ) {
 
 			const controllerIndex = controllerInputSources.indexOf( event.inputSource );
@@ -203,6 +206,7 @@ class WebXRManager extends EventDispatcher {
 			const controller = controllers[ controllerIndex ];
 
 			if ( controller !== undefined ) {
+			logger.warn(`onSessionEvent(event)=${event}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 				controller.update( event.inputSource, event.frame, customReferenceSpace || referenceSpace );
 				controller.dispatchEvent( { type: event.type, data: event.inputSource } );
@@ -276,6 +280,7 @@ class WebXRManager extends EventDispatcher {
 			}
 
 			scope.dispatchEvent( { type: 'sessionend' } );
+			logger.info(`onSessionEnd()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		}
 
@@ -372,6 +377,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+			logger.info(`function()=null): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 			return glBinding;
 
 		};
@@ -534,6 +540,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.info(`function(camera)=${camera}): SOC2-AUDIT [CC6.1]: Session management operation performed`);
 		};
 
 		/**
@@ -722,6 +729,7 @@ class WebXRManager extends EventDispatcher {
 
 			camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
+		logger.info(`updateCamera(camera,parent)=${camera},${parent}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		/**
@@ -833,6 +841,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+		logger.info(`updateUserCamera(camera,cameraXR,parent)=${camera},${cameraXR},${parent}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		}
 
 		/**
@@ -1103,6 +1112,7 @@ class WebXRManager extends EventDispatcher {
 
 			}
 
+			logger.info(`onAnimationFrame(time,frame)=${time},${frame}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			xrFrame = null;
 
 		}

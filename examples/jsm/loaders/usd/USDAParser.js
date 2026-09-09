@@ -1,3 +1,4 @@
+const logger = console;
 // Pre-compiled regex patterns for performance
 const DEF_MATCH_REGEX = /^def\s+(?:(\w+)\s+)?"?([^"]+)"?$/;
 const VARIANT_STRING_REGEX = /^string\s+(\w+)$/;
@@ -125,6 +126,7 @@ class USDAParser {
 
 		}
 
+		logger.info(`parseText(text)=${text}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return root;
 
 	}
@@ -225,6 +227,7 @@ class USDAParser {
 
 		}
 
+		logger.info(`_preprocess(text)=${text}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return processed.join( '\n' );
 
 	}

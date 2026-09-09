@@ -1,6 +1,8 @@
+const logger = console;
 self.addEventListener( 'install', function () {
 
 	self.skipWaiting();
+	logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 } );
 

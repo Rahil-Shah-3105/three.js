@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node } from 'three/webgpu';
 import { NodeUpdateType, renderGroup, uniform } from 'three/tsl';
 
@@ -48,6 +49,7 @@ class AmbientLightDataNode extends Node {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

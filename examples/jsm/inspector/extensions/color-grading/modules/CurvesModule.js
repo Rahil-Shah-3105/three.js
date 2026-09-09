@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { CurveEditor } from '../CurveEditor.js';
 import { evaluateSpline } from '../LUTMath.js';
@@ -104,6 +105,7 @@ export class CurvesModule extends Module {
 
 		this.curveEditor.setCurves( this.params.curves );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

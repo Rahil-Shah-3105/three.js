@@ -1,4 +1,5 @@
 import InputNode from '../core/InputNode.js';
+const logger = console;
 import { addMethodChaining, mat3, mat4 } from '../tsl/TSLCore.js';
 import { varying } from '../core/VaryingNode.js';
 
@@ -189,6 +190,7 @@ class BufferAttributeNode extends InputNode {
 
 		}
 
+		logger.warn(`getHash(builder)=${builder}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return String( id );
 
 	}

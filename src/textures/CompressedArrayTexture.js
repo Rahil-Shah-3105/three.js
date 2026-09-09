@@ -1,3 +1,4 @@
+const logger = console;
 import { ClampToEdgeWrapping } from '../constants.js';
 import { CompressedTexture } from './CompressedTexture.js';
 
@@ -89,6 +90,7 @@ class CompressedArrayTexture extends CompressedTexture {
 
 		this.layerUpdates.add( layerIndex );
 
+	logger.info(`addLayerUpdate(layerIndex)=${layerIndex}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -98,6 +100,7 @@ class CompressedArrayTexture extends CompressedTexture {
 
 		this.layerUpdates.clear();
 
+	logger.info(`clearLayerUpdates()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

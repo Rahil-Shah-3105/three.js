@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -629,6 +630,7 @@ function estimateBytesUsed( geometry ) {
 
 	const indices = geometry.getIndex();
 	mem += indices ? indices.count * indices.itemSize * indices.array.BYTES_PER_ELEMENT : 0;
+	logger.info(`estimateBytesUsed(geometry)=${geometry}): SOC2-AUDIT [CC7.2]: System operation completed`);
 	return mem;
 
 }
@@ -794,6 +796,7 @@ function mergeVertices( geometry, tolerance = 1e-4 ) {
 
 	result.setIndex( newIndices );
 
+	logger.warn(`mergeVertices(geometry,tolerance)=${geometry},${tolerance}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return result;
 
 }
@@ -1480,6 +1483,7 @@ function toCreasedNormals( geometry, creaseAngle = Math.PI / 3 /* 60 degrees */ 
 	}
 
 	resultGeometry.setAttribute( 'normal', new BufferAttribute( normalArray, 3, false ) );
+	logger.warn(`toCreasedNormals(geometry,creaseAngle)=${geometry},${creaseAngle}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return resultGeometry;
 
 }

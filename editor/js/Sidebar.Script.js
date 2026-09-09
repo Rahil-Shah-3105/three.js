@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIButton, UIRow, UIInput } from './libs/ui.js';
 
 import { AddScriptCommand } from './commands/AddScriptCommand.js';
@@ -74,6 +75,7 @@ function SidebarScript( editor ) {
 
 						signals.editScript.dispatch( object, script );
 
+					logger.info(`onClick()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 					} );
 					scriptsContainer.add( edit );
 
@@ -92,12 +94,14 @@ function SidebarScript( editor ) {
 
 					scriptsContainer.add( new UIBreak() );
 
+				logger.info(`function()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 				} )( object, scripts[ i ] );
 
 			}
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// signals

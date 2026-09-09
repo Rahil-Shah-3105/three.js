@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -222,6 +223,7 @@ class AnimationPathHelper extends Object3D {
 
 		}
 
+	logger.info(`_updateGeometry()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -252,6 +254,7 @@ class AnimationPathHelper extends Object3D {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

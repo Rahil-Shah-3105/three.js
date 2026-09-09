@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Item } from '../ui/Item.js';
@@ -205,11 +206,13 @@ class Viewer extends Tab {
 
 			}
 
+		logger.info(`handleGlobalPointer(e)=${e}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		window.addEventListener( 'pointermove', handleGlobalPointer, true );
 		window.addEventListener( 'pointerup', handleGlobalPointer, true );
 		window.addEventListener( 'pointercancel', handleGlobalPointer, true );
+		logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -375,6 +378,7 @@ class Viewer extends Tab {
 			// Project and dispatch pointerdown
 			this.forwardEvent( e, sourceCanvas, targetCanvas );
 
+		logger.info(`onPointerDown(e)=${e}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		sourceCanvas.addEventListener( 'pointerdown', onPointerDown );
@@ -417,6 +421,7 @@ class Viewer extends Tab {
 		sourceCanvas.addEventListener( 'click', onMouseShortcut );
 		sourceCanvas.addEventListener( 'dblclick', onMouseShortcut );
 		sourceCanvas.addEventListener( 'contextmenu', onMouseShortcut );
+		logger.warn(`setupEventForwarding(sourceCanvas)=${sourceCanvas}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 
 	}
 
@@ -486,6 +491,7 @@ class Viewer extends Tab {
 		newEvent.isForwarded = true;
 		targetCanvas.dispatchEvent( newEvent );
 
+	logger.warn(`forwardEvent(event,sourceCanvas,targetCanvas)=${event},${sourceCanvas},${targetCanvas}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	init( inspector ) {
@@ -498,6 +504,7 @@ class Viewer extends Tab {
 			const isHorizontal = position === 'top' || position === 'bottom';
 			this.setViewMode( isHorizontal ? 'grid' : 'list' );
 
+		logger.info(`updateLayoutFromPosition()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		};
 
 		inspector.profiler.addEventListener( 'resize', updateLayoutFromPosition );
@@ -557,6 +564,7 @@ class Viewer extends Tab {
 		this.fullViewerContainer.style.display = 'none';
 		this.backBtn.style.display = 'none';
 
+	logger.info(`showListView()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	showNodeView( nodeId ) {
@@ -598,6 +606,7 @@ class Viewer extends Tab {
 
 		}
 
+	logger.info(`showNodeView(nodeId)=${nodeId}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	get isActive() {
@@ -791,6 +800,7 @@ class Viewer extends Tab {
 
 		this.updateSplitButtonsState();
 
+	logger.info(`startSplitMode(canvasData)=${canvasData}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	stopSplitMode() {
@@ -879,6 +889,7 @@ class Viewer extends Tab {
 
 		}
 
+	logger.info(`updateSplitButtonsState()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getCanvasDataByNode( renderer, node ) {
@@ -935,6 +946,7 @@ class Viewer extends Tab {
 
 		}
 
+		logger.info(`getCanvasDataByNode(renderer,node)=${renderer},${node}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return canvasData;
 
 	}
@@ -1283,6 +1295,7 @@ class Viewer extends Tab {
 		}
 
 		this.currentDataList = canvasDataList;
+		logger.info(`update(inspector)=${inspector}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 

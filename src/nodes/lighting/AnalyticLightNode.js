@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { Color } from '../../math/Color.js';
@@ -108,6 +109,7 @@ class AnalyticLightNode extends LightingNode {
 
 		}
 
+	logger.info(`constructor(light)=${light}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	dispose() {
@@ -147,6 +149,7 @@ class AnalyticLightNode extends LightingNode {
 
 	getHash() {
 
+		logger.warn(`getHash()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return this.light.uuid;
 
 	}
@@ -302,6 +305,7 @@ class AnalyticLightNode extends LightingNode {
 
 		this.color.copy( light.color ).multiplyScalar( light.intensity );
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

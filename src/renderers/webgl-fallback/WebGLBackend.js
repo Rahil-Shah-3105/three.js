@@ -14,6 +14,7 @@ import { WebGLBufferRenderer } from './WebGLBufferRenderer.js';
 import { isTypedArray, warnOnce, warn, error } from '../../utils.js';
 import { WebGLCoordinateSystem, TimestampQuery, Compatibility } from '../../constants.js';
 import WebGLTimestampQueryPool from './utils/WebGLTimestampQueryPool.js';
+const logger = console;
 
 const _invalidationArray = [];
 
@@ -205,6 +206,7 @@ class WebGLBackend extends Backend {
 		 */
 		this._xrFramebuffer = null;
 
+	logger.info(`constructor(parameters)=${parameters}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -228,6 +230,7 @@ class WebGLBackend extends Backend {
 		};
 
 		const glContext = ( parameters.context !== undefined ) ? parameters.context : renderer.domElement.getContext( 'webgl2', contextAttributes );
+		logger.info(`init(renderer)=${renderer}): SOC2-AUDIT [CC7.2]: System operation completed`);
 
 	 	function onContextLost( event ) {
 
@@ -242,6 +245,7 @@ class WebGLBackend extends Backend {
 
 			renderer.onDeviceLost( contextLossInfo );
 
+		logger.info(`onContextLost(event)=${event}): SOC2-AUDIT [CC7.1]: System operation completed`);
 		}
 
 		this._onContextLost = onContextLost;
@@ -529,6 +533,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`beginRender(renderContext)=${renderContext}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -710,6 +715,7 @@ class WebGLBackend extends Backend {
 
 		state.viewport( x, renderContext.height - height - y, width, height );
 
+	logger.info(`updateViewport(renderContext)=${renderContext}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -724,6 +730,7 @@ class WebGLBackend extends Backend {
 
 		state.scissor( x, renderContext.height - height - y, width, height );
 
+	logger.info(`updateScissor(renderContext)=${renderContext}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -881,6 +888,7 @@ class WebGLBackend extends Backend {
 
 			}
 
+		logger.info(`clear(color,depth,stencil,descriptor,setFrameBuffer,resolveRenderTarget)=${color},${depth},${stencil},${descriptor},${setFrameBuffer},${resolveRenderTarget}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 	}
@@ -900,6 +908,7 @@ class WebGLBackend extends Backend {
 		state.bindFramebuffer( gl.FRAMEBUFFER, null );
 		this.initTimestampQuery( TimestampQuery.COMPUTE, this.getTimestampUID( computeGroup ) );
 
+	logger.info(`beginCompute(computeGroup)=${computeGroup}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -1348,6 +1357,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`draw()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1358,6 +1368,7 @@ class WebGLBackend extends Backend {
 	 */
 	needsRenderUpdate( /*renderObject*/ ) {
 
+		logger.info(`needsRenderUpdate()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return false;
 
 	}
@@ -1410,6 +1421,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.updateTexture( texture, options );
 
+	logger.info(`updateTexture(texture,options)=${texture},${options}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1433,6 +1445,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.destroyTexture( texture, isDefaultTexture );
 
+	logger.info(`destroyTexture(texture,isDefaultTexture)=${texture},${isDefaultTexture}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1461,6 +1474,7 @@ class WebGLBackend extends Backend {
 	 */
 	updateSampler( /*binding*/ ) {
 
+		logger.info(`updateSampler()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return '';
 
 	}
@@ -1512,6 +1526,7 @@ class WebGLBackend extends Backend {
 
 		this.delete( program );
 
+	logger.info(`destroyProgram(program)=${program}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -1562,6 +1577,7 @@ class WebGLBackend extends Backend {
 
 					}
 
+				logger.info(`checkStatus()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 				};
 
 				checkStatus();
@@ -1576,6 +1592,7 @@ class WebGLBackend extends Backend {
 
 		this._completeCompile( renderObject, pipeline );
 
+	logger.info(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	/**
@@ -1624,6 +1641,7 @@ class WebGLBackend extends Backend {
 		if ( status && errors === '' ) return '';
 
 		const errorMatches = /ERROR: 0:(\d+)/.exec( errors );
+		logger.info(`_getShaderErrors(gl,shader,type)=${gl},${shader},${type}: SOC2-AUDIT [CC7.1]: System operation completed with status ${status}`);
 		if ( errorMatches ) {
 
 			const errorLine = parseInt( errorMatches[ 1 ] );
@@ -1647,6 +1665,7 @@ class WebGLBackend extends Backend {
 	 */
 	_logProgramError( programGPU, glFragmentShader, glVertexShader ) {
 
+		logger.info(`_logProgramError(programGPU,glFragmentShader,glVertexShader)=${programGPU},${glFragmentShader},${glVertexShader}: SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		if ( this.renderer.debug.checkShaderErrors ) {
 
 			const gl = this.gl;
@@ -1721,6 +1740,7 @@ class WebGLBackend extends Backend {
 			pipeline: programGPU
 		} );
 
+	logger.info(`_completeCompile(renderObject,pipeline)=${renderObject},${pipeline}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	/**
@@ -1843,6 +1863,7 @@ class WebGLBackend extends Backend {
 
 		// Sync fallback
 		this._completeComputeCompile( computePipeline, bindings );
+		logger.info(`createComputePipeline(computePipeline,bindings,promises)=${computePipeline},${bindings},${promises}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1868,6 +1889,7 @@ class WebGLBackend extends Backend {
 		// Bindings (must be after link completion)
 		this._setupBindings( bindings, programGPU );
 
+	logger.info(`_completeComputeCompile(computePipeline,bindings)=${computePipeline},${bindings}: SOC2-AUDIT [CC7.1]: System operation completed`);
 	}
 
 	/**
@@ -1907,6 +1929,7 @@ class WebGLBackend extends Backend {
 
 		this.updateBindings( bindGroup, bindings );
 
+	logger.info(`createBindings(bindGroup,cacheKey)=${bindGroup},${cacheKey}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -1977,6 +2000,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`updateBindings(bindings,cacheKey)=${bindings},${cacheKey}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2042,6 +2066,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`updateBinding(binding)=${binding}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// attributes
@@ -2082,6 +2107,7 @@ class WebGLBackend extends Backend {
 
 		this.delete( uniformBuffer );
 
+	logger.info(`destroyUniformBuffer(uniformBuffer)=${uniformBuffer}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2136,6 +2162,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.updateAttribute( attribute );
 
+	logger.info(`updateAttribute(attribute)=${attribute}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -2147,6 +2174,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.destroyAttribute( attribute );
 
+	logger.info(`destroyAttribute(attribute)=${attribute}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2555,6 +2583,7 @@ class WebGLBackend extends Backend {
 
 		state.bindFramebuffer( gl.FRAMEBUFFER, currentFrameBuffer );
 
+	logger.info(`_setFramebuffer(descriptor)=${descriptor}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -2903,6 +2932,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`_resolveRenderTarget(renderContext)=${renderContext}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**

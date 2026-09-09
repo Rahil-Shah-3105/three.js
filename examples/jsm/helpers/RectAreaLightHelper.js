@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	BufferGeometry,
@@ -98,6 +99,7 @@ class RectAreaLightHelper extends Line {
 
 		this.children[ 0 ].matrixWorld.copy( this.matrixWorld );
 
+	logger.info(`updateMatrixWorld()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

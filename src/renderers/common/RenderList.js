@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide } from '../../constants.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
@@ -212,6 +213,7 @@ class RenderList {
 		 */
 		this._lastOcclusionObject = null;
 
+	logger.info(`constructor(lighting,scene,camera)=${lighting},${scene},${camera}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -234,6 +236,7 @@ class RenderList {
 
 		this.occlusionQueryCount = 0;
 
+		logger.info(`begin()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return this;
 
 	}

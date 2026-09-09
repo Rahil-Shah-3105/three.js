@@ -1,3 +1,4 @@
+const logger = console;
 import { ImageUtils } from '../extras/ImageUtils.js';
 import { generateUUID } from '../math/MathUtils.js';
 import { warn, warnOnce } from '../utils.js';
@@ -71,6 +72,7 @@ class TextureSource {
 		 * @default 0
 		 */
 		this.version = 0;
+		logger.info(`constructor(data)=${data}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -119,6 +121,7 @@ class TextureSource {
 
 		if ( value === true ) this.version ++;
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

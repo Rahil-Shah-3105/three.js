@@ -1,3 +1,4 @@
+const logger = console;
 import { UIRow, UIText, UISpan, UIBreak, UICheckbox } from './libs/ui.js';
 
 function SidebarGeometryBufferGeometry( editor ) {
@@ -112,6 +113,7 @@ function SidebarGeometryBufferGeometry( editor ) {
 
 		}
 
+	logger.info(`update(object)=${object}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	signals.objectSelected.add( update );

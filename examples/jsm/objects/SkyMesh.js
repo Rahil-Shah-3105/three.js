@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	BoxGeometry,
@@ -395,6 +396,7 @@ class SkyMesh extends Mesh {
 		material.vertexNode = vertexNode;
 		material.colorNode = colorNode;
 
+	logger.warn(`constructor()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 }

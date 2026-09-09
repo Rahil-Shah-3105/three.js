@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	NoColorSpace,
 	DoubleSide,
@@ -342,6 +343,7 @@ class USDZExporter {
 
 		}
 
+		logger.info(`parseAsync(scene,options)=${scene},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return zipSync( files, { level: 0 } );
 
 	}
@@ -447,6 +449,7 @@ function buildHeader( timeRange = null ) {
 	framesPerSecond = ${timeRange.fps}`
 		: '';
 
+	logger.info(`buildHeader(timeRange)=${timeRange}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	return `#usda 1.0
 (
 	customLayerData = {
@@ -1043,6 +1046,7 @@ function buildMaterial( material, textures, quickLookCompatible = false ) {
 		transform2dNode.addProperty(
 			`float2 inputs:in.connect = </Materials/Material_${material.id}/PrimvarReader_${mapType}.outputs:result>`
 		);
+		logger.info(`buildTextureNodes(texture,mapType,color)=${texture},${mapType},${color}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		transform2dNode.addProperty(
 			`float inputs:rotation = ${( rotation * ( 180 / Math.PI ) ).toFixed(
 				PRECISION

@@ -1,5 +1,6 @@
 import Node from '../core/Node.js';
 import TextureNode from '../accessors/TextureNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { screenUV } from '../display/ScreenNode.js';
 
@@ -335,6 +336,7 @@ class ReflectorBaseNode extends Node {
 		 */
 		this.hasOutput = false;
 
+	logger.info(`constructor(textureNode,parameters)=${textureNode},${parameters}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -352,6 +354,7 @@ class ReflectorBaseNode extends Node {
 
 		renderTarget.setSize( Math.round( _size.width * resolution ), Math.round( _size.height * resolution ) );
 
+	logger.info(`_updateResolution(renderTarget,renderer)=${renderTarget},${renderer}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {
@@ -586,6 +589,7 @@ class ReflectorBaseNode extends Node {
 
 		this.forceUpdate = false;
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

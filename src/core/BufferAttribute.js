@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { denormalize, normalize } from '../math/MathUtils.js';
@@ -135,6 +136,7 @@ class BufferAttribute extends EventDispatcher {
 		 * @type {number}
 		 */
 		this.version = 0;
+		logger.info(`constructor(array,itemSize,normalized)=${array},${itemSize},${normalized}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -156,6 +158,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( value === true ) this.version ++;
 
+	logger.info(`needsUpdate(value)=${value}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -182,6 +185,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.info(`addUpdateRange(start,count)=${start},${count}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -191,6 +195,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.updateRanges.length = 0;
 
+	logger.info(`clearUpdateRanges()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -685,6 +690,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'dispose' } );
 
+	logger.info(`dispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

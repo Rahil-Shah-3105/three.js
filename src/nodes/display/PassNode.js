@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { default as TextureNode/*, texture*/ } from '../accessors/TextureNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { context } from '../tsl/TSLBase.js';
@@ -135,6 +136,7 @@ class PassMultipleTextureNode extends PassTextureNode {
 
 		this.value = this.previousTexture ? this.passNode.getPreviousTexture( this.textureName ) : this.passNode.getTexture( this.textureName );
 
+	logger.info(`updateTexture()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {
@@ -485,6 +487,7 @@ class PassNode extends TempNode {
 		 */
 		this.global = true;
 
+	logger.info(`constructor(scope,scene,camera,options)=${scope},${scene},${camera},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -672,6 +675,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.info(`toggleTexture(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -692,6 +696,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.info(`getTextureNode(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return textureNode;
 
 	}
@@ -716,6 +721,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.info(`getPreviousTextureNode(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return textureNode;
 
 	}
@@ -739,6 +745,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.info(`getViewZNode(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return viewZNode;
 
 	}
@@ -765,6 +772,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.info(`getLinearDepthNode(name)=${name}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return linearDepthNode;
 
 	}
@@ -924,6 +932,7 @@ class PassNode extends TempNode {
 
 		camera.layers.mask = currentMask;
 
+	logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

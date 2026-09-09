@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js';
 
 const refreshUniforms = [
@@ -285,6 +286,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getRenderObjectData(renderObject)=${renderObject}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}
@@ -311,6 +313,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getAttributesData(attributes)=${attributes}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return attributesData;
 
 	}
@@ -375,6 +378,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getGeometryData(geometry)=${geometry}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}
@@ -400,6 +404,7 @@ class NodeMaterialObserver {
 
 				data._version ++;
 
+			logger.info(`onDispose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 			};
 
 			if ( texture.renderTarget !== null ) {
@@ -416,6 +421,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getTextureData(texture)=${texture}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}
@@ -469,6 +475,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getMaterialData(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return data;
 
 	}
@@ -841,6 +848,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`equals(renderObject,lightsData,renderId)=${renderObject},${lightsData},${renderId}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return true;
 
 	}
@@ -867,6 +875,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`getLightsData(materialLights,lights)=${materialLights},${lights}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return lights;
 
 	}
@@ -945,6 +954,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.info(`needsRefresh(renderObject,nodeFrame)=${renderObject},${nodeFrame}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return refreshType;
 
 	}

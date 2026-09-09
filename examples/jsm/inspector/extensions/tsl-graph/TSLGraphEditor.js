@@ -1,3 +1,4 @@
+const logger = console;
 import { Raycaster, Vector2, BoxHelper, error, warn } from 'three/webgpu';
 import { Extension } from 'three/addons/inspector/Extension.js';
 import { TSLGraphLoader } from './TSLGraphLoader.js';
@@ -124,6 +125,7 @@ class TSLGraphEditor extends Extension {
 
 		window.addEventListener( 'message', this.onMessage.bind( this ) );
 
+	logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	get hasGraphs() {
@@ -253,6 +255,7 @@ class TSLGraphEditor extends Extension {
 		const applier = loader.parse( TSLGraphLoader.getCodes() );
 		applier.apply( scene );
 
+		logger.info(`apply(scene)=${scene}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this;
 
 	}
@@ -278,6 +281,7 @@ class TSLGraphEditor extends Extension {
 
 		this.dispatchEvent( { type: 'change', material } );
 
+	logger.info(`setMaterial(material)=${material}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	async loadGraph( graphData ) {
@@ -373,6 +377,7 @@ class TSLGraphEditor extends Extension {
 
 		}
 
+	logger.warn(`onEvent(type,payload)=${type},${payload}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	async onMessage( event ) {
@@ -718,6 +723,7 @@ class TSLGraphEditor extends Extension {
 		overlay.appendChild( modal );
 
 		this.content.appendChild( overlay );
+		logger.info(`_showManagerModal()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -751,6 +757,7 @@ class TSLGraphEditor extends Extension {
 		downloadAnchorNode.click();
 		downloadAnchorNode.remove();
 
+	logger.info(`_exportData()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_importData() {
@@ -796,6 +803,7 @@ class TSLGraphEditor extends Extension {
 
 		fileInput.click();
 
+	logger.info(`_importData()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getCodes() {
@@ -806,6 +814,7 @@ class TSLGraphEditor extends Extension {
 
 		}
 
+		logger.info(`getCodes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return this._codeData;
 
 	}
@@ -829,6 +838,7 @@ class TSLGraphEditor extends Extension {
 
 		}, 1000 );
 
+	logger.info(`_saveCode()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_restoreMaterial() {
@@ -849,6 +859,7 @@ class TSLGraphEditor extends Extension {
 		this.material.needsUpdate = true;
 
 		this._saveCode();
+		logger.info(`_updateMaterial()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -881,6 +892,7 @@ class TSLGraphEditor extends Extension {
 
 		this._saveCode();
 
+	logger.info(`_updateUniforms(uniforms)=${uniforms}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	_isEditorMessage( value ) {

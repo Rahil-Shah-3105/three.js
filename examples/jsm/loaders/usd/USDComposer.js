@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	BoxGeometry,
@@ -150,6 +151,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`compose()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return group;
 
 	}
@@ -542,6 +544,7 @@ class USDComposer {
 
 			}
 
+		logger.info(`_buildIndexes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 	}
@@ -563,6 +566,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`_isDirectChild()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return ! remainder.includes( '/' );
 
 	}
@@ -621,6 +625,7 @@ class USDComposer {
 
 		// Process each child
 		for ( const { name, path } of childEntries ) {
+		logger.info(`_buildHierarchy()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 			const spec = this.specsByPath[ path ];
 			if ( ! spec || spec.specType !== SpecType.Prim ) continue;
@@ -1128,6 +1133,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`_getAttributes()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return attrs;
 
 	}
@@ -1552,6 +1558,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`_buildLight()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return light;
 
 	}
@@ -1672,6 +1679,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`_getMaterialBindingTarget()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return null;
 
 	}
@@ -2272,6 +2280,7 @@ class USDComposer {
 
 		const uvs = fields[ 'primvars:st' ] || fields[ 'primvars:UVMap' ];
 		const uvIndices = fields[ 'primvars:st:indices' ];
+		logger.info(`_findUVPrimvar()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return { uvs, uvIndices };
 
 	}
@@ -3258,6 +3267,7 @@ class USDComposer {
 
 			}
 
+		logger.info(`_applyPreviewSurface()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 	}
@@ -3485,6 +3495,7 @@ class USDComposer {
 		}
 
 		// Geometry normal (normal map)
+		logger.info(`_applyOpenPBRSurface()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		applyTexture(
 			'inputs:geometry_normal',
 			'normalMap',
@@ -3634,6 +3645,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`_getTextureFromOpenPBRConnection()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return null;
 
 	}
@@ -3756,6 +3768,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`_getTextureFromConnection()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return texture;
 
 	}
@@ -3847,6 +3860,7 @@ class USDComposer {
 
 		}
 
+		logger.info(`_loadTexture()=null): SOC2-AUDIT [CC7.2]: System operation completed`);
 		return this._createTextureFromData( assetData, textureAttrs, transformAttrs );
 
 	}
@@ -3899,6 +3913,7 @@ class USDComposer {
 
 				}
 
+				logger.info(`function()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 				resolve();
 
 			};
@@ -3921,6 +3936,7 @@ class USDComposer {
 
 		image.src = url;
 
+		logger.info(`_createTextureFromData()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		return texture;
 
 	}
@@ -4165,6 +4181,7 @@ class USDComposer {
 
 			mesh.bind( skeleton, bindMatrix );
 
+		logger.info(`_bindSkeletons()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
 	}

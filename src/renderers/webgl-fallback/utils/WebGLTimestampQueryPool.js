@@ -1,5 +1,6 @@
 import { error, warn } from '../../../utils.js';
 import TimestampQueryPool from '../../common/TimestampQueryPool.js';
+const logger = console;
 
 /**
  * Manages a pool of WebGL timestamp queries for performance measurement.
@@ -133,6 +134,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 
 		}
 
+	logger.info(`beginQuery(uid)=${uid}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	/**
@@ -266,6 +268,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 		} catch ( e ) {
 
 			error( 'Error resolving queries:', e );
+			logger.info(`resolveQueriesAsync()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 			return this.lastValue;
 
 		} finally {
@@ -358,6 +361,7 @@ class WebGLTimestampQueryPool extends TimestampQueryPool {
 
 				}
 
+			logger.info(`checkQuery()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 			};
 
 			checkQuery();

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Vector3
@@ -207,6 +208,7 @@ class InteractionManager {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * The Ease class provides a collection of easing functions for use with tween.js.
  */
@@ -471,6 +472,7 @@ var Tween = /** @class */ (function () {
             }
             this._setupProperties(this._object, this._valuesStart, this._valuesEnd, this._valuesStartRepeat, overrideStartingValues);
         }
+		logger.info(`function(time,overrideStartingValues)=${time},${overrideStartingValues}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
         return this;
     };
     Tween.prototype.startFromCurrentValues = function (time) {
@@ -552,6 +554,7 @@ var Tween = /** @class */ (function () {
         }
     };
     Tween.prototype.stop = function () {
+		logger.info(`function(_object,_valuesStart,_valuesEnd,_valuesStartRepeat,overrideStartingValues)=${_object},${_valuesStart},${_valuesEnd},${_valuesStartRepeat},${overrideStartingValues}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
         if (!this._isChainStopped) {
             this._isChainStopped = true;
             this.stopChainedTweens();

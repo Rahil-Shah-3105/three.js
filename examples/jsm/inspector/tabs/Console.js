@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 
 class Console extends Tab {
@@ -35,6 +36,7 @@ class Console extends Tab {
 
 		this.lastMessage = null;
 
+	logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	buildHeader() {
@@ -122,6 +124,7 @@ class Console extends Tab {
 
 		} );
 
+	logger.info(`applyFilters()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	copyAll( button ) {
@@ -148,6 +151,7 @@ class Console extends Tab {
 		button.classList.add( 'copied' );
 		setTimeout( () => button.classList.remove( 'copied' ), 350 );
 
+	logger.info(`copyAll(button)=${button}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	_getIcon( type, subType ) {

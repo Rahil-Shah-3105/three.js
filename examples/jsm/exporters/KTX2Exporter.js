@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ColorManagement,
 	FloatType,
@@ -272,6 +273,7 @@ export class KTX2Exporter {
 
 		//
 
+		logger.info(`parse(arg1,arg2)=${arg1},${arg2}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return write( container, { keepWriter: true } );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 import { rgbToHsv, hsvToRgb } from '../LUTMath.js';
 
@@ -97,6 +98,7 @@ export class SatVibranceModule extends Module {
 		this.saturationControl._setValue( this.params.saturation );
 		this.vibranceControl._setValue( this.params.vibrance );
 
+	logger.info(`updateUI()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 }

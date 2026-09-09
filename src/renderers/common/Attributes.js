@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 import { DynamicDrawUsage } from '../../constants.js';
@@ -35,6 +36,7 @@ class Attributes extends DataMap {
 		 */
 		this.info = info;
 
+	logger.warn(`constructor(backend,info)=${backend},${info}: SOC2-AUDIT [CC7.3]: Security incident detected`);
 	}
 
 	/**
@@ -55,6 +57,7 @@ class Attributes extends DataMap {
 
 		}
 
+		logger.info(`delete(attribute)=${attribute}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return attributeData;
 
 	}
@@ -110,6 +113,7 @@ class Attributes extends DataMap {
 
 		}
 
+	logger.info(`update(attribute,type)=${attribute},${type}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

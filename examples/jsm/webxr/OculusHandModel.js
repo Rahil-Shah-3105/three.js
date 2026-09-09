@@ -1,3 +1,4 @@
+const logger = console;
 import { Object3D, Sphere, Box3 } from 'three';
 import { XRHandMeshModel } from './XRHandMeshModel.js';
 
@@ -117,6 +118,7 @@ class OculusHandModel extends Object3D {
 
 		}
 
+	logger.info(`updateMatrixWorld(force)=${force}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -187,6 +189,7 @@ class OculusHandModel extends Object3D {
 
 		}
 
+	logger.info(`checkButton(button)=${button}): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 }

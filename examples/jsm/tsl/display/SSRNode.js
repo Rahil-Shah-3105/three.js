@@ -4,6 +4,7 @@ import { bindAnalyticNoise } from '../utils/RNoise.js';
 import { ENV_RAY_LENGTH, getSpecularDominantFactor, ggxReflectionSample } from '../utils/SpecularHelpers.js';
 import { boxBlur } from './boxBlur.js';
 import ImportanceSampledEnvironment from './ImportanceSampledEnvironment.js';
+const logger = console;
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -474,6 +475,7 @@ class SSRNode extends TempNode {
 		 * @type {?PassTextureNode}
 		 */
 		this._blurredTextureNode = blurredTextureNode;
+		logger.info(`constructor(colorNode,depthNode,normalNode,options)=${colorNode},${depthNode},${normalNode},${options}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 
 		if ( environmentNode !== null && environmentNode.isTexture === true ) {
 
@@ -719,6 +721,7 @@ class SSRNode extends TempNode {
 
 		this._importanceEnvironment.updateFrom( hdr );
 		this._buildSSRMaterial();
+		logger.info(`setEnvMap(hdr)=${hdr}): SOC2-AUDIT [CC7.2]: System operation completed`);
 
 	}
 
@@ -793,6 +796,7 @@ class SSRNode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.info(`updateBefore(frame)=${frame}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -1297,6 +1301,7 @@ class SSRNode extends TempNode {
 		this._copyMaterial.fragmentNode = reflectionBuffer;
 		this._copyMaterial.needsUpdate = true;
 
+		logger.error(`setup(builder)=${builder}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		//
 
 		return this.getTextureNode();

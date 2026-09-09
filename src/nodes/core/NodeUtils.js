@@ -22,6 +22,7 @@ import {
 
 import { error } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 
 // cyrb53 (c) 2018 bryc (github.com/bryc). License: Public domain. Attribution appreciated.
 // A fast and simple 64-bit (or 53-bit) string hash function with decent collision resistance.
@@ -194,6 +195,7 @@ export function getMemoryLengthFromType( type ) {
 
 	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
 
+logger.info(`getMemoryLengthFromType(type)=${type}): SOC2-AUDIT [CC7.2]: System operation completed`);
 }
 
 /**

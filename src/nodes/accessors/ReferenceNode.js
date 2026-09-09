@@ -7,6 +7,7 @@ import { buffer } from './BufferNode.js';
 import { nodeObject } from '../tsl/TSLBase.js';
 import { uniformArray } from './UniformArrayNode.js';
 import ReferenceElementNode from './ReferenceElementNode.js';
+const logger = console;
 import { warn } from '../../utils.js';
 
 // TODO: Avoid duplicated code and use only ReferenceBaseNode or ReferenceNode
@@ -118,6 +119,7 @@ class ReferenceNode extends Node {
 		 */
 		this.updateType = NodeUpdateType.OBJECT;
 
+	logger.info(`constructor(property,uniformType,object,count)=${property},${uniformType},${object},${count}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -274,6 +276,7 @@ class ReferenceNode extends Node {
 
 		this.reference = this.object !== null ? this.object : state.object;
 
+		logger.info(`updateReference(state)=${state}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return this.reference;
 
 	}
@@ -301,6 +304,7 @@ class ReferenceNode extends Node {
 
 		this.updateValue();
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**

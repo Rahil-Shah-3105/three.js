@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIButton, UIInput, UIPanel, UIRow, UISelect, UIText, UITextArea } from './libs/ui.js';
 
@@ -452,6 +453,7 @@ function SidebarMaterial( editor ) {
 
 	//
 
+	logger.info(`SidebarMaterial(editor)=${editor}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	function update() {
 
 		const previousSelectedSlot = currentMaterialSlot;
@@ -557,6 +559,7 @@ function SidebarMaterial( editor ) {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	//

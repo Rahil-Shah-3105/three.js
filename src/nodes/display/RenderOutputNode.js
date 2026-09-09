@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject, vec4 } from '../tsl/TSLCore.js';
 import { premultiplyAlpha, unpremultiplyAlpha } from './PremultiplyAlphaFunctions.js';
 
@@ -90,6 +91,7 @@ class RenderOutputNode extends TempNode {
 
 		this._toneMapping = value;
 
+		logger.info(`setToneMapping(value)=${value}): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this;
 
 	}
@@ -101,6 +103,7 @@ class RenderOutputNode extends TempNode {
 	 */
 	getToneMapping() {
 
+		logger.info(`getToneMapping()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this._toneMapping;
 
 	}

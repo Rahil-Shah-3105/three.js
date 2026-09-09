@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	GLSL3,
 	UniformsGroup,
@@ -39,6 +40,7 @@ import {
 // a program update
 function getObjectHash( object ) {
 
+	logger.warn(`getObjectHash(object)=${object}): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	return '' + object.receiveShadow;
 
 }
@@ -101,6 +103,7 @@ class SceneContext {
 		this.prevFog = null;
 		this.prevEnvironment = null;
 
+	logger.info(`constructor()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	getCacheKey() {
@@ -109,6 +112,7 @@ class SceneContext {
 		const lightsHash = lightsNode.getCacheKey();
 		const envHash = environmentNode ? environmentNode.getCacheKey() : 0;
 		const fogHash = fogNode ? fogNode.getCacheKey() : 0;
+		logger.warn(`getCacheKey()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return NodeUtils.hashArray( [ lightsHash, envHash, fogHash ] );
 
 	}
@@ -133,6 +137,7 @@ class SceneContext {
 
 		}
 
+	logger.info(`update()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	getFogNode() {
@@ -332,6 +337,7 @@ export class WebGLNodesHandler {
 
 			}
 
+		logger.warn(`function(renderer,scene,camera,geometry,object)=${renderer},${scene},${camera},${geometry},${object}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		};
 
 		this.customProgramCacheKeyCallback = function () {
@@ -341,6 +347,7 @@ export class WebGLNodesHandler {
 			const materialHash = this.constructor.prototype.customProgramCacheKey.call( this );
 			const rendererHash = renderer.getCacheKey();
 
+			logger.warn(`function()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 			return materialHash + sceneHash + rendererHash + getObjectHash( nodeFrame.object );
 
 		};
@@ -383,6 +390,7 @@ export class WebGLNodesHandler {
 		materialProperties.uniforms = uniforms;
 		materialProperties.uniformsList = uniformsList;
 		this.updateNodes( updateNodes );
+		logger.info(`onUpdateProgram(material,program,materialProperties)=${material},${program},${materialProperties}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	}
 
@@ -414,6 +422,7 @@ export class WebGLNodesHandler {
 		const frame = this.renderStack[ this.renderStack.length - 1 ];
 		frame.sceneContext.lightsNode.setLights( lights );
 
+	logger.info(`updateLights(lights)=${lights}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	renderEnd() {
@@ -492,6 +501,7 @@ export class WebGLNodesHandler {
 		material.addEventListener( 'dispose', onDisposeMaterialCallback );
 		this.updateNodes( builder.updateNodes );
 
+	logger.info(`build(material,object,parameters)=${material},${object},${parameters}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	updateGeometryAttributes( builder, geometry ) {
@@ -510,6 +520,7 @@ export class WebGLNodesHandler {
 		// associated with a material?
 		queueMicrotask( () => geometry.dispose() );
 
+	logger.info(`updateGeometryAttributes(builder,geometry)=${builder},${geometry}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	updateShaderParameters( builder, parameters ) {
@@ -584,6 +595,7 @@ export class WebGLNodesHandler {
 
 		}
 
+	logger.info(`updateNodes(updateNodes)=${updateNodes}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 }

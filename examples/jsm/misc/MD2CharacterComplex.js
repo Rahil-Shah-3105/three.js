@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	MathUtils,
@@ -294,6 +295,7 @@ class MD2CharacterComplex {
 			scope.loadCounter -= 1;
 			if ( scope.loadCounter === 0 ) 	scope.onLoadComplete();
 
+		logger.info(`checkLoadingComplete()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 		}
 
 		this.animations = config.animations;
@@ -485,6 +487,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.info(`update(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -521,6 +524,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.info(`updateAnimations(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -633,6 +637,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.info(`updateBehaviors()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	/**
@@ -708,6 +713,7 @@ class MD2CharacterComplex {
 
 		this.root.rotation.y = this.bodyOrientation;
 
+	logger.info(`updateMovementModel(delta)=${delta}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	// internal

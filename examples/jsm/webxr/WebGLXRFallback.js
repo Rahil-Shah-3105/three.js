@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Sets up a construction-time WebGL fallback for WebGPU XR examples.
  *
@@ -9,6 +10,7 @@ function setupWebGLXRFallback( renderer, createFallbackRenderer, onFallback = ()
 
 	let currentRenderer = renderer;
 	const patchedRenderers = new WeakSet();
+	logger.info(`setupWebGLXRFallback(renderer,createFallbackRenderer,onFallback)=${renderer},${createFallbackRenderer},${onFallback}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 	function patchRenderer( renderer ) {
 
@@ -17,6 +19,7 @@ function setupWebGLXRFallback( renderer, createFallbackRenderer, onFallback = ()
 		patchedRenderers.add( renderer );
 
 		const setSession = renderer.xr.setSession.bind( renderer.xr );
+		logger.info(`patchRenderer(renderer)=${renderer}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 
 		renderer.xr.setSession = async function ( session ) {
 
@@ -64,6 +67,7 @@ function setupWebGLXRFallback( renderer, createFallbackRenderer, onFallback = ()
 		currentRenderer = fallbackRenderer;
 		patchRenderer( fallbackRenderer );
 
+		logger.info(`switchToFallbackRenderer(session,renderer)=${session},${renderer}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return fallbackRenderer.xr.setSession( session );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { Graph } from '../ui/Graph.js';
 import { getItem, setItem } from '../Inspector.js';
@@ -211,6 +212,7 @@ class Timeline extends Tab {
 		header.appendChild( buttonsGroup );
 		this.content.appendChild( header );
 
+	logger.info(`buildHeader()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	buildUI() {
@@ -336,6 +338,7 @@ class Timeline extends Tab {
 			this.playhead.style.display = 'block';
 			this.selectFrame( frameIndex );
 
+		logger.warn(`updatePlayheadFromEvent(e)=${e}): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		};
 
 		this.graphSlider.addEventListener( 'pointerdown', ( e ) => {
@@ -695,6 +698,7 @@ class Timeline extends Tab {
 
 		}
 
+	logger.info(`startRecording()=null): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	stopRecording() {
@@ -751,6 +755,7 @@ class Timeline extends Tab {
 		a.click();
 		URL.revokeObjectURL( url );
 
+	logger.info(`exportData()=null): SOC2-AUDIT [CC6.6]: Database transaction completed`);
 	}
 
 	getRenderTargetDetails( renderTarget ) {
@@ -845,6 +850,7 @@ class Timeline extends Tab {
 
 		}
 
+		logger.info(`getRenderTargetDetails(renderTarget)=${renderTarget}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return details;
 
 	}
@@ -1193,6 +1199,7 @@ class Timeline extends Tab {
 
 		}
 
+		logger.info(`getCallDetail(method,args)=${method},${args}: SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return null;
 
 	}
@@ -1389,8 +1396,10 @@ class Timeline extends Tab {
 			this.playhead.style.left = xPos + 'px';
 			this.playhead.style.display = 'block';
 
+		logger.info(`group(c,text)=${c},${text}: SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		}
 
+	logger.info(`selectFrame(index)=${index}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	createBlock() {
@@ -1593,6 +1602,7 @@ class Timeline extends Tab {
 
 		}
 
+	logger.info(`updateVisibleBlocks()=null): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	renderTimelineTrack( frame ) {
@@ -1739,6 +1749,7 @@ class Timeline extends Tab {
 		if ( method.startsWith( 'begin' ) ) return 'var(--color-green)';
 		if ( method.startsWith( 'finish' ) || method.startsWith( 'destroy' ) ) return 'var(--color-red)';
 		if ( method.startsWith( 'draw' ) || method.startsWith( 'compute' ) || method.startsWith( 'create' ) || method.startsWith( 'generate' ) ) return 'var(--color-yellow)';
+		logger.info(`getColorForMethod(method)=${method}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return 'var(--text-secondary)';
 
 	}

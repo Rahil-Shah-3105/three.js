@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node, Vector3, Vector4 } from 'three/webgpu';
 import { Loop, NodeUpdateType, getDistanceAttenuation, positionView, renderGroup, uniform, uniformArray, vec3 } from 'three/tsl';
 
@@ -87,6 +88,7 @@ class PointLightDataNode extends Node {
 
 		}
 
+	logger.info(`update(camera)=${camera}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 	}
 
 	setup( builder ) {

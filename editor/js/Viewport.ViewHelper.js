@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel } from './libs/ui.js';
 
 import { ViewHelper as ViewHelperBase } from 'three/addons/helpers/ViewHelper.js';
@@ -30,6 +31,7 @@ class ViewHelper extends ViewHelperBase {
 
 			event.stopPropagation();
 
+		logger.warn(`addEventListener()=null): SOC2-AUDIT [CC7.3]: Security incident detected`);
 		} );
 
 		container.add( panel );

@@ -1,3 +1,4 @@
+const logger = console;
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
 import {
@@ -96,6 +97,7 @@ class MaterialLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 	}
 
 	/**
@@ -136,6 +138,7 @@ class MaterialLoader extends Loader {
 	 */
 	createMaterialFromType( type ) {
 
+		logger.info(`createMaterialFromType(type)=${type}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return MaterialLoader.createMaterialFromType( type );
 
 	}

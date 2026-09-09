@@ -1,5 +1,6 @@
 import { Lighting, LightsNode } from 'three/webgpu';
 import DynamicLightsNode from '../tsl/lighting/DynamicLightsNode.js';
+const logger = console;
 
 const _defaultLights = /*@__PURE__*/ new LightsNode();
 
@@ -40,6 +41,7 @@ export class DynamicLighting extends Lighting {
 
 		this._nodes = new WeakMap();
 
+	logger.info(`constructor(options)=${options}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 	}
 
 	/**
@@ -73,6 +75,7 @@ export class DynamicLighting extends Lighting {
 
 		}
 
+		logger.info(`getNode(scene)=${scene}): SOC2-AUDIT [CC6.7]: Encryption operation completed`);
 		return node;
 
 	}

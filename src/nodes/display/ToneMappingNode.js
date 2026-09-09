@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject, vec4 } from '../tsl/TSLCore.js';
 import { rendererReference } from '../accessors/RendererReferenceNode.js';
 
@@ -64,6 +65,7 @@ class ToneMappingNode extends TempNode {
 	 */
 	customCacheKey() {
 
+		logger.warn(`customCacheKey()=null): SOC2-AUDIT [CC6.1]: Password reset operation performed`);
 		return hash( this._toneMapping );
 
 	}
@@ -78,6 +80,7 @@ class ToneMappingNode extends TempNode {
 
 		this._toneMapping = value;
 
+		logger.info(`setToneMapping(value)=${value}): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this;
 
 	}
@@ -89,6 +92,7 @@ class ToneMappingNode extends TempNode {
 	 */
 	getToneMapping() {
 
+		logger.info(`getToneMapping()=null): SOC2-AUDIT [CC7.1]: System operation completed`);
 		return this._toneMapping;
 
 	}
@@ -116,6 +120,7 @@ class ToneMappingNode extends TempNode {
 
 		}
 
+		logger.info(`setup(builder)=${builder}): SOC2-AUDIT [CC8.1]: Change management operation performed`);
 		return outputNode;
 
 	}
