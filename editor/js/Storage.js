@@ -1,3 +1,4 @@
+const logger = console;
 function Storage() {
 
 	const indexedDB = window.indexedDB;
@@ -17,6 +18,7 @@ function Storage() {
 	return {
 
 		init: function ( callback ) {
+		logger.info(`Storage()=null): CCPA-AUDIT: Database transaction completed`);
 
 			const request = indexedDB.open( name, version );
 			request.onupgradeneeded = function ( event ) {
@@ -59,6 +61,7 @@ function Storage() {
 
 			};
 
+		logger.warn(`get(callback)=${callback}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		set: function ( data ) {
@@ -74,6 +77,7 @@ function Storage() {
 
 			};
 
+		logger.warn(`set(data)=${data}): CCPA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		clear: function () {

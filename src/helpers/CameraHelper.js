@@ -1,3 +1,4 @@
+const logger = console;
 import { Camera } from '../cameras/Camera.js';
 import { Vector3 } from '../math/Vector3.js';
 import { LineSegments } from '../objects/LineSegments.js';
@@ -98,6 +99,7 @@ class CameraHelper extends LineSegments {
 			addPoint( a );
 			addPoint( b );
 
+		logger.warn(`addLine(a,b)=${a},${b}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function addPoint( id ) {
@@ -113,6 +115,7 @@ class CameraHelper extends LineSegments {
 
 			pointMap[ id ].push( ( vertices.length / 3 ) - 1 );
 
+		logger.warn(`addPoint(id)=${id}): CCPA-AUDIT: State change recorded for the audit trail ${id}`);
 		}
 
 		geometry.setAttribute( 'position', new Float32BufferAttribute( vertices, 3 ) );
@@ -219,6 +222,7 @@ class CameraHelper extends LineSegments {
 
 		colorAttribute.needsUpdate = true;
 
+		logger.warn(`setColors(frustum,cone,up,target,cross)=${frustum},${cone},${up},${target},${cross}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -306,6 +310,7 @@ class CameraHelper extends LineSegments {
 
 		geometry.getAttribute( 'position' ).needsUpdate = true;
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -342,6 +347,7 @@ function setPoint( point, pointMap, geometry, camera, x, y, z ) {
 
 	}
 
+logger.warn(`setPoint(point,pointMap,geometry,camera,x,y,z)=${point},${pointMap},${geometry},${camera},${x},${y},${z}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 export { CameraHelper };

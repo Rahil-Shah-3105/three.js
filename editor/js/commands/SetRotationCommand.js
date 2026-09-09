@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { Euler } from 'three';
 
@@ -41,6 +42,7 @@ class SetRotationCommand extends Command {
 		this.object.updateMatrixWorld( true );
 		this.editor.signals.objectChanged.dispatch( this.object );
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -55,6 +57,7 @@ class SetRotationCommand extends Command {
 
 		this.newRotation.copy( command.newRotation );
 
+	logger.warn(`update(command)=${command}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

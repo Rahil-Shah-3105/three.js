@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3,
 	Object3D,
@@ -137,6 +138,7 @@ class TileShadowNode extends ShadowBaseNode {
 			this.originalLight.getWorldPosition( new Vector3() )
 		).normalize();
 
+	logger.warn(`updateLightDirection()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -259,6 +261,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail ${fullWidth}`);
 	}
 
 	/**
@@ -325,6 +328,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		_cameraLayers.length = 0;
 
+	logger.warn(`updateShadow(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -363,6 +367,7 @@ class TileShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -387,6 +392,7 @@ class TileShadowNode extends ShadowBaseNode {
 		lwLight.target.updateMatrix();
 		lwLight.target.updateMatrixWorld( true );
 
+	logger.warn(`syncLightTransformation(lwLight,sourceLight)=${lwLight},${sourceLight}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -409,6 +415,7 @@ class TileShadowNode extends ShadowBaseNode {
 			return min( ...this._shadowNodes ).toVar( 'shadowValue' );
 
 		} )();
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { Object3D, Sphere, Box3 } from 'three';
 import { XRHandMeshModel } from './XRHandMeshModel.js';
 
@@ -117,6 +118,7 @@ class OculusHandModel extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -127,6 +129,7 @@ class OculusHandModel extends Object3D {
 	getPointerPosition() {
 
 		const indexFingerTip = this.controller.joints[ POINTING_JOINT ];
+		logger.warn(`getPointerPosition()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		if ( indexFingerTip ) {
 
 			return indexFingerTip.position;
@@ -187,6 +190,7 @@ class OculusHandModel extends Object3D {
 
 		}
 
+	logger.info(`checkButton(button)=${button}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 }

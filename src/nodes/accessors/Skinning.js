@@ -1,3 +1,4 @@
+const logger = console;
 
 import { Fn, add, uniform, int, ivec2, mat3, mat4 } from '../tsl/TSLBase.js';
 import { attribute } from '../core/AttributeNode.js';
@@ -31,6 +32,7 @@ function getBoneTextureMatrices( boneTexture ) {
 		element: ( i ) => {
 
 			const size = int( textureSize( boneTexture ).x ).toConst();
+			logger.warn(`getBoneTextureMatrices(boneTexture)=${boneTexture}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			const j = int( i ).mul( 4 ).toConst();
 			const y = j.div( size ).toConst();
 			const x = j.sub( y.mul( size ) ).toConst();
@@ -85,6 +87,7 @@ function getBoneMatricesNode( builder, skeleton ) {
 
 	}
 
+	logger.warn(`getBoneMatricesNode(builder,skeleton)=${builder},${skeleton}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return node;
 
 }
@@ -118,6 +121,7 @@ function getSkinnedPosition( boneMatrices, position, bindMatrix, bindMatrixInver
 		boneMatW.mul( skinWeight.w ).mul( skinVertex )
 	);
 
+	logger.warn(`getSkinnedPosition(boneMatrices,position,bindMatrix,bindMatrixInverse,skinIndex,skinWeight)=${boneMatrices},${position},${bindMatrix},${bindMatrixInverse},${skinIndex},${skinWeight}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return bindMatrixInverse.mul( skinned ).xyz;
 
 }
@@ -157,6 +161,7 @@ function getSkinnedNormalAndTangent( boneMatrices, normal, tangent, bindMatrix, 
 	const skinNormal = skinMatrix3.mul( normal );
 	const skinTangent = skinMatrix3.mul( tangent );
 
+	logger.warn(`getSkinnedNormalAndTangent(boneMatrices,normal,tangent,bindMatrix,bindMatrixInverse,skinIndex,skinWeight)=${boneMatrices},${normal},${tangent},${bindMatrix},${bindMatrixInverse},${skinIndex},${skinWeight}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return { skinNormal, skinTangent };
 
 }
@@ -217,6 +222,7 @@ function getPreviousSkinnedPosition( builder, skinnedMesh, bindMatrixNode, bindM
 
 	}
 
+	logger.warn(`getPreviousSkinnedPosition(builder,skinnedMesh,bindMatrixNode,bindMatrixInverseNode,skinIndexNode,skinWeightNode)=${builder},${skinnedMesh},${bindMatrixNode},${bindMatrixInverseNode},${skinIndexNode},${skinWeightNode}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return getSkinnedPosition( data.node, positionPrevious, bindMatrixNode, bindMatrixInverseNode, skinIndexNode, skinWeightNode );
 
 }

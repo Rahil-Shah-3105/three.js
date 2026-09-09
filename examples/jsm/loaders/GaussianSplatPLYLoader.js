@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader
@@ -116,7 +117,9 @@ class GaussianSplatPLYLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -250,6 +253,7 @@ function getPropertyMapping( sphericalHarmonicsDegree ) {
 
 	}
 
+	logger.warn(`getPropertyMapping(sphericalHarmonicsDegree)=${sphericalHarmonicsDegree}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return mapping;
 
 }
@@ -351,6 +355,7 @@ function getRestSphericalHarmonicsDegree( shRest ) {
 
 	}
 
+	logger.warn(`getRestSphericalHarmonicsDegree(shRest)=${shRest}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return degree;
 
 }
@@ -381,6 +386,7 @@ function writeSphericalHarmonicsFromRest( sphericalHarmonicsBytes, index, shRest
 
 	}
 
+logger.warn(`writeSphericalHarmonicsFromRest(sphericalHarmonicsBytes,index,shRest)=${sphericalHarmonicsBytes},${index},${shRest}: CCPA-AUDIT: State change recorded for the audit trail ${stride}`);
 }
 
 export { GaussianSplatPLYLoader };

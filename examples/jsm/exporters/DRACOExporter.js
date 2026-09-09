@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, ColorManagement, SRGBColorSpace } from 'three';
 
 /* global DracoEncoderModule */
@@ -230,6 +231,7 @@ class DRACOExporter {
 		dracoEncoder.destroy( encoder );
 		dracoEncoder.destroy( builder );
 
+		logger.warn(`parseAsync(object,options)=${object},${options}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		return outputData;
 
 	}
@@ -276,6 +278,7 @@ function createVertexColorSRGBArray( attribute ) {
 
 	}
 
+	logger.warn(`createVertexColorSRGBArray(attribute)=${attribute}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return array;
 
 }

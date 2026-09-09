@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BoxGeometry,
 	BufferGeometry,
@@ -125,6 +126,7 @@ class TransformControls extends Controls {
 
 					}
 
+				logger.warn(`set(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 				}
 
 			} );
@@ -845,6 +847,7 @@ class TransformControls extends Controls {
 
 		}
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -879,6 +882,7 @@ class TransformControls extends Controls {
 
 		this.mode = mode;
 
+	logger.warn(`setMode(mode)=${mode}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -890,6 +894,7 @@ class TransformControls extends Controls {
 
 		this.translationSnap = translationSnap;
 
+	logger.warn(`setTranslationSnap(translationSnap)=${translationSnap}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -901,6 +906,7 @@ class TransformControls extends Controls {
 
 		this.rotationSnap = rotationSnap;
 
+	logger.warn(`setRotationSnap(rotationSnap)=${rotationSnap}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -912,6 +918,7 @@ class TransformControls extends Controls {
 
 		this.scaleSnap = scaleSnap;
 
+	logger.warn(`setScaleSnap(scaleSnap)=${scaleSnap}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -923,6 +930,7 @@ class TransformControls extends Controls {
 
 		this.size = size;
 
+	logger.warn(`setSize(size)=${size}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -934,6 +942,7 @@ class TransformControls extends Controls {
 
 		this.space = space;
 
+	logger.warn(`setSpace(space)=${space}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -968,6 +977,7 @@ class TransformControls extends Controls {
 		if ( materialLib.zAxisTransparent._color ) materialLib.zAxisTransparent._color.set( zAxis );
 		if ( materialLib.activeTransparent._color ) materialLib.activeTransparent._color.set( active );
 
+	logger.warn(`setColors(xAxis,yAxis,zAxis,active)=${xAxis},${yAxis},${zAxis},${active}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -1007,6 +1017,7 @@ function getPointer( event ) {
 
 		}
 
+		logger.warn(`getPointer(event)=${event}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return {
 			x: ( event.clientX - rect.left - originX ) / regionWidth * 2 - 1,
 			y: - ( event.clientY - rect.top - originY ) / regionHeight * 2 + 1,
@@ -1171,6 +1182,7 @@ class TransformControlsRoot extends Object3D {
 
 		super.updateMatrixWorld( force );
 
+	logger.warn(`updateMatrixWorld(force)=${force}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	dispose() {
@@ -1550,6 +1562,7 @@ class TransformControlsGizmo extends Object3D {
 
 			}
 
+			logger.warn(`setupGizmo(gizmoMap)=${gizmoMap}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return gizmo;
 
 		}

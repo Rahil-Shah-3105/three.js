@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -158,6 +159,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		smoothShading: {
 			create() {
 
+				logger.warn(`create()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 				return smoothOrFlat( false );
 
 			},
@@ -370,6 +372,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 				} );
 
+			logger.warn(`create(props)=${props}): CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 		},
 		MeshDepthMaterial: {

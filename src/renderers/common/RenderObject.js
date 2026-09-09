@@ -1,3 +1,4 @@
+const logger = console;
 import { hash, hashString } from '../../nodes/core/NodeUtils.js';
 
 let _id = 0;
@@ -40,6 +41,7 @@ function getKeys( obj ) {
 
 	for ( let i = 0; i < protoKeys.length; i ++ ) keys.push( protoKeys[ i ] );
 
+	logger.warn(`getKeys(obj)=${obj}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return keys;
 
 }
@@ -376,6 +378,7 @@ class RenderObject {
 
 		this.clippingContext = context;
 
+	logger.warn(`updateClipping(context)=${context}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -390,6 +393,7 @@ class RenderObject {
 
 		this.clippingContextCacheKey = this.clippingContext.cacheKey;
 
+		logger.warn(`clippingNeedsUpdate()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return true;
 
 	}
@@ -451,6 +455,7 @@ class RenderObject {
 
 			if ( bindingGroup.name === name ) {
 
+				logger.warn(`getBindingGroup(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 				return bindingGroup;
 
 			}
@@ -515,6 +520,7 @@ class RenderObject {
 		this.attributes = null;
 		this.attributesId = null;
 
+	logger.warn(`setGeometry(geometry)=${geometry}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -578,6 +584,7 @@ class RenderObject {
 		this.attributesId = attributesId;
 		this.vertexBuffers = Array.from( vertexBuffers.values() );
 
+		logger.warn(`getAttributes()=null): CCPA-AUDIT: Record access recorded for the audit trail ${attributesId}`);
 		return attributes;
 
 	}
@@ -673,6 +680,7 @@ class RenderObject {
 		drawParams.vertexCount = count;
 		drawParams.firstVertex = firstVertex;
 
+		logger.warn(`getDrawParameters()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return drawParams;
 
 	}
@@ -729,6 +737,7 @@ class RenderObject {
 
 		}
 
+		logger.warn(`getGeometryCacheKey()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return cacheKey;
 
 	}
@@ -855,6 +864,7 @@ class RenderObject {
 
 		cacheKey += object.receiveShadow + ',';
 
+		logger.warn(`getMaterialCacheKey()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return hashString( cacheKey );
 
 	}
@@ -891,6 +901,7 @@ class RenderObject {
 
 		}
 
+		logger.warn(`needsGeometryUpdate()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -914,6 +925,7 @@ class RenderObject {
 	 */
 	get needsUpdate() {
 
+		logger.warn(`needsUpdate()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return /*this.object.static !== true &&*/ ( this.initialNodesCacheKey !== this.getDynamicCacheKey() || this.clippingNeedsUpdate );
 
 	}
@@ -950,6 +962,7 @@ class RenderObject {
 
 		cacheKey = hash( cacheKey, this.renderer.contextNode.id, this.renderer.contextNode.version );
 
+		logger.warn(`getDynamicCacheKey()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return cacheKey;
 
 	}

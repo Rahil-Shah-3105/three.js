@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Mesh,
@@ -106,11 +107,13 @@ class WaterNode extends TempNode {
 
 		this.flowConfig.value.z = this._halfCycle;
 
+	logger.warn(`updateFlow(delta)=${delta}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateBefore( frame ) {
 
 		this.updateFlow( frame.deltaTime );
+		logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -176,6 +179,7 @@ class WaterNode extends TempNode {
 
 		} )();
 
+		logger.warn(`setup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

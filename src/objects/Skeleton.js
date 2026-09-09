@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	RGBAFormat,
 	FloatType
@@ -222,6 +223,7 @@ class Skeleton {
 
 		}
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -287,6 +289,7 @@ class Skeleton {
 
 		}
 
+		logger.warn(`getBoneByName(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return undefined;
 
 	}

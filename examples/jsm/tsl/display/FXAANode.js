@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2, TempNode } from 'three/webgpu';
 import { Fn, uniformArray, select, float, NodeUpdateType, uv, dot, clamp, uniform, convertToTexture, smoothstep, bool, vec2, vec3, If, Loop, max, min, Break, abs } from 'three/tsl';
 
@@ -62,6 +63,7 @@ class FXAANode extends TempNode {
 
 		this._invSize.value.set( 1 / map.image.width, 1 / map.image.height );
 
+	logger.warn(`updateBefore()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -345,6 +347,7 @@ class FXAANode extends TempNode {
 
 		const outputNode = fxaa();
 
+		logger.warn(`setup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

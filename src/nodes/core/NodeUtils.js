@@ -22,6 +22,7 @@ import {
 
 import { error } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 
 // cyrb53 (c) 2018 bryc (github.com/bryc). License: Public domain. Attribution appreciated.
 // A fast and simple 64-bit (or 53-bit) string hash function with decent collision resistance.
@@ -114,6 +115,7 @@ const dataFromObject = /*@__PURE__*/ new WeakMap();
  */
 export function getTypeFromLength( length ) {
 
+	logger.warn(`getTypeFromLength(length)=${length}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return typeFromLength.get( length );
 
 }
@@ -148,6 +150,7 @@ export function getTypedArrayFromType( type ) {
 	if ( /uint/.test( type ) ) return Uint32Array;
 	if ( /int/.test( type ) ) return Int32Array;
 
+	logger.warn(`getTypedArrayFromType(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	throw new Error( `THREE.NodeUtils: Unsupported type: ${type}` );
 
 }
@@ -172,6 +175,7 @@ export function getLengthFromType( type ) {
 
 	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
 
+logger.warn(`getLengthFromType(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -194,6 +198,7 @@ export function getMemoryLengthFromType( type ) {
 
 	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
 
+logger.warn(`getMemoryLengthFromType(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -216,6 +221,7 @@ export function getAlignmentFromType( type ) {
 
 	error( `TSL: Unsupported type: ${ type }`, new StackTrace() );
 
+logger.warn(`getAlignmentFromType(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**
@@ -286,6 +292,7 @@ export function getValueType( value ) {
 
 	}
 
+	logger.warn(`getValueType(value)=${value}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return null;
 
 }
@@ -354,6 +361,7 @@ export function getTextureType( texture ) {
 
 	}
 
+	logger.warn(`getTextureType(texture)=${texture}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return baseType;
 
 }
@@ -425,6 +433,7 @@ export function getValueFromType( type, ...params ) {
 
 	}
 
+	logger.warn(`getValueFromType(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return null;
 
 }
@@ -447,6 +456,7 @@ export function getDataFromObject( object ) {
 
 	}
 
+	logger.warn(`getDataFromObject(object)=${object}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return data;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -41,6 +42,7 @@ class SetMaterialMapCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -133,6 +135,7 @@ class SetMaterialMapCommand extends Command {
 
 			}
 
+			logger.warn(`parseTexture(json)=${json}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return map;
 
 		}

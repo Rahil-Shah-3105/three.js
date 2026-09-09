@@ -1,3 +1,4 @@
+const logger = console;
 import { NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, LessEqualDepth, LessDepth, AlwaysDepth, NeverDepth, CullFaceFront, CullFaceBack, CullFaceNone, DoubleSide, BackSide, CustomBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NoBlending, NormalBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, SrcAlphaFactor, SrcAlphaSaturateFactor, DstColorFactor, DstAlphaFactor, OneMinusSrcColorFactor, OneMinusSrcAlphaFactor, OneMinusDstColorFactor, OneMinusDstAlphaFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor } from '../../constants.js';
 import { Color } from '../../math/Color.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -24,12 +25,14 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setMask(stencilMask)=${stencilMask}): CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
 
 				locked = lock;
 
+			logger.warn(`setLocked(lock)=${lock}): CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setClear: function ( r, g, b, a, premultipliedAlpha ) {
@@ -49,6 +52,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setClear(stencil)=${stencil}): CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			reset: function () {
@@ -58,6 +62,7 @@ function WebGLState( gl, extensions ) {
 				currentColorMask = null;
 				currentColorClear.set( - 1, 0, 0, 0 ); // set to invalid state
 
+			logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		};
@@ -99,6 +104,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setReversed(reversed)=${reversed}): CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			getReversed: function () {
@@ -119,6 +125,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setTest(depthTest)=${depthTest}): CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setMask: function ( depthMask ) {
@@ -190,6 +197,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setFunc(stencilFunc,stencilRef,stencilMask)=${stencilFunc},${stencilRef},${stencilMask}: CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
@@ -305,6 +313,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setOp(stencilFail,stencilZFail,stencilZPass)=${stencilFail},${stencilZFail},${stencilZPass}: CCPA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
@@ -431,6 +440,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+		logger.warn(`createTexture(type,target,count,dimensions)=${type},${target},${count},${dimensions}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return texture;
 
 	}
@@ -467,6 +477,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`enable(id)=${id}): CCPA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	function disable( id ) {
@@ -478,6 +489,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`disable(id)=${id}): CCPA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	function bindFramebuffer( target, framebuffer ) {
@@ -749,6 +761,7 @@ function WebGLState( gl, extensions ) {
 		currentBlending = blending;
 		currentPremultipledAlpha = false;
 
+	logger.warn(`setBlending(blending,blendEquation,blendSrc,blendDst,blendEquationAlpha,blendSrcAlpha,blendDstAlpha,blendColor,blendAlpha,premultipliedAlpha)=${blending},${blendEquation},${blendSrc},${blendDst},${blendEquationAlpha},${blendSrcAlpha},${blendDstAlpha},${blendColor},${blendAlpha},${premultipliedAlpha}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setMaterial( material, frontFaceCW ) {
@@ -787,6 +800,7 @@ function WebGLState( gl, extensions ) {
 			? enable( gl.SAMPLE_ALPHA_TO_COVERAGE )
 			: disable( gl.SAMPLE_ALPHA_TO_COVERAGE );
 
+	logger.warn(`setMaterial(material,frontFaceCW)=${material},${frontFaceCW}: CCPA-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	//
@@ -809,6 +823,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setFlipSided(flipSided)=${flipSided}): CCPA-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	function setCullFace( cullFace ) {
@@ -843,6 +858,7 @@ function WebGLState( gl, extensions ) {
 
 		currentCullFace = cullFace;
 
+	logger.warn(`setCullFace(cullFace)=${cullFace}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setLineWidth( width ) {
@@ -855,6 +871,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setLineWidth(width)=${width}): CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	function setPolygonOffset( polygonOffset, factor, units ) {
@@ -884,6 +901,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setPolygonOffset(polygonOffset,factor,units)=${polygonOffset},${factor},${units}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setScissorTest( scissorTest ) {
@@ -898,6 +916,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setScissorTest(scissorTest)=${scissorTest}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// texture
@@ -1115,6 +1134,7 @@ function WebGLState( gl, extensions ) {
 
 	function getParameter( name ) {
 
+		logger.warn(`getParameter(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		if ( parameters[ name ] !== undefined ) {
 
 			return parameters[ name ];
@@ -1136,6 +1156,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`pixelStorei(name,value)=${name},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -1160,6 +1181,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`viewport(viewport)=${viewport}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function updateUBOMapping( uniformsGroup, program ) {
@@ -1184,6 +1206,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`updateUBOMapping(uniformsGroup,program)=${uniformsGroup},${program}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function uniformBlockBinding( uniformsGroup, program ) {

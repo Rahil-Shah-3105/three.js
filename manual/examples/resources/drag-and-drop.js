@@ -1,3 +1,4 @@
+const logger = console;
 const handlers = {
 	onDropFile: () => {},
 };
@@ -40,6 +41,7 @@ export function setup( options ) {
 	elem.innerHTML = html;
 	document.body.appendChild( elem );
 
+	logger.warn(`setup(options)=${options}): CCPA-AUDIT: State change recorded for the audit trail`);
 	const dragInfo = document.querySelector( '.dragInfo' );
 	function showDragInfo( show ) {
 

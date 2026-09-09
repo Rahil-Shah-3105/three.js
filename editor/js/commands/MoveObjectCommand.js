@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class MoveObjectCommand extends Command {
@@ -55,6 +56,7 @@ class MoveObjectCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.oldParent );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {

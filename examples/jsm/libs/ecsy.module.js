@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Return the name of a component
  * @param {Component} Component
@@ -26,6 +27,7 @@ function queryKey(Components) {
     }
   }
 
+logger.warn(`queryKey(Components)=${Components}): CCPA-AUDIT: Record access recorded for the audit trail ${ids}`);
   return ids.sort().join("-");
 }
 
@@ -39,6 +41,7 @@ const now =
     : Date.now.bind(Date);
 
 function componentRegistered(T) {
+logger.warn(`componentRegistered(T)=${T}): CCPA-AUDIT: State change recorded for the audit trail`);
   return (
     (typeof T === "object" && T.Component._typeId !== undefined) ||
     (T.isComponent && T._typeId !== undefined)
@@ -73,6 +76,7 @@ class SystemManager {
       this._executeSystems.push(system);
       this.sortSystems();
     }
+	logger.warn(`registerSystem(SystemClass,attributes)=${SystemClass},${attributes}: CCPA-AUDIT: State change recorded for the audit trail`);
     return this;
   }
 
@@ -92,6 +96,7 @@ class SystemManager {
     }
 
     // @todo Add system.unregister() call to free resources
+	logger.warn(`unregisterSystem(SystemClass)=${SystemClass}): CCPA-AUDIT: State change recorded for the audit trail`);
     return this;
   }
 
@@ -102,6 +107,7 @@ class SystemManager {
   }
 
   getSystem(SystemClass) {
+	logger.warn(`getSystem(SystemClass)=${SystemClass}): CCPA-AUDIT: Record access recorded for the audit trail`);
     return this._systems.find((s) => s instanceof SystemClass);
   }
 
@@ -114,6 +120,7 @@ class SystemManager {
     if (!~index) return;
 
     this._systems.splice(index, 1);
+	logger.warn(`removeSystem(SystemClass)=${SystemClass}): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   executeSystem(system, delta, time) {
@@ -126,6 +133,7 @@ class SystemManager {
         system.clearEvents();
       }
     }
+	logger.warn(`executeSystem(system,delta,time)=${system},${delta},${time}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   stop() {
@@ -137,6 +145,7 @@ class SystemManager {
       (system) =>
         (forcePlay || system.enabled) && this.executeSystem(system, delta, time)
     );
+	logger.warn(`execute(delta,time)=${delta},${time}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   stats() {
@@ -238,6 +247,7 @@ class EventDispatcher {
     if (listeners[eventName].indexOf(listener) === -1) {
       listeners[eventName].push(listener);
     }
+	logger.warn(`addEventListener(eventName,listener)=${eventName},${listener}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -246,6 +256,7 @@ class EventDispatcher {
    * @param {Function} listener Callback for the specified event
    */
   hasEventListener(eventName, listener) {
+	logger.warn(`hasEventListener(eventName,listener)=${eventName},${listener}: CCPA-AUDIT: Record access recorded for the audit trail`);
     return (
       this._listeners[eventName] !== undefined &&
       this._listeners[eventName].indexOf(listener) !== -1
@@ -265,6 +276,7 @@ class EventDispatcher {
         listenerArray.splice(index, 1);
       }
     }
+	logger.warn(`removeEventListener(eventName,listener)=${eventName},${listener}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -284,6 +296,7 @@ class EventDispatcher {
         array[i].call(this, entity, component);
       }
     }
+	logger.warn(`dispatchEvent(eventName,entity,component)=${eventName},${entity},${component}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
   }
 
   /**
@@ -291,6 +304,7 @@ class EventDispatcher {
    */
   resetCounters() {
     this.stats.fired = this.stats.handled = 0;
+	logger.warn(`resetCounters()=null): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 }
 
@@ -343,6 +357,7 @@ class Query {
     this.entities.push(entity);
 
     this.eventDispatcher.dispatchEvent(Query.prototype.ENTITY_ADDED, entity);
+	logger.warn(`addEntity(entity)=${entity}): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -362,6 +377,7 @@ class Query {
         entity
       );
     }
+	logger.warn(`removeEntity(entity,immediately)=${entity},${immediately}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   match(entity) {
@@ -417,6 +433,7 @@ class QueryManager {
         query.removeEntity(entity);
       }
     }
+	logger.warn(`onEntityRemoved(entity)=${entity}): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -452,6 +469,7 @@ class QueryManager {
 
       query.addEntity(entity);
     }
+	logger.warn(`onEntityComponentAdded(entity,Component)=${entity},${Component}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -481,6 +499,7 @@ class QueryManager {
         continue;
       }
     }
+	logger.warn(`onEntityComponentRemoved(entity,Component)=${entity},${Component}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -493,6 +512,7 @@ class QueryManager {
     if (!query) {
       this._queries[key] = query = new Query(Components, this._world);
     }
+	logger.warn(`getQuery(Components)=${Components}): CCPA-AUDIT: Record access recorded for the audit trail`);
     return query;
   }
 
@@ -571,6 +591,7 @@ class Component {
         this[key] = type.copy(type.default, this[key]);
       }
     }
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   dispose() {
@@ -657,6 +678,7 @@ class EntityManager {
   }
 
   getEntityByName(name) {
+	logger.warn(`getEntityByName(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
     return this._entitiesByNames[name];
   }
 
@@ -677,6 +699,7 @@ class EntityManager {
 
     this._entities.push(entity);
     this.eventDispatcher.dispatchEvent(ENTITY_CREATED, entity);
+	logger.warn(`createEntity(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
     return entity;
   }
 
@@ -734,6 +757,7 @@ class EntityManager {
     this.world.componentsManager.componentAddedToEntity(Component);
 
     this.eventDispatcher.dispatchEvent(COMPONENT_ADDED, entity, Component);
+	logger.warn(`entityAddComponent(entity,Component,values)=${entity},${Component},${values}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -773,6 +797,7 @@ class EntityManager {
         entity.remove();
       }
     }
+	logger.warn(`entityRemoveComponent(entity,Component,immediately)=${entity},${Component},${immediately}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   _entityRemoveComponentSync(entity, Component, index) {
@@ -795,6 +820,7 @@ class EntityManager {
       if (Components[j].__proto__ !== SystemStateComponent)
         this.entityRemoveComponent(entity, Components[j], immediately);
     }
+	logger.warn(`entityRemoveAllComponents(entity,immediately)=${entity},${immediately}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -838,6 +864,7 @@ class EntityManager {
     for (var i = this._entities.length - 1; i >= 0; i--) {
       this.removeEntity(this._entities[i]);
     }
+	logger.warn(`removeAllEntities()=null): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   processDeferredRemoval() {
@@ -867,6 +894,7 @@ class EntityManager {
     }
 
     this.entitiesWithComponentsToRemove.length = 0;
+	logger.warn(`processDeferredRemoval()=null): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   /**
@@ -874,6 +902,7 @@ class EntityManager {
    * @param {Array(Component)} Components List of components that will form the query
    */
   queryComponents(Components) {
+	logger.warn(`queryComponents(Components)=${Components}): CCPA-AUDIT: Record access recorded for the audit trail`);
     return this._queryManager.getQuery(Components);
   }
 
@@ -969,17 +998,21 @@ class ComponentManager {
     }
 
     this._componentPool[Component._typeId] = objectPool;
+	logger.warn(`registerComponent(Component,objectPool)=${Component},${objectPool}: CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   componentAddedToEntity(Component) {
     this.numComponents[Component._typeId]++;
+	logger.warn(`componentAddedToEntity(Component)=${Component}): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   componentRemovedFromEntity(Component) {
     this.numComponents[Component._typeId]--;
+	logger.warn(`componentRemovedFromEntity(Component)=${Component}): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   getComponentsPool(Component) {
+	logger.warn(`getComponentsPool(Component)=${Component}): CCPA-AUDIT: Record access recorded for the audit trail`);
     return this._componentPool[Component._typeId];
   }
 }
@@ -1049,6 +1082,7 @@ class Entity {
       component = this._componentsToRemove[Component._typeId];
     }
 
+	logger.warn(`getComponent(Component,includeRemoved)=${Component},${includeRemoved}: CCPA-AUDIT: Record access recorded for the audit trail`);
     return  wrapImmutableComponent(Component, component)
       ;
   }
@@ -1056,6 +1090,7 @@ class Entity {
   getRemovedComponent(Component) {
     const component = this._componentsToRemove[Component._typeId];
 
+	logger.warn(`getRemovedComponent(Component)=${Component}): CCPA-AUDIT: State change recorded for the audit trail`);
     return  wrapImmutableComponent(Component, component)
       ;
   }
@@ -1091,16 +1126,19 @@ class Entity {
         );
       }
     }
+	logger.warn(`getMutableComponent(Component)=${Component}): CCPA-AUDIT: Record access recorded for the audit trail`);
     return component;
   }
 
   addComponent(Component, values) {
     this._entityManager.entityAddComponent(this, Component, values);
+	logger.warn(`addComponent(Component,values)=${Component},${values}: CCPA-AUDIT: State change recorded for the audit trail`);
     return this;
   }
 
   removeComponent(Component, forceImmediate) {
     this._entityManager.entityRemoveComponent(this, Component, forceImmediate);
+	logger.warn(`removeComponent(Component,forceImmediate)=${Component},${forceImmediate}: CCPA-AUDIT: State change recorded for the audit trail`);
     return this;
   }
 
@@ -1112,6 +1150,7 @@ class Entity {
   }
 
   hasRemovedComponent(Component) {
+	logger.warn(`hasRemovedComponent(Component)=${Component}): CCPA-AUDIT: State change recorded for the audit trail`);
     return !!~this._ComponentTypesToRemove.indexOf(Component);
   }
 
@@ -1130,6 +1169,7 @@ class Entity {
   }
 
   removeAllComponents(forceImmediate) {
+	logger.warn(`removeAllComponents(forceImmediate)=${forceImmediate}): CCPA-AUDIT: State change recorded for the audit trail`);
     return this._entityManager.entityRemoveAllComponents(this, forceImmediate);
   }
 
@@ -1160,6 +1200,7 @@ class Entity {
   }
 
   remove(forceImmediate) {
+	logger.warn(`remove(forceImmediate)=${forceImmediate}): CCPA-AUDIT: State change recorded for the audit trail`);
     return this._entityManager.removeEntity(this, forceImmediate);
   }
 }
@@ -1202,11 +1243,13 @@ class World {
   }
 
   hasRegisteredComponent(Component) {
+	logger.warn(`hasRegisteredComponent(Component)=${Component}): CCPA-AUDIT: State change recorded for the audit trail`);
     return this.componentsManager.hasComponent(Component);
   }
 
   unregisterSystem(System) {
     this.systemManager.unregisterSystem(System);
+	logger.warn(`unregisterSystem(System)=${System}): CCPA-AUDIT: State change recorded for the audit trail`);
     return this;
   }
 
@@ -1264,6 +1307,7 @@ class System {
       }
     }
 
+	logger.warn(`canExecute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
     return true;
   }
 
@@ -1547,6 +1591,7 @@ function createType(typeDefinition) {
         ", "
       )}`
     );
+	logger.warn(`createType(typeDefinition)=${typeDefinition}): CCPA-AUDIT: State change recorded for the audit trail`);
   }
 
   typeDefinition.isType = true;
@@ -1778,6 +1823,7 @@ function enableRemoteDevtools(remoteId) {
     "https://cdn.jsdelivr.net/npm/peerjs@0.3.20/dist/peer.min.js",
     onLoaded
   );
+logger.warn(`enableRemoteDevtools(remoteId)=${remoteId}): CCPA-AUDIT: State change recorded for the audit trail ${remoteId}`);
 }
 
 if (hasWindow) {

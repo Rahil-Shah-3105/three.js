@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	BufferAttribute,
@@ -75,8 +76,10 @@ class MDDLoader extends Loader {
 
 			onLoad( scope.parse( data ) );
 
+		logger.warn(`load(url,onProgress,onError)=${url},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

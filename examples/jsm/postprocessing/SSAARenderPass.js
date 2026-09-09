@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Color,
@@ -147,6 +148,7 @@ class SSAARenderPass extends Pass {
 
 		if ( this._sampleRenderTarget )	this._sampleRenderTarget.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

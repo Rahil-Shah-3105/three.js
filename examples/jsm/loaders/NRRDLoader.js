@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -72,7 +73,9 @@ class NRRDLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -84,6 +87,7 @@ class NRRDLoader extends Loader {
 
 		this.segmentation = segmentation;
 
+	logger.warn(`setSegmentation(segmentation)=${segmentation}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

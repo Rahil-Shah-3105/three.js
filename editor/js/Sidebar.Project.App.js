@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 
@@ -156,6 +157,7 @@ function SidebarProjectApp( editor ) {
 
 			toZip[ 'index.html' ] = strToU8( content );
 
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		} );
 		loader.load( 'js/libs/app.js', function ( content ) {
 
@@ -196,6 +198,7 @@ function SidebarProjectApp( editor ) {
 		title.setValue( '' );
 		config.setKey( 'project/title', '' );
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	return container;

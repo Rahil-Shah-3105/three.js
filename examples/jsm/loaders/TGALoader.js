@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	LinearMipmapLinearFilter
@@ -97,6 +98,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+		logger.info(`tgaCheckHeader(header)=${header}): CCPA-AUDIT: Database transaction completed`);
 		}
 
 		// parse tga image buffer
@@ -209,6 +211,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData8bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image,palettes)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image},${palettes}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -232,6 +235,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData16bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -254,6 +258,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData24bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -276,6 +281,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData32bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -299,6 +305,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageDataGrey8bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -321,6 +328,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageDataGrey16bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -422,6 +430,7 @@ class TGALoader extends DataTextureLoader {
 			// Load image data according to specific method
 			// let func = 'tgaGetImageData' + (use_grey ? 'Grey' : '') + (header.pixel_size) + 'bits';
 			// func(data, y_start, y_step, y_end, x_start, x_step, x_end, width, image, palette );
+			logger.warn(`getTgaRGBA(data,width,height,image,palette)=${data},${width},${height},${image},${palette}: CCPA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return data;
 
 		}

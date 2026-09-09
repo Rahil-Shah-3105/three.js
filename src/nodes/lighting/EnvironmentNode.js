@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { isolate } from '../core/IsolateNode.js';
 import { roughness, clearcoatRoughness } from '../core/PropertyNode.js';
 import { cameraWorldMatrix } from '../accessors/Camera.js';
@@ -101,6 +102,7 @@ class EnvironmentNode extends LightingNode {
 
 		}
 
+	logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -165,6 +167,7 @@ const createIrradianceContext = ( normalWorldNode ) => {
 	return {
 		getUV: () => {
 
+			logger.warn(`createIrradianceContext(normalWorldNode)=${normalWorldNode}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return normalWorldNode;
 
 		},

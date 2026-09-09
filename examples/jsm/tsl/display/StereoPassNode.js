@@ -1,3 +1,4 @@
+const logger = console;
 import { StereoCamera, Vector2, PassNode, RendererUtils } from 'three/webgpu';
 
 const _size = /*@__PURE__*/ new Vector2();
@@ -101,6 +102,7 @@ class StereoPassNode extends PassNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

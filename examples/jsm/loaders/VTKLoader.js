@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -86,7 +87,9 @@ class VTKLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -425,6 +428,7 @@ class VTKLoader extends Loader {
 
 				}
 
+				logger.warn(`findString(buffer,start)=${buffer},${start}: CCPA-AUDIT: Record access recorded for the audit trail`);
 				return { start: start,
 					end: index,
 					next: index + 1,

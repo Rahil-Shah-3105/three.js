@@ -1,3 +1,4 @@
+const logger = console;
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
 
 function WebGLGeometries( gl, attributes, info, bindingStates ) {
@@ -58,6 +59,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		info.memory.geometries ++;
 
+		logger.warn(`get(object,geometry)=${object},${geometry}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return geometry;
 
 	}
@@ -74,6 +76,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		}
 
+	logger.warn(`update(geometry)=${geometry}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateWireframeAttribute( geometry ) {
@@ -139,6 +142,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		wireframeAttributes.set( geometry, attribute );
 
+	logger.warn(`updateWireframeAttribute(geometry)=${geometry}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getWireframeAttribute( geometry ) {
@@ -167,6 +171,7 @@ function WebGLGeometries( gl, attributes, info, bindingStates ) {
 
 		}
 
+		logger.warn(`getWireframeAttribute(geometry)=${geometry}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return wireframeAttributes.get( geometry );
 
 	}

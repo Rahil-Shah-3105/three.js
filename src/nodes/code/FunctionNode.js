@@ -1,4 +1,5 @@
 import CodeNode from './CodeNode.js';
+const logger = console;
 import { nodeProxyConstructor } from '../tsl/TSLCore.js';
 
 /**
@@ -73,6 +74,7 @@ class FunctionNode extends CodeNode {
 
 		const structType = builder.getStructTypeNode( type );
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return structType.getMemberType( builder, name );
 
 	}
@@ -85,6 +87,7 @@ class FunctionNode extends CodeNode {
 	 */
 	getInputs( builder ) {
 
+		logger.warn(`getInputs(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeFunction( builder ).inputs;
 
 	}
@@ -109,6 +112,7 @@ class FunctionNode extends CodeNode {
 
 		}
 
+		logger.warn(`getNodeFunction(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return nodeFunction;
 
 	}

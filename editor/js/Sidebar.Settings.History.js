@@ -1,3 +1,4 @@
+const logger = console;
 
 import { UIButton, UIPanel, UIBreak, UIText } from './libs/ui.js';
 import { UIBoolean, UIOutliner } from './libs/ui.three.js';
@@ -77,6 +78,7 @@ function SidebarSettingsHistory( editor ) {
 	const refreshUI = function () {
 
 		const options = [];
+		logger.warn(`SidebarSettingsHistory(editor)=${editor}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 		function buildOption( object ) {
 
@@ -100,6 +102,7 @@ function SidebarSettingsHistory( editor ) {
 
 			}
 
+		logger.warn(`addObjects(objects)=${objects}): CCPA-AUDIT: State change recorded for the audit trail`);
 		} )( history.undos );
 
 
@@ -136,6 +139,7 @@ function SidebarSettingsHistory( editor ) {
 
 		outliner.setValue( cmd !== undefined ? cmd.id : null );
 
+	logger.warn(`add(ignoreObjectSelectedSignal)=${ignoreObjectSelectedSignal}): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 

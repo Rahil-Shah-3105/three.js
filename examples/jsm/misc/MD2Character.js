@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationMixer,
 	Box3,
@@ -120,6 +121,7 @@ class MD2Character {
 	loadParts( config ) {
 
 		const scope = this;
+		logger.warn(`loadParts(config)=${config}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
 		function createPart( geometry, skinMap ) {
 
@@ -139,6 +141,7 @@ class MD2Character {
 			mesh.materialTexture = materialTexture;
 			mesh.materialWireframe = materialWireframe;
 
+			logger.warn(`createPart(geometry,skinMap)=${geometry},${skinMap}: CCPA-AUDIT: State change recorded for the audit trail`);
 			return mesh;
 
 		}
@@ -157,6 +160,7 @@ class MD2Character {
 
 			}
 
+			logger.warn(`loadTextures(baseUrl,textureUrls)=${baseUrl},${textureUrls}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return textures;
 
 		}
@@ -165,6 +169,7 @@ class MD2Character {
 
 			scope.loadCounter -= 1;
 
+			logger.info(`checkLoadingComplete()=null): CCPA-AUDIT: Database transaction completed`);
 			if ( scope.loadCounter === 0 ) scope.onLoadComplete();
 
 		}
@@ -203,6 +208,7 @@ class MD2Character {
 
 			checkLoadingComplete();
 
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		} );
 
 		// WEAPONS
@@ -253,6 +259,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`setPlaybackRate(rate)=${rate}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -274,6 +281,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`setWireframe(wireframeEnabled)=${wireframeEnabled}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -290,6 +298,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`setSkin(index)=${index}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -313,6 +322,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`setWeapon(index)=${index}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -345,6 +355,7 @@ class MD2Character {
 
 		this.syncWeaponAnimation();
 
+	logger.warn(`setAnimation(clipName)=${clipName}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -373,6 +384,7 @@ class MD2Character {
 
 		}
 
+	logger.warn(`syncWeaponAnimation()=null): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -384,6 +396,7 @@ class MD2Character {
 
 		if ( this.mixer ) this.mixer.update( delta );
 
+	logger.warn(`update(delta)=${delta}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,5 +1,6 @@
 import NodeLoader from './NodeLoader.js';
 import NodeMaterialLoader from './NodeMaterialLoader.js';
+const logger = console;
 
 import { ObjectLoader } from '../../loaders/ObjectLoader.js';
 
@@ -53,6 +54,7 @@ class NodeObjectLoader extends ObjectLoader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.warn(`setNodes(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -66,6 +68,7 @@ class NodeObjectLoader extends ObjectLoader {
 	setNodeMaterials( value ) {
 
 		this.nodeMaterials = value;
+		logger.warn(`setNodeMaterials(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -103,6 +106,7 @@ class NodeObjectLoader extends ObjectLoader {
 
 		this._nodesJSON = null; // dispose
 
+		logger.warn(`parseAsync(json)=${json}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		return data;
 
 	}

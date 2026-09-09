@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ShaderLib,
 	ShaderMaterial,
@@ -621,6 +622,7 @@ class LineMaterial extends ShaderMaterial {
 	 */
 	get dashOffset() {
 
+		logger.warn(`dashOffset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.uniforms.dashOffset.value;
 
 	}

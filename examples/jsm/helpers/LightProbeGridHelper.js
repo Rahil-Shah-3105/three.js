@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	InstancedBufferAttribute,
 	InstancedMesh,
@@ -148,6 +149,7 @@ class LightProbeGridHelper extends InstancedMesh {
 		this._atlas.value = probes.texture;
 		this._resolution.value.copy( res );
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

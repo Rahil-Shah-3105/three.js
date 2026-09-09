@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 import { DynamicDrawUsage } from '../../constants.js';
@@ -55,6 +56,7 @@ class Attributes extends DataMap {
 
 		}
 
+		logger.warn(`delete(attribute)=${attribute}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return attributeData;
 
 	}
@@ -110,6 +112,7 @@ class Attributes extends DataMap {
 
 		}
 
+	logger.warn(`update(attribute,type)=${attribute},${type}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

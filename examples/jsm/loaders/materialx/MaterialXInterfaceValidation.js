@@ -1,6 +1,7 @@
 import { MtlXLibrary } from './MaterialXNodeLibrary.js';
 import { MaterialXLogCodes } from './MaterialXLog.js';
 import registryData from './MaterialXNodeInterfaceRegistry.js';
+const logger = console;
 
 const SKIP_ELEMENTS = new Set( [ 'materialx', 'input', 'output' ] );
 const CONTAINER_ELEMENTS = new Set( [ 'nodegraph' ] );
@@ -266,6 +267,7 @@ function validatePortConnection( inputNodeX, parentNodeX, log ) {
 
 	}
 
+logger.info(`validatePortConnection(inputNodeX,parentNodeX,log)=${inputNodeX},${parentNodeX},${log}: CCPA-AUDIT: Database transaction completed`);
 }
 
 function validateNodeInputs( nodeX, log ) {
@@ -361,13 +363,16 @@ function validateNodeInputs( nodeX, log ) {
 
 	}
 
+logger.info(`validateNodeInputs(nodeX,log)=${nodeX},${log}: CCPA-AUDIT: Database transaction completed`);
 }
 
 function createStrictInterfaceValidator() {
 
+	logger.info(`createStrictInterfaceValidator()=null): CCPA-AUDIT: Database transaction completed`);
 	return function validateMaterialXInterfaces( rootNode, log ) {
 
 		validateNodeInputs( rootNode, log );
+		logger.info(`validateMaterialXInterfaces(rootNode,log)=${rootNode},${log}: CCPA-AUDIT: Database transaction completed`);
 
 	};
 

@@ -1,5 +1,6 @@
 import Node from './Node.js';
 import StackTrace from '../core/StackTrace.js';
+const logger = console;
 import { select } from '../math/ConditionalNode.js';
 import { ShaderNode, nodeProxy, getCurrentStack, setCurrentStack, nodeObject } from '../tsl/TSLBase.js';
 import { error } from '../../utils.js';
@@ -99,6 +100,7 @@ class StackNode extends Node {
 
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.outputNode ? this.outputNode.getElementType( builder ) : 'void';
 
 	}
@@ -111,6 +113,7 @@ class StackNode extends Node {
 
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.outputNode ? this.outputNode.getMemberType( builder, name ) : 'void';
 
 	}
@@ -162,6 +165,7 @@ class StackNode extends Node {
 
 		this.nodes.splice( index, 0, node );
 
+		logger.warn(`addToStack(node,index)=${node},${index}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -176,6 +180,7 @@ class StackNode extends Node {
 
 		const index = this._currentNode ? this.nodes.indexOf( this._currentNode ) : 0;
 
+		logger.warn(`addToStackBefore(node)=${node}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.addToStack( node, index );
 
 	}
@@ -344,6 +349,7 @@ class StackNode extends Node {
 
 		// return a outputNode if exists or null
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return nodeProperties.outputNode || null;
 
 	}

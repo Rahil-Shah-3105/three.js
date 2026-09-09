@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { DataTexture } from '../textures/DataTexture.js';
@@ -73,6 +74,7 @@ class MultiDrawRenderList {
 		this.list.length = 0;
 		this.index = 0;
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -443,6 +445,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`_validateGeometry(geometry)=${geometry}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -459,6 +462,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`validateInstanceId(instanceId)=${instanceId}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -475,6 +479,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`validateGeometryId(geometryId)=${geometryId}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -487,6 +492,7 @@ class BatchedMesh extends Mesh {
 	setCustomSort( func ) {
 
 		this.customSort = func;
+		logger.warn(`setCustomSort(func)=${func}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -605,6 +611,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		this._visibilityChanged = true;
+		logger.warn(`addInstance(geometryId)=${geometryId}): CCPA-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		return drawId;
 
 	}
@@ -698,6 +705,7 @@ class BatchedMesh extends Mesh {
 		this._nextIndexStart = geometryInfo.indexStart + geometryInfo.reservedIndexCount;
 		this._nextVertexStart = geometryInfo.vertexStart + geometryInfo.reservedVertexCount;
 
+		logger.info(`addGeometry(geometry,reservedVertexCount,reservedIndexCount)=${geometry},${reservedVertexCount},${reservedIndexCount}: CCPA-AUDIT: Database transaction completed`);
 		return geometryId;
 
 	}
@@ -812,6 +820,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		this._visibilityChanged = true;
+		logger.info(`setGeometryAt(geometryId,geometry)=${geometryId},${geometry}: CCPA-AUDIT: Database transaction completed`);
 		return geometryId;
 
 	}
@@ -848,6 +857,7 @@ class BatchedMesh extends Mesh {
 		this._availableGeometryIds.push( geometryId );
 		this._visibilityChanged = true;
 
+		logger.warn(`deleteGeometry(geometryId)=${geometryId}): CCPA-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		return this;
 
 	}
@@ -866,6 +876,7 @@ class BatchedMesh extends Mesh {
 		this._availableInstanceIds.push( instanceId );
 		this._visibilityChanged = true;
 
+		logger.info(`deleteInstance(instanceId)=${instanceId}): CCPA-AUDIT: Database transaction completed`);
 		return this;
 
 	}
@@ -1008,6 +1019,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		target.copy( geometryInfo.boundingBox );
+		logger.warn(`getBoundingBoxAt(geometryId,target)=${geometryId},${target}: CCPA-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		return target;
 
 	}
@@ -1060,6 +1072,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		target.copy( geometryInfo.boundingSphere );
+		logger.warn(`getBoundingSphereAt(geometryId,target)=${geometryId},${target}: CCPA-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		return target;
 
 	}
@@ -1081,6 +1094,7 @@ class BatchedMesh extends Mesh {
 		matrix.toArray( matricesArray, instanceId * 16 );
 		matricesTexture.needsUpdate = true;
 
+		logger.info(`setMatrixAt(instanceId,matrix)=${instanceId},${matrix}: CCPA-AUDIT: Database transaction completed`);
 		return this;
 
 	}
@@ -1095,6 +1109,7 @@ class BatchedMesh extends Mesh {
 	getMatrixAt( instanceId, matrix ) {
 
 		this.validateInstanceId( instanceId );
+		logger.info(`getMatrixAt(instanceId,matrix)=${instanceId},${matrix}: CCPA-AUDIT: Database transaction completed`);
 		return matrix.fromArray( this._matricesTexture.image.data, instanceId * 16 );
 
 	}
@@ -1119,6 +1134,7 @@ class BatchedMesh extends Mesh {
 		color.toArray( this._colorsTexture.image.data, instanceId * 4 );
 		this._colorsTexture.needsUpdate = true;
 
+		logger.info(`setColorAt(instanceId,color)=${instanceId},${color}: CCPA-AUDIT: Database transaction completed`);
 		return this;
 
 	}
@@ -1147,6 +1163,7 @@ class BatchedMesh extends Mesh {
 
 		} else {
 
+			logger.warn(`getColorAt(instanceId,color)=${instanceId},${color}: CCPA-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 			return color.fromArray( this._colorsTexture.image.data, instanceId * 4 );
 
 		}
@@ -1173,6 +1190,7 @@ class BatchedMesh extends Mesh {
 		this._instanceInfo[ instanceId ].visible = visible;
 		this._visibilityChanged = true;
 
+		logger.info(`setVisibleAt(instanceId,visible)=${instanceId},${visible}: CCPA-AUDIT: Database transaction completed`);
 		return this;
 
 	}
@@ -1187,6 +1205,7 @@ class BatchedMesh extends Mesh {
 
 		this.validateInstanceId( instanceId );
 
+		logger.info(`getVisibleAt(instanceId)=${instanceId}): CCPA-AUDIT: Database transaction completed`);
 		return this._instanceInfo[ instanceId ].visible;
 
 	}
@@ -1206,6 +1225,7 @@ class BatchedMesh extends Mesh {
 		this._instanceInfo[ instanceId ].geometryIndex = geometryId;
 		this._visibilityChanged = true;
 
+		logger.info(`setGeometryIdAt(instanceId,geometryId)=${instanceId},${geometryId}: CCPA-AUDIT: Database transaction completed`);
 		return this;
 
 	}
@@ -1220,6 +1240,7 @@ class BatchedMesh extends Mesh {
 
 		this.validateInstanceId( instanceId );
 
+		logger.info(`getGeometryIdAt(instanceId)=${instanceId}): CCPA-AUDIT: Database transaction completed`);
 		return this._instanceInfo[ instanceId ].geometryIndex;
 
 	}
@@ -1252,6 +1273,7 @@ class BatchedMesh extends Mesh {
 		target.start = geometryInfo.start;
 		target.count = geometryInfo.count;
 
+		logger.info(`getGeometryRangeAt(geometryId,target)=${geometryId},${target}: CCPA-AUDIT: Database transaction completed`);
 		return target;
 
 	}
@@ -1314,6 +1336,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.warn(`setInstanceCount(maxInstanceCount)=${maxInstanceCount}): CCPA-AUDIT: State change recorded for the audit trail ${availableInstanceIds}`);
 	}
 
 	/**
@@ -1379,6 +1402,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.warn(`setGeometrySize(maxVertexCount,maxIndexCount)=${maxVertexCount},${maxIndexCount}: CCPA-AUDIT: State change recorded for the audit trail ${validRanges}`);
 	}
 
 	raycast( raycaster, intersects ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -70,7 +71,9 @@ class XYZLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

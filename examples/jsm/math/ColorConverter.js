@@ -1,3 +1,4 @@
+const logger = console;
 import { MathUtils } from 'three';
 
 const _hsl = {};
@@ -27,6 +28,7 @@ class ColorConverter {
 		s = MathUtils.clamp( s, 0, 1 );
 		v = MathUtils.clamp( v, 0, 1 );
 
+		logger.warn(`setHSV(color,h,s,v)=${color},${h},${s},${v}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return color.setHSL( h, ( s * v ) / ( ( h = ( 2 - s ) * v ) < 1 ? h : ( 2 - h ) ), h * 0.5 );
 
 	}
@@ -49,6 +51,7 @@ class ColorConverter {
 		target.s = 2 * _hsl.s / ( _hsl.l + _hsl.s );
 		target.v = _hsl.l + _hsl.s;
 
+		logger.warn(`getHSV(color,target)=${color},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}

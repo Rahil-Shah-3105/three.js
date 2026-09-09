@@ -1,4 +1,5 @@
 import Binding from './Binding.js';
+const logger = console;
 import { getFloatLength } from './BufferUtils.js';
 
 /**
@@ -61,6 +62,7 @@ class Buffer extends Binding {
 	 */
 	get updateRanges() {
 
+		logger.warn(`updateRanges()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this._updateRanges;
 
 	}
@@ -75,6 +77,7 @@ class Buffer extends Binding {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -84,6 +87,7 @@ class Buffer extends Binding {
 
 		this.updateRanges.length = 0;
 
+	logger.warn(`clearUpdateRanges()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -118,6 +122,7 @@ class Buffer extends Binding {
 	 */
 	update() {
 
+		logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return true;
 
 	}

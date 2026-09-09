@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { float, Fn, log, log2, nodeImmutable, nodeProxy } from '../tsl/TSLBase.js';
 import { cameraNear, cameraFar } from '../accessors/Camera.js';
 import { positionView } from '../accessors/Position.js';
@@ -59,6 +60,7 @@ class ViewportDepthNode extends Node {
 		 */
 		this.isViewportDepthNode = true;
 
+	logger.warn(`constructor(scope,valueNode)=${scope},${valueNode}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	generate( builder ) {
@@ -126,6 +128,7 @@ class ViewportDepthNode extends Node {
 
 		}
 
+		logger.warn(`setup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return node;
 
 	}

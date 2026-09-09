@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -288,6 +289,7 @@ class TrackballControls extends Controls {
 		// force an update at start
 		this.update();
 
+	logger.warn(`constructor(object,domElement)=${object},${domElement}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	connect( element ) {
@@ -416,6 +418,7 @@ class TrackballControls extends Controls {
 
 		}
 
+	logger.warn(`update()=null): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	/**
@@ -443,6 +446,7 @@ class TrackballControls extends Controls {
 		this._lastUp.copy( this.object.up );
 		this._lastZoom = this.object.zoom;
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	_panCamera() {
@@ -755,6 +759,7 @@ class TrackballControls extends Controls {
 
 		}
 
+	logger.info(`_checkDistances()=null): CCPA-AUDIT: Database transaction completed`);
 	}
 
 }

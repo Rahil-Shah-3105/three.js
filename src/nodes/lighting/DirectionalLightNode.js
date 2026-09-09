@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { lightTargetDirection } from '../accessors/Lights.js';
 
 /**
@@ -30,6 +31,7 @@ class DirectionalLightNode extends AnalyticLightNode {
 		const lightColor = this.colorNode;
 		const lightDirection = lightTargetDirection( this.light );
 
+		logger.warn(`setupDirect()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return { lightDirection, lightColor };
 
 	}

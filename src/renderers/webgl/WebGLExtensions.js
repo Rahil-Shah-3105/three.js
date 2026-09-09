@@ -1,3 +1,4 @@
+const logger = console;
 import { warnOnce } from '../../utils.js';
 
 function WebGLExtensions( gl ) {
@@ -16,6 +17,7 @@ function WebGLExtensions( gl ) {
 
 		extensions[ name ] = extension;
 
+		logger.warn(`getExtension(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return extension;
 
 	}
@@ -51,6 +53,7 @@ function WebGLExtensions( gl ) {
 
 			return extension;
 
+		logger.warn(`get(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	};

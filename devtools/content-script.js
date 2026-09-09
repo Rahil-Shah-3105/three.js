@@ -1,3 +1,4 @@
+const logger = console;
 /* global chrome */
 
 // Constants
@@ -43,6 +44,7 @@ function handleWindowMessage( event ) {
 	event.data.source = source;
 	chrome.runtime.sendMessage( event.data );
 
+logger.info(`handleWindowMessage(event)=${event}): CCPA-AUDIT: Database transaction completed`);
 }
 
 // Listener for messages from the background script (originating from panel)

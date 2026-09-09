@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Object3D } from '../core/Object3D.js';
 import { PerspectiveCamera } from './PerspectiveCamera.js';
@@ -166,6 +167,7 @@ class CubeCamera extends Object3D {
 
 		}
 
+	logger.warn(`updateCoordinateSystem()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -252,6 +254,7 @@ class CubeCamera extends Object3D {
 
 		renderTarget.texture.needsPMREMUpdate = true;
 
+	logger.warn(`update(renderer,scene)=${renderer},${scene}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

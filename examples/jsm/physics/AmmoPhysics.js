@@ -1,3 +1,4 @@
+const logger = console;
 const AMMO_PATH = 'https://cdn.jsdelivr.net/gh/kripken/ammo.js@79190a1f03845794b1bba1777f30037349967658/builds/ammo.wasm.js';
 
 /**
@@ -75,6 +76,7 @@ async function AmmoPhysics() {
 
 		console.error( 'AmmoPhysics: Unsupported geometry type:', geometry.type );
 
+		logger.warn(`getShape(geometry)=${geometry}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -100,6 +102,7 @@ async function AmmoPhysics() {
 
 		} );
 
+	logger.warn(`addScene(scene)=${scene}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addMesh( mesh, mass = 0, restitution = 0 ) {
@@ -120,6 +123,7 @@ async function AmmoPhysics() {
 
 		}
 
+	logger.warn(`addMesh(mesh,mass,restitution)=${mesh},${mass},${restitution}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function handleMesh( mesh, shape, mass, restitution ) {
@@ -221,6 +225,7 @@ async function AmmoPhysics() {
 
 		}
 
+	logger.warn(`setMeshPosition(mesh,position,index)=${mesh},${position},${index}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

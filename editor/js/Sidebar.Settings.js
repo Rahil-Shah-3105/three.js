@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow, UISelect, UISpan, UIText } from './libs/ui.js';
 
 import { SidebarSettingsShortcuts } from './Sidebar.Settings.Shortcuts.js';
@@ -51,6 +52,7 @@ function SidebarSettings( editor ) {
 	container.add( new SidebarSettingsShortcuts( editor ) );
 	container.add( new SidebarSettingsHistory( editor ) );
 
+	logger.warn(`SidebarSettings(editor)=${editor}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return container;
 
 }

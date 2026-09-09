@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 
 const _vector = /*@__PURE__*/ new Vector3();
@@ -49,6 +50,7 @@ class Ray {
 		this.origin.copy( origin );
 		this.direction.copy( direction );
 
+		logger.warn(`set(origin,direction)=${origin},${direction}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -673,6 +675,7 @@ class Ray {
 		this.origin.applyMatrix4( matrix4 );
 		this.direction.transformDirection( matrix4 );
 
+		logger.warn(`applyMatrix4(matrix4)=${matrix4}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

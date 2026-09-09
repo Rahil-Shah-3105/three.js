@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, LinearFilter, NearestFilter, RenderTarget, Texture, Vector2, QuadMesh, NodeMaterial, TempNode, RendererUtils } from 'three/webgpu';
 import { abs, Fn, NodeUpdateType, uv, uniform, convertToTexture, vec2, vec4, passTexture, max, step, dot, float, texture, If, Loop, int, Break, sqrt, sign, mix, context } from 'three/tsl';
 
@@ -228,6 +229,7 @@ class SMAANode extends TempNode {
 		this._renderTargetWeights.setSize( width, height );
 		this._renderTargetBlend.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -271,6 +273,7 @@ class SMAANode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -665,6 +668,7 @@ class SMAANode extends TempNode {
 		this._materialBlend.fragmentNode = SMAABlend();
 		this._materialBlend.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

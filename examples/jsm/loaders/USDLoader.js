@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -80,7 +81,9 @@ class USDLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load(url)=${url}): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -124,6 +127,7 @@ class USDLoader extends Loader {
 			const lastSlash = filename.lastIndexOf( '/' );
 			if ( lastSlash > lastDot ) return '';
 
+			logger.warn(`getLowercaseExtension(filename)=${filename}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return filename.slice( lastDot + 1 ).toLowerCase();
 
 		}
@@ -159,6 +163,7 @@ class USDLoader extends Loader {
 
 			}
 
+			logger.warn(`parseAssets(zip)=${zip}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return data;
 
 		}
@@ -221,6 +226,7 @@ class USDLoader extends Loader {
 
 			}
 
+			logger.warn(`findUSD(zip)=${zip}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return { file: undefined, filename: '', basePath: '' };
 
 		}

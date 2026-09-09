@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { denormalize, normalize } from '../math/MathUtils.js';
@@ -156,6 +157,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -168,6 +170,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -182,6 +185,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -191,6 +195,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.updateRanges.length = 0;
 
+	logger.warn(`clearUpdateRanges()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -286,6 +291,7 @@ class BufferAttribute extends EventDispatcher {
 
 		}
 
+		logger.warn(`applyMatrix3(m)=${m}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -309,6 +315,7 @@ class BufferAttribute extends EventDispatcher {
 
 		}
 
+		logger.warn(`applyMatrix4(m)=${m}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -332,6 +339,7 @@ class BufferAttribute extends EventDispatcher {
 
 		}
 
+		logger.warn(`applyNormalMatrix(m)=${m}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -371,6 +379,7 @@ class BufferAttribute extends EventDispatcher {
 		// Matching BufferAttribute constructor, do not normalize the array.
 		this.array.set( value, offset );
 
+		logger.warn(`set(value,offset)=${value},${offset}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -388,6 +397,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) value = denormalize( value, this.array );
 
+		logger.warn(`getComponent(index,component)=${index},${component}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -406,6 +416,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + component ] = value;
 
+		logger.warn(`setComponent(index,component,value)=${index},${component},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -422,6 +433,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) x = denormalize( x, this.array );
 
+		logger.warn(`getX(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return x;
 
 	}
@@ -439,6 +451,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize ] = x;
 
+		logger.warn(`setX(index,x)=${index},${x}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -455,6 +468,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) y = denormalize( y, this.array );
 
+		logger.warn(`getY(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return y;
 
 	}
@@ -472,6 +486,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 1 ] = y;
 
+		logger.warn(`setY(index,y)=${index},${y}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -488,6 +503,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) z = denormalize( z, this.array );
 
+		logger.warn(`getZ(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return z;
 
 	}
@@ -505,6 +521,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 2 ] = z;
 
+		logger.warn(`setZ(index,z)=${index},${z}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -521,6 +538,7 @@ class BufferAttribute extends EventDispatcher {
 
 		if ( this.normalized ) w = denormalize( w, this.array );
 
+		logger.warn(`getW(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return w;
 
 	}
@@ -538,6 +556,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.array[ index * this.itemSize + 3 ] = w;
 
+		logger.warn(`setW(index,w)=${index},${w}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -564,6 +583,7 @@ class BufferAttribute extends EventDispatcher {
 		this.array[ index + 0 ] = x;
 		this.array[ index + 1 ] = y;
 
+		logger.warn(`setXY(index,x,y)=${index},${x},${y}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -593,6 +613,7 @@ class BufferAttribute extends EventDispatcher {
 		this.array[ index + 1 ] = y;
 		this.array[ index + 2 ] = z;
 
+		logger.warn(`setXYZ(index,x,y,z)=${index},${x},${y},${z}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -625,6 +646,7 @@ class BufferAttribute extends EventDispatcher {
 		this.array[ index + 2 ] = z;
 		this.array[ index + 3 ] = w;
 
+		logger.warn(`setXYZW(index,x,y,z,w)=${index},${x},${y},${z},${w}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -641,6 +663,7 @@ class BufferAttribute extends EventDispatcher {
 
 		this.onUploadCallback = callback;
 
+		logger.warn(`onUpload(callback)=${callback}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this;
 
 	}

@@ -4,6 +4,7 @@ import { materialShininess, materialSpecular } from '../../nodes/accessors/Mater
 import { float } from '../../nodes/tsl/TSLBase.js';
 import BasicEnvironmentNode from '../../nodes/lighting/BasicEnvironmentNode.js';
 import PhongLightingModel from '../../nodes/functions/PhongLightingModel.js';
+const logger = console;
 
 import { MeshPhongMaterial } from '../MeshPhongMaterial.js';
 
@@ -91,6 +92,7 @@ class MeshPhongNodeMaterial extends NodeMaterial {
 
 		const envNode = super.setupEnvironment( builder );
 
+		logger.warn(`setupEnvironment(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return envNode ? new BasicEnvironmentNode( envNode ) : null;
 
 	}
@@ -102,6 +104,7 @@ class MeshPhongNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return new PhongLightingModel();
 
 	}
@@ -125,6 +128,7 @@ class MeshPhongNodeMaterial extends NodeMaterial {
 
 		specularColor.assign( specularNode );
 
+	logger.warn(`setupVariants()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,4 +1,5 @@
 import ReferenceBaseNode from './ReferenceBaseNode.js';
+const logger = console;
 import { renderGroup } from '../core/UniformGroupNode.js';
 
 /**
@@ -56,6 +57,7 @@ class RendererReferenceNode extends ReferenceBaseNode {
 
 		this.reference = this.renderer !== null ? this.renderer : state.renderer;
 
+		logger.warn(`updateReference(state)=${state}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.reference;
 
 	}

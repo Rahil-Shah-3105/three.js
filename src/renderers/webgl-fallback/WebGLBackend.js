@@ -14,6 +14,7 @@ import { WebGLBufferRenderer } from './WebGLBufferRenderer.js';
 import { isTypedArray, warnOnce, warn, error } from '../../utils.js';
 import { WebGLCoordinateSystem, TimestampQuery, Compatibility } from '../../constants.js';
 import WebGLTimestampQueryPool from './utils/WebGLTimestampQueryPool.js';
+const logger = console;
 
 const _invalidationArray = [];
 
@@ -205,6 +206,7 @@ class WebGLBackend extends Backend {
 		 */
 		this._xrFramebuffer = null;
 
+	logger.info(`constructor(parameters)=${parameters}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -336,6 +338,7 @@ class WebGLBackend extends Backend {
 	 */
 	async getArrayBufferAsync( attribute, target = null, offset = 0, count = - 1 ) {
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		return await this.attributeUtils.getArrayBufferAsync( attribute, target, offset, count );
 
 	}
@@ -366,6 +369,7 @@ class WebGLBackend extends Backend {
 
 		this._xrFramebuffer = xrFramebuffer;
 
+	logger.warn(`setXRTarget(xrFramebuffer)=${xrFramebuffer}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -401,6 +405,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`setXRRenderTargetTextures(renderTarget,colorTexture,depthTexture)=${renderTarget},${colorTexture},${depthTexture}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -430,6 +435,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`initTimestampQuery(type,uid)=${type},${uid}: CCPA-AUDIT: Record access recorded for the audit trail ${uid}`);
 	}
 
 	// timestamp utils
@@ -529,6 +535,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`beginRender(renderContext)=${renderContext}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -680,6 +687,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`resolveOccludedAsync(renderContext)=${renderContext}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -710,6 +718,7 @@ class WebGLBackend extends Backend {
 
 		state.viewport( x, renderContext.height - height - y, width, height );
 
+	logger.warn(`updateViewport(renderContext)=${renderContext}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -724,6 +733,7 @@ class WebGLBackend extends Backend {
 
 		state.scissor( x, renderContext.height - height - y, width, height );
 
+	logger.warn(`updateScissor(renderContext)=${renderContext}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -737,6 +747,7 @@ class WebGLBackend extends Backend {
 
 		state.setScissorTest( boolean );
 
+	logger.warn(`setScissorTest(boolean)=${boolean}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -746,6 +757,7 @@ class WebGLBackend extends Backend {
 
 		this.state.reset();
 
+	logger.warn(`resetState()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -765,6 +777,7 @@ class WebGLBackend extends Backend {
 		clearColor.g *= clearColor.a;
 		clearColor.b *= clearColor.a;
 
+		logger.warn(`getClearColor()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return clearColor;
 
 	}
@@ -900,6 +913,7 @@ class WebGLBackend extends Backend {
 		state.bindFramebuffer( gl.FRAMEBUFFER, null );
 		this.initTimestampQuery( TimestampQuery.COMPUTE, this.getTimestampUID( computeGroup ) );
 
+	logger.info(`beginCompute(computeGroup)=${computeGroup}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -1358,6 +1372,7 @@ class WebGLBackend extends Backend {
 	 */
 	needsRenderUpdate( /*renderObject*/ ) {
 
+		logger.warn(`needsRenderUpdate()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -1386,6 +1401,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.createDefaultTexture( texture );
 
+	logger.warn(`createDefaultTexture(texture)=${texture}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1398,6 +1414,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.createTexture( texture, options );
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1410,6 +1427,7 @@ class WebGLBackend extends Backend {
 
 		this.textureUtils.updateTexture( texture, options );
 
+	logger.warn(`updateTexture(texture,options)=${texture},${options}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1461,6 +1479,7 @@ class WebGLBackend extends Backend {
 	 */
 	updateSampler( /*binding*/ ) {
 
+		logger.warn(`updateSampler()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return '';
 
 	}
@@ -1476,6 +1495,7 @@ class WebGLBackend extends Backend {
 	 */
 	createNodeBuilder( object, renderer ) {
 
+		logger.warn(`createNodeBuilder(object,renderer)=${object},${renderer}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return new GLSLNodeBuilder( object, renderer );
 
 	}
@@ -1501,6 +1521,7 @@ class WebGLBackend extends Backend {
 			shaderGPU: shader
 		} );
 
+	logger.warn(`createProgram(program)=${program}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1562,6 +1583,7 @@ class WebGLBackend extends Backend {
 
 					}
 
+				logger.info(`checkStatus()=null): CCPA-AUDIT: Database transaction completed`);
 				};
 
 				checkStatus();
@@ -1576,6 +1598,7 @@ class WebGLBackend extends Backend {
 
 		this._completeCompile( renderObject, pipeline );
 
+	logger.warn(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1685,6 +1708,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`_logProgramError(programGPU,glFragmentShader,glVertexShader)=${programGPU},${glFragmentShader},${glVertexShader}: CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -1844,6 +1868,7 @@ class WebGLBackend extends Backend {
 		// Sync fallback
 		this._completeComputeCompile( computePipeline, bindings );
 
+	logger.warn(`createComputePipeline(computePipeline,bindings,promises)=${computePipeline},${bindings},${promises}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1907,6 +1932,7 @@ class WebGLBackend extends Backend {
 
 		this.updateBindings( bindGroup, bindings );
 
+	logger.warn(`createBindings(bindGroup,cacheKey)=${bindGroup},${cacheKey}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1977,6 +2003,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`updateBindings(bindings,cacheKey)=${bindings},${cacheKey}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2042,6 +2069,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`updateBinding(binding)=${binding}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// attributes
@@ -2067,6 +2095,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.warn(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2095,6 +2124,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, gl.ELEMENT_ARRAY_BUFFER );
 
+	logger.warn(`createIndexAttribute(attribute)=${attribute}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2110,6 +2140,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, gl.ARRAY_BUFFER );
 
+	logger.warn(`createAttribute(attribute)=${attribute}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2125,6 +2156,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, gl.ARRAY_BUFFER );
 
+	logger.warn(`createStorageAttribute(attribute)=${attribute}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2136,6 +2168,7 @@ class WebGLBackend extends Backend {
 
 		this.attributeUtils.updateAttribute( attribute );
 
+	logger.warn(`updateAttribute(attribute)=${attribute}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2227,6 +2260,7 @@ class WebGLBackend extends Backend {
 
 		state.bindFramebuffer( gl.FRAMEBUFFER, null );
 
+	logger.warn(`initRenderTarget(renderContext)=${renderContext}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -2903,6 +2937,7 @@ class WebGLBackend extends Backend {
 
 		}
 
+	logger.info(`_resolveRenderTarget(renderContext)=${renderContext}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**

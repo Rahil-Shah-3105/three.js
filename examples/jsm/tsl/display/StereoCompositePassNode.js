@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, StereoCamera, HalfFloatType, LinearFilter, NearestFilter, Vector2, PassNode, QuadMesh, RendererUtils } from 'three/webgpu';
 import { texture } from 'three/tsl';
 
@@ -108,6 +109,7 @@ class StereoCompositePassNode extends PassNode {
 		this.stereo.cameraR.coordinateSystem = coordinateSystem;
 		this.stereo.update( this.camera );
 
+	logger.warn(`updateStereoCamera(coordinateSystem)=${coordinateSystem}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -123,6 +125,7 @@ class StereoCompositePassNode extends PassNode {
 		this._renderTargetL.setSize( this.renderTarget.width, this.renderTarget.height );
 		this._renderTargetR.setSize( this.renderTarget.width, this.renderTarget.height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -166,6 +169,7 @@ class StereoCompositePassNode extends PassNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

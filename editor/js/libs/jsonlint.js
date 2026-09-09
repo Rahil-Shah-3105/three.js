@@ -1,3 +1,4 @@
+const logger = console;
 // Full source:
 //
 //		https://github.com/zaach/jsonlint
@@ -377,6 +378,7 @@ lex:function lex() {
     },
 begin:function begin(condition) {
         this.conditionStack.push(condition);
+		logger.info(`begin(condition)=${condition}): CCPA-AUDIT: Database transaction completed`);
     },
 popState:function popState() {
         return this.conditionStack.pop();

@@ -1,3 +1,4 @@
+const logger = console;
 import { evaluateSpline } from './LUTMath.js';
 
 export class CurveEditor {
@@ -135,6 +136,7 @@ export class CurveEditor {
 
 		this.render();
 
+	logger.warn(`setChannel(channelId)=${channelId}): CCPA-AUDIT: State change recorded for the audit trail ${channelId}`);
 	}
 
 	setCurves( curves ) {
@@ -147,10 +149,12 @@ export class CurveEditor {
 		this.selectedIndex = - 1;
 		this.render();
 
+	logger.warn(`setCurves(curves)=${curves}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getCurves() {
 
+		logger.warn(`getCurves()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return {
 			rgb: this.curves.rgb.map( p => ( { ...p } ) ),
 			red: this.curves.red.map( p => ( { ...p } ) ),
@@ -435,6 +439,7 @@ export class CurveEditor {
 
 		}
 
+	logger.warn(`notifyChange()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	render() {

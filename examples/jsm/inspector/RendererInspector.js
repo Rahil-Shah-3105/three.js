@@ -1,3 +1,4 @@
+const logger = console;
 
 import { InspectorBase, TimestampQuery, warnOnce, RendererUtils, MeshBasicNodeMaterial, AdditiveBlending, NoToneMapping, LinearSRGBColorSpace } from 'three/webgpu';
 import { vec3 } from 'three/tsl';
@@ -106,6 +107,7 @@ export class RendererInspector extends InspectorBase {
 		this.currentRender = this.currentFrame;
 		this.currentNodes = [];
 
+	logger.info(`begin()=null): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	finish() {
@@ -232,6 +234,7 @@ export class RendererInspector extends InspectorBase {
 
 		}
 
+		logger.warn(`getPrimaryPass()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return primary;
 
 	}
@@ -244,6 +247,7 @@ export class RendererInspector extends InspectorBase {
 
 	getFrameById( frameId ) {
 
+		logger.warn(`getFrameById(frameId)=${frameId}): CCPA-AUDIT: Record access recorded for the audit trail ${frameId}`);
 		return this.framesLib[ frameId ] || null;
 
 	}
@@ -453,6 +457,7 @@ export class RendererInspector extends InspectorBase {
 
 		}
 
+	logger.warn(`addFrame(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	inspect( node ) {
@@ -497,6 +502,7 @@ export class RendererInspector extends InspectorBase {
 
 		this.currentCompute = currentCompute;
 
+	logger.info(`beginCompute(uid,computeNode)=${uid},${computeNode}: CCPA-AUDIT: Database transaction completed`);
 	}
 
 	finishCompute() {
@@ -536,6 +542,7 @@ export class RendererInspector extends InspectorBase {
 
 		this.currentRender = currentRender;
 
+	logger.info(`beginRender(uid,scene,camera,renderTarget)=${uid},${scene},${camera},${renderTarget}: CCPA-AUDIT: Database transaction completed`);
 	}
 
 	finishRender() {

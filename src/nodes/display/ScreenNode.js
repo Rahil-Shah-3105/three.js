@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { renderGroup } from '../core/UniformGroupNode.js';
 import { uniform } from '../core/UniformNode.js';
@@ -84,6 +85,7 @@ class ScreenNode extends Node {
 
 		this.updateType = updateType;
 
+		logger.warn(`getUpdateType()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return updateType;
 
 	}
@@ -127,6 +129,7 @@ class ScreenNode extends Node {
 
 		}
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( /*builder*/ ) {
@@ -149,6 +152,7 @@ class ScreenNode extends Node {
 
 		}
 
+		logger.warn(`setup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return output;
 
 	}

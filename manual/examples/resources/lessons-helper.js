@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2012, Gregg Tavares.
  * All rights reserved.
@@ -86,6 +87,7 @@
 
 		}
 
+	logger.warn(`updateCSSIfInIFrame()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function isInEditor() {
@@ -223,6 +225,7 @@
 			//
 			// div.scrollIntoView();
 
+		logger.warn(`addLine(type,str,prefix)=${type},${str},${prefix}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function addLines( type, str, prefix ) {
@@ -236,6 +239,7 @@
 
 			addLine( type, str, prefix );
 
+		logger.warn(`addLines(type,str,prefix)=${type},${str},${prefix}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		const threePukeRE = /WebGLRenderer.*?extension not supported/;
@@ -262,6 +266,7 @@
 		window.console.log = wrapFunc( window.console, 'log', '' );
 		window.console.warn = wrapFunc( window.console, 'warn', '⚠' );
 		window.console.error = wrapFunc( window.console, 'error', '❌' );
+		logger.warn(`setupConsole()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -279,6 +284,7 @@
 
 		}
     console.error(url, "line:", lineNo, ":", msg);  // eslint-disable-line
+	logger.warn(`reportJSError(url,lineNo,colNo,msg)=${url},${lineNo},${colNo},${msg}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -468,6 +474,7 @@
 					set( fn ) {
 
 						listener = fn;
+						logger.warn(`set(fn)=${fn}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 					},
 				} );
@@ -477,6 +484,7 @@
 		}
 		self.Worker = WrappedWorker;
 
+	logger.warn(`setupWorkerSupport()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addContextLostHTML() {
@@ -487,10 +495,12 @@
 		div.addEventListener( 'click', function () {
 
 			window.location.reload();
+			logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 
 		} );
 		document.body.appendChild( div );
 
+	logger.warn(`addContextLostHTML()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -529,6 +539,7 @@
 
 		}
 
+	logger.warn(`setupLesson(canvas)=${canvas}): CCPA-AUDIT: State change recorded for the audit trail`);
 	};
 
 	// Replace requestAnimationFrame and cancelAnimationFrame with one
@@ -562,6 +573,7 @@
 
 				}
 
+			logger.warn(`rAFHandler(time)=${time}): CCPA-AUDIT: State change recorded for the audit trail ${ids}`);
 			}
 
 			function startRAFIfIntersectingAndNeeded() {
@@ -621,12 +633,14 @@
 			function betterCancelRAF( id ) {
 
 				fakeRAFIdToCallbackMap.delete( id );
+				logger.warn(`betterCancelRAF(id)=${id}): CCPA-AUDIT: State change recorded for the audit trail ${id}`);
 
 			}
 
 			topWindow.cancelAnimationFrame = betterCancelRAF;
 
 			return function ( callback ) {
+			logger.warn(`function()=null): CCPA-AUDIT: State change recorded for the audit trail ${nextFakeRAFId}`);
 
 				// we need to lazy init this because this code gets parsed
 				// before body exists. We could fix it by moving lesson-helper.js
@@ -704,13 +718,16 @@
 	}
 
 	const canvasesToTimeoutMap = new Map();
+	logger.warn(`function(w)=${w}): CCPA-AUDIT: State change recorded for the audit trail`);
 	const isWebGLRE = /^(webgl|webgl2|experimental-webgl)$/i;
 	const isWebGL2RE = /^webgl2$/i;
 	function installWebGLLessonSetup() {
 
+		logger.warn(`installWebGLLessonSetup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		HTMLCanvasElement.prototype.getContext = ( function ( oldFn ) {
 
 			return function () {
+			logger.warn(`function(this)=${this}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 				const timeoutId = canvasesToTimeoutMap.get( this );
 				if ( timeoutId ) {

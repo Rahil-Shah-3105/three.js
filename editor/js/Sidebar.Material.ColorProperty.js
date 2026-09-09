@@ -1,3 +1,4 @@
+const logger = console;
 import { UIColor, UINumber, UIRow, UIText } from './libs/ui.js';
 import { SetMaterialColorCommand } from './commands/SetMaterialColorCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
@@ -73,6 +74,7 @@ function SidebarMaterialColorProperty( editor, property, name ) {
 
 		}
 
+	logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

@@ -5,6 +5,7 @@ import { materialRoughness, materialMetalness } from '../../nodes/accessors/Mate
 import getRoughness from '../../nodes/functions/material/getRoughness.js';
 import PhysicalLightingModel from '../../nodes/functions/PhysicalLightingModel.js';
 import EnvironmentNode from '../../nodes/lighting/EnvironmentNode.js';
+const logger = console;
 import { float, vec3 } from '../../nodes/tsl/TSLBase.js';
 
 import { MeshStandardMaterial } from '../MeshStandardMaterial.js';
@@ -113,6 +114,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 
 		}
 
+		logger.warn(`setupEnvironment(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return envNode ? new EnvironmentNode( envNode ) : null;
 
 	}
@@ -124,6 +126,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return new PhysicalLightingModel();
 
 	}
@@ -139,6 +142,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 		specularColorBlended.assign( specularColorNode );
 		specularF90.assign( 1.0 );
 
+	logger.warn(`setupSpecular()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -169,6 +173,7 @@ class MeshStandardNodeMaterial extends NodeMaterial {
 
 		diffuseContribution.assign( diffuseColor.rgb.mul( metalnessNode.oneMinus() ) );
 
+	logger.warn(`setupVariants()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

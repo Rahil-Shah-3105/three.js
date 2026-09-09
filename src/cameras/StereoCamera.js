@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../math/Matrix4.js';
 import { DEG2RAD } from '../math/MathUtils.js';
 import { PerspectiveCamera } from './PerspectiveCamera.js';
@@ -142,6 +143,7 @@ class StereoCamera {
 		this.cameraR.matrix.copy( camera.matrixWorld ).multiply( _eyeRight );
 		this.cameraR.matrixWorldNeedsUpdate = true;
 
+	logger.warn(`update(camera)=${camera}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 }

@@ -7,6 +7,7 @@ import { buffer } from './BufferNode.js';
 import { nodeObject } from '../tsl/TSLBase.js';
 import { uniformArray } from './UniformArrayNode.js';
 import ReferenceElementNode from './ReferenceElementNode.js';
+const logger = console;
 import { warn } from '../../utils.js';
 
 // TODO: Avoid duplicated code and use only ReferenceBaseNode or ReferenceNode
@@ -143,6 +144,7 @@ class ReferenceNode extends Node {
 
 		this.group = group;
 
+		logger.warn(`setGroup(group)=${group}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -157,6 +159,7 @@ class ReferenceNode extends Node {
 
 		this.name = name;
 
+		logger.warn(`setName(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -219,6 +222,7 @@ class ReferenceNode extends Node {
 
 		this.node = node;
 
+	logger.warn(`setNodeType(uniformType)=${uniformType}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -261,6 +265,7 @@ class ReferenceNode extends Node {
 
 		return value;
 
+	logger.warn(`getValueFromReference(object)=${object}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -274,6 +279,7 @@ class ReferenceNode extends Node {
 
 		this.reference = this.object !== null ? this.object : state.object;
 
+		logger.warn(`updateReference(state)=${state}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.reference;
 
 	}
@@ -288,6 +294,7 @@ class ReferenceNode extends Node {
 
 		this.updateValue();
 
+		logger.warn(`setup()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.node;
 
 	}
@@ -301,6 +308,7 @@ class ReferenceNode extends Node {
 
 		this.updateValue();
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

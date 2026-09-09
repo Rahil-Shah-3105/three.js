@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, ClampToEdgeWrapping } from '../constants.js';
 import { FileLoader } from './FileLoader.js';
 import { DataTexture } from '../textures/DataTexture.js';
@@ -78,9 +79,11 @@ class DataTextureLoader extends Loader {
 
 			if ( onLoad ) onLoad( texture, texData );
 
+		logger.warn(`load(url,texData)=${url},${texData}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -99,6 +102,7 @@ class DataTextureLoader extends Loader {
 
 		this._applyTexData( texture, this.parse( buffer ) );
 
+		logger.warn(`createDataTexture(buffer)=${buffer}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return texture;
 
 	}

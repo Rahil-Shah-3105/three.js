@@ -20,6 +20,7 @@ import GPUComputePipelineDescriptor from '../descriptors/GPUComputePipelineDescr
 import GPUPipelineLayoutDescriptor from '../descriptors/GPUPipelineLayoutDescriptor.js';
 import GPURenderBundleEncoderDescriptor from '../descriptors/GPURenderBundleEncoderDescriptor.js';
 import GPURenderPipelineDescriptor from '../descriptors/GPURenderPipelineDescriptor.js';
+const logger = console;
 
 const _computePipelineDescriptor = new GPUComputePipelineDescriptor();
 const _pipelineLayoutDescriptor = new GPUPipelineLayoutDescriptor();
@@ -339,6 +340,7 @@ class WebGPUPipelineUtils {
 
 		}
 
+	logger.warn(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -366,6 +368,7 @@ class WebGPUPipelineUtils {
 
 		_renderBundleEncoderDescriptor.reset();
 
+		logger.warn(`createBundleEncoder(renderContext,label)=${renderContext},${label}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return bundleEncoder;
 
 	}
@@ -496,6 +499,7 @@ class WebGPUPipelineUtils {
 
 		}
 
+	logger.warn(`createComputePipeline(pipeline,bindings,promises)=${pipeline},${bindings},${promises}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -595,6 +599,7 @@ class WebGPUPipelineUtils {
 					operation: GPUBlendOperation.Add
 				};
 
+			logger.warn(`setBlend(srcRGB,dstRGB,srcAlpha,dstAlpha)=${srcRGB},${dstRGB},${srcAlpha},${dstAlpha}: CCPA-AUDIT: State change recorded for the audit trail`);
 			};
 
 			if ( premultipliedAlpha ) {

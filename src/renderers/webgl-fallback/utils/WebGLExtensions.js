@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A WebGL 2 backend utility module for managing extensions.
  *
@@ -62,6 +63,7 @@ class WebGLExtensions {
 
 		}
 
+		logger.warn(`get(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return extension;
 
 	}

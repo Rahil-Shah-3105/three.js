@@ -1,4 +1,5 @@
 import Sampler from '../Sampler.js';
+const logger = console;
 
 /**
  * A special form of sampler binding type.
@@ -53,6 +54,7 @@ class NodeSampler extends Sampler {
 
 		}
 
+		logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		return super.update();
 
 	}

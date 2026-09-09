@@ -1,3 +1,4 @@
+const logger = console;
 const APP = {
 
 	Player: function () {
@@ -183,6 +184,7 @@ const APP = {
 
 			camera.updateProjectionMatrix();
 
+		logger.warn(`setCameraAspect(camera,aspect)=${camera},${aspect}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function dispatch( array, event ) {
@@ -193,6 +195,7 @@ const APP = {
 
 			}
 
+		logger.warn(`dispatch(array,event)=${array},${event}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		}
 
 		let time, startTime, prevTime;

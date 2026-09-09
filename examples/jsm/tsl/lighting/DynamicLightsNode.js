@@ -6,6 +6,7 @@ import DirectionalLightDataNode from './data/DirectionalLightDataNode.js';
 import PointLightDataNode from './data/PointLightDataNode.js';
 import SpotLightDataNode from './data/SpotLightDataNode.js';
 import HemisphereLightDataNode from './data/HemisphereLightDataNode.js';
+const logger = console;
 
 const _lightNodeRef = /*@__PURE__*/ new WeakMap();
 const _hashData = [];
@@ -59,6 +60,7 @@ const getOrCreateLightNode = ( light, nodeLibrary ) => {
 
 	}
 
+	logger.warn(`getOrCreateLightNode(light,nodeLibrary)=${light},${nodeLibrary}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return _lightNodeRef.get( light );
 
 };
@@ -230,6 +232,7 @@ class DynamicLightsNode extends LightsNode {
 
 		}
 
+		logger.warn(`setupLightsNode(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return lightNodes;
 
 	}
@@ -244,6 +247,7 @@ class DynamicLightsNode extends LightsNode {
 
 		}
 
+		logger.warn(`setLights(lights)=${lights}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

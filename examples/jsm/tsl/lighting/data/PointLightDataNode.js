@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, Node, Vector3, Vector4 } from 'three/webgpu';
 import { Loop, NodeUpdateType, getDistanceAttenuation, positionView, renderGroup, uniform, uniformArray, vec3 } from 'three/tsl';
 
@@ -58,6 +59,7 @@ class PointLightDataNode extends Node {
 
 		this._lights = lights;
 
+		logger.warn(`setLights(lights)=${lights}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -87,6 +89,7 @@ class PointLightDataNode extends Node {
 
 		}
 
+	logger.warn(`update(camera)=${camera}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -127,6 +130,7 @@ class PointLightDataNode extends Node {
 		reflectedLight.directDiffuse.addAssign( dynDiffuse );
 		reflectedLight.directSpecular.addAssign( dynSpecular );
 
+	logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

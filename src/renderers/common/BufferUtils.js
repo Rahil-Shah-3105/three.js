@@ -1,3 +1,4 @@
+const logger = console;
 import { GPU_CHUNK_BYTES } from './Constants.js';
 
 /**
@@ -12,6 +13,7 @@ function getFloatLength( floatLength ) {
 
 	// ensure chunk size alignment (STD140 layout)
 
+	logger.warn(`getFloatLength(floatLength)=${floatLength}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return floatLength + ( ( GPU_CHUNK_BYTES - ( floatLength % GPU_CHUNK_BYTES ) ) % GPU_CHUNK_BYTES );
 
 }
@@ -31,6 +33,7 @@ function getVectorLength( count, vectorLength = 4 ) {
 
 	const floatLength = strideLength * count;
 
+	logger.warn(`getVectorLength(count,vectorLength)=${count},${vectorLength}: CCPA-AUDIT: Record access recorded for the audit trail ${strideLength}`);
 	return getFloatLength( floatLength );
 
 }
@@ -47,6 +50,7 @@ function getStrideLength( vectorLength ) {
 
 	const strideLength = 4;
 
+	logger.warn(`getStrideLength(vectorLength)=${vectorLength}): CCPA-AUDIT: Record access recorded for the audit trail ${strideLength}`);
 	return vectorLength + ( ( strideLength - ( vectorLength % strideLength ) ) % strideLength );
 
 }

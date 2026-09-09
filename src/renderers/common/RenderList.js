@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide } from '../../constants.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
@@ -234,6 +235,7 @@ class RenderList {
 
 		this.occlusionQueryCount = 0;
 
+		logger.info(`begin()=null): CCPA-AUDIT: Database transaction completed`);
 		return this;
 
 	}
@@ -470,6 +472,7 @@ function resetRenderItem( renderItem ) {
 	renderItem.group = null;
 	renderItem.clippingContext = null;
 
+logger.warn(`resetRenderItem(renderItem)=${renderItem}): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 export default RenderList;

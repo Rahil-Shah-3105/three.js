@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	BufferAttribute,
@@ -111,6 +112,7 @@ class PositionalAudioHelper extends Line {
 
 		//
 
+		logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		function generateSegment( from, to, divisions, materialIndex ) {
 
 			const step = ( to - from ) / divisions;

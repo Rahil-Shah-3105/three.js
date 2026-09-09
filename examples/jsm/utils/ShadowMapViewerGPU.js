@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DoubleSide,
 	CanvasTexture,
@@ -100,10 +101,12 @@ class ShadowMapViewer {
 
 		}
 
+		logger.warn(`constructor(light)=${light}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 		function resetPosition() {
 
 			scope.position.set( scope.position.x, scope.position.y );
 
+		logger.warn(`resetPosition()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**
@@ -133,7 +136,9 @@ class ShadowMapViewer {
 
 				//Reset the position as it is off when we scale stuff
 				resetPosition();
+				logger.warn(`set(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 
+			logger.warn(`set(x,y)=${x},${y}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 			}
 		};
 

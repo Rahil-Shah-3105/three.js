@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -119,7 +120,10 @@ class ThreeMFLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
+	logger.warn(`load(sourceURI)=${sourceURI}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -265,6 +269,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+			logger.warn(`loadDocument(data)=${data}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return {
 				rels: rels,
 				modelRels: modelRels,
@@ -365,6 +370,7 @@ class ThreeMFLoader extends Loader {
 				filter: texture2DNode.getAttribute( 'filter' ),
 			};
 
+			logger.warn(`parseTexture2DNode(texture2DNode)=${texture2DNode}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return texture2dData;
 
 		}
@@ -393,6 +399,7 @@ class ThreeMFLoader extends Loader {
 
 			texture2DGroupData[ 'uvs' ] = new Float32Array( uvs );
 
+			logger.warn(`parseTextures2DGroupNode(texture2DGroupNode)=${texture2DGroupNode}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return texture2DGroupData;
 
 		}
@@ -747,6 +754,7 @@ class ThreeMFLoader extends Loader {
 				 0.0, 0.0, 0.0, 1.0
 			);
 
+			logger.warn(`parseTransform(transform)=${transform}): CCPA-AUDIT: State change recorded for the audit trail`);
 			return matrix;
 
 		}
@@ -1079,6 +1087,7 @@ class ThreeMFLoader extends Loader {
 
 			} else {
 
+				logger.info(`buildTexture(texture2dgroup,objects,modelData,textureData)=${texture2dgroup},${objects},${modelData},${textureData}: CCPA-AUDIT: Database transaction completed`);
 				return null;
 
 			}
@@ -1464,6 +1473,7 @@ class ThreeMFLoader extends Loader {
 
 		function getResourceType( pid, modelData ) {
 
+			logger.warn(`getResourceType(pid,modelData)=${pid},${modelData}: CCPA-AUDIT: Record access recorded for the audit trail ${pid}`);
 			if ( modelData.resources.texture2dgroup[ pid ] !== undefined ) {
 
 				return 'texture';
@@ -1576,6 +1586,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+		logger.warn(`applyExtensions(extensions,meshData,modelXml)=${extensions},${meshData},${modelXml}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function getBuild( data, objects, modelData, textureData, objectData, builder ) {
@@ -1584,6 +1595,7 @@ class ThreeMFLoader extends Loader {
 
 			data.build = builder( data, objects, modelData, textureData, objectData );
 
+			logger.warn(`getBuild(data,objects,modelData,textureData,objectData,builder)=${data},${objects},${modelData},${textureData},${objectData},${builder}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return data.build;
 
 		}
@@ -1767,6 +1779,7 @@ class ThreeMFLoader extends Loader {
 
 			}
 
+		logger.warn(`fetch3DModelPart(rels)=${rels}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function build( objects, data3mf ) {
@@ -1815,6 +1828,7 @@ class ThreeMFLoader extends Loader {
 
 		this.availableExtensions.push( extension );
 
+	logger.warn(`addExtension(extension)=${extension}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

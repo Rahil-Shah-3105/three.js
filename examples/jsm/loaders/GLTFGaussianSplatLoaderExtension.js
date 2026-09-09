@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group
 } from 'three';
@@ -64,6 +65,7 @@ class GLTFGaussianSplatLoaderExtension {
 
 		return parser.loadGeometries( primitives ).then( function ( geometries ) {
 
+			logger.warn(`loadMesh(meshIndex)=${meshIndex}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			const meshes = [];
 
 			for ( let i = 0, il = geometries.length; i < il; i ++ ) {
@@ -199,6 +201,7 @@ function createGaussianSplatMesh( geometry, primitiveDef ) {
 	mesh.userData.gltfExtensions = mesh.userData.gltfExtensions || {};
 	mesh.userData.gltfExtensions[ EXTENSION_NAME ] = Object.assign( {}, extensionDef );
 
+	logger.warn(`createGaussianSplatMesh(geometry,primitiveDef)=${geometry},${primitiveDef}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return mesh;
 
 }
@@ -274,6 +277,7 @@ function createGLTFSphericalHarmonicsAttributes( geometry, primitiveDef, count )
 
 	}
 
+	logger.warn(`createGLTFSphericalHarmonicsAttributes(geometry,primitiveDef,count)=${geometry},${primitiveDef},${count}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return sphericalHarmonics;
 
 }
@@ -295,6 +299,7 @@ function getGaussianSplatAttribute( geometry, primitiveDef, semantic ) {
 
 	}
 
+	logger.warn(`getGaussianSplatAttribute(geometry,primitiveDef,semantic)=${geometry},${primitiveDef},${semantic}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return attribute;
 
 }
@@ -305,6 +310,7 @@ function getOptionalGaussianSplatAttribute( geometry, primitiveDef, semantic ) {
 
 	const attributeName = ATTRIBUTES[ semantic ] || semantic.toLowerCase();
 
+	logger.warn(`getOptionalGaussianSplatAttribute(geometry,primitiveDef,semantic)=${geometry},${primitiveDef},${semantic}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return geometry.getAttribute( attributeName );
 
 }

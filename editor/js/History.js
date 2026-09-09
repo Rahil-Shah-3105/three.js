@@ -1,4 +1,5 @@
 import * as Commands from './commands/Commands.js';
+const logger = console;
 
 class History {
 
@@ -21,6 +22,7 @@ class History {
 
 			scope.historyDisabled = true;
 
+		logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		this.editor.signals.stopPlayer.add( function () {
@@ -82,6 +84,7 @@ class History {
 		this.redos = [];
 		this.editor.signals.historyChanged.dispatch( cmd );
 
+	logger.warn(`execute(cmd,optionalName)=${cmd},${optionalName}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -314,6 +317,7 @@ class History {
 
 		this.goToState( id );
 
+	logger.warn(`enableSerialization(id)=${id}): CCPA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 }

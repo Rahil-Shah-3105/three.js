@@ -15,6 +15,7 @@ import { NodeAccess } from '../../../nodes/core/constants.js';
 
 import VarNode from '../../../nodes/core/VarNode.js';
 import ExpressionNode from '../../../nodes/code/ExpressionNode.js';
+const logger = console;
 
 import { FloatType, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, Compatibility, ShortType, UnsignedShortType } from '../../../constants.js';
 import { warn, error } from '../../../utils.js';
@@ -505,6 +506,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 				}
 
+			logger.warn(`addWrapSnippet(wrap,axis)=${wrap},${axis}: CCPA-AUDIT: State change recorded for the audit trail`);
 			};
 
 			addWrapSnippet( texture.wrapS, 'x' );
@@ -760,6 +762,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`generateStorageTextureLoad(texture,textureProperty,uvIndexSnippet,levelSnippet,depthSnippet,offsetSnippet)=${texture},${textureProperty},${uvIndexSnippet},${levelSnippet},${depthSnippet},${offsetSnippet}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -803,6 +806,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`generateTextureLoad(texture,textureProperty,uvIndexSnippet,levelSnippet,depthSnippet,offsetSnippet)=${texture},${textureProperty},${uvIndexSnippet},${levelSnippet},${depthSnippet},${offsetSnippet}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -831,6 +835,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`generateTextureStore(texture,textureProperty,uvIndexSnippet,depthSnippet,valueSnippet)=${texture},${textureProperty},${uvIndexSnippet},${depthSnippet},${valueSnippet}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -1194,6 +1199,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`getPropertyName(node,shaderStage)=${node},${shaderStage}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return super.getPropertyName( node );
 
 	}
@@ -1239,6 +1245,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`getFunctionOperator(op)=${op}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -1275,6 +1282,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`getNodeAccess(node,shaderStage)=${node},${shaderStage}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return node.access;
 
 	}
@@ -1288,6 +1296,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 	 */
 	getStorageAccess( node, shaderStage ) {
 
+		logger.warn(`getStorageAccess(node,shaderStage)=${node},${shaderStage}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return accessNames[ this.getNodeAccess( node, shaderStage ) ];
 
 	}
@@ -1434,6 +1443,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`getUniformFromNode(node,type,shaderStage,name)=${node},${type},${shaderStage},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return uniformNode;
 
 	}
@@ -1463,6 +1473,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`getBuiltin(name,property,type,shaderStage)=${name},${property},${type},${shaderStage}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return property;
 
 	}
@@ -1493,6 +1504,7 @@ class WGSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`getVertexIndex()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return 'vertexIndex';
 
 	}
@@ -1533,6 +1545,7 @@ ${ flowData.code }
 
 		//
 
+		logger.warn(`getType(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return code;
 
 	}
@@ -1551,6 +1564,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getInstanceIndex()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return 'instanceIndex';
 
 	}
@@ -1683,6 +1697,7 @@ ${ flowData.code }
 		const stage = this.directives[ shaderStage ] || ( this.directives[ shaderStage ] = new Set() );
 		stage.add( name );
 
+	logger.warn(`enableDirective(name,shaderStage)=${name},${shaderStage}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1706,6 +1721,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getDirectives(shaderStage)=${shaderStage}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippets.join( '\n' );
 
 	}
@@ -1717,6 +1733,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'subgroups' );
 
+	logger.warn(`enableSubGroups()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1726,6 +1743,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'subgroups-f16' );
 
+	logger.warn(`enableSubgroupsF16()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1735,6 +1753,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'clip_distances' );
 
+	logger.warn(`enableClipDistances()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1744,6 +1763,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'f16' );
 
+	logger.warn(`enableShaderF16()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1753,6 +1773,7 @@ ${ flowData.code }
 
 		this.enableDirective( 'dual_source_blending' );
 
+	logger.warn(`enableDualSourceBlending()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1765,6 +1786,7 @@ ${ flowData.code }
 		this.enableClipDistances();
 		this.getBuiltin( 'clip_distances', 'hw_clip_distances', `array<f32, ${ planeCount } >`, 'vertex' );
 
+	logger.warn(`enableHardwareClipping(planeCount)=${planeCount}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1788,6 +1810,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getBuiltins(shaderStage)=${shaderStage}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippets.join( ',\n\t' );
 
 	}
@@ -1816,6 +1839,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getScopedArray(name,scope,bufferType,bufferCount)=${name},${scope},${bufferType},${bufferCount}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return name;
 
 	}
@@ -1845,6 +1869,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getScopedArrays(shaderStage)=${shaderStage}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippets.join( '\n' );
 
 	}
@@ -1895,6 +1920,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getAttributes(shaderStage)=${shaderStage}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippets.join( ',\n\t' );
 
 	}
@@ -1931,6 +1957,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getStructMembers(struct)=${struct}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippets.join( ',\n' );
 
 	}
@@ -1965,6 +1992,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getStructs(shaderStage)=${shaderStage}): CCPA-AUDIT: Record access recorded for the audit trail ${result}`);
 		return result;
 
 	}
@@ -1992,6 +2020,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getVar(type,name,count,qualifier)=${type},${name},${count},${qualifier}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -2025,6 +2054,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getVars(shaderStage,global)=${shaderStage},${global}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return global ? snippets.join( '\n' ) : `\n\t${ snippets.join( '\n\t' ) }\n`;
 
 	}
@@ -2092,6 +2122,7 @@ ${ flowData.code }
 
 		const code = snippets.join( ',\n\t' );
 
+		logger.warn(`getVaryings(shaderStage)=${shaderStage}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return shaderStage === 'vertex' ? this._getWGSLStruct( 'VaryingsStruct', '\t' + code ) : code;
 
 	}
@@ -2300,6 +2331,7 @@ ${ flowData.code }
 
 		const code = [ ...bindingSnippets, ...bufferSnippets, ...structSnippets ].join( '\n' );
 
+		logger.warn(`getUniforms(shaderStage)=${shaderStage}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return code;
 
 	}
@@ -2415,6 +2447,7 @@ ${ flowData.code }
 
 		}
 
+	logger.info(`buildCode()=null): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -2440,6 +2473,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getMethod(method,output)=${method},${output}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return wgslMethod || method;
 
 	}
@@ -2454,6 +2488,7 @@ ${ flowData.code }
 
 		const dataType = this.getType( type );
 
+		logger.warn(`getBitcastMethod(type)=${type}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return `bitcast<${ dataType }>`;
 
 	}
@@ -2467,6 +2502,7 @@ ${ flowData.code }
 	 */
 	getFloatPackingMethod( encoding, layout = '2x16' ) {
 
+		logger.warn(`getFloatPackingMethod(encoding,layout)=${encoding},${layout}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getMethod( `floatpack_${ encoding }_${ layout }` );
 
 	}
@@ -2480,6 +2516,7 @@ ${ flowData.code }
 	 */
 	getFloatUnpackingMethod( encoding, layout = '2x16' ) {
 
+		logger.warn(`getFloatUnpackingMethod(encoding,layout)=${encoding},${layout}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.getMethod( `floatunpack_${ encoding }_${ layout }` );
 
 	}
@@ -2494,6 +2531,7 @@ ${ flowData.code }
 	 */
 	getTernary( condSnippet, ifSnippet, elseSnippet ) {
 
+		logger.warn(`getTernary(condSnippet,ifSnippet,elseSnippet)=${condSnippet},${ifSnippet},${elseSnippet}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return `select( ${elseSnippet}, ${ifSnippet}, ${condSnippet} )`;
 
 	}

@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { getDistanceAttenuation } from './LightUtils.js';
 import { uniform } from '../core/UniformNode.js';
 import { smoothstep } from '../math/MathNode.js';
@@ -82,6 +83,7 @@ class SpotLightNode extends AnalyticLightNode {
 		this.cutoffDistanceNode.value = light.distance;
 		this.decayExponentNode.value = light.decay;
 
+	logger.warn(`update(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -95,6 +97,7 @@ class SpotLightNode extends AnalyticLightNode {
 
 		const { coneCosNode, penumbraCosNode } = this;
 
+		logger.warn(`getSpotAttenuation(builder,angleCosine)=${builder},${angleCosine}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return smoothstep( coneCosNode, penumbraCosNode, angleCosine );
 
 	}
@@ -112,6 +115,7 @@ class SpotLightNode extends AnalyticLightNode {
 
 		}
 
+		logger.warn(`getLightCoord(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return projectionUV;
 
 	}
@@ -159,6 +163,7 @@ class SpotLightNode extends AnalyticLightNode {
 
 		}
 
+		logger.warn(`setupDirect(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return { lightColor, lightDirection };
 
 	}

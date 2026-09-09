@@ -1,3 +1,4 @@
+const logger = console;
 import { Sphere } from '../math/Sphere.js';
 import { Ray } from '../math/Ray.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -201,6 +202,7 @@ class Points extends Object3D {
 
 		}
 
+	logger.warn(`updateMorphTargets()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

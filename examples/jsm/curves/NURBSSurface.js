@@ -2,6 +2,7 @@ import {
 	Vector4
 } from 'three';
 import * as NURBSUtils from '../curves/NURBSUtils.js';
+const logger = console;
 
 /**
  * This class represents a NURBS surface.
@@ -91,6 +92,7 @@ class NURBSSurface {
 
 		NURBSUtils.calcSurfacePoint( this.degree1, this.degree2, this.knots1, this.knots2, this.controlPoints, u, v, target );
 
+	logger.warn(`getPoint(t1,t2,target)=${t1},${t2},${target}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

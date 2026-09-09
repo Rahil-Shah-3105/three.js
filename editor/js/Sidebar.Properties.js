@@ -1,3 +1,4 @@
+const logger = console;
 import { UITabbedPanel } from './libs/ui.js';
 
 import { SidebarObject } from './Sidebar.Object.js';
@@ -25,7 +26,9 @@ function SidebarProperties( editor ) {
 			return tab.dom.id === tabId;
 
 		} );
+		logger.warn(`getTabByTabId(tabs,tabId)=${tabs},${tabId}: CCPA-AUDIT: Record access recorded for the audit trail ${tabId}`);
 
+	logger.warn(`find()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	const geometryTab = getTabByTabId( container.tabs, 'geometryTab' );

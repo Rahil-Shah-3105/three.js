@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createComputePipeline()`.
  *
@@ -41,6 +42,7 @@ class GPUComputePipelineDescriptor {
 		this.layout = null;
 		this.compute = null;
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

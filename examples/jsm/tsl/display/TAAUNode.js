@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, Vector2, RenderTarget, RendererUtils, QuadMesh, NodeMaterial, TempNode, NodeUpdateType, Matrix4, DepthTexture } from 'three/webgpu';
 import { add, exp, float, If, Fn, max, texture, uniform, uv, vec2, vec4, luminance, convertToTexture, passTexture, velocity, getViewPosition, viewZToPerspectiveDepth, struct, ivec2, mix, property, outputStruct, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 
@@ -313,6 +314,7 @@ class TAAUNode extends TempNode {
 		this._historyRenderTarget.setSize( outputWidth, outputHeight );
 		this._resolveRenderTarget.setSize( outputWidth, outputHeight );
 
+	logger.warn(`setSize(outputWidth,outputHeight)=${outputWidth},${outputHeight}: CCPA-AUDIT: State change recorded for the audit trail ${outputWidth}`);
 	}
 
 	/**
@@ -353,6 +355,7 @@ class TAAUNode extends TempNode {
 
 		);
 
+	logger.warn(`setViewOffset(inputWidth,inputHeight)=${inputWidth},${inputHeight}: CCPA-AUDIT: State change recorded for the audit trail ${inputWidth}`);
 	}
 
 	/**
@@ -369,6 +372,7 @@ class TAAUNode extends TempNode {
 		this._jitterIndex ++;
 		this._jitterIndex = this._jitterIndex % ( _haltonOffsets.length - 1 );
 
+	logger.warn(`clearViewOffset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -491,6 +495,7 @@ class TAAUNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail ${inputWidth}`);
 	}
 
 	/**
@@ -781,6 +786,7 @@ class TAAUNode extends TempNode {
 		this._seedMaterial.contextNode = sharedContext;
 		this._seedMaterial.outputNode = outputNode;
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

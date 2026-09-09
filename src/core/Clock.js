@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../utils.js';
 
 /**
@@ -128,6 +129,7 @@ class Clock {
 
 		return diff;
 
+	logger.warn(`getDelta()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

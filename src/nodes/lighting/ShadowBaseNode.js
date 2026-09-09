@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { property } from '../tsl/TSLBase.js';
 import { positionWorld } from '../accessors/Position.js';
@@ -66,6 +67,7 @@ class ShadowBaseNode extends Node {
 
 		shadowPositionWorld.assign( material.receivedShadowPositionNode || context.shadowPositionWorld || positionWorld );
 
+	logger.warn(`setupShadowPosition()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

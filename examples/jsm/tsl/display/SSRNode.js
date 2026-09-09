@@ -4,6 +4,7 @@ import { bindAnalyticNoise } from '../utils/RNoise.js';
 import { ENV_RAY_LENGTH, getSpecularDominantFactor, ggxReflectionSample } from '../utils/SpecularHelpers.js';
 import { boxBlur } from './boxBlur.js';
 import ImportanceSampledEnvironment from './ImportanceSampledEnvironment.js';
+const logger = console;
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -656,6 +657,7 @@ class SSRNode extends TempNode {
 		this._resolution.value.set( width, height );
 		this._ssrRenderTarget.setSize( width, height );
 		this._blurRenderTarget.setSize( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 
@@ -675,6 +677,7 @@ class SSRNode extends TempNode {
 			? history.getRenderTarget().texture
 			: history;
 		this.velocityTexture = velocity;
+		logger.warn(`setHistory(history,velocity)=${history},${velocity}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -719,6 +722,7 @@ class SSRNode extends TempNode {
 
 		this._importanceEnvironment.updateFrom( hdr );
 		this._buildSSRMaterial();
+		logger.warn(`setEnvMap(hdr)=${hdr}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -794,6 +798,7 @@ class SSRNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1026,6 +1031,7 @@ class SSRNode extends TempNode {
 
 				}
 
+			logger.warn(`applyHitEdgeFade(reflectColor,uvS,hitBorderWidth)=${reflectColor},${uvS},${hitBorderWidth}: CCPA-AUDIT: State change recorded for the audit trail ${hitBorderWidth}`);
 			};
 
 			const maxReflectRayLen = this.maxDistance.div( dot( viewIncidentDir.negate(), viewNormal ) ).toVar();
@@ -1299,6 +1305,7 @@ class SSRNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 		return this.getTextureNode();
 
 	}

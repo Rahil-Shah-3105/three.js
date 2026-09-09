@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -115,6 +116,7 @@ class TessellateModifier {
 
 		let iteration = 0;
 		let tessellating = true;
+		logger.warn(`modify(geometry)=${geometry}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 		function addTriangle( a, b, c ) {
 
@@ -174,6 +176,7 @@ class TessellateModifier {
 
 			}
 
+		logger.warn(`addTriangle(a,b,c)=${a},${b},${c}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		while ( tessellating && iteration < maxIterations ) {

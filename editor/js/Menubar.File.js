@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow, UIHorizontalRule } from './libs/ui.js';
 import { FileLoader, PropertyBinding } from 'three';
 
@@ -90,6 +91,7 @@ function MenubarFile( editor ) {
 						editor.clear();
 						editor.fromJSON( JSON.parse( text ) );
 
+					logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 					} );
 
 				}
@@ -120,6 +122,7 @@ function MenubarFile( editor ) {
 		try {
 
 			const json = JSON.parse( await file.text() );
+			logger.warn(`addEventListener(file)=${file}): CCPA-AUDIT: State change recorded for the audit trail`);
 
 			async function onEditorCleared() {
 
@@ -127,6 +130,7 @@ function MenubarFile( editor ) {
 
 				editor.signals.editorCleared.remove( onEditorCleared );
 
+			logger.warn(`onEditorCleared()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 			editor.signals.editorCleared.add( onEditorCleared );
@@ -196,6 +200,7 @@ function MenubarFile( editor ) {
 		editor.loader.loadFiles( fileInput.files );
 		form.reset();
 
+	logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 	form.appendChild( fileInput );
 
@@ -473,6 +478,7 @@ function MenubarFile( editor ) {
 
 		} );
 
+		logger.warn(`getAnimations(scene)=${scene}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return animations;
 
 	}

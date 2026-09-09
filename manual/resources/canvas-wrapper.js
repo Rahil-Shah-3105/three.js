@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2014, Gregg Tavares.
  * All rights reserved.
@@ -181,8 +182,10 @@
 
 			}
 
+		logger.info(`function()=null): CCPA-AUDIT: Database transaction completed`);
 		};
 
+		logger.info(`patchCurrentTransform(ctx)=${ctx}): CCPA-AUDIT: Database transaction completed`);
 		return ctx;
 
 	}

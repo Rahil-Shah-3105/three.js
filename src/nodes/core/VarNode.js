@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { error } from '../../utils.js';
 
@@ -108,6 +109,7 @@ class VarNode extends Node {
 
 		this.intent = value;
 
+		logger.warn(`setIntent(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -141,12 +143,14 @@ class VarNode extends Node {
 
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.node.getMemberType( builder, name );
 
 	}
 
 	getElementType( builder ) {
 
+		logger.warn(`getElementType(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.node.getElementType( builder );
 
 	}
@@ -159,6 +163,7 @@ class VarNode extends Node {
 
 	getArrayCount( builder ) {
 
+		logger.warn(`getArrayCount(builder)=${builder}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.node.getArrayCount( builder );
 
 	}

@@ -1,6 +1,7 @@
 import { error } from '../../utils.js';
 import StackTrace from '../core/StackTrace.js';
 import PropertyNode from './PropertyNode.js';
+const logger = console;
 
 /**
  * Special version of {@link PropertyNode} which is used for parameters.
@@ -62,6 +63,7 @@ class ParameterNode extends PropertyNode {
 
 		}
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return memberType;
 
 	}

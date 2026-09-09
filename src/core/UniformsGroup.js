@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from './EventDispatcher.js';
 import { StaticDrawUsage } from '../constants.js';
 
@@ -73,6 +74,7 @@ class UniformsGroup extends EventDispatcher {
 
 		this.uniforms.push( uniform );
 
+		logger.warn(`add(uniform)=${uniform}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -89,6 +91,7 @@ class UniformsGroup extends EventDispatcher {
 
 		if ( index !== - 1 ) this.uniforms.splice( index, 1 );
 
+		logger.warn(`remove(uniform)=${uniform}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -103,6 +106,7 @@ class UniformsGroup extends EventDispatcher {
 
 		this.name = name;
 
+		logger.warn(`setName(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -117,6 +121,7 @@ class UniformsGroup extends EventDispatcher {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

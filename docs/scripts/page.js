@@ -1,3 +1,4 @@
+const logger = console;
 if ( ! window.frameElement && window.location.protocol !== 'file:' ) {
 
 	// navigates to docs home if direct access, e.g.
@@ -38,6 +39,7 @@ if ( typeof hljs !== 'undefined' ) {
 
 			if ( element ) element.scrollIntoView();
 
+		logger.warn(`addEventListener(element,true)=${element},${true}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}, { once: true } );
 
 	}
@@ -70,6 +72,7 @@ if ( typeof hljs !== 'undefined' ) {
 
 		targetWindow.history.pushState( null, '', newHash );
 
+	logger.warn(`addEventListener(target)=${target}): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 } )();
@@ -111,4 +114,5 @@ if ( typeof hljs !== 'undefined' ) {
 
 	}
 
+logger.warn(`addCopyButtons()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 } )();

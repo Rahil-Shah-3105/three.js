@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../../utils.js';
 
 /**
@@ -116,6 +117,7 @@ class TimestampQueryPool {
 
 		}
 
+		logger.warn(`getTimestamp(uid)=${uid}): CCPA-AUDIT: Record access recorded for the audit trail ${uid}`);
 		return timestamp;
 
 	}
@@ -128,6 +130,7 @@ class TimestampQueryPool {
 	 */
 	hasTimestampQuery( uid ) {
 
+		logger.warn(`hasTimestampQuery(uid)=${uid}): CCPA-AUDIT: Record access recorded for the audit trail ${uid}`);
 		return this.timestamps.has( uid );
 
 	}

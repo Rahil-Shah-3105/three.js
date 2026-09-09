@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../../math/Vector3.js';
 import { Group } from '../../objects/Group.js';
 
@@ -66,6 +67,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`getHandSpace()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._hand;
 
 	}
@@ -89,6 +91,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`getTargetRaySpace()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._targetRay;
 
 	}
@@ -113,6 +116,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`getGripSpace()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._grip;
 
 	}
@@ -144,6 +148,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`dispatchEvent(event)=${event}): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		return this;
 
 	}
@@ -405,6 +410,7 @@ class WebXRController {
 
 		}
 
+		logger.warn(`update(inputSource,frame,referenceSpace)=${inputSource},${frame},${referenceSpace}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

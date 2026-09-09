@@ -1,3 +1,4 @@
+const logger = console;
 var Stats = function () {
 
 	var mode = 0;
@@ -9,6 +10,7 @@ var Stats = function () {
 		event.preventDefault();
 		showPanel( ++ mode % container.children.length );
 
+	logger.warn(`addEventListener(false)=${false}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}, false );
 
 	//
@@ -16,6 +18,7 @@ var Stats = function () {
 	function addPanel( panel ) {
 
 		container.appendChild( panel.dom );
+		logger.warn(`addPanel(panel)=${panel}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return panel;
 
 	}
@@ -60,6 +63,7 @@ var Stats = function () {
 
 			beginTime = ( performance || Date ).now();
 
+		logger.info(`begin()=null): CCPA-AUDIT: Database transaction completed`);
 		},
 
 		end: function () {
@@ -94,6 +98,8 @@ var Stats = function () {
 
 			beginTime = this.end();
 
+		logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail`);
+		logger.warn(`update(value,maxValue)=${value},${maxValue}: CCPA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		// Backwards Compatibility

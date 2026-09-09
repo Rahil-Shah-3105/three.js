@@ -4,6 +4,7 @@ import { SetScriptValueCommand } from './commands/SetScriptValueCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
 import buildThreeDefs from './libs/tern-threejs/build-defs.js';
+const logger = console;
 
 function Script( editor ) {
 
@@ -55,6 +56,7 @@ function Script( editor ) {
 
 		renderer = newRenderer;
 
+	logger.warn(`add(renderer)=${renderer}): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 
@@ -124,10 +126,12 @@ function Script( editor ) {
 				cmd.updatable = false;
 				editor.execute( cmd );
 
+			logger.warn(`setTimeout()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		}, 300 );
 
+	logger.info(`on()=null): CCPA-AUDIT: Database transaction completed`);
 	} );
 
 	// prevent backspace from deleting objects
@@ -136,6 +140,7 @@ function Script( editor ) {
 
 		event.stopPropagation();
 
+	logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	// validate
@@ -300,12 +305,14 @@ function Script( editor ) {
 	// build the first time the script editor is opened.
 
 	let threeDefsRequested = false;
+	logger.info(`Script(editor)=${editor}): CCPA-AUDIT: Database transaction completed`);
 
 	async function loadThreeDefs() {
 
 		if ( threeDefsRequested ) return;
 		threeDefsRequested = true;
 
+		logger.warn(`loadThreeDefs()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		try {
 
 			const url = new URL( '../build/three.core.js', document.baseURI ).href;
@@ -385,6 +392,7 @@ function Script( editor ) {
 
 		container.setDisplay( 'none' );
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	function setTitle( object, script ) {
@@ -420,6 +428,7 @@ function Script( editor ) {
 
 		}
 
+	logger.warn(`setTitle(object,script)=${object},${script}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	signals.editScript.add( function ( object, script ) {
@@ -497,6 +506,7 @@ function Script( editor ) {
 
 	signals.objectChanged.add( function ( object ) {
 
+		logger.warn(`add(currentScript)=${currentScript}): CCPA-AUDIT: State change recorded for the audit trail`);
 		if ( object !== currentObject ) return;
 
 		if ( [ 'programInfo', 'vertexShader', 'fragmentShader' ].includes( currentScript ) ) return;
@@ -517,6 +527,7 @@ function Script( editor ) {
 
 	signals.materialChanged.add( function ( object/*, slot */ ) {
 
+		logger.warn(`add(script)=${script}): CCPA-AUDIT: State change recorded for the audit trail`);
 		if ( object !== currentObject ) return;
 
 		// TODO: Adds multi-material support

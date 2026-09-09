@@ -1,3 +1,4 @@
+const logger = console;
 import { ArrayCamera } from '../../cameras/ArrayCamera.js';
 import { EventDispatcher } from '../../core/EventDispatcher.js';
 import { PerspectiveCamera } from '../../cameras/PerspectiveCamera.js';
@@ -428,6 +429,7 @@ class XRManager extends EventDispatcher {
 
 		const controller = this._getController( index );
 
+		logger.warn(`getController(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return controller.getTargetRaySpace();
 
 	}
@@ -444,6 +446,7 @@ class XRManager extends EventDispatcher {
 
 		const controller = this._getController( index );
 
+		logger.warn(`getControllerGrip(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return controller.getGripSpace();
 
 	}
@@ -460,6 +463,7 @@ class XRManager extends EventDispatcher {
 
 		const controller = this._getController( index );
 
+		logger.warn(`getHand(index)=${index}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return controller.getHandSpace();
 
 	}
@@ -497,6 +501,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+	logger.warn(`setFoveation(foveation)=${foveation}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -527,6 +532,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+	logger.warn(`setFramebufferScaleFactor(factor)=${factor}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -557,6 +563,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+	logger.warn(`setReferenceSpaceType(type)=${type}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -579,6 +586,7 @@ class XRManager extends EventDispatcher {
 
 		this._customReferenceSpace = space;
 
+	logger.warn(`setReferenceSpace(space)=${space}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -601,6 +609,7 @@ class XRManager extends EventDispatcher {
 
 		if ( this._session !== null ) {
 
+			logger.warn(`getEnvironmentBlendMode()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return this._session.environmentBlendMode;
 
 		}
@@ -638,6 +647,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.warn(`getBinding()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._glBinding;
 
 	}
@@ -713,6 +723,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+		logger.warn(`getWebGPUBinding()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._webgpuBinding;
 
 	}
@@ -746,6 +757,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+	logger.info(`_validateWebGPUSession()=null): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**
@@ -884,6 +896,7 @@ class XRManager extends EventDispatcher {
 	 */
 	useMultiview() {
 
+		logger.warn(`useMultiview()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this._useMultiview;
 
 	}
@@ -1367,6 +1380,7 @@ class XRManager extends EventDispatcher {
 
 		}
 
+	logger.warn(`setSession(session)=${session}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1449,6 +1463,7 @@ class XRManager extends EventDispatcher {
 		updateUserCamera( camera, cameraXR, parent );
 
 
+	logger.warn(`updateCamera(camera)=${camera}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1546,6 +1561,7 @@ function setProjectionFromUnion( camera, cameraL, cameraR ) {
 
 	}
 
+logger.warn(`setProjectionFromUnion(camera,cameraL,cameraR)=${camera},${cameraL},${cameraR}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -1569,6 +1585,7 @@ function updateCamera( camera, parent ) {
 
 	camera.matrixWorldInverse.copy( camera.matrixWorld ).invert();
 
+logger.warn(`updateCamera(camera,parent)=${camera},${parent}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -1606,6 +1623,7 @@ function updateUserCamera( camera, cameraXR, parent ) {
 
 	}
 
+logger.warn(`updateUserCamera(camera,cameraXR,parent)=${camera},${cameraXR},${parent}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function onSessionEvent( event ) {
@@ -1814,6 +1832,7 @@ function onInputSourcesChange( event ) {
 
 	}
 
+logger.warn(`onInputSourcesChange(event)=${event}): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 // Creation method for native WebXR layers
@@ -1833,6 +1852,7 @@ function createXRLayer( layer ) {
 
 	} else {
 
+		logger.warn(`createXRLayer(layer)=${layer}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this._glBinding.createCylinderLayer( {
 			transform: new XRRigidTransform( layer.translation, layer.quaternion ),
 			radius: layer.radius,

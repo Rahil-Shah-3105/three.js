@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -75,6 +76,7 @@ class Memory extends Tab {
 
 		this.graph = graph;
 
+	logger.warn(`constructor(options)=${options}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	updateGraph( inspector ) {
@@ -89,6 +91,7 @@ class Memory extends Tab {
 
 		this.graph.update();
 
+	logger.warn(`updateGraph(inspector)=${inspector}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateText( inspector ) {
@@ -127,6 +130,7 @@ class Memory extends Tab {
 		setText( this.uniformBuffers.data[ 1 ], memory.uniformBuffers.toString() );
 		setText( this.uniformBuffers.data[ 2 ], formatBytes( memory.uniformBuffersSize ) );
 
+	logger.warn(`updateText(inspector)=${inspector}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

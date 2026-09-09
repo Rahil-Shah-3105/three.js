@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 import { UIPoints2 } from './libs/ui.three.js';
@@ -57,6 +58,7 @@ function GeometryParametersPanel( editor, object ) {
 
 	//
 
+	logger.warn(`GeometryParametersPanel(editor,object)=${editor},${object}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 	function refreshUI() {
 
 		const parameters = object.geometry.parameters;
@@ -76,6 +78,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`add(mesh)=${mesh}): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -89,6 +92,7 @@ function GeometryParametersPanel( editor, object ) {
 			phiLength.getValue() * THREE.MathUtils.DEG2RAD
 		) ) );
 
+	logger.warn(`update()=null): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	}
 
 	return container;

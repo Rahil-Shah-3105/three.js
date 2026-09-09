@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -115,6 +116,7 @@ class VertexTangentsHelper extends LineSegments {
 
 		position.needsUpdate = true;
 
+	logger.warn(`update()=null): CCPA-AUDIT: State change recorded for the audit trail ${idx}`);
 	}
 
 	/**

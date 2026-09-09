@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A WebGL 2 backend utility module for managing the device's capabilities.
  *
@@ -63,6 +64,7 @@ class WebGLCapabilities {
 
 		}
 
+		logger.warn(`getMaxAnisotropy()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.maxAnisotropy;
 
 	}
@@ -80,6 +82,7 @@ class WebGLCapabilities {
 
 		this.maxUniformBlockSize = gl.getParameter( gl.MAX_UNIFORM_BLOCK_SIZE );
 
+		logger.warn(`getUniformBufferLimit()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.maxUniformBlockSize;
 
 	}

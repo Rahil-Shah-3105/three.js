@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A utility class for creating a button that allows to initiate
  * immersive AR sessions based on WebXR. The button can be created
@@ -22,6 +23,7 @@ class ARButton {
 	static createButton( renderer, sessionInit = {} ) {
 
 		const button = document.createElement( 'button' );
+		logger.warn(`createButton(renderer,sessionInit)=${renderer},${sessionInit}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 		function showStartAR( /*device*/ ) {
 
@@ -41,6 +43,7 @@ class ARButton {
 
 					currentSession.end();
 
+				logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 				} );
 				overlay.appendChild( svg );
 
@@ -166,6 +169,7 @@ class ARButton {
 
 			button.onclick = null;
 
+		logger.warn(`disableButton()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function showARNotSupported() {

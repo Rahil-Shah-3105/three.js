@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 const VECTOR_KEYS = [ 'offset', 'repeat', 'center' ];
@@ -29,6 +30,7 @@ class SetTextureParametersCommand extends Command {
 		applyParameters( this.texture, this.newParameters );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.warn(`execute()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -106,6 +108,7 @@ function applyParameters( texture, parameters ) {
 
 	texture.needsUpdate = true;
 
+logger.warn(`applyParameters(texture,parameters)=${texture},${parameters}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function findTextureByUuid( editor, uuid ) {
@@ -136,6 +139,7 @@ function findTextureByUuid( editor, uuid ) {
 
 	} );
 
+	logger.warn(`findTextureByUuid(editor,uuid)=${editor},${uuid}: CCPA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 	return result;
 
 }

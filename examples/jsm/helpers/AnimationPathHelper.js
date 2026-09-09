@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -252,6 +253,7 @@ class AnimationPathHelper extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -263,6 +265,7 @@ class AnimationPathHelper extends Object3D {
 
 		if ( this.line ) this.line.material.color.set( color );
 
+	logger.warn(`setColor(color)=${color}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -274,6 +277,7 @@ class AnimationPathHelper extends Object3D {
 
 		if ( this.points ) this.points.material.color.set( color );
 
+	logger.warn(`setMarkerColor(color)=${color}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

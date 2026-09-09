@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeArray, nodeObject, nodeObjects, float } from '../tsl/TSLCore.js';
 import { error } from '../../utils.js';
 
@@ -55,6 +56,7 @@ class FunctionCallNode extends TempNode {
 
 		this.parameters = parameters;
 
+		logger.warn(`setParameters(parameters)=${parameters}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -91,6 +93,7 @@ class FunctionCallNode extends TempNode {
 	 */
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this.functionNode.getMemberType( builder, name );
 
 	}

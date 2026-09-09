@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 // some helpers below are ported from Blender and converted to TSL
 
@@ -303,6 +304,7 @@ export function GetWoodPreset( genus, finish ) {
 
 	}
 
+	logger.warn(`GetWoodPreset(genus,finish)=${genus},${finish}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return { ...params, transformationMatrix: new THREE.Matrix4().copy( params.transformationMatrix ), genus, finish, clearcoat, clearcoatRoughness, clearcoatDarken };
 
 }
@@ -424,6 +426,7 @@ export class WoodNodeMaterial extends THREE.MeshPhysicalMaterial {
 	static fromPreset( genus = 'teak', finish = 'raw' ) {
 
 		const params = GetWoodPreset( genus, finish );
+		logger.warn(`fromPreset(genus,finish)=${genus},${finish}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return new WoodNodeMaterial( params );
 
 	}

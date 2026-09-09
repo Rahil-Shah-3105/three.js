@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { OrbitControls } from '../../examples/jsm/controls/OrbitControls.js';
 
 export const threejsLessonUtils = {
@@ -170,6 +171,7 @@ export const threejsLessonUtils = {
 
 		} );
 
+	logger.warn(`addDiagrams(diagrams)=${diagrams}): CCPA-AUDIT: State change recorded for the audit trail`);
 	},
 	addDiagram( elem, info ) {
 
@@ -201,6 +203,7 @@ export const threejsLessonUtils = {
 
 		const updateFunctions = [];
 		const resizeFunctions = [];
+		logger.warn(`addDiagram(elem,info)=${elem},${info}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 		const settings = {
 			lights: true,
@@ -212,6 +215,7 @@ export const threejsLessonUtils = {
 			render( renderInfo ) {
 
 				renderInfo.renderer.render( renderInfo.scene, renderInfo.camera );
+				logger.warn(`update(time,renderInfo)=${time},${renderInfo}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 			},
 		};

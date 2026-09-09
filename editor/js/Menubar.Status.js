@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIText } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
@@ -31,6 +32,7 @@ function MenubarStatus( editor ) {
 
 		autosave.text.setTextDecoration( 'underline' );
 
+	logger.warn(`add()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	editor.signals.savingFinished.add( function () {

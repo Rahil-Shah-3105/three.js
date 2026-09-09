@@ -1,3 +1,4 @@
+const logger = console;
 import { warn } from '../../utils.js';
 
 // Non-PURE exports list, side-effects are required here.
@@ -33,4 +34,5 @@ export function addNodeElement( name/*, nodeElement*/ ) {
 
 	warn( 'TSL: AddNodeElement has been removed in favor of tree-shaking. Trying add', name );
 
+logger.warn(`addNodeElement()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 }

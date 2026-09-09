@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	InstancedInterleavedBuffer,
@@ -47,6 +48,7 @@ function getWorldSpaceHalfWidth( camera, distance, resolution ) {
 	_clipToWorldVector.applyMatrix4( camera.projectionMatrixInverse );
 	_clipToWorldVector.multiplyScalar( 1.0 / _clipToWorldVector.w );
 
+	logger.warn(`getWorldSpaceHalfWidth(camera,distance,resolution)=${camera},${distance},${resolution}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return Math.abs( Math.max( _clipToWorldVector.x, _clipToWorldVector.y ) );
 
 }

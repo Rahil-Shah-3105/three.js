@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	MathUtils,
 	Mesh
@@ -92,6 +93,7 @@ class MorphBlendMesh extends Mesh {
 		this.animationsMap[ name ] = animation;
 		this.animationsList.push( animation );
 
+	logger.warn(`createAnimation(name,start,end,fps)=${name},${start},${end},${fps}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -142,6 +144,7 @@ class MorphBlendMesh extends Mesh {
 
 		this.firstAnimation = firstAnimation;
 
+	logger.warn(`autoCreateAnimations(fps)=${fps}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -161,6 +164,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`setAnimationDirectionForward(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -180,6 +184,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`setAnimationDirectionBackward(name)=${name}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -199,6 +204,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`setAnimationFPS(name,fps)=${name},${fps}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -218,6 +224,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`setAnimationDuration(name,duration)=${name},${duration}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -236,6 +243,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`setAnimationWeight(name,weight)=${name},${weight}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -254,6 +262,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`setAnimationTime(name,time)=${name},${time}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -274,6 +283,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+		logger.warn(`getAnimationTime(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return time;
 
 	}
@@ -296,6 +306,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+		logger.warn(`getAnimationDuration(name)=${name}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return duration;
 
 	}
@@ -418,6 +429,7 @@ class MorphBlendMesh extends Mesh {
 
 		}
 
+	logger.warn(`update(delta)=${delta}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

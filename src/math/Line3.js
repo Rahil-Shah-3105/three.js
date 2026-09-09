@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 import { clamp } from './MathUtils.js';
 
@@ -51,6 +52,7 @@ class Line3 {
 		this.start.copy( start );
 		this.end.copy( end );
 
+		logger.warn(`set(start,end)=${start},${end}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -78,6 +80,7 @@ class Line3 {
 	 */
 	getCenter( target ) {
 
+		logger.warn(`getCenter(target)=${target}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return target.addVectors( this.start, this.end ).multiplyScalar( 0.5 );
 
 	}
@@ -305,6 +308,7 @@ class Line3 {
 		this.start.applyMatrix4( matrix );
 		this.end.applyMatrix4( matrix );
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { UIElement } from './libs/ui.js';
 
 function AnimationResizer( editor ) {
@@ -64,6 +65,7 @@ function AnimationResizer( editor ) {
 
 		}
 
+	logger.warn(`add(height)=${height}): CCPA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	return new UIElement( dom );

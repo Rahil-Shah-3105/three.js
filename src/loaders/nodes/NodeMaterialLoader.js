@@ -1,3 +1,4 @@
+const logger = console;
 import { MaterialLoader } from '../../loaders/MaterialLoader.js';
 
 /**
@@ -66,6 +67,7 @@ class NodeMaterialLoader extends MaterialLoader {
 	setNodes( value ) {
 
 		this.nodes = value;
+		logger.warn(`setNodes(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -79,6 +81,7 @@ class NodeMaterialLoader extends MaterialLoader {
 	setNodeMaterials( value ) {
 
 		this.nodeMaterials = value;
+		logger.warn(`setNodeMaterials(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -99,6 +102,7 @@ class NodeMaterialLoader extends MaterialLoader {
 
 		}
 
+		logger.warn(`createMaterialFromType(type)=${type}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return super.createMaterialFromType( type );
 
 	}

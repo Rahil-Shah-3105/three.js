@@ -1,3 +1,4 @@
+const logger = console;
 // Pre-compiled RegExp patterns for ignored files
 const IGNORED_FILES = [
 	/^StackTrace\.js$/,
@@ -17,6 +18,7 @@ function getFilteredStack( stack ) {
 	// Firefox: "functionName@file.js:1:2"
 	const regex = /(?:at\s+(.+?)\s+\()?(?:(.+?)@)?([^@\s()]+):(\d+):(\d+)/;
 
+	logger.warn(`getFilteredStack(stack)=${stack}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return stack.split( '\n' )
 		.map( line => {
 
@@ -97,6 +99,7 @@ class StackTrace {
 		const fn = mainStack.fn;
 		const fnName = fn ? `"${ fn }()" at ` : '';
 
+		logger.warn(`getLocation()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return `${fnName}"${mainStack.file}:${mainStack.line}"`; // :${mainStack.column}
 
 	}
@@ -130,6 +133,7 @@ class StackTrace {
 
 		} ).join( '\n' );
 
+		logger.warn(`getError(message)=${message}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return `${ message }\n${ stackString }`;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { Timer, Vector3, Quaternion, Matrix4 } from 'three';
 
 const RAPIER_PATH = 'https://cdn.skypack.dev/@dimforge/rapier3d-compat@0.17.3';
@@ -75,6 +76,7 @@ function getShape( geometry ) {
 
 	console.error( 'RapierPhysics: Unsupported geometry type:', geometry.type );
 
+	logger.warn(`getShape(geometry)=${geometry}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return null;
 
 }
@@ -132,6 +134,7 @@ async function RapierPhysics() {
 
 		} );
 
+	logger.warn(`addScene(scene)=${scene}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addMesh( mesh, mass = 0, restitution = 0 ) {
@@ -159,6 +162,7 @@ async function RapierPhysics() {
 
 		}
 
+	logger.warn(`addMesh(mesh,mass,restitution)=${mesh},${mass},${restitution}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function removeMesh( mesh ) {
@@ -180,6 +184,7 @@ async function RapierPhysics() {
 
 		}
 
+	logger.warn(`removeMesh(mesh)=${mesh}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function createInstancedBody( mesh, mass, shape ) {
@@ -198,6 +203,7 @@ async function RapierPhysics() {
 
 		}
 
+		logger.warn(`createInstancedBody(mesh,mass,shape)=${mesh},${mass},${shape}: CCPA-AUDIT: State change recorded for the audit trail ${colliders}`);
 		return { body: bodies, collider: colliders };
 
 	}
@@ -211,6 +217,7 @@ async function RapierPhysics() {
 		const body = world.createRigidBody( desc );
 		const collider = world.createCollider( shape, body );
 
+		logger.warn(`createBody(position,quaternion,mass,shape)=${position},${quaternion},${mass},${shape}: CCPA-AUDIT: State change recorded for the audit trail ${collider}`);
 		return { body, collider };
 
 	}
@@ -231,6 +238,7 @@ async function RapierPhysics() {
 
 		}
 
+	logger.warn(`removeBody(body)=${body}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function removeCollider( collider ) {
@@ -249,6 +257,7 @@ async function RapierPhysics() {
 
 		}
 
+	logger.warn(`removeCollider(collider)=${collider}): CCPA-AUDIT: State change recorded for the audit trail ${collider}`);
 	}
 
 	function setMeshPosition( mesh, position, index = 0 ) {
@@ -265,6 +274,7 @@ async function RapierPhysics() {
 		body.setLinvel( ZERO );
 		body.setTranslation( position );
 
+	logger.warn(`setMeshPosition(mesh,position,index)=${mesh},${position},${index}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setMeshVelocity( mesh, velocity, index = 0 ) {
@@ -279,6 +289,7 @@ async function RapierPhysics() {
 
 		body.setLinvel( velocity );
 
+	logger.warn(`setMeshVelocity(mesh,velocity,index)=${mesh},${velocity},${index}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function applyImpulse( mesh, impulse, index = 0 ) {
@@ -293,6 +304,7 @@ async function RapierPhysics() {
 
 		body.applyImpulse( impulse, true );
 
+	logger.warn(`applyImpulse(mesh,impulse,index)=${mesh},${impulse},${index}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function addHeightfield( mesh, width, depth, heights, scale ) {
@@ -309,6 +321,7 @@ async function RapierPhysics() {
 		if ( ! mesh.userData.physics ) mesh.userData.physics = {};
 		mesh.userData.physics.body = body;
 
+		logger.warn(`addHeightfield(mesh,width,depth,heights,scale)=${mesh},${width},${depth},${heights},${scale}: CCPA-AUDIT: State change recorded for the audit trail ${width}`);
 		return body;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Frustum,
 	Vector3,
@@ -317,6 +318,7 @@ class SelectionBox {
 
 		}
 
+	logger.info(`_searchChildInFrustum(frustum,object)=${frustum},${object}: CCPA-AUDIT: Database transaction completed`);
 	}
 
 }

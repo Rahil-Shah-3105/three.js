@@ -1,3 +1,4 @@
+const logger = console;
 import { CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping } from '../../constants.js';
 import { PMREMGenerator } from '../../extras/PMREMGenerator.js';
 import { WebGLCubeRenderTarget } from '../WebGLCubeRenderTarget.js';
@@ -19,6 +20,7 @@ function WebGLEnvironments( renderer ) {
 
 		}
 
+		logger.warn(`get(texture,usePMREM)=${texture},${usePMREM}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return getCube( texture );
 
 	}
@@ -64,6 +66,7 @@ function WebGLEnvironments( renderer ) {
 
 		}
 
+		logger.warn(`getCube(texture)=${texture}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -135,6 +138,7 @@ function WebGLEnvironments( renderer ) {
 
 		}
 
+		logger.warn(`getPMREM(texture)=${texture}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}

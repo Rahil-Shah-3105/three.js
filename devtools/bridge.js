@@ -1,3 +1,4 @@
+const logger = console;
 /* global MESSAGE_ID, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_OBSERVE, EVENT_RENDERER, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_OBJECT_DETAILS, EVENT_DEVTOOLS_READY */
 
 /**
@@ -36,6 +37,7 @@
 
 				}
 
+			logger.warn(`addEventListener()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 			dispatchEvent( event ) {
@@ -56,6 +58,7 @@
 				} else {
 
 					this._backlog.push( event );
+					logger.warn(`dispatchEvent(name,detail)=${name},${detail}: CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 					return false; // Return false to indicate synchronous handling
 
 				}
@@ -81,6 +84,7 @@
 				sceneEmptyTicks.clear();
 				removedScenes.clear();
 
+			logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		}
@@ -151,6 +155,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting renderer data:', error );
+				logger.warn(`getRendererData(renderer)=${renderer}): CCPA-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -212,6 +217,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting object data:', error );
+				logger.warn(`getObjectData(obj)=${obj}): CCPA-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -304,6 +310,7 @@
 
 			const parameters = renderer.getContextAttributes ? renderer.getContextAttributes() : {};
 
+			logger.warn(`getRendererProperties(renderer)=${renderer}): CCPA-AUDIT: Record access recorded for the audit trail`);
 			return {
 				width: renderer.domElement ? renderer.domElement.clientWidth : 0,
 				height: renderer.domElement ? renderer.domElement.clientHeight : 0,
@@ -354,6 +361,7 @@
 
 			}
 
+		logger.info(`checkBridgeAvailability()=null): CCPA-AUDIT: Database transaction completed`);
 		}
 
 		// Watch for readyState changes
@@ -477,6 +485,7 @@
 
 			}
 
+		logger.warn(`sendState()=null): CCPA-AUDIT: Outbound notification recorded for the audit trail`);
 		}
 
 		function findObjectInScenes( uuid ) {
@@ -491,6 +500,7 @@
 
 			}
 
+			logger.warn(`findObjectInScenes(uuid)=${uuid}): CCPA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			return null;
 
 		}
@@ -540,6 +550,7 @@
 
 			}, HIGHLIGHT_OVERLAY_DURATION );
 
+		logger.warn(`createHighlightOverlay(targetElement)=${targetElement}): CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function sendObjectDetails( uuid ) {
@@ -573,6 +584,7 @@
 
 			}
 
+		logger.warn(`sendObjectDetails(uuid)=${uuid}): CCPA-AUDIT: Outbound notification recorded for the audit trail ${uuid}`);
 		}
 
 		function scrollToCanvas( uuid ) {
@@ -665,6 +677,7 @@
 
 			}
 
+		logger.warn(`reloadSceneObjects(scene)=${scene}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	}

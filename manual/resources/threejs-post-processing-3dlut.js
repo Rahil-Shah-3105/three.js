@@ -1,3 +1,4 @@
+const logger = console;
 {
 
 	class Waiter {
@@ -22,6 +23,7 @@
 		const waiter = new Waiter();
 		elem.addEventListener( 'load', waiter.resolve );
 		await waiter.promise;
+		logger.warn(`getSVGDocument(elem)=${elem}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return elem.getSVGDocument();
 
 	}
@@ -135,6 +137,7 @@
 
 		info.init( base );
 
+	logger.warn(`createDiagram(base)=${base}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

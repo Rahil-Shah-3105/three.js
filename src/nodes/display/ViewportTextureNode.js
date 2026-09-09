@@ -1,4 +1,5 @@
 import TextureNode from '../accessors/TextureNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { screenUV } from './ScreenNode.js';
@@ -138,6 +139,7 @@ class ViewportTextureNode extends TextureNode {
 
 		}
 
+		logger.warn(`getTextureForReference(reference)=${reference}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return cacheTextures.get( reference );
 
 	}
@@ -152,6 +154,7 @@ class ViewportTextureNode extends TextureNode {
 
 		this.value = this.getTextureForReference( reference );
 
+		logger.warn(`updateReference(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this.value;
 
 	}
@@ -199,6 +202,7 @@ class ViewportTextureNode extends TextureNode {
 
 		framebufferTexture.generateMipmaps = currentGenerateMipmaps;
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	clone() {

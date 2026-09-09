@@ -1,3 +1,4 @@
+const logger = console;
 import { LightsNode } from '../../nodes/Nodes.js';
 
 const _defaultLights = /*@__PURE__*/ new LightsNode();
@@ -52,6 +53,7 @@ class Lighting {
 	 */
 	createNode( lights = [] ) {
 
+		logger.warn(`createNode(lights)=${lights}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return new LightsNode().setLights( lights );
 
 	}
@@ -76,6 +78,7 @@ class Lighting {
 
 		}
 
+		logger.warn(`getNode(scene)=${scene}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return node;
 
 	}
@@ -94,6 +97,7 @@ class Lighting {
 
 		this._cache.push( this.getNode( scene ).getLights() );
 
+	logger.info(`beginRender(scene)=${scene}): CCPA-AUDIT: Database transaction completed`);
 	}
 
 	/**

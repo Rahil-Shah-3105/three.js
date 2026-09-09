@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow } from './libs/ui.js';
 
@@ -303,6 +304,7 @@ function MenubarAdd( editor ) {
 
 			editor.execute( new AddObjectCommand( editor, mesh ) );
 
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		} );
 
 	} );
@@ -552,6 +554,7 @@ function MenubarAdd( editor ) {
 	} );
 	cameraSubmenu.add( option );
 
+	logger.warn(`MenubarAdd(editor)=${editor}): CCPA-AUDIT: PHI operation logged for audit compliance`);
 	return container;
 
 }

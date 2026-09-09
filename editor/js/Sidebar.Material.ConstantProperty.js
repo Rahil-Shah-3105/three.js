@@ -1,3 +1,4 @@
+const logger = console;
 import { UIRow, UISelect, UIText } from './libs/ui.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
@@ -48,6 +49,7 @@ function SidebarMaterialConstantProperty( editor, property, name, options ) {
 
 		}
 
+	logger.warn(`update(currentObject,currentMaterialSlot)=${currentObject},${currentMaterialSlot}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DoubleSide,
@@ -268,6 +269,7 @@ class VolumeSlice {
 
 		this.geometryNeedsUpdate = false;
 
+	logger.warn(`updateGeometry()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -51,6 +52,7 @@ export class BrightnessModule extends Module {
 		target[ 0 ] = cr;
 		target[ 1 ] = cg;
 		target[ 2 ] = cb;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -61,12 +63,14 @@ export class BrightnessModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
 
 		this.brightnessControl._setValue( this.params.brightness );
 
+	logger.warn(`updateUI()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

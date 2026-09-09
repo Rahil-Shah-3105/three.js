@@ -1,4 +1,5 @@
 import UniformBuffer from '../UniformBuffer.js';
+const logger = console;
 import { getFloatLength } from '../BufferUtils.js';
 
 let _id = 0;
@@ -58,6 +59,8 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.updateRanges = value;
 
+	logger.warn(`updateRanges(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
+	logger.warn(`updateRanges()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -81,6 +84,7 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.addUpdateRange( start, count );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -90,6 +94,7 @@ class NodeUniformBuffer extends UniformBuffer {
 
 		this.nodeUniform.clearUpdateRanges();
 
+	logger.warn(`clearUpdateRanges()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

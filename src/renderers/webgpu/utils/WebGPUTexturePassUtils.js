@@ -11,6 +11,7 @@ import GPURenderPipelineDescriptor from '../descriptors/GPURenderPipelineDescrip
 import GPUShaderModuleDescriptor from '../descriptors/GPUShaderModuleDescriptor.js';
 import GPUTextureDescriptor from '../descriptors/GPUTextureDescriptor.js';
 import GPUTextureViewDescriptor from '../descriptors/GPUTextureViewDescriptor.js';
+const logger = console;
 
 const _bindGroupDescriptor = new GPUBindGroupDescriptor();
 const _bufferDescriptor = new GPUBufferDescriptor();
@@ -215,6 +216,7 @@ fn main_cube( Varys: VarysStruct ) -> @location( 0 ) vec4<f32> {
 
 		}
 
+		logger.warn(`getTransferPipeline(format,textureBindingViewDimension)=${format},${textureBindingViewDimension}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return pipeline;
 
 	}

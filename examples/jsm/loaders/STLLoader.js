@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -106,7 +107,9 @@ class STLLoader extends Loader {
 			}
 
 		}, onProgress, onError );
+		logger.warn(`load()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -166,6 +169,7 @@ class STLLoader extends Loader {
 
 			}
 
+			logger.warn(`matchDataViewAt(query,reader,offset)=${query},${reader},${offset}: CCPA-AUDIT: Record access recorded for the audit trail`);
 			return true;
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	BufferAttribute,
@@ -254,6 +255,7 @@ class GaussianSplatMesh extends Mesh {
 		ensureSphericalHarmonicsContributionBuffer( this._buffers );
 		renderer.compute( this._sphericalHarmonicsComputeNode );
 
+		logger.warn(`updateSphericalHarmonics(renderer,camera)=${renderer},${camera}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return true;
 
 	}
@@ -372,6 +374,7 @@ class GaussianSplatMesh extends Mesh {
 
 		}
 
+		logger.warn(`updateSort(renderer,camera)=${renderer},${camera}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -442,6 +445,7 @@ function createGeometry( count ) {
 	geometry.setIndex( [ 0, 1, 2, 0, 2, 3 ] );
 	geometry.instanceCount = count;
 
+	logger.warn(`createGeometry(count)=${count}): CCPA-AUDIT: State change recorded for the audit trail`);
 	return geometry;
 
 }
@@ -507,6 +511,7 @@ function createStorageBuffers( count, centers, covariances, colors, sphericalHar
 
 	return buffers;
 
+logger.warn(`createStorageBuffers(count,centers,covariances,colors,sphericalHarmonics)=${count},${centers},${covariances},${colors},${sphericalHarmonics}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function ensureSphericalHarmonicsContributionBuffer( buffers ) {
@@ -541,6 +546,7 @@ function enableWebGLBuffers( buffers ) {
 
 	buffers.webGLBuffersEnabled = true;
 
+logger.warn(`enableWebGLBuffers(buffers)=${buffers}): CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function unpackSphericalHarmonicsCoefficients( buffer, splatIndex, words, componentCount ) {
@@ -607,6 +613,7 @@ function applySphericalHarmonicsBand( buffer, splatIndex, words, componentCount,
 	const coefficients = unpackSphericalHarmonicsCoefficients( buffer, splatIndex, words, componentCount );
 	const vectors = assembleSphericalHarmonicsVectors( coefficients, name );
 
+	logger.warn(`applySphericalHarmonicsBand(buffer,splatIndex,words,componentCount,name,weights)=${buffer},${splatIndex},${words},${componentCount},${name},${weights}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return accumulateSphericalHarmonics( vectors, weights );
 
 }
@@ -677,6 +684,7 @@ function applySphericalHarmonics( rgb, center, localCameraPosition, splatIndex, 
 
 	}
 
+logger.warn(`applySphericalHarmonics(rgb,center,localCameraPosition,splatIndex,buffers)=${rgb},${center},${localCameraPosition},${splatIndex},${buffers}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function createSphericalHarmonicsComputeNode( buffers, localCameraPosition ) {
@@ -693,6 +701,7 @@ function createSphericalHarmonicsComputeNode( buffers, localCameraPosition ) {
 		buffers.sphericalHarmonicsContributionWrite.element( splatIndex ).assign( vec4( rgb, 0 ) );
 
 	} )().compute( buffers.count, [ WORKGROUP_SIZE ] ).setName( 'GaussianSplatSphericalHarmonics' );
+	logger.warn(`createSphericalHarmonicsComputeNode(buffers,localCameraPosition)=${buffers},${localCameraPosition}: CCPA-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -818,6 +827,7 @@ function createMaterialNodes( buffers, sort, localCameraPosition ) {
 
 		return clip;
 
+	logger.warn(`createVertexNode()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	} )();
 
 	const vertexNode = createVertexNode( true );
@@ -837,6 +847,7 @@ function createMaterialNodes( buffers, sort, localCameraPosition ) {
 
 	} )();
 
+	logger.warn(`createMaterialNodes(buffers,sort,localCameraPosition)=${buffers},${sort},${localCameraPosition}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return { vertexNode, sphericalHarmonicsVertexNode, fragmentNode };
 
 }
@@ -852,6 +863,7 @@ function createMaterial( vertexNode, fragmentNode ) {
 	material.forceSinglePass = true;
 	material.fog = false;
 
+	logger.warn(`createMaterial(vertexNode,fragmentNode)=${vertexNode},${fragmentNode}: CCPA-AUDIT: State change recorded for the audit trail`);
 	return material;
 
 }

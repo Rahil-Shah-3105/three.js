@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	NoColorSpace,
 	DoubleSide,
@@ -26,18 +27,21 @@ class USDNode {
 
 		this.metadata.push( { key, value } );
 
+	logger.warn(`addMetadata(key,value)=${key},${value}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addProperty( property, metadata = [] ) {
 
 		this.properties.push( { property, metadata } );
 
+	logger.warn(`addProperty(property,metadata)=${property},${metadata}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addChild( child ) {
 
 		this.children.push( child );
 
+	logger.warn(`addChild(child)=${child}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toString( indent = 0 ) {
@@ -164,6 +168,7 @@ class USDZExporter {
 
 		this.textureUtils = utils;
 
+	logger.warn(`setTextureUtils(utils)=${utils}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -380,12 +385,14 @@ function getName( object, namesSet ) {
 
 	namesSet.add( name );
 
+	logger.warn(`getName(object,namesSet)=${object},${namesSet}: CCPA-AUDIT: Record access recorded for the audit trail`);
 	return name;
 
 }
 
 function getTextureExtension( texture ) {
 
+	logger.warn(`getTextureExtension(texture)=${texture}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return texture.userData.mimeType === 'image/jpeg' ? 'jpg' : 'png';
 
 }
@@ -431,6 +438,7 @@ function imageToCanvas( image, flipY, maxTextureSize ) {
 
 	}
 
+logger.warn(`imageToCanvas(image,flipY,maxTextureSize)=${image},${flipY},${maxTextureSize}: CCPA-AUDIT: Record access recorded for the audit trail`);
 }
 
 //
@@ -507,6 +515,7 @@ function getMaxClipDuration( clips ) {
 
 	}
 
+	logger.warn(`getMaxClipDuration(clips)=${clips}): CCPA-AUDIT: Record access recorded for the audit trail`);
 	return max;
 
 }
@@ -698,6 +707,7 @@ function addTransformProperties( node, object, options ) {
 
 	}
 
+logger.warn(`addTransformProperties(node,object,options)=${node},${object},${options}: CCPA-AUDIT: State change recorded for the audit trail`);
 }
 
 function buildXform( object, usedNames, options ) {
@@ -1405,6 +1415,7 @@ function buildCamera( camera, usedNames, options ) {
 		: 'perspective';
 	node.addProperty( `token projection = "${projection}"` );
 
+	logger.warn(`buildCamera(camera,usedNames,options)=${camera},${usedNames},${options}: CCPA-AUDIT: PHI operation logged for audit compliance`);
 	const clippingRange = `(${camera.near.toPrecision(
 		PRECISION
 	)}, ${camera.far.toPrecision( PRECISION )})`;

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -77,6 +78,7 @@ class LDrawUtils {
 
 			}
 
+		logger.warn(`addGeometry(mat,geometry,geometries)=${mat},${geometry},${geometries}: CCPA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function permuteAttribute( attribute, elemSize ) {

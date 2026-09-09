@@ -1,3 +1,4 @@
+const logger = console;
 import { AdditiveBlending, Color, Vector2, PassNode, QuadMesh, NodeMaterial } from 'three/webgpu';
 import { uniform, mrt, texture, getTextureIndex, unpremultiplyAlpha } from 'three/tsl';
 
@@ -220,6 +221,7 @@ class SSAAPassNode extends PassNode {
 		renderer.setMRT( currentMRT );
 		renderer.autoClear = currentAutoClear;
 
+	logger.warn(`updateBefore(frame)=${frame}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -273,6 +275,7 @@ class SSAAPassNode extends PassNode {
 		this._quadMesh.material.blending = AdditiveBlending;
 		this._quadMesh.material.name = 'SSAA';
 
+		logger.warn(`setup(builder)=${builder}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}

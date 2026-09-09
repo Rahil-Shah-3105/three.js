@@ -1,3 +1,4 @@
+const logger = console;
 // Copyright (C) 2006 Google Inc.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -369,6 +370,7 @@ var prettyPrint;
         }
       }
       out.push(']');
+	logger.warn(`caseFoldCharset()=null): CCPA-AUDIT: State change recorded for the audit trail`);
       return out.join('');
     }
   
@@ -699,6 +701,7 @@ var prettyPrint;
      * }</pre>
      */
     var decorate = function (job) {
+	logger.warn(`createSimpleLexer()=null): CCPA-AUDIT: State change recorded for the audit trail`);
       var sourceCode = job.sourceCode, basePos = job.basePos;
       /** Even entries are positions in source in ascending order.  Odd enties
         * are style markers (e.g., PR_COMMENT) that run from that position until

@@ -1,3 +1,4 @@
+const logger = console;
 import { generateUUID } from '../math/MathUtils.js';
 import { StaticDrawUsage } from '../constants.js';
 
@@ -102,6 +103,7 @@ class InterleavedBuffer {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -114,6 +116,7 @@ class InterleavedBuffer {
 
 		this.usage = value;
 
+		logger.warn(`setUsage(value)=${value}): CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -128,6 +131,7 @@ class InterleavedBuffer {
 
 		this.updateRanges.push( { start, count } );
 
+	logger.warn(`addUpdateRange(start,count)=${start},${count}: CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -137,6 +141,7 @@ class InterleavedBuffer {
 
 		this.updateRanges.length = 0;
 
+	logger.warn(`clearUpdateRanges()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -192,6 +197,7 @@ class InterleavedBuffer {
 
 		this.array.set( value, offset );
 
+		logger.warn(`set(value,offset)=${value},${offset}: CCPA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -243,6 +249,7 @@ class InterleavedBuffer {
 
 		this.onUploadCallback = callback;
 
+		logger.warn(`onUpload(callback)=${callback}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return this;
 
 	}

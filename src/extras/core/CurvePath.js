@@ -1,5 +1,6 @@
 import { Curve } from './Curve.js';
 import * as Curves from '../curves/Curves.js';
+const logger = console;
 
 /**
  * A base class extending {@link Curve}. `CurvePath` is simply an
@@ -46,6 +47,7 @@ class CurvePath extends Curve {
 
 		this.curves.push( curve );
 
+	logger.warn(`add(curve)=${curve}): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -113,6 +115,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getPoint(t,optionalTarget)=${t},${optionalTarget}: CCPA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 		// loop where sum != 0, sum > d , sum+1 <d
@@ -126,6 +129,7 @@ class CurvePath extends Curve {
 		// getPoint() depends on getLength
 
 		const lens = this.getCurveLengths();
+		logger.warn(`getLength()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return lens[ lens.length - 1 ];
 
 	}
@@ -138,6 +142,7 @@ class CurvePath extends Curve {
 		this.cacheLengths = null;
 		this.getCurveLengths();
 
+	logger.warn(`updateArcLengths()=null): CCPA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -172,6 +177,7 @@ class CurvePath extends Curve {
 
 		this.cacheLengths = lengths;
 
+		logger.warn(`getCurveLengths()=null): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return lengths;
 
 	}
@@ -192,6 +198,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getSpacedPoints(divisions)=${divisions}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
@@ -230,6 +237,7 @@ class CurvePath extends Curve {
 
 		}
 
+		logger.warn(`getPoints(divisions)=${divisions}): CCPA-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
