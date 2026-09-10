@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -34,6 +35,7 @@ function writeColorBytes( target, offset, r, g, b, a ) {
 	target[ offset + 2 ] = b;
 	target[ offset + 3 ] = a;
 
+logger.warn(`writeColorBytes(target,offset,r,g,b,a)=${target},${offset},${r},${g},${b},${a}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 function sh0ToLinear( coefficient ) {
@@ -59,6 +61,7 @@ function writeColorBytesFromSH0( target, offset, r, g, b, a ) {
 		a * 255
 	);
 
+logger.warn(`writeColorBytesFromSH0(target,offset,r,g,b,a)=${target},${offset},${r},${g},${b},${a}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 function writeCovariance( target, offset, sx, sy, sz, qx, qy, qz, qw ) {
@@ -80,6 +83,7 @@ function writeCovariance( target, offset, sx, sy, sz, qx, qy, qz, qw ) {
 	target[ offset + 4 ] = elements[ 7 ];
 	target[ offset + 5 ] = elements[ 8 ];
 
+logger.warn(`writeCovariance(target,offset,sx,sy,sz,qx,qy,qz,qw)=${target},${offset},${sx},${sy},${sz},${qx},${qy},${qz},${qw}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 function createPackedSphericalHarmonicsBand( count, degree ) {
@@ -87,6 +91,7 @@ function createPackedSphericalHarmonicsBand( count, degree ) {
 	const packed = new Uint32Array( count * SH_BAND_WORDS[ degree ] );
 	packed.fill( 0x80808080 );
 
+	logger.warn(`createPackedSphericalHarmonicsBand(count,degree)=${count},${degree}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	return {
 		packed,
 		bytes: new Uint8ClampedArray( packed.buffer )
@@ -110,6 +115,7 @@ function createSphericalHarmonicsAttribute( values, count, degree ) {
 
 	}
 
+	logger.warn(`createSphericalHarmonicsAttribute(values,count,degree)=${values},${count},${degree}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	return new BufferAttribute( values, words );
 
 }
@@ -168,6 +174,7 @@ function getSphericalHarmonicsDegree( geometry ) {
 
 	}
 
+	logger.warn(`getSphericalHarmonicsDegree(geometry)=${geometry}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return degree;
 
 }

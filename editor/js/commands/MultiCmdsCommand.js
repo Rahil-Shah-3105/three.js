@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class MultiCmdsCommand extends Command {
@@ -31,6 +32,7 @@ class MultiCmdsCommand extends Command {
 		this.editor.signals.sceneGraphChanged.active = true;
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.warn(`execute()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {

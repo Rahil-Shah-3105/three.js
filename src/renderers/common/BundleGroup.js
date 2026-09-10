@@ -1,3 +1,4 @@
+const logger = console;
 import { Group } from '../../objects/Group.js';
 
 /**
@@ -76,6 +77,7 @@ class BundleGroup extends Group {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

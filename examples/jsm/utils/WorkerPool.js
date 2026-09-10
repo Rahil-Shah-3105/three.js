@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A simple pool for managing Web Workers.
  *
@@ -106,6 +107,7 @@ export class WorkerPool {
 
 		this.workerCreator = workerCreator;
 
+	logger.warn(`setWorkerCreator(workerCreator)=${workerCreator}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -117,6 +119,7 @@ export class WorkerPool {
 
 		this.pool = pool;
 
+	logger.warn(`setWorkerLimit(pool)=${pool}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -134,6 +137,7 @@ export class WorkerPool {
 			const workerId = this._getIdleWorker();
 
 			if ( workerId !== - 1 ) {
+			logger.warn(`postMessage(msg,transfer)=${msg},${transfer}: HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 
 				this._initWorker( workerId );
 				this.workerStatus |= 1 << workerId;

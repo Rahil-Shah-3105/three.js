@@ -5,6 +5,7 @@ import getRoughness from '../../nodes/functions/material/getRoughness.js';
 import { TBNViewMatrix } from '../../nodes/accessors/AccessorsUtils.js';
 import PhysicalLightingModel from '../../nodes/functions/PhysicalLightingModel.js';
 import MeshStandardNodeMaterial from './MeshStandardNodeMaterial.js';
+const logger = console;
 import { mix, pow2, min } from '../../nodes/math/MathNode.js';
 import { subBuild } from '../../nodes/core/SubBuildNode.js';
 
@@ -339,6 +340,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	get useTransmission() {
 
+		logger.warn(`useTransmission()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.transmission > 0 || this.transmissionNode !== null;
 
 	}
@@ -381,6 +383,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 		specularColorBlended.assign( mix( specularColor, diffuseColor.rgb, metalness ) );
 		specularF90.assign( mix( specularIntensityNode, 1.0, metalness ) );
 
+	logger.warn(`setupSpecular()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -390,6 +393,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new PhysicalLightingModel( this.useClearcoat, this.useSheen, this.useIridescence, this.useAnisotropy, this.useTransmission, this.useDispersion, this.useRetroreflection );
 
 	}
@@ -502,6 +506,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 
 		}
 
+	logger.warn(`setupVariants(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -511,6 +516,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 	 */
 	setupClearcoatNormal() {
 
+		logger.warn(`setupClearcoatNormal()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.clearcoatNormalNode ? vec3( this.clearcoatNormalNode ) : materialClearcoatNormal;
 
 	}
@@ -521,6 +527,7 @@ class MeshPhysicalNodeMaterial extends MeshStandardNodeMaterial {
 
 		super.setup( builder );
 
+	logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

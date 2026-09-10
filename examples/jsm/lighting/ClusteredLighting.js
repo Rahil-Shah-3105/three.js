@@ -1,5 +1,6 @@
 import { Lighting } from 'three/webgpu';
 import ClusteredLightsNode from '../tsl/lighting/ClusteredLightsNode.js';
+const logger = console;
 
 /**
  * A custom lighting implementation based on Forward+ Clustered Shading that
@@ -48,6 +49,7 @@ export class ClusteredLighting extends Lighting {
 	 */
 	createNode( lights = [] ) {
 
+		logger.warn(`createNode(lights)=${lights}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new ClusteredLightsNode( this.maxLights, this.tileSize, this.zSlices, this.maxLightsPerCluster ).setLights( lights );
 
 	}

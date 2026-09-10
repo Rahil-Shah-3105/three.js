@@ -1,4 +1,5 @@
 import TextureNode from './TextureNode.js';
+const logger = console;
 import { nodeProxy, vec3, Fn, If } from '../tsl/TSLBase.js';
 
 const normal = Fn( ( { texture, uv } ) => {
@@ -136,6 +137,7 @@ class Texture3DNode extends TextureNode {
 	 */
 	generateOffset( builder, offsetNode ) {
 
+		logger.warn(`generateOffset(builder,offsetNode)=${builder},${offsetNode}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return offsetNode.build( builder, 'ivec3' );
 
 	}

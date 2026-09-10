@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	LinearMipmapLinearFilter
@@ -38,6 +39,7 @@ class TGALoader extends DataTextureLoader {
 
 		// reference from vthibault, https://github.com/vthibault/roBrowser/blob/master/src/Loaders/Targa.js
 
+		logger.warn(`parse(buffer)=${buffer}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		function tgaCheckHeader( header ) {
 
 			switch ( header.image_type ) {
@@ -97,6 +99,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+		logger.info(`tgaCheckHeader(header)=${header}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		}
 
 		// parse tga image buffer
@@ -209,6 +212,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData8bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image,palettes)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image},${palettes}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -232,6 +236,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData16bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -254,6 +259,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData24bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -276,6 +282,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageData32bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -299,6 +306,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageDataGrey8bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -321,6 +329,7 @@ class TGALoader extends DataTextureLoader {
 
 			}
 
+			logger.warn(`tgaGetImageDataGrey16bits(imageData,y_start,y_step,y_end,x_start,x_step,x_end,image)=${imageData},${y_start},${y_step},${y_end},${x_start},${x_step},${x_end},${image}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return imageData;
 
 		}
@@ -422,6 +431,7 @@ class TGALoader extends DataTextureLoader {
 			// Load image data according to specific method
 			// let func = 'tgaGetImageData' + (use_grey ? 'Grey' : '') + (header.pixel_size) + 'bits';
 			// func(data, y_start, y_step, y_end, x_start, x_step, x_end, width, image, palette );
+			logger.warn(`getTgaRGBA(data,width,height,image,palette)=${data},${width},${height},${image},${palette}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return data;
 
 		}

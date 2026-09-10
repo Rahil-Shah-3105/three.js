@@ -1,3 +1,4 @@
+const logger = console;
 import { error } from '../../utils.js';
 import {
 	ByteType, UnsignedByteType, ShortType, UnsignedShortType, HalfFloatType,
@@ -179,6 +180,7 @@ class Info {
 
 		}
 
+	logger.warn(`update(object,count,instanceCount)=${object},${count},${instanceCount}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -195,6 +197,7 @@ class Info {
 		this.render.lines = 0;
 
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -236,6 +239,7 @@ class Info {
 		this.memory.total += size;
 		this.memory.texturesSize += size;
 
+	logger.warn(`createTexture(texture)=${texture}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -281,6 +285,7 @@ class Info {
 
 		this._createAttribute( attribute, 'attributes' );
 
+	logger.warn(`createAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -292,6 +297,7 @@ class Info {
 
 		this._createAttribute( attribute, 'indexAttributes' );
 
+	logger.warn(`createIndexAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -303,6 +309,7 @@ class Info {
 
 		this._createAttribute( attribute, 'storageAttributes' );
 
+	logger.warn(`createStorageAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -314,6 +321,7 @@ class Info {
 
 		this._createAttribute( attribute, 'indirectStorageAttributes' );
 
+	logger.warn(`createIndirectStorageAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -351,6 +359,7 @@ class Info {
 		this.memory.total += maxByteLength;
 		this.memory.readbackBuffersSize += maxByteLength;
 
+	logger.warn(`createReadbackBuffer(readbackBuffer)=${readbackBuffer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -367,6 +376,7 @@ class Info {
 		this.memory.total -= size;
 		this.memory.readbackBuffersSize -= size;
 
+	logger.warn(`destroyReadbackBuffer(readbackBuffer)=${readbackBuffer}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -383,6 +393,7 @@ class Info {
 		this.memory.total += size;
 		this.memory.uniformBuffersSize += size;
 
+	logger.warn(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -421,6 +432,7 @@ class Info {
 		this.memory.total += size;
 		this.memory.programsSize += size;
 
+	logger.warn(`createProgram(program)=${program}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

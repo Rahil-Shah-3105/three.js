@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DataTexture,
@@ -349,6 +350,7 @@ class GPUComputationRenderer {
 
 			materialShader.defines.resolution = 'vec2( ' + sizeX.toFixed( 1 ) + ', ' + sizeY.toFixed( 1 ) + ' )';
 
+		logger.warn(`addResolutionDefine(materialShader)=${materialShader}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**
@@ -374,6 +376,7 @@ class GPUComputationRenderer {
 
 			addResolutionDefine( material );
 
+			logger.warn(`createShaderMaterial(computeFragmentShader,uniforms)=${computeFragmentShader},${uniforms}: HIPAA-AUDIT: State change recorded for the audit trail`);
 			return material;
 
 		}
@@ -479,6 +482,7 @@ class GPUComputationRenderer {
 
 		function getPassThroughVertexShader() {
 
+					logger.warn(`getPassThroughVertexShader()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return	'void main()	{\n' +
 					'\n' +
 					'	gl_Position = vec4( position, 1.0 );\n' +
@@ -489,6 +493,7 @@ class GPUComputationRenderer {
 
 		function getPassThroughFragmentShader() {
 
+					logger.warn(`getPassThroughFragmentShader()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return	'uniform sampler2D passThruTexture;\n' +
 					'\n' +
 					'void main() {\n' +

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Timer,
 	Color,
@@ -176,6 +177,7 @@ class Water extends Mesh {
 			textureMatrix.multiply( camera.matrixWorldInverse );
 			textureMatrix.multiply( scope.matrixWorld );
 
+		logger.warn(`updateTextureMatrix(camera)=${camera}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function updateFlow() {
@@ -201,6 +203,7 @@ class Water extends Mesh {
 
 			}
 
+		logger.warn(`updateFlow()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		//

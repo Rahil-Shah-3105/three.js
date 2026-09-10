@@ -1,3 +1,4 @@
+const logger = console;
 import { Mesh } from './Mesh.js';
 import { Box3 } from '../math/Box3.js';
 import { Matrix4 } from '../math/Matrix4.js';
@@ -216,6 +217,7 @@ class SkinnedMesh extends Mesh {
 
 		this.applyBoneTransform( index, target );
 
+		logger.warn(`getVertexPosition(index,target)=${index},${target}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -305,6 +307,7 @@ class SkinnedMesh extends Mesh {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -361,6 +364,7 @@ class SkinnedMesh extends Mesh {
 
 		}
 
+		logger.warn(`applyBoneTransform(index,target)=${index},${target}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return target.applyMatrix4( this.bindMatrixInverse );
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { AudioContext } from '../audio/AudioContext.js';
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
@@ -82,6 +83,8 @@ class AudioLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
 		function handleError( e ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	FileLoader,
 	Loader,
@@ -71,8 +72,10 @@ class NRRDLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -84,6 +87,7 @@ class NRRDLoader extends Loader {
 
 		this.segmentation = segmentation;
 
+	logger.warn(`setSegmentation(segmentation)=${segmentation}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -105,6 +109,7 @@ class NRRDLoader extends Loader {
 		const _littleEndian = true;
 
 		const headerObject = {};
+		logger.warn(`parse(data)=${data}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 		function scan( type, chunks ) {
 

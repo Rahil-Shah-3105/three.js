@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -31,6 +32,7 @@ class SetMaterialCommand extends Command {
 
 		this.editor.signals.materialChanged.dispatch( this.object, this.materialSlot );
 
+	logger.warn(`execute()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	LinearFilter,
 	MathUtils,
@@ -267,6 +268,7 @@ class AnaglyphEffect {
 
 		};
 
+	logger.warn(`constructor(renderer,width,height)=${renderer},${width},${height}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 }

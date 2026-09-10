@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLCore.js';
 
 /**
@@ -135,6 +136,7 @@ class FunctionOverloadingNode extends Node {
 
 		}
 
+		logger.warn(`getCandidateFn(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail ${candidateFn}`);
 		return candidateFn;
 
 	}
@@ -149,6 +151,7 @@ class FunctionOverloadingNode extends Node {
 
 		const candidateFn = this.getCandidateFn( builder );
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail ${candidateFn}`);
 		return candidateFn( ...this.parametersNodes );
 
 	}

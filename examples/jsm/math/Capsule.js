@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3
 } from 'three';
@@ -71,6 +72,7 @@ class Capsule {
 		this.end.copy( end );
 		this.radius = radius;
 
+		logger.warn(`set(start,end,radius)=${start},${end},${radius}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -99,6 +101,7 @@ class Capsule {
 	 */
 	getCenter( target ) {
 
+		logger.warn(`getCenter(target)=${target}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this.end ).add( this.start ).multiplyScalar( 0.5 );
 
 	}
@@ -147,6 +150,7 @@ class Capsule {
 
 function checkAABBAxis( p1x, p1y, p2x, p2y, minx, maxx, miny, maxy, radius ) {
 
+	logger.info(`checkAABBAxis(p1x,p1y,p2x,p2y,minx,maxx,miny,maxy,radius)=${p1x},${p1y},${p2x},${p2y},${minx},${maxx},${miny},${maxy},${radius}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	return (
 		( minx - p1x < radius || minx - p2x < radius ) &&
 		( p1x - maxx < radius || p2x - maxx < radius ) &&

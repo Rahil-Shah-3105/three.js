@@ -1,3 +1,4 @@
+const logger = console;
 import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 {
@@ -186,6 +187,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 				const darkMatcher = window.matchMedia( '(prefers-color-scheme: dark)' );
 				darkMatcher.addEventListener( 'change', render );
+				logger.warn(`create(info)=${info}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 				function render() {
 
@@ -362,6 +364,7 @@ import { GUI } from '../../examples/jsm/libs/lil-gui.module.min.js';
 
 		info.create( { elem: base } );
 
+	logger.warn(`createDiagram(base)=${base}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

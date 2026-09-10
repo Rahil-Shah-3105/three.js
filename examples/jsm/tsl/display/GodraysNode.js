@@ -1,3 +1,4 @@
+const logger = console;
 import { Frustum, Matrix4, RenderTarget, Vector2, RendererUtils, QuadMesh, TempNode, NodeMaterial, NodeUpdateType, Vector3, Plane } from 'three/webgpu';
 import { cubeTexture, clamp, viewZToPerspectiveDepth, logarithmicDepthToViewZ, float, Loop, max, Fn, passTexture, uv, dot, uniformArray, If, getViewPosition, uniform, vec4, add, interleavedGradientNoise, screenCoordinate, round, mul, uint, mix, exp, vec3, distance, pow, reference, lightPosition, vec2, bool, texture, perspectiveDepthToViewZ, lightShadowMatrix, context } from 'three/tsl';
 
@@ -260,6 +261,7 @@ class GodraysNode extends TempNode {
 
 		this._godraysRenderTarget.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -300,6 +302,7 @@ class GodraysNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	_updateLightParams() {
@@ -583,6 +586,7 @@ class GodraysNode extends TempNode {
 		this._material.fragmentNode = godrays();
 		this._material.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

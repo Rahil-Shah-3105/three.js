@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	Color,
@@ -143,6 +144,7 @@ class OutlineEffect {
 
 		function createMaterial() {
 
+			logger.warn(`createMaterial()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			return new ShaderMaterial( {
 				type: 'OutlineEffect',
 				uniforms: UniformsUtils.merge( [
@@ -176,6 +178,7 @@ class OutlineEffect {
 
 			data.used = true;
 
+			logger.warn(`getOutlineMaterialFromCache(originalMaterial)=${originalMaterial}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return data.material;
 
 		}
@@ -188,6 +191,7 @@ class OutlineEffect {
 
 			updateOutlineMaterial( outlineMaterial, originalMaterial );
 
+			logger.warn(`getOutlineMaterial(originalMaterial)=${originalMaterial}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return outlineMaterial;
 
 		}
@@ -222,6 +226,7 @@ class OutlineEffect {
 			originalOnBeforeRenders[ object.uuid ] = object.onBeforeRender;
 			object.onBeforeRender = onBeforeRender;
 
+		logger.warn(`setOutlineMaterial(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function restoreOriginalMaterial( object ) {
@@ -244,6 +249,7 @@ class OutlineEffect {
 
 			object.onBeforeRender = originalOnBeforeRenders[ object.uuid ];
 
+		logger.warn(`restoreOriginalMaterial(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function onBeforeRender( renderer, scene, camera, geometry, material ) {
@@ -279,6 +285,7 @@ class OutlineEffect {
 
 			}
 
+		logger.warn(`updateUniforms(material,originalMaterial)=${material},${originalMaterial}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function updateOutlineMaterial( material, originalMaterial ) {
@@ -329,6 +336,7 @@ class OutlineEffect {
 
 			material.version = originalMaterial.version; // update outline material if necessary
 
+		logger.warn(`updateOutlineMaterial(material,originalMaterial)=${material},${originalMaterial}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function cleanupCache() {

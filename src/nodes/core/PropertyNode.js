@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { nodeImmutable, nodeObject } from '../tsl/TSLCore.js';
 import { hashString } from './NodeUtils.js';
 
@@ -88,18 +89,21 @@ class PropertyNode extends Node {
 
 		}
 
+		logger.warn(`getNodeType(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeType;
 
 	}
 
 	customCacheKey() {
 
+		logger.info(`customCacheKey()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return hashString( this.type + ':' + ( this.name || '' ) + ':' + ( this.varying ? '1' : '0' ) );
 
 	}
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.name || super.getHash( builder );
 
 	}

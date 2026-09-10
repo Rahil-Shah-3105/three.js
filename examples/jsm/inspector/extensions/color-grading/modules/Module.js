@@ -1,3 +1,4 @@
+const logger = console;
 const _tempRgb = [ 0, 0, 0 ];
 
 /**
@@ -39,6 +40,7 @@ export class Module {
 
 		}
 
+		logger.warn(`apply(buffer)=${buffer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return buffer;
 
 	}
@@ -52,6 +54,7 @@ export class Module {
 		target[ 0 ] = r;
 		target[ 1 ] = g;
 		target[ 2 ] = b;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -128,6 +131,7 @@ export class Module {
 
 		}
 
+		logger.warn(`createCardHeader(titleText,onReset,onRemove)=${titleText},${onReset},${onRemove}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return header;
 
 	}
@@ -171,6 +175,7 @@ export class Module {
 			slider.value = clamped;
 			numInput.value = clamped.toFixed( step < 0.1 ? 2 : 1 );
 			this.onParamChange();
+			logger.warn(`updateVal(val)=${val}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 		};
 
@@ -242,6 +247,7 @@ export class Module {
 
 		};
 
+		logger.warn(`createSliderControl(key,label,min,max,step,def)=${key},${label},${min},${max},${step},${def}: HIPAA-AUDIT: State change recorded for the audit trail ${slider}`);
 		return paramBox;
 
 	}
@@ -249,17 +255,20 @@ export class Module {
 	onParamChange() {
 
 		if ( this.onChange ) this.onChange( this );
+		logger.warn(`onParamChange()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	reset() {
 
 		this.onParamChange();
+		logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	updateUI() {
 
+	logger.warn(`updateUI()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

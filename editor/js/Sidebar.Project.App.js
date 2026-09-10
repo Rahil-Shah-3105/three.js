@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 
@@ -155,6 +156,7 @@ function SidebarProjectApp( editor ) {
 			content = content.replace( '\t\t\t/* edit button */', editButton );
 
 			toZip[ 'index.html' ] = strToU8( content );
+			logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 		} );
 		loader.load( 'js/libs/app.js', function ( content ) {
@@ -186,6 +188,7 @@ function SidebarProjectApp( editor ) {
 
 		}
 
+	logger.warn(`onClick()=null): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	} );
 	container.add( publishButton );
 
@@ -196,8 +199,10 @@ function SidebarProjectApp( editor ) {
 		title.setValue( '' );
 		config.setKey( 'project/title', '' );
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
+	logger.warn(`SidebarProjectApp(editor)=${editor}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	return container;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import { AnimationClip } from '../animation/AnimationClip.js';
 import { FileLoader } from './FileLoader.js';
 import { Loader } from './Loader.js';
@@ -66,8 +67,10 @@ class AnimationLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

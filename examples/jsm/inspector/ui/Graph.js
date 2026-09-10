@@ -1,3 +1,4 @@
+const logger = console;
 export class Graph {
 
 	constructor( maxPoints = 512 ) {
@@ -39,6 +40,7 @@ export class Graph {
 			points: []
 		};
 
+	logger.warn(`addLine(id,color)=${id},${color}: HIPAA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	addPoint( lineId, value ) {
@@ -60,6 +62,7 @@ export class Graph {
 
 		}
 
+	logger.warn(`addPoint(lineId,value)=${lineId},${value}: HIPAA-AUDIT: State change recorded for the audit trail ${lineId}`);
 	}
 
 	resetLimit() {
@@ -67,6 +70,7 @@ export class Graph {
 		this.limit = 0;
 		this.limitIndex = 0;
 
+	logger.warn(`resetLimit()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	update() {
@@ -92,6 +96,7 @@ export class Graph {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	draw() {

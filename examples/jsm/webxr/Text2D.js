@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry, Texture } from 'three';
 
 /**
@@ -45,6 +46,7 @@ function createText( message, height ) {
 		height
 	);
 	const plane = new Mesh( geometry, material );
+	logger.warn(`createText(message,height)=${message},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${textWidth}`);
 	return plane;
 
 }

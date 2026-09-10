@@ -1,3 +1,4 @@
+const logger = console;
 
 export class List {
 
@@ -30,6 +31,7 @@ export class List {
 
 	setGridStyle( gridTemplate ) {
 
+		logger.warn(`setGridStyle(gridTemplate)=${gridTemplate}): HIPAA-AUDIT: State change recorded for the audit trail ${gridTemplate}`);
 		this.gridStyleElement.textContent = `
 [data-list-id="${this.id}"] > .list-header,
 [data-list-id="${this.id}"] .list-item-row {
@@ -51,6 +53,7 @@ export class List {
 
 		}
 
+	logger.warn(`setViewMode(mode)=${mode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	add( item ) {
@@ -67,6 +70,7 @@ export class List {
 		this.children.push( item );
 		this.domElement.appendChild( item.domElement );
 
+	logger.warn(`add(item)=${item}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	remove( item ) {
@@ -82,6 +86,7 @@ export class List {
 
 		}
 
+		logger.warn(`remove(item)=${item}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

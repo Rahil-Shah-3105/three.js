@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Matrix4
@@ -168,6 +169,7 @@ function createRandom( seed ) {
 	let s = ( seed >>> 0 ) || 1;
 
 	return function () {
+	logger.warn(`createRandom(seed)=${seed}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 		s = ( s + 0x6D2B79F5 ) | 0;
 		let t = Math.imul( s ^ ( s >>> 15 ), 1 | s );
@@ -240,6 +242,7 @@ function createBuildingMaterial( layout, seed = 0 ) {
 
 	const pick = cellHash( 127.1, 311.7 );
 	let buildingBase = palette[ 0 ];
+	logger.warn(`createBuildingMaterial(layout,seed)=${layout},${seed}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	for ( let i = 1; i < palette.length; i ++ ) buildingBase = mix( buildingBase, palette[ i ], step( i / palette.length, pick ) );
 	buildingBase = buildingBase.mul( cellHash( 269.5, 183.3 ).mul( 0.12 ).add( 0.94 ) ); // subtle per-building brightness
 
@@ -339,6 +342,7 @@ function createRoadMaterial( layout ) {
 	material.roughnessNode = mix( float( 0.95 ).sub( paint.mul( 0.2 ) ), float( 0.32 ), wet );
 	material.normalNode = bumpNormal( grit.mul( 0.003 ).sub( crack.mul( 0.01 ) ).mul( detail ) ); // world units: ~3 mm aggregate, ~10 mm cracks
 
+	logger.warn(`createRoadMaterial(layout)=${layout}): HIPAA-AUDIT: State change recorded for the audit trail ${dividerV}`);
 	return material;
 
 }

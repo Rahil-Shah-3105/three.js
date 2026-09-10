@@ -1,3 +1,4 @@
+const logger = console;
 import { IntType } from '../../../constants.js';
 
 let _id = 0;
@@ -182,6 +183,7 @@ class WebGLAttributeUtils {
 
 		backend.set( attribute, attributeData );
 
+	logger.warn(`createAttribute(attribute,bufferType)=${attribute},${bufferType}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -226,6 +228,7 @@ class WebGLAttributeUtils {
 
 		bufferData.version = bufferAttribute.version;
 
+	logger.warn(`updateAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -326,6 +329,7 @@ class WebGLAttributeUtils {
 
 		} else {
 
+			logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 			return dstBuffer.buffer;
 
 		}

@@ -1,3 +1,4 @@
+const logger = console;
 import { createFile, DataStream } from 'https://cdn.jsdelivr.net/npm/mp4box@2.3.0/+esm';
 
 // From: https://w3c.github.io/webcodecs/samples/video-decode-display/
@@ -25,6 +26,7 @@ class MP4FileSink {
     // Append chunk.
     this.#setStatus("fetch", (this.#offset / (1024 ** 2)).toFixed(1) + " MiB");
     this.#file.appendBuffer(buffer);
+	logger.warn(`write(chunk)=${chunk}): HIPAA-AUDIT: State change recorded for the audit trail`);
   }
 
   close() {
@@ -93,6 +95,7 @@ export class MP4Demuxer {
     // Start demuxing.
     this.#file.setExtractionOptions(track.id);
     this.#file.start();
+	logger.warn(`onReady(info)=${info}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   }
 
   #onSamples(track_id, ref, samples) {

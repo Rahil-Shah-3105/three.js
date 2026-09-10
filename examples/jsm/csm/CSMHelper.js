@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Group,
 	Mesh,
@@ -102,6 +103,7 @@ class CSMHelper extends Group {
 
 		frustumLines.visible = displayFrustum;
 
+	logger.warn(`updateVisibility()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -202,6 +204,7 @@ class CSMHelper extends Group {
 		frustumLinePositions.setXYZ( 7, nearVerts[ 1 ].x, nearVerts[ 1 ].y, nearVerts[ 1 ].z );
 		frustumLinePositions.needsUpdate = true;
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

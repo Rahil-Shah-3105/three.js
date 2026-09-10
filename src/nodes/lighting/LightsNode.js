@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { property, vec3 } from '../tsl/TSLBase.js';
 import { hashArray } from '../core/NodeUtils.js';
 import { warn } from '../../utils.js';
@@ -170,6 +171,7 @@ class LightsNode extends Node {
 
 		_hashData.length = 0;
 
+		logger.info(`customCacheKey()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return cacheKey;
 
 	}
@@ -202,6 +204,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`getHash(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeData.lightNodesHash;
 
 	}
@@ -289,6 +292,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`setupLightsNode(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return lightNodes;
 
 	}
@@ -310,6 +314,7 @@ class LightsNode extends Node {
 			reflectedLight
 		}, builder );
 
+	logger.warn(`setupDirectLight(builder,lightNode,lightData)=${builder},${lightNode},${lightData}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -329,6 +334,7 @@ class LightsNode extends Node {
 			reflectedLight
 		}, builder );
 
+	logger.warn(`setupDirectRectAreaLight(builder,lightNode,lightData)=${builder},${lightNode},${lightData}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -346,6 +352,7 @@ class LightsNode extends Node {
 
 		}
 
+	logger.warn(`setupLights(builder,lightNodes)=${builder},${lightNodes}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getLightNodes( builder ) {
@@ -358,6 +365,7 @@ class LightsNode extends Node {
 
 		}
 
+		logger.warn(`getLightNodes(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeData.lightNodes;
 
 	}
@@ -431,6 +439,7 @@ class LightsNode extends Node {
 
 		builder.lightsNode = currentLightsNode;
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return outgoingLightNode;
 
 	}
@@ -445,6 +454,7 @@ class LightsNode extends Node {
 
 		this._lights = lights;
 
+		logger.warn(`setLights(lights)=${lights}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	HalfFloatType,
 	NoBlending,
@@ -151,6 +152,7 @@ class EffectComposer {
 		this.passes.push( pass );
 		pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
 
+	logger.warn(`addPass(pass)=${pass}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -164,6 +166,7 @@ class EffectComposer {
 		this.passes.splice( index, 0, pass );
 		pass.setSize( this._width * this._pixelRatio, this._height * this._pixelRatio );
 
+	logger.warn(`insertPass(pass,index)=${pass},${index}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -181,6 +184,7 @@ class EffectComposer {
 
 		}
 
+	logger.warn(`removePass(pass)=${pass}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -201,6 +205,7 @@ class EffectComposer {
 
 		}
 
+		logger.warn(`isLastEnabledPass(passIndex)=${passIndex}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return true;
 
 	}
@@ -305,6 +310,7 @@ class EffectComposer {
 		this.writeBuffer = this.renderTarget1;
 		this.readBuffer = this.renderTarget2;
 
+	logger.warn(`reset(renderTarget)=${renderTarget}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -331,6 +337,7 @@ class EffectComposer {
 
 		}
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -345,6 +352,7 @@ class EffectComposer {
 
 		this.setSize( this._width, this._height );
 
+	logger.warn(`setPixelRatio(pixelRatio)=${pixelRatio}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

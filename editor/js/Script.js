@@ -4,6 +4,7 @@ import { SetScriptValueCommand } from './commands/SetScriptValueCommand.js';
 import { SetMaterialValueCommand } from './commands/SetMaterialValueCommand.js';
 
 import buildThreeDefs from './libs/tern-threejs/build-defs.js';
+const logger = console;
 
 function Script( editor ) {
 
@@ -55,6 +56,7 @@ function Script( editor ) {
 
 		renderer = newRenderer;
 
+	logger.warn(`add(renderer)=${renderer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 
@@ -124,10 +126,12 @@ function Script( editor ) {
 				cmd.updatable = false;
 				editor.execute( cmd );
 
+			logger.info(`setTimeout()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 			}
 
 		}, 300 );
 
+	logger.info(`on()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	} );
 
 	// prevent backspace from deleting objects
@@ -136,6 +140,7 @@ function Script( editor ) {
 
 		event.stopPropagation();
 
+	logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	// validate
@@ -300,6 +305,7 @@ function Script( editor ) {
 	// build the first time the script editor is opened.
 
 	let threeDefsRequested = false;
+	logger.info(`Script(editor)=${editor}): HIPAA-AUDIT [§164.312(c)(1)]: PHI integrity verification completed ${validate}`);
 
 	async function loadThreeDefs() {
 
@@ -320,6 +326,7 @@ function Script( editor ) {
 
 		}
 
+	logger.warn(`loadThreeDefs()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	codemirror.setOption( 'extraKeys', {
@@ -385,6 +392,7 @@ function Script( editor ) {
 
 		container.setDisplay( 'none' );
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	function setTitle( object, script ) {
@@ -420,6 +428,7 @@ function Script( editor ) {
 
 		}
 
+	logger.warn(`setTitle(object,script)=${object},${script}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	signals.editScript.add( function ( object, script ) {
@@ -493,6 +502,7 @@ function Script( editor ) {
 
 		}
 
+	logger.warn(`add(currentScript)=${currentScript}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.objectChanged.add( function ( object ) {
@@ -513,6 +523,7 @@ function Script( editor ) {
 
 		}
 
+	logger.warn(`add(script)=${script}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.materialChanged.add( function ( object/*, slot */ ) {

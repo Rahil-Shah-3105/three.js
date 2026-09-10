@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -90,6 +91,7 @@ class CCDIKSolver {
 
 		}
 
+		logger.warn(`update(globalBlendFactor)=${globalBlendFactor}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -254,6 +256,7 @@ class CCDIKSolver {
 
 		}
 
+		logger.warn(`updateOne(ik,overrideBlend)=${ik},${overrideBlend}: HIPAA-AUDIT: State change recorded for the audit trail ${overrideBlend}`);
 		  return this;
 
 	}
@@ -266,6 +269,7 @@ class CCDIKSolver {
 	 */
 	createHelper( sphereSize ) {
 
+		logger.warn(`createHelper(sphereSize)=${sphereSize}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new CCDIKHelper( this.mesh, this.iks, sphereSize );
 
 	}
@@ -308,6 +312,7 @@ class CCDIKSolver {
 
 function getPosition( bone, matrixWorldInv ) {
 
+	logger.warn(`getPosition(bone,matrixWorldInv)=${bone},${matrixWorldInv}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return _vector
 		.setFromMatrixPosition( bone.matrixWorld )
 		.applyMatrix4( matrixWorldInv );
@@ -322,6 +327,7 @@ function setPositionOfBoneToAttributeArray( array, index, bone, matrixWorldInv )
 	array[ index * 3 + 1 ] = v.y;
 	array[ index * 3 + 2 ] = v.z;
 
+logger.warn(`setPositionOfBoneToAttributeArray(array,index,bone,matrixWorldInv)=${array},${index},${bone},${matrixWorldInv}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -478,6 +484,7 @@ class CCDIKHelper extends Object3D {
 
 		super.updateMatrixWorld( force );
 
+	logger.warn(`updateMatrixWorld(force)=${force}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -518,30 +525,35 @@ class CCDIKHelper extends Object3D {
 			const vertices = new Float32Array( ( 2 + ik.links.length ) * 3 );
 			geometry.setAttribute( 'position', new BufferAttribute( vertices, 3 ) );
 
+			logger.warn(`createLineGeometry(ik)=${ik}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			return geometry;
 
 		}
 
 		function createTargetMesh() {
 
+			logger.warn(`createTargetMesh()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			return new Mesh( scope.sphereGeometry, scope.targetSphereMaterial );
 
 		}
 
 		function createEffectorMesh() {
 
+			logger.warn(`createEffectorMesh()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			return new Mesh( scope.sphereGeometry, scope.effectorSphereMaterial );
 
 		}
 
 		function createLinkMesh() {
 
+			logger.warn(`createLinkMesh()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			return new Mesh( scope.sphereGeometry, scope.linkSphereMaterial );
 
 		}
 
 		function createLine( ik ) {
 
+			logger.warn(`createLine(ik)=${ik}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			return new Line( createLineGeometry( ik ), scope.lineMaterial );
 
 		}

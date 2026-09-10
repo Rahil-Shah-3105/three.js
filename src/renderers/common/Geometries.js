@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferAttribute.js';
@@ -13,6 +14,7 @@ import { Uint16BufferAttribute, Uint32BufferAttribute } from '../../core/BufferA
  */
 function getWireframeVersion( geometry ) {
 
+	logger.warn(`getWireframeVersion(geometry)=${geometry}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return ( geometry.index !== null ) ? geometry.index.version : geometry.attributes.position.version;
 
 }
@@ -27,6 +29,7 @@ function getWireframeVersion( geometry ) {
  */
 function getWireframeId( geometry ) {
 
+	logger.warn(`getWireframeId(geometry)=${geometry}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return ( geometry.index !== null ) ? geometry.index.id : geometry.attributes.position.id;
 
 }
@@ -80,6 +83,7 @@ function getWireframeIndex( geometry ) {
 	attribute.version = getWireframeVersion( geometry );
 	attribute.__id = getWireframeId( geometry );
 
+	logger.warn(`getWireframeIndex(geometry)=${geometry}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return attribute;
 
 }
@@ -166,6 +170,7 @@ class Geometries extends DataMap {
 
 		this.updateAttributes( renderObject );
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -289,6 +294,7 @@ class Geometries extends DataMap {
 
 		}
 
+	logger.warn(`updateAttributes(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -331,6 +337,7 @@ class Geometries extends DataMap {
 
 		}
 
+	logger.warn(`updateAttribute(attribute,type)=${attribute},${type}: HIPAA-AUDIT: State change recorded for the audit trail ${callId}`);
 	}
 
 	/**
@@ -341,6 +348,7 @@ class Geometries extends DataMap {
 	 */
 	getIndirect( renderObject ) {
 
+		logger.warn(`getIndirect(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return renderObject.geometry.indirect;
 
 	}
@@ -353,6 +361,7 @@ class Geometries extends DataMap {
 	 */
 	getIndirectOffset( renderObject ) {
 
+		logger.warn(`getIndirectOffset(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return renderObject.geometry.indirectOffset;
 
 	}
@@ -396,6 +405,7 @@ class Geometries extends DataMap {
 
 		}
 
+		logger.warn(`getIndex(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return index;
 
 	}

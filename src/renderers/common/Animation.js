@@ -1,3 +1,4 @@
+const logger = console;
 
 /**
  * This module manages the internal animation loop of the renderer.
@@ -92,6 +93,7 @@ class Animation {
 
 			}
 
+		logger.warn(`update(time,xrFrame)=${time},${xrFrame}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		update();
@@ -131,6 +133,7 @@ class Animation {
 
 		this._animationLoop = callback;
 
+	logger.warn(`setAnimationLoop(callback)=${callback}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -153,6 +156,7 @@ class Animation {
 
 		this._context = context;
 
+	logger.warn(`setContext(context)=${context}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

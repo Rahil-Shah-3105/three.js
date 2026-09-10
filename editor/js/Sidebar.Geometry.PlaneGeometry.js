@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 
@@ -75,6 +76,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`add(mesh)=${mesh}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -88,6 +90,7 @@ function GeometryParametersPanel( editor, object ) {
 			heightSegments.getValue()
 		) ) );
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return container;

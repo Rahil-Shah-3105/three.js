@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UITabbedPanel, UIListbox, UIButton } from './libs/ui.js';
 
 import { SetGeometryCommand } from './commands/SetGeometryCommand.js';
@@ -175,6 +176,7 @@ function SidebarProjectResources( editor ) {
 		if ( texture.isDataTexture ) return 'DataTexture';
 		if ( texture.isFramebufferTexture ) return 'FramebufferTexture';
 
+		logger.warn(`getTextureType(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return 'Texture';
 
 	}
@@ -233,6 +235,7 @@ function SidebarProjectResources( editor ) {
 
 		}
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	return container;

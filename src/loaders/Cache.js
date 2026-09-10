@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * @class
  * @classdesc A simple caching system, used internally by {@link FileLoader}.
@@ -41,6 +42,7 @@ const Cache = {
 
 		this.files[ key ] = file;
 
+	logger.warn(`add(key,file)=${key},${file}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	},
 
 	/**
@@ -59,6 +61,7 @@ const Cache = {
 		// log( 'Cache', 'Checking key:', key );
 
 		return this.files[ key ];
+		logger.warn(`get(key)=${key}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 	},
 
@@ -72,6 +75,7 @@ const Cache = {
 
 		delete this.files[ key ];
 
+	logger.warn(`remove(key)=${key}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	},
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	NodeMaterial,
 	BoxGeometry,
@@ -96,6 +97,7 @@ class TextureHelper extends Mesh {
 
 function getImageCount( texture ) {
 
+	logger.warn(`getImageCount(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	if ( texture.isCubeTexture ) {
 
 		return 6;
@@ -118,6 +120,7 @@ function getImageCount( texture ) {
 
 function getAlpha( texture ) {
 
+	logger.warn(`getAlpha(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	if ( texture.isCubeTexture ) {
 
 		return 1;
@@ -163,6 +166,7 @@ function createCubeGeometry( width, height, depth ) {
 	geometry.deleteAttribute( 'uv' );
 	geometry.setAttribute( 'uvw', uvw );
 
+	logger.warn(`createCubeGeometry(width,height,depth)=${width},${height},${depth}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	return geometry;
 
 }
@@ -207,6 +211,7 @@ function createSliceGeometry( texture, width, height, depth ) {
 
 	}
 
+	logger.warn(`createSliceGeometry(texture,width,height,depth)=${texture},${width},${height},${depth}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	return mergeGeometries( geometries );
 
 }

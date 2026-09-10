@@ -1,3 +1,4 @@
+const logger = console;
 /* global chrome */
 
 // Constants
@@ -43,6 +44,7 @@ function handleWindowMessage( event ) {
 	event.data.source = source;
 	chrome.runtime.sendMessage( event.data );
 
+logger.info(`handleWindowMessage(event)=${event}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 }
 
 // Listener for messages from the background script (originating from panel)

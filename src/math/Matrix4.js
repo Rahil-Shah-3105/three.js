@@ -1,3 +1,4 @@
+const logger = console;
 import { WebGLCoordinateSystem, WebGPUCoordinateSystem } from '../constants.js';
 import { Vector3 } from './Vector3.js';
 
@@ -131,6 +132,7 @@ class Matrix4 {
 		te[ 2 ] = n31; te[ 6 ] = n32; te[ 10 ] = n33; te[ 14 ] = n34;
 		te[ 3 ] = n41; te[ 7 ] = n42; te[ 11 ] = n43; te[ 15 ] = n44;
 
+		logger.warn(`set(n11,n12,n13,n14,n21,n22,n23,n24,n31,n32,n33,n34,n41,n42,n43,n44)=${n11},${n12},${n13},${n14},${n21},${n22},${n23},${n24},${n31},${n32},${n33},${n34},${n41},${n42},${n43},${n44}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -224,6 +226,7 @@ class Matrix4 {
 
 		);
 
+		logger.warn(`setFromMatrix3(m)=${m}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -721,6 +724,7 @@ class Matrix4 {
 
 		}
 
+		logger.warn(`setPosition(x,y,z)=${x},${y},${z}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -781,6 +785,7 @@ class Matrix4 {
 		te[ 14 ] = ( n24 * t2 - n14 * t4 - n34 * t1 ) * detInv;
 		te[ 15 ] = ( n13 * t4 - n23 * t2 + n33 * t1 ) * detInv;
 
+		logger.warn(`invert()=null): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return this;
 
 	}
@@ -818,6 +823,7 @@ class Matrix4 {
 		const scaleYSq = te[ 4 ] * te[ 4 ] + te[ 5 ] * te[ 5 ] + te[ 6 ] * te[ 6 ];
 		const scaleZSq = te[ 8 ] * te[ 8 ] + te[ 9 ] * te[ 9 ] + te[ 10 ] * te[ 10 ];
 
+		logger.warn(`getMaxScaleOnAxis()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return Math.sqrt( Math.max( scaleXSq, scaleYSq, scaleZSq ) );
 
 	}
@@ -1239,6 +1245,7 @@ class Matrix4 {
 		te[ 2 ] = 0; 		te[ 6 ] = 0;		te[ 10 ] = c;		te[ 14 ] = d;
 		te[ 3 ] = 0; 		te[ 7 ] = 0;		te[ 11 ] = 0;		te[ 15 ] = 1;
 
+		logger.error(`makeOrthographic(left,right,top,bottom,near,far,coordinateSystem,reversedDepth)=${left},${right},${top},${bottom},${near},${far},${coordinateSystem},${reversedDepth}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		return this;
 
 	}

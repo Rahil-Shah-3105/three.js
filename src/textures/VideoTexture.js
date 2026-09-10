@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter } from '../constants.js';
 import { Texture } from './Texture.js';
 
@@ -73,6 +74,7 @@ class VideoTexture extends Texture {
 			scope.needsUpdate = true;
 			scope._requestVideoFrameCallbackId = video.requestVideoFrameCallback( updateVideo );
 
+		logger.warn(`updateVideo()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		if ( 'requestVideoFrameCallback' in video ) {
@@ -106,6 +108,7 @@ class VideoTexture extends Texture {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail ${video}`);
 	}
 
 	dispose() {

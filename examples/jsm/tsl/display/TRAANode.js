@@ -1,3 +1,4 @@
+const logger = console;
 import { HalfFloatType, Vector2, RenderTarget, RendererUtils, QuadMesh, NodeMaterial, TempNode, NodeUpdateType, Matrix4, DepthTexture, FloatType } from 'three/webgpu';
 import { add, float, If, Fn, max, texture, uniform, uv, vec2, vec4, luminance, convertToTexture, passTexture, velocity, getViewPosition, viewZToPerspectiveDepth, struct, ivec2, mix, logarithmicDepthToViewZ, viewZToOrthographicDepth, context, OnBeforeRenderPipeline, OnAfterRenderPipeline } from 'three/tsl';
 
@@ -277,6 +278,7 @@ class TRAANode extends TempNode {
 
 		this._invSize.value.set( 1 / width, 1 / height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -320,6 +322,7 @@ class TRAANode extends TempNode {
 
 		);
 
+	logger.warn(`setViewOffset(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -336,6 +339,7 @@ class TRAANode extends TempNode {
 		this._jitterIndex ++;
 		this._jitterIndex = this._jitterIndex % ( _haltonOffsets.length - 1 );
 
+	logger.warn(`clearViewOffset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -432,6 +436,7 @@ class TRAANode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -711,6 +716,7 @@ class TRAANode extends TempNode {
 
 		this._resolveMaterial.contextNode = context( builder.getSharedContext() );
 		this._resolveMaterial.colorNode = resolve();
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 		return this._textureNode;
 

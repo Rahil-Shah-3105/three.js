@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MOUSE,
@@ -462,6 +463,7 @@ class OrbitControls extends Controls {
 
 		this.update();
 
+	logger.warn(`constructor(object,domElement)=${object},${domElement}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 	}
 
 	/**
@@ -541,6 +543,7 @@ class OrbitControls extends Controls {
 	 */
 	getPolarAngle() {
 
+		logger.warn(`getPolarAngle()=null): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return this._spherical.phi;
 
 	}
@@ -578,6 +581,7 @@ class OrbitControls extends Controls {
 		domElement.addEventListener( 'keydown', this._onKeyDown );
 		this._domElementKeyEvents = domElement;
 
+	logger.warn(`listenToKeyEvents(domElement)=${domElement}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -592,6 +596,7 @@ class OrbitControls extends Controls {
 
 		}
 
+	logger.warn(`stopListenToKeyEvents()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -603,6 +608,7 @@ class OrbitControls extends Controls {
 		this.position0.copy( this.object.position );
 		this.zoom0 = this.object.zoom;
 
+	logger.warn(`saveState()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -622,6 +628,7 @@ class OrbitControls extends Controls {
 
 		this.state = _STATE.NONE;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -916,6 +923,7 @@ class OrbitControls extends Controls {
 
 		}
 
+		logger.warn(`update(deltaTime)=${deltaTime}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return false;
 
 	}

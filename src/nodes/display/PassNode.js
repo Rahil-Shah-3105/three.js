@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { default as TextureNode/*, texture*/ } from '../accessors/TextureNode.js';
 import { NodeUpdateType } from '../core/constants.js';
 import { context } from '../tsl/TSLBase.js';
@@ -62,6 +63,7 @@ class PassTextureNode extends TextureNode {
 		const properties = builder.getNodeProperties( this );
 		properties.passNode = this.passNode;
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}
@@ -135,6 +137,7 @@ class PassMultipleTextureNode extends PassTextureNode {
 
 		this.value = this.previousTexture ? this.passNode.getPreviousTexture( this.textureName ) : this.passNode.getTexture( this.textureName );
 
+	logger.warn(`updateTexture()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -498,6 +501,7 @@ class PassNode extends TempNode {
 
 		this._resolutionScale = resolutionScale;
 
+		logger.warn(`setResolutionScale(resolutionScale)=${resolutionScale}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -525,6 +529,7 @@ class PassNode extends TempNode {
 
 		warn( 'PassNode: .setResolution() is deprecated. Use .setResolutionScale() instead.' );
 
+		logger.warn(`setResolution(resolution)=${resolution}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.setResolutionScale( resolution );
 
 	}
@@ -553,6 +558,7 @@ class PassNode extends TempNode {
 
 		this._layers = layers;
 
+		logger.warn(`setLayers(layers)=${layers}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -578,6 +584,7 @@ class PassNode extends TempNode {
 
 		this._mrt = mrt;
 
+		logger.warn(`setMRT(mrt)=${mrt}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -622,6 +629,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getTexture(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -644,6 +652,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getPreviousTexture(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -692,6 +701,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getTextureNode(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return textureNode;
 
 	}
@@ -716,6 +726,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getPreviousTextureNode(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return textureNode;
 
 	}
@@ -739,6 +750,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getViewZNode(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return viewZNode;
 
 	}
@@ -765,6 +777,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`getLinearDepthNode(name)=${name}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return linearDepthNode;
 
 	}
@@ -793,6 +806,7 @@ class PassNode extends TempNode {
 		renderer.setRenderTarget( currentRenderTarget );
 		renderer.setMRT( currentMRT );
 
+	logger.warn(`compileAsync(renderer)=${renderer}): HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	setup( { renderer } ) {
@@ -807,6 +821,7 @@ class PassNode extends TempNode {
 
 		}
 
+		logger.warn(`setup()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.scope === PassNode.COLOR ? this.getTextureNode() : this.getLinearDepthNode();
 
 	}
@@ -924,6 +939,7 @@ class PassNode extends TempNode {
 
 		camera.layers.mask = currentMask;
 
+	logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail ${currentOverrideMaterial}`);
 	}
 
 	/**
@@ -963,6 +979,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -998,6 +1015,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setScissor(x,y,width,height)=${x},${y},${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -1032,6 +1050,7 @@ class PassNode extends TempNode {
 
 		}
 
+	logger.warn(`setViewport(x,y,width,height)=${x},${y},${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

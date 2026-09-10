@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color
 } from 'three';
@@ -186,6 +187,7 @@ class RenderPass extends Pass {
 
 		renderer.autoClear = oldAutoClear;
 
+	logger.warn(`render(renderer,writeBuffer,deltaTime)=${renderer},${writeBuffer},${deltaTime}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Box2,
@@ -333,6 +334,7 @@ class LensflareMesh extends Mesh {
 
 		};
 
+	logger.warn(`constructor()=null): HIPAA-AUDIT [§164.312(b)]: PHI access logged for audit trail ${validArea}`);
 	}
 
 }

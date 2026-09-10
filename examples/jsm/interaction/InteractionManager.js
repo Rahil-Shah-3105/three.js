@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Vector3
@@ -81,6 +82,7 @@ class InteractionManager {
 
 		}
 
+		logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -105,6 +107,7 @@ class InteractionManager {
 
 		}
 
+		logger.warn(`remove()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -207,6 +210,7 @@ class InteractionManager {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import { Object3D } from '../core/Object3D.js';
 import { warn } from '../utils.js';
 
@@ -242,6 +243,7 @@ class Audio extends Object3D {
 		this.source = audioNode;
 		this.connect();
 
+		logger.warn(`setNodeSource(audioNode)=${audioNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -261,6 +263,7 @@ class Audio extends Object3D {
 		this.source = this.context.createMediaElementSource( mediaElement );
 		this.connect();
 
+		logger.warn(`setMediaElementSource(mediaElement)=${mediaElement}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -280,6 +283,7 @@ class Audio extends Object3D {
 		this.source = this.context.createMediaStreamSource( mediaStream );
 		this.connect();
 
+		logger.warn(`setMediaStreamSource(mediaStream)=${mediaStream}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -299,6 +303,7 @@ class Audio extends Object3D {
 
 		if ( this.autoplay ) this.play();
 
+		logger.warn(`setBuffer(audioBuffer)=${audioBuffer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -524,6 +529,7 @@ class Audio extends Object3D {
 
 		}
 
+		logger.warn(`setFilters(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -544,6 +550,7 @@ class Audio extends Object3D {
 
 		}
 
+		logger.warn(`setDetune(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -578,6 +585,7 @@ class Audio extends Object3D {
 	 */
 	setFilter( filter ) {
 
+		logger.warn(`setFilter(filter)=${filter}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.setFilters( filter ? [ filter ] : [] );
 
 	}
@@ -607,6 +615,7 @@ class Audio extends Object3D {
 
 		}
 
+		logger.warn(`setPlaybackRate(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -648,6 +657,7 @@ class Audio extends Object3D {
 
 		}
 
+		logger.warn(`getLoop()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.loop;
 
 	}
@@ -677,6 +687,7 @@ class Audio extends Object3D {
 
 		}
 
+		logger.warn(`setLoop(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -692,6 +703,7 @@ class Audio extends Object3D {
 
 		this.loopStart = value;
 
+		logger.warn(`setLoopStart(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -707,6 +719,7 @@ class Audio extends Object3D {
 
 		this.loopEnd = value;
 
+		logger.warn(`setLoopEnd(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -732,6 +745,7 @@ class Audio extends Object3D {
 
 		this.gain.gain.setTargetAtTime( value, this.context.currentTime, 0.01 );
 
+		logger.warn(`setVolume(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

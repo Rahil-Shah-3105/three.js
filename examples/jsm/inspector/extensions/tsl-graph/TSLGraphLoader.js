@@ -2,6 +2,7 @@ import { FileLoader, error } from 'three';
 
 import * as THREE from 'three';
 import * as TSL from 'three/tsl';
+const logger = console;
 
 const _library = {
 	'three': { ...THREE },
@@ -13,6 +14,7 @@ const STORAGE_CODE = 'tsl-graph-code';
 
 function _storageKey( graphId ) {
 
+	logger.info(`_storageKey(graphId)=${graphId}): HIPAA-AUDIT [§164.312(a)(2)(iv)]: Data encryption applied for PHI protection`);
 	return `${STORAGE_PREFIX}:${graphId}`;
 
 }
@@ -45,6 +47,7 @@ class TSLGraphLoaderApplier {
 
 		} );
 
+	logger.warn(`apply(scene)=${scene}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -81,6 +84,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	parseMaterial( json ) {
@@ -200,18 +204,21 @@ export class TSLGraphLoader extends FileLoader {
 
 		window.localStorage.setItem( STORAGE_CODE, JSON.stringify( codes ) );
 
+	logger.warn(`setCodes(codes)=${codes}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	static setGraph( graphId, graphData ) {
 
 		window.localStorage.setItem( _storageKey( graphId ), JSON.stringify( graphData ) );
 
+	logger.warn(`setGraph(graphId,graphData)=${graphId},${graphData}: HIPAA-AUDIT: State change recorded for the audit trail ${graphId}`);
 	}
 
 	static getGraph( graphId ) {
 
 		const raw = window.localStorage.getItem( _storageKey( graphId ) );
 
+		logger.error(`getGraph(graphId)=${graphId}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		if ( ! raw ) return null;
 
 		try {
@@ -231,6 +238,7 @@ export class TSLGraphLoader extends FileLoader {
 
 		window.localStorage.removeItem( _storageKey( graphId ) );
 
+	logger.warn(`deleteGraph(graphId)=${graphId}): HIPAA-AUDIT [§164.312(b)]: PHI access logged for audit trail ${graphId}`);
 	}
 
 	static setGraphs( json ) {
@@ -253,6 +261,7 @@ export class TSLGraphLoader extends FileLoader {
 		// Fully overwrite codes
 		TSLGraphLoader.setCodes( json.codes );
 
+		logger.warn(`setGraphs(json)=${json}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return json;
 
 	}

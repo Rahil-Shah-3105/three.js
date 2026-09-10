@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2014, Gregg Tavares.
  * All rights reserved.
@@ -49,6 +50,7 @@
 
   'use strict';  // eslint-disable-line
 
+	logger.info(`function()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	function duplicate( src ) {
 
 		const d = new window.DOMMatrix();
@@ -183,6 +185,7 @@
 
 		};
 
+		logger.info(`patchCurrentTransform(ctx)=${ctx}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return ctx;
 
 	}

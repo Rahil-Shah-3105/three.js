@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createPipelineLayout()`.
  *
@@ -32,6 +33,7 @@ class GPUPipelineLayoutDescriptor {
 		this.label = '';
 		this.bindGroupLayouts = null;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

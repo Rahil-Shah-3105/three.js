@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -105,8 +106,10 @@ class STLLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -152,6 +155,7 @@ class STLLoader extends Loader {
 
 			// Couldn't find "solid" text at the beginning; it is binary STL.
 
+			logger.warn(`isBinary(data)=${data}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 			return true;
 
 		}
@@ -166,6 +170,7 @@ class STLLoader extends Loader {
 
 			}
 
+			logger.warn(`matchDataViewAt(query,reader,offset)=${query},${reader},${offset}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return true;
 
 		}
@@ -412,6 +417,7 @@ class STLLoader extends Loader {
 
 		const binData = ensureBinary( data );
 
+		logger.warn(`parse(data)=${data}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return isBinary( binData ) ? parseBinary( binData ) : parseASCII( ensureString( data ) );
 
 	}

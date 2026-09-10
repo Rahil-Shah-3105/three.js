@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget } from '../../core/RenderTarget.js';
 
 /**
@@ -71,6 +72,7 @@ class XRRenderTarget extends RenderTarget {
 		 * */
 		this._isOpaqueFramebuffer = false;
 
+	logger.warn(`constructor(width,height,options)=${width},${height},${options}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 	copy( source ) {

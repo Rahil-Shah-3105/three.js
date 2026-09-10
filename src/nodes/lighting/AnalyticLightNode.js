@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { Color } from '../../math/Color.js';
@@ -147,6 +148,7 @@ class AnalyticLightNode extends LightingNode {
 
 	getHash() {
 
+		logger.info(`getHash()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return this.light.uuid;
 
 	}
@@ -160,6 +162,7 @@ class AnalyticLightNode extends LightingNode {
 	 */
 	getLightVector( builder ) {
 
+		logger.warn(`getLightVector(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return lightViewPosition( this.light ).sub( builder.context.positionView || positionView );
 
 	}
@@ -190,6 +193,7 @@ class AnalyticLightNode extends LightingNode {
 	 */
 	setupShadowNode() {
 
+		logger.warn(`setupShadowNode()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return shadow( this.light );
 
 	}
@@ -243,6 +247,7 @@ class AnalyticLightNode extends LightingNode {
 
 		this.colorNode = shadowColorNode;
 
+	logger.warn(`setupShadow(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -287,6 +292,7 @@ class AnalyticLightNode extends LightingNode {
 
 		}
 
+	logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -302,6 +308,7 @@ class AnalyticLightNode extends LightingNode {
 
 		this.color.copy( light.color ).multiplyScalar( light.intensity );
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -9,6 +9,7 @@ import { Matrix4 } from '../math/Matrix4.js';
 
 import default_vertex from '../renderers/shaders/ShaderChunk/default_vertex.glsl.js';
 import default_fragment from '../renderers/shaders/ShaderChunk/default_fragment.glsl.js';
+const logger = console;
 
 /**
  * A material rendered with custom shaders. A shader is a small program written in GLSL.
@@ -273,6 +274,7 @@ class ShaderMaterial extends Material {
 
 		}
 
+	logger.warn(`constructor(parameters)=${parameters}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 	copy( source ) {

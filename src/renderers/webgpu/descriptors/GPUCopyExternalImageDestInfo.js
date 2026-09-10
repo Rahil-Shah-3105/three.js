@@ -1,4 +1,5 @@
 import GPUTexelCopyTextureInfo from './GPUTexelCopyTextureInfo.js';
+const logger = console;
 
 /**
  * Reusable descriptor for `GPUCopyExternalImageDestInfo`, the destination
@@ -40,6 +41,7 @@ class GPUCopyExternalImageDestInfo extends GPUTexelCopyTextureInfo {
 		this.colorSpace = 'srgb';
 		this.premultipliedAlpha = false;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

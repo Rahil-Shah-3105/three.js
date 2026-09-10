@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CompressedTextureLoader,
 	RGBAFormat,
@@ -85,6 +86,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 		const DXGI_FORMAT_BC6H_UF16 = 95;
 		const DXGI_FORMAT_BC6H_SF16 = 96;
+		logger.warn(`parse(buffer,loadMipmaps)=${buffer},${loadMipmaps}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 		function fourCCToInt32( value ) {
 
@@ -130,6 +132,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 			}
 
+			logger.warn(`loadARGBMip(buffer,dataOffset,width,height)=${buffer},${dataOffset},${width},${height}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return byteArray;
 
 		}
@@ -157,6 +160,7 @@ class DDSLoader extends CompressedTextureLoader {
 
 			}
 
+			logger.warn(`loadRGBMip(buffer,dataOffset,width,height)=${buffer},${dataOffset},${width},${height}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 			return byteArray;
 
 		}

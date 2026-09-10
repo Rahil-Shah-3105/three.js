@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DynamicDrawUsage,
 	SphereGeometry,
@@ -133,6 +134,7 @@ class XRHandPrimitiveModel {
 		this.handMesh.count = count;
 		this.handMesh.instanceMatrix.needsUpdate = true;
 
+	logger.warn(`updateMesh()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

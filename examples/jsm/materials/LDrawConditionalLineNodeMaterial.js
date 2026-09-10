@@ -1,3 +1,4 @@
+const logger = console;
 import { Color, NodeMaterial } from 'three/webgpu';
 import { attribute, cameraProjectionMatrix, dot, float, Fn, modelViewMatrix, modelViewProjection, normalize, positionGeometry, sign, uniform, varyingProperty, vec2, vec4 } from 'three/tsl';
 
@@ -110,6 +111,7 @@ class LDrawConditionalLineMaterial extends NodeMaterial {
 
 					this._opacityUniform.value = value;
 
+				logger.warn(`set(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 				}
 			},
 

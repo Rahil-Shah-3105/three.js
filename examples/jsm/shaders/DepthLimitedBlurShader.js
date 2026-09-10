@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2
 } from 'three';
@@ -145,6 +146,7 @@ const BlurShaderUtils = {
 
 		}
 
+		logger.warn(`createSampleWeights(kernelRadius,stdDev)=${kernelRadius},${stdDev}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return weights;
 
 	},
@@ -159,6 +161,7 @@ const BlurShaderUtils = {
 
 		}
 
+		logger.warn(`createSampleOffsets(kernelRadius,uvIncrement)=${kernelRadius},${uvIncrement}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return offsets;
 
 	},

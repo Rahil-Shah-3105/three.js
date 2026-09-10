@@ -2,6 +2,7 @@ import DataMap from './DataMap.js';
 import RenderObjectPipeline from './RenderObjectPipeline.js';
 import ComputePipeline from './ComputePipeline.js';
 import ProgrammableStage from './ProgrammableStage.js';
+const logger = console;
 
 /**
  * This renderer module manages the pipelines of the renderer.
@@ -147,6 +148,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.warn(`getForCompute(computeNode,bindings,promises)=${computeNode},${bindings},${promises}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return data.pipeline;
 
 	}
@@ -242,6 +244,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.warn(`getForRender(renderObject,promises)=${renderObject},${promises}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return data.pipeline;
 
 	}
@@ -262,6 +265,7 @@ class Pipelines extends DataMap {
 
 		const pipelineData = this.backend.get( pipeline );
 
+		logger.warn(`isReady(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return pipelineData.pipeline !== undefined && pipelineData.pipeline !== null;
 
 	}
@@ -304,6 +308,7 @@ class Pipelines extends DataMap {
 
 		}
 
+		logger.warn(`delete(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.delete( object );
 
 	}
@@ -333,6 +338,7 @@ class Pipelines extends DataMap {
 
 		this.getForRender( renderObject );
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTexture,
 	FileLoader,
@@ -163,6 +164,7 @@ class IESLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -238,6 +240,7 @@ function IESLamp( text ) {
 
 		}
 
+	logger.warn(`readArray(count,array)=${count},${array}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function readTilt() {
@@ -255,6 +258,7 @@ function IESLamp( text ) {
 		readArray( _self.tiltData.numAngles, _self.tiltData.angles );
 		readArray( _self.tiltData.numAngles, _self.tiltData.mulFactors );
 
+	logger.warn(`readTilt()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function readLampValues() {
@@ -273,6 +277,7 @@ function IESLamp( text ) {
 		_self.length = Number( values[ 8 ] );
 		_self.height = Number( values[ 9 ] );
 
+	logger.warn(`readLampValues()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function readLampFactors() {
@@ -284,6 +289,7 @@ function IESLamp( text ) {
 		_self.blpFactor = Number( values[ 1 ] );
 		_self.inputWatts = Number( values[ 2 ] );
 
+	logger.warn(`readLampFactors()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	while ( true ) {

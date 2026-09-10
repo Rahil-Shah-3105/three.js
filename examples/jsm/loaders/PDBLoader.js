@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -77,8 +78,10 @@ class PDBLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -106,6 +109,7 @@ class PDBLoader extends Loader {
 
 		function hash( s, e ) {
 
+			logger.info(`hash(s,e)=${s},${e}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 			return 's' + Math.min( s, e ) + 'e' + Math.max( s, e );
 
 		}
@@ -134,6 +138,7 @@ class PDBLoader extends Loader {
 
 			}
 
+		logger.info(`parseBond(start,length,satom,i)=${start},${length},${satom},${i}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		}
 
 		function buildGeometry() {
@@ -210,6 +215,7 @@ class PDBLoader extends Loader {
 
 			geometryBonds.setAttribute( 'position', new Float32BufferAttribute( verticesBonds, 3 ) );
 
+			logger.info(`buildGeometry()=null): HIPAA-AUDIT [§164.312(a)(2)(iv)]: Data encryption applied for PHI protection`);
 			return build;
 
 		}

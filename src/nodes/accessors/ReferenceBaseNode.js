@@ -3,6 +3,7 @@ import { NodeUpdateType } from '../core/constants.js';
 import { uniform } from '../core/UniformNode.js';
 import { nodeObject } from '../tsl/TSLCore.js';
 import ReferenceElementNode from './ReferenceElementNode.js';
+const logger = console;
 
 // TODO: Avoid duplicated code and use only ReferenceBaseNode or ReferenceNode
 
@@ -117,6 +118,7 @@ class ReferenceBaseNode extends Node {
 
 		this.group = group;
 
+		logger.warn(`setGroup(group)=${group}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -152,6 +154,7 @@ class ReferenceBaseNode extends Node {
 
 		this.node = node;
 
+	logger.warn(`setNodeType(uniformType)=${uniformType}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -192,6 +195,7 @@ class ReferenceBaseNode extends Node {
 
 		}
 
+		logger.warn(`getValueFromReference(object)=${object}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -207,6 +211,7 @@ class ReferenceBaseNode extends Node {
 
 		this.reference = this.object !== null ? this.object : state.object;
 
+		logger.warn(`updateReference(state)=${state}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.reference;
 
 	}
@@ -220,6 +225,7 @@ class ReferenceBaseNode extends Node {
 
 		this.updateValue();
 
+		logger.warn(`setup()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.node;
 
 	}
@@ -233,6 +239,7 @@ class ReferenceBaseNode extends Node {
 
 		this.updateValue();
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,4 +1,5 @@
 import LightingNode from './LightingNode.js';
+const logger = console;
 import { cubeMapNode } from '../utils/CubeMapNode.js';
 
 /**
@@ -42,6 +43,7 @@ class BasicEnvironmentNode extends LightingNode {
 
 		builder.context.environment = cubeMapNode( this.envNode );
 
+	logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,6 +1,7 @@
 import Node from '../core/Node.js';
 import { NodeUpdateType } from '../core/constants.js';
 import UniformNode from '../core/UniformNode.js';
+const logger = console;
 import { nodeProxy } from '../tsl/TSLBase.js';
 import { Vector3 } from '../../math/Vector3.js';
 import { Sphere } from '../../math/Sphere.js';
@@ -149,6 +150,7 @@ class Object3DNode extends Node {
 
 		}
 
+	logger.warn(`update(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

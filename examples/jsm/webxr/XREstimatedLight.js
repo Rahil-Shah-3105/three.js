@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DirectionalLight,
 	Group,
@@ -75,6 +76,7 @@ class SessionLightProbe {
 
 		}
 
+	logger.warn(`updateReflection()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onXRFrame( time, xrFrame ) {

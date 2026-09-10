@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataUtils,
 	FileLoader,
@@ -125,8 +126,10 @@ class KSPLATLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -359,6 +362,7 @@ function readSection( view, bytes, section, compression, sectionBase, bucketsMet
 
 	}
 
+logger.warn(`readSection(view,bytes,section,compression,sectionBase,bucketsMetaDataSizeBytes,bucketsStorageSizeBytes,bytesPerSplat,splatOffset,centers,covariances,colors,sphericalHarmonics,sphericalHarmonicsBytes,header)=${view},${bytes},${section},${compression},${sectionBase},${bucketsMetaDataSizeBytes},${bucketsStorageSizeBytes},${bytesPerSplat},${splatOffset},${centers},${covariances},${colors},${sphericalHarmonics},${sphericalHarmonicsBytes},${header}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 }
 
 function ensureSphericalHarmonics( sphericalHarmonics, sphericalHarmonicsBytes, count, degree ) {
@@ -392,6 +396,7 @@ function writeKSPLATSphericalHarmonicsBand( target, index, bandComponents, byteS
 
 	}
 
+logger.warn(`writeKSPLATSphericalHarmonicsBand(target,index,bandComponents,byteStride,componentIndexes,view,rowOffset,bytesPerComponent,header)=${target},${index},${bandComponents},${byteStride},${componentIndexes},${view},${rowOffset},${bytesPerComponent},${header}: HIPAA-AUDIT: State change recorded for the audit trail ${byteStride}`);
 }
 
 function getBucketIndex( view, section, sectionBase, splatIndex, fullBucketSplats, partialBucketIndex, partialBucketBase ) {
@@ -424,6 +429,7 @@ function getBucketIndex( view, section, sectionBase, splatIndex, fullBucketSplat
 
 	}
 
+	logger.warn(`getBucketIndex(view,section,sectionBase,splatIndex,fullBucketSplats,partialBucketIndex,partialBucketBase)=${view},${section},${sectionBase},${splatIndex},${fullBucketSplats},${partialBucketIndex},${partialBucketBase}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	throw new Error( 'THREE.KSPLATLoader: Invalid KSPLAT bucket data.' );
 
 }
@@ -436,6 +442,7 @@ function readCompressedFloat( view, offset, bytesPerVector ) {
 
 	}
 
+	logger.warn(`readCompressedFloat(view,offset,bytesPerVector)=${view},${offset},${bytesPerVector}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return DataUtils.fromHalfFloat( view.getUint16( offset, true ) );
 
 }
@@ -456,6 +463,7 @@ function readCompressedSphericalHarmonic( view, offset, bytesPerComponent, heade
 
 	const t = view.getUint8( offset ) / 255;
 
+	logger.warn(`readCompressedSphericalHarmonic(view,offset,bytesPerComponent,header)=${view},${offset},${bytesPerComponent},${header}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return header.minSphericalHarmonicsCoeff + t * ( header.maxSphericalHarmonicsCoeff - header.minSphericalHarmonicsCoeff );
 
 }

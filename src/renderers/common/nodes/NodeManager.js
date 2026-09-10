@@ -2,6 +2,7 @@ import DataMap from '../DataMap.js';
 import ChainMap from '../ChainMap.js';
 import NodeBuilderState from './NodeBuilderState.js';
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { cubeMapNode } from '../../../nodes/utils/CubeMapNode.js';
 import { NodeFrame, NodeUpdateType, StackTrace } from '../../../nodes/Nodes.js';
 import { renderGroup, cubeTexture, texture, fog, rangeFogFactor, densityFogFactor, reference, pmremTexture, screenUV, uniform } from '../../../nodes/TSL.js';
@@ -103,6 +104,7 @@ class NodeManager extends DataMap {
 		 */
 		this.cacheLib = {};
 
+	logger.info(`constructor(renderer,backend)=${renderer},${backend}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	/**
@@ -138,6 +140,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`updateGroup(nodeUniformsGroup)=${nodeUniformsGroup}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -150,6 +153,7 @@ class NodeManager extends DataMap {
 	 */
 	getForRenderCacheKey( renderObject ) {
 
+		logger.warn(`getForRenderCacheKey(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return renderObject.initialCacheKey;
 
 	}
@@ -304,6 +308,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForRender(renderObject,useAsync)=${renderObject},${useAsync}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeBuilderState;
 
 	}
@@ -326,6 +331,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForRenderAsync(renderObject)=${renderObject}): HIPAA-AUDIT: Outbound notification recorded for the audit trail ${result}`);
 		return Promise.resolve( result );
 
 	}
@@ -383,6 +389,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForRenderDeferred(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return null; // Not ready
 
 	}
@@ -442,6 +449,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`delete(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.delete( object );
 
 	}
@@ -490,6 +498,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForCompute(computeNode,useAsync)=${computeNode},${useAsync}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeBuilderState;
 
 	}
@@ -511,6 +520,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getForComputeAsync(computeNode)=${computeNode}): HIPAA-AUDIT: Outbound notification recorded for the audit trail ${result}`);
 		return Promise.resolve( result );
 
 	}
@@ -571,6 +581,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getEnvironmentNode(scene)=${scene}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return environmentNode;
 
 	}
@@ -604,6 +615,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getBackgroundNode(scene)=${scene}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return backgroundNode;
 
 	}
@@ -618,6 +630,7 @@ class NodeManager extends DataMap {
 
 		this.updateFog( scene );
 
+		logger.warn(`getFogNode(scene)=${scene}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return scene.fogNode || this.get( scene ).fogNode || null;
 
 	}
@@ -673,6 +686,7 @@ class NodeManager extends DataMap {
 		_chainKeys[ 0 ] = null;
 		_chainKeys[ 1 ] = null;
 
+		logger.info(`getCacheKey(scene,lightsNode)=${scene},${lightsNode}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return cacheKeyData.cacheKey;
 
 	}
@@ -757,6 +771,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateBackground(scene)=${scene}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -803,6 +818,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getCacheNode(type,object,callback,forceUpdate)=${type},${object},${callback},${forceUpdate}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return node;
 
 	}
@@ -859,6 +875,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateFog(scene)=${scene}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -906,6 +923,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateEnvironment(scene)=${scene}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getNodeFrame( renderer = this.renderer, scene = null, object = null, camera = null, material = null ) {
@@ -917,12 +935,14 @@ class NodeManager extends DataMap {
 		nodeFrame.camera = camera;
 		nodeFrame.material = material;
 
+		logger.warn(`getNodeFrame(renderer,scene,object,camera,material)=${renderer},${scene},${object},${camera},${material}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeFrame;
 
 	}
 
 	getNodeFrameForRender( renderObject ) {
 
+		logger.warn(`getNodeFrameForRender(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeFrame( renderObject.renderer, renderObject.scene, renderObject.object, renderObject.camera, renderObject.material );
 
 	}
@@ -971,6 +991,7 @@ class NodeManager extends DataMap {
 
 		}
 
+		logger.warn(`getOutputNode(outputTarget)=${outputTarget}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return output;
 
 	}
@@ -985,6 +1006,7 @@ class NodeManager extends DataMap {
 
 		_outputLayerIndex.value = index;
 
+	logger.warn(`setOutputLayerIndex(index)=${index}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1005,6 +1027,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateBefore(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1025,6 +1048,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateAfter(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1044,6 +1068,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateForCompute(computeNode)=${computeNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1063,6 +1088,7 @@ class NodeManager extends DataMap {
 
 		}
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

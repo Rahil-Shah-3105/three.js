@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	AnimationMixer,
@@ -50,6 +51,7 @@ class MorphAnimMesh extends Mesh {
 
 		this.mixer.timeScale = 1.0;
 
+	logger.warn(`setDirectionForward()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -59,6 +61,7 @@ class MorphAnimMesh extends Mesh {
 
 		this.mixer.timeScale = - 1.0;
 
+	logger.warn(`setDirectionBackward()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -102,6 +105,7 @@ class MorphAnimMesh extends Mesh {
 
 		this.mixer.update( delta );
 
+	logger.warn(`updateAnimation(delta)=${delta}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	copy( source, recursive ) {

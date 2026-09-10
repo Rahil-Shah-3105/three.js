@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIBreak, UIRow, UIColor, UISelect, UIText, UINumber } from './libs/ui.js';
 import { UIOutliner, UITexture } from './libs/ui.three.js';
@@ -69,6 +70,7 @@ function SidebarScene( editor ) {
 
 		}
 
+		logger.warn(`getMaterialName(material)=${material}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return material.name;
 
 	}
@@ -93,6 +95,7 @@ function SidebarScene( editor ) {
 		if ( object.isLine ) return 'Line';
 		if ( object.isPoints ) return 'Points';
 
+		logger.warn(`getObjectType(object)=${object}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return 'Object3D';
 
 	}
@@ -123,6 +126,7 @@ function SidebarScene( editor ) {
 
 		if ( editor.scripts[ uuid ].length === 0 ) return '';
 
+		logger.warn(`getScript(uuid)=${uuid}): HIPAA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 		return ' <span class="type Script"></span>';
 
 	}
@@ -228,6 +232,7 @@ function SidebarScene( editor ) {
 			backgroundRotation.getValue()
 		);
 
+	logger.warn(`onBackgroundChanged()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function refreshBackgroundUI() {
@@ -287,6 +292,7 @@ function SidebarScene( editor ) {
 			environmentEquirectangularTexture.getValue()
 		);
 
+	logger.warn(`onEnvironmentChanged()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function refreshEnvironmentUI() {
@@ -310,6 +316,7 @@ function SidebarScene( editor ) {
 			fogDensity.getValue()
 		);
 
+	logger.warn(`onFogChanged()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function onFogSettingsChanged() {
@@ -322,6 +329,7 @@ function SidebarScene( editor ) {
 			fogDensity.getValue()
 		);
 
+	logger.warn(`onFogSettingsChanged()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const fogTypeRow = new UIRow();
@@ -527,6 +535,7 @@ function SidebarScene( editor ) {
 
 		}
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.scriptAdded.add( function () {

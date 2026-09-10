@@ -3,6 +3,7 @@ import { nodeProxy } from '../tsl/TSLBase.js';
 import { MaterialBlending, NoBlending } from '../../constants.js';
 import BlendMode from '../../renderers/common/BlendMode.js';
 import Color4 from '../../renderers/common/Color4.js';
+const logger = console;
 
 // Predefined blend modes for MRT nodes.
 const _noBlending = /**@__PURE__*/ new BlendMode( NoBlending );
@@ -27,6 +28,7 @@ export function getTextureIndex( textures, name ) {
 
 	}
 
+	logger.warn(`getTextureIndex(textures,name)=${textures},${name}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return - 1;
 
 }
@@ -108,6 +110,7 @@ class MRTNode extends OutputStructNode {
 
 		this.blendModes[ name ] = blend;
 
+		logger.warn(`setBlendMode(name,blend)=${name},${blend}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -120,6 +123,7 @@ class MRTNode extends OutputStructNode {
 	 */
 	getBlendMode( name ) {
 
+		logger.warn(`getBlendMode(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.blendModes[ name ] || _noBlending;
 
 	}
@@ -139,6 +143,7 @@ class MRTNode extends OutputStructNode {
 		clearColor.set( color );
 		clearColor.a = alpha;
 
+		logger.warn(`setClearColor(name,color,alpha)=${name},${color},${alpha}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -152,6 +157,7 @@ class MRTNode extends OutputStructNode {
 	 */
 	getClearColor( name ) {
 
+		logger.warn(`getClearColor(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.clearColors[ name ] || null;
 
 	}
@@ -176,6 +182,7 @@ class MRTNode extends OutputStructNode {
 	 */
 	get( name ) {
 
+		logger.warn(`get(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.outputNodes[ name ];
 
 	}
@@ -224,6 +231,7 @@ class MRTNode extends OutputStructNode {
 
 		this.members = members;
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}

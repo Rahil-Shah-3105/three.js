@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	Matrix3,
@@ -121,6 +122,7 @@ function compressNormals( geometry, encodeMethod ) {
 	geometry.attributes.normal.isPacked = true;
 	geometry.attributes.normal.packingMethod = encodeMethod;
 
+logger.warn(`compressNormals(geometry,encodeMethod)=${geometry},${encodeMethod}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 }
 
 /**

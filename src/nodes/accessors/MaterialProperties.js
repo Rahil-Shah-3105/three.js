@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix4 } from '../../math/Matrix4.js';
 import { uniform } from '../core/UniformNode.js';
 
@@ -20,6 +21,7 @@ export const materialRefractionRatio = /*@__PURE__*/ uniform( 0 ).onReference( (
  */
 export const materialEnvIntensity = /*@__PURE__*/ uniform( 1 ).onReference( ( { material } ) => material ).onObjectUpdate( function ( { material, scene } ) {
 
+	logger.warn(`onObjectUpdate()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return material.envMap ? material.envMapIntensity : scene.environmentIntensity;
 
 } );

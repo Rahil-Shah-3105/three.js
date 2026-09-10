@@ -1,3 +1,4 @@
+const logger = console;
 import { ImageLoader } from './ImageLoader.js';
 import { CubeTexture } from '../textures/CubeTexture.js';
 import { Loader } from './Loader.js';
@@ -66,6 +67,7 @@ class CubeTextureLoader extends Loader {
 		loader.setPath( this.path );
 
 		let loaded = 0;
+		logger.warn(`load(urls,onLoad,onProgress,onError)=${urls},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 		function loadTexture( i ) {
 
@@ -83,8 +85,10 @@ class CubeTextureLoader extends Loader {
 
 				}
 
+			logger.warn(`load(undefined,onError)=${undefined},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 			}, undefined, onError );
 
+		logger.warn(`loadTexture(i)=${i}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		for ( let i = 0; i < urls.length; ++ i ) {

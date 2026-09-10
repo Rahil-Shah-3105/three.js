@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2
 } from 'three';
@@ -166,6 +167,7 @@ function UVsDebug( geometry, size = 1024 ) {
 
 		}
 
+	logger.warn(`processFace(face,uvs,index)=${face},${uvs},${index}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

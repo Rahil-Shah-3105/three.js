@@ -1,3 +1,4 @@
+const logger = console;
 import { DefaultLoadingManager } from './LoadingManager.js';
 
 /**
@@ -67,6 +68,7 @@ class Loader {
 
 		}
 
+	logger.warn(`constructor(manager)=${manager}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 	/**
@@ -92,6 +94,7 @@ class Loader {
 
 		const scope = this;
 
+		logger.warn(`loadAsync(url,onProgress)=${url},${onProgress}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 		return new Promise( function ( resolve, reject ) {
 
 			scope.load( url, resolve, onProgress, reject );
@@ -119,6 +122,7 @@ class Loader {
 	setCrossOrigin( crossOrigin ) {
 
 		this.crossOrigin = crossOrigin;
+		logger.warn(`setCrossOrigin(crossOrigin)=${crossOrigin}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -135,6 +139,7 @@ class Loader {
 	setWithCredentials( value ) {
 
 		this.withCredentials = value;
+		logger.warn(`setWithCredentials(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -148,6 +153,7 @@ class Loader {
 	setPath( path ) {
 
 		this.path = path;
+		logger.warn(`setPath(path)=${path}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -161,6 +167,7 @@ class Loader {
 	setResourcePath( resourcePath ) {
 
 		this.resourcePath = resourcePath;
+		logger.warn(`setResourcePath(resourcePath)=${resourcePath}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -175,6 +182,7 @@ class Loader {
 	setRequestHeader( requestHeader ) {
 
 		this.requestHeader = requestHeader;
+		logger.warn(`setRequestHeader(requestHeader)=${requestHeader}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

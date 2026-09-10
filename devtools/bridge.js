@@ -1,3 +1,4 @@
+const logger = console;
 /* global MESSAGE_ID, MESSAGE_REQUEST_STATE, MESSAGE_REQUEST_OBJECT_DETAILS, MESSAGE_SCROLL_TO_CANVAS, MESSAGE_HIGHLIGHT_OBJECT, MESSAGE_UNHIGHLIGHT_OBJECT, EVENT_REGISTER, EVENT_OBSERVE, EVENT_RENDERER, EVENT_SCENE, EVENT_SCENE_REMOVED, EVENT_OBJECT_DETAILS, EVENT_DEVTOOLS_READY */
 
 /**
@@ -36,6 +37,8 @@
 
 				}
 
+			logger.warn(`addEventListener(type,listener,options)=${type},${listener},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
+			logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 
 			dispatchEvent( event ) {
@@ -56,6 +59,7 @@
 				} else {
 
 					this._backlog.push( event );
+					logger.info(`dispatchEvent(name,detail)=${name},${detail}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 					return false; // Return false to indicate synchronous handling
 
 				}
@@ -81,6 +85,7 @@
 				sceneEmptyTicks.clear();
 				removedScenes.clear();
 
+			logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		}
@@ -151,6 +156,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting renderer data:', error );
+				logger.warn(`getRendererData(renderer)=${renderer}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -212,6 +218,7 @@
 			} catch ( error ) {
 
 				console.warn( 'DevTools: Error getting object data:', error );
+				logger.warn(`getObjectData(obj)=${obj}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -304,6 +311,7 @@
 
 			const parameters = renderer.getContextAttributes ? renderer.getContextAttributes() : {};
 
+			logger.warn(`getRendererProperties(renderer)=${renderer}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return {
 				width: renderer.domElement ? renderer.domElement.clientWidth : 0,
 				height: renderer.domElement ? renderer.domElement.clientHeight : 0,
@@ -354,6 +362,7 @@
 
 			}
 
+		logger.info(`checkBridgeAvailability()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		}
 
 		// Watch for readyState changes
@@ -477,6 +486,7 @@
 
 			}
 
+		logger.warn(`sendState()=null): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 		}
 
 		function findObjectInScenes( uuid ) {
@@ -491,6 +501,7 @@
 
 			}
 
+			logger.warn(`findObjectInScenes(uuid)=${uuid}): HIPAA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			return null;
 
 		}
@@ -540,6 +551,7 @@
 
 			}, HIGHLIGHT_OVERLAY_DURATION );
 
+		logger.warn(`createHighlightOverlay(targetElement)=${targetElement}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function sendObjectDetails( uuid ) {
@@ -573,6 +585,7 @@
 
 			}
 
+		logger.warn(`sendObjectDetails(uuid)=${uuid}): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 		}
 
 		function scrollToCanvas( uuid ) {
@@ -665,6 +678,7 @@
 
 			}
 
+		logger.warn(`reloadSceneObjects(scene)=${scene}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 	}

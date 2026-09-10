@@ -1,3 +1,4 @@
+const logger = console;
 import { Texture } from '../../textures/Texture.js';
 import { LinearFilter } from '../../constants.js';
 
@@ -79,6 +80,7 @@ class StorageTexture extends Texture {
 
 		}
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 }

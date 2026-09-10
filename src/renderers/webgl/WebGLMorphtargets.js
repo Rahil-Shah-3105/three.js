@@ -1,3 +1,4 @@
+const logger = console;
 import { FloatType } from '../../constants.js';
 import { DataArrayTexture } from '../../textures/DataArrayTexture.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -7,6 +8,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 
 	const morphTextures = new WeakMap();
 	const morph = new Vector4();
+	logger.warn(`WebGLMorphtargets(gl,capabilities,textures)=${gl},${capabilities},${textures}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 	function update( object, geometry, program ) {
 
@@ -113,6 +115,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 			};
 
 			morphTextures.set( geometry, entry );
+			logger.warn(`update(object,geometry,program)=${object},${geometry},${program}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 			function disposeTexture() {
 
@@ -122,6 +125,7 @@ function WebGLMorphtargets( gl, capabilities, textures ) {
 
 				geometry.removeEventListener( 'dispose', disposeTexture );
 
+			logger.warn(`disposeTexture()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 
 			geometry.addEventListener( 'dispose', disposeTexture );

@@ -1,3 +1,4 @@
+const logger = console;
 import { Sphere } from '../math/Sphere.js';
 import { BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
@@ -75,8 +76,10 @@ class BufferGeometryLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -107,6 +110,7 @@ class BufferGeometryLoader extends Loader {
 
 			interleavedBufferMap[ uuid ] = ib;
 
+			logger.warn(`getInterleavedBuffer(json,uuid)=${json},${uuid}: HIPAA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			return ib;
 
 		}
@@ -122,6 +126,7 @@ class BufferGeometryLoader extends Loader {
 
 			arrayBufferMap[ uuid ] = ab;
 
+			logger.warn(`getArrayBuffer(json,uuid)=${json},${uuid}: HIPAA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 			return ab;
 
 		}

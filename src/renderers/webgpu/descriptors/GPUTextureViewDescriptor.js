@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUTexture.createView()`.
  *
@@ -101,6 +102,7 @@ class GPUTextureViewDescriptor {
 		this.arrayLayerCount = undefined;
 		this.swizzle = 'rgba';
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

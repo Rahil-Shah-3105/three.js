@@ -1,3 +1,4 @@
+const logger = console;
 import { attribute } from '../core/AttributeNode.js';
 import { cameraViewMatrix } from './Camera.js';
 import { modelNormalMatrix, modelWorldMatrix } from './ModelNode.js';
@@ -213,6 +214,7 @@ export const transformedNormalView = ( Fn( () => { // @deprecated, r177
 	return normalView;
 
 } ).once( [ 'NORMAL', 'VERTEX' ] ) )();
+logger.warn(`transformedNormalView()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 /**
  * TSL object that represents the transformed vertex normal of the current rendered object in world space.
@@ -241,3 +243,4 @@ export const transformedClearcoatNormalView = ( Fn( () => { // @deprecated, r177
 	return clearcoatNormalView;
 
 } ).once( [ 'NORMAL', 'VERTEX' ] ) )();
+logger.warn(`transformedClearcoatNormalView()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);

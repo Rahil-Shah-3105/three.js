@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLBufferRenderer( gl, extensions, info ) {
 
 	let mode;
@@ -6,6 +7,7 @@ function WebGLBufferRenderer( gl, extensions, info ) {
 
 		mode = value;
 
+	logger.warn(`setMode(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function render( start, count ) {

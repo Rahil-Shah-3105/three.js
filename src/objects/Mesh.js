@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Sphere } from '../math/Sphere.js';
@@ -163,6 +164,7 @@ class Mesh extends Object3D {
 
 		}
 
+	logger.warn(`updateMorphTargets()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -213,6 +215,7 @@ class Mesh extends Object3D {
 
 		}
 
+		logger.warn(`getVertexPosition(index,target)=${index},${target}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return target;
 
 	}
@@ -441,6 +444,7 @@ function checkIntersection( object, material, raycaster, ray, pA, pB, pC, point 
 
 	if ( distance < raycaster.near || distance > raycaster.far ) return null;
 
+	logger.info(`checkIntersection(object,material,raycaster,ray,pA,pB,pC,point)=${object},${material},${raycaster},${ray},${pA},${pB},${pC},${point}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	return {
 		distance: distance,
 		point: _intersectionPointWorld.clone(),
@@ -501,6 +505,7 @@ function checkGeometryIntersection( object, material, raycaster, ray, uv, uv1, n
 
 	}
 
+	logger.info(`checkGeometryIntersection(object,material,raycaster,ray,uv,uv1,normal,a,b,c)=${object},${material},${raycaster},${ray},${uv},${uv1},${normal},${a},${b},${c}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	return intersection;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * An alternative version of a buffer attribute with more control over the VBO.
  *
@@ -106,6 +107,7 @@ class GLBufferAttribute {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -118,6 +120,7 @@ class GLBufferAttribute {
 
 		this.buffer = buffer;
 
+		logger.warn(`setBuffer(buffer)=${buffer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -134,6 +137,7 @@ class GLBufferAttribute {
 		this.type = type;
 		this.elementSize = elementSize;
 
+		logger.warn(`setType(type,elementSize)=${type},${elementSize}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -148,6 +152,7 @@ class GLBufferAttribute {
 
 		this.itemSize = itemSize;
 
+		logger.warn(`setItemSize(itemSize)=${itemSize}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -162,6 +167,7 @@ class GLBufferAttribute {
 
 		this.count = count;
 
+		logger.warn(`setCount(count)=${count}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

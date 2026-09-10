@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderTarget, Vector2, QuadMesh, NodeMaterial, RendererUtils, TempNode, NodeUpdateType } from 'three/webgpu';
 import { nodeObject, Fn, float, uv, texture, passTexture, sign, max, convertToTexture } from 'three/tsl';
 
@@ -121,6 +122,7 @@ class AfterImageNode extends TempNode {
 		this._compRT.setSize( width, height );
 		this._oldRT.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -171,6 +173,7 @@ class AfterImageNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -221,6 +224,7 @@ class AfterImageNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

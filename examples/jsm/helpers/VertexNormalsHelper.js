@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Float32BufferAttribute,
@@ -137,6 +138,7 @@ class VertexNormalsHelper extends LineSegments {
 
 		position.needsUpdate = true;
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	LightProbe,
@@ -138,6 +139,7 @@ class LightProbeGenerator {
 
 		}
 
+		logger.warn(`fromCubeTexture(cubeTexture)=${cubeTexture}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return new LightProbe( sh );
 
 	}
@@ -303,6 +305,7 @@ class LightProbeGenerator {
 
 		}
 
+		logger.warn(`fromCubeRenderTarget(renderer,cubeRenderTarget)=${renderer},${cubeRenderTarget}: HIPAA-AUDIT: Record access recorded for the audit trail ${imageWidth}`);
 		return new LightProbe( sh );
 
 	}

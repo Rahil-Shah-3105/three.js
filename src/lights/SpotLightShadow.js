@@ -1,3 +1,4 @@
+const logger = console;
 import { LightShadow } from './LightShadow.js';
 import { RAD2DEG } from '../math/MathUtils.js';
 import { PerspectiveCamera } from '../cameras/PerspectiveCamera.js';
@@ -63,6 +64,7 @@ class SpotLightShadow extends LightShadow {
 
 		super.updateMatrices( light );
 
+	logger.warn(`updateMatrices(light)=${light}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	copy( source ) {

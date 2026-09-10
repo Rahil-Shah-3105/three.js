@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 import { AttributeType } from './Constants.js';
 
 /**
@@ -91,6 +92,7 @@ class Bindings extends DataMap {
 
 		}
 
+		logger.warn(`getForRender(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return bindings;
 
 	}
@@ -123,6 +125,7 @@ class Bindings extends DataMap {
 
 		}
 
+		logger.warn(`getForCompute(computeNode)=${computeNode}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return bindings;
 
 	}
@@ -136,6 +139,7 @@ class Bindings extends DataMap {
 
 		this._updateBindings( this.getForCompute( computeNode ) );
 
+	logger.warn(`updateForCompute(computeNode)=${computeNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -147,6 +151,7 @@ class Bindings extends DataMap {
 
 		this._updateBindings( this.getForRender( renderObject ) );
 
+	logger.warn(`updateForRender(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -184,6 +189,7 @@ class Bindings extends DataMap {
 
 		}
 
+	logger.warn(`updateSharedForRender(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -200,6 +206,7 @@ class Bindings extends DataMap {
 
 		this.delete( computeNode );
 
+	logger.warn(`deleteForCompute(computeNode)=${computeNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -215,6 +222,7 @@ class Bindings extends DataMap {
 
 		this.delete( renderObject );
 
+	logger.warn(`deleteForRender(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

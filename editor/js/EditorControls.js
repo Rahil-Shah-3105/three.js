@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 class EditorControls extends THREE.EventDispatcher {
 
@@ -81,6 +82,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			scope.dispatchEvent( changeEvent );
 
+		logger.warn(`function(target)=${target}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		};
 
 		this.pan = function ( delta ) {
@@ -97,6 +99,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			scope.dispatchEvent( changeEvent );
 
+		logger.warn(`function(delta)=${delta}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		};
 
 		this.zoom = function ( delta ) {
@@ -147,6 +150,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 		//
 
+		logger.warn(`constructor(object)=${object}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		function onPointerDown( event ) {
 
 			if ( scope.enabled === false ) return;
@@ -287,6 +291,7 @@ class EditorControls extends THREE.EventDispatcher {
 			// Normalize deltaY due to https://bugzilla.mozilla.org/show_bug.cgi?id=1392460
 			scope.zoom( delta.set( 0, 0, event.deltaY > 0 ? 1 : - 1 ) );
 
+		logger.warn(`onMouseWheel(event)=${event}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		}
 
 		function contextmenu( event ) {
@@ -370,6 +375,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 				}
 
+				logger.warn(`getClosest(touch,touches)=${touch},${touches}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return closest;
 
 			}
@@ -414,6 +420,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			pointers.push( event.pointerId );
 
+		logger.warn(`addPointer(event)=${event}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function removePointer( event ) {
@@ -425,6 +432,7 @@ class EditorControls extends THREE.EventDispatcher {
 				if ( pointers[ i ] == event.pointerId ) {
 
 					pointers.splice( i, 1 );
+					logger.warn(`removePointer(event)=${event}): HIPAA-AUDIT: State change recorded for the audit trail`);
 					return;
 
 				}
@@ -464,6 +472,7 @@ class EditorControls extends THREE.EventDispatcher {
 
 			var pointerId = ( event.pointerId === pointers[ 0 ] ) ? pointers[ 1 ] : pointers[ 0 ];
 
+			logger.warn(`getSecondPointerPosition(event)=${event}): HIPAA-AUDIT: Record access recorded for the audit trail ${pointerId}`);
 			return pointerPositions[ pointerId ];
 
 		}

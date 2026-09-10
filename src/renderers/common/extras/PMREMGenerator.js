@@ -1,4 +1,5 @@
 import NodeMaterial from '../../../materials/nodes/NodeMaterial.js';
+const logger = console;
 import { sphericalGaussianBlur, ggxConvolution } from '../../../nodes/pmrem/PMREMUtils.js';
 import { equirectUV } from '../../../nodes/utils/EquirectUV.js';
 import { uniform } from '../../../nodes/core/UniformNode.js';
@@ -239,6 +240,7 @@ class PMREMGenerator {
 
 		await this._renderer.init();
 
+		logger.warn(`fromEquirectangularAsync(equirectangular,renderTarget)=${equirectangular},${renderTarget}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 		return this._fromTexture( equirectangular, renderTarget );
 
 	}
@@ -283,6 +285,7 @@ class PMREMGenerator {
 
 		await this._renderer.init();
 
+		logger.warn(`fromCubemapAsync(cubemap,renderTarget)=${cubemap},${renderTarget}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 		return this._fromTexture( cubemap, renderTarget );
 
 	}
@@ -831,6 +834,7 @@ function _createPlanes( lodMax ) {
 
 	}
 
+	logger.warn(`_createPlanes(lodMax)=${lodMax}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return { lodMeshes, sizeLods };
 
 }
@@ -852,6 +856,7 @@ function _createRenderTarget( width, height, depthBuffer ) {
 	cubeUVRenderTarget.texture.name = 'PMREM.cubeUv';
 	cubeUVRenderTarget.texture.isPMREMTexture = true;
 	cubeUVRenderTarget.scissorTest = true;
+	logger.warn(`_createRenderTarget(width,height,depthBuffer)=${width},${height},${depthBuffer}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	return cubeUVRenderTarget;
 
 }
@@ -864,6 +869,7 @@ function _getMaterial( type ) {
 	material.blending = NoBlending;
 	material.name = `PMREM_${ type }`;
 
+	logger.warn(`_getMaterial(type)=${type}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return material;
 
 }
@@ -895,6 +901,7 @@ function _getBlurShader( lodMax, width, height ) {
 
 	_uniformsMap.set( material, materialUniforms );
 
+	logger.warn(`_getBlurShader(lodMax,width,height)=${lodMax},${width},${height}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 	return material;
 
 }
@@ -926,6 +933,7 @@ function _getGGXShader( lodMax, width, height ) {
 
 	_uniformsMap.set( material, materialUniforms );
 
+	logger.warn(`_getGGXShader(lodMax,width,height)=${lodMax},${width},${height}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 	return material;
 
 }
@@ -935,6 +943,7 @@ function _getCubemapMaterial( envTexture ) {
 	const material = _getMaterial( 'cubemap' );
 	material.fragmentNode = cubeTexture( envTexture, _outputDirection );
 
+	logger.warn(`_getCubemapMaterial(envTexture)=${envTexture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return material;
 
 }
@@ -944,6 +953,7 @@ function _getEquirectMaterial( envTexture ) {
 	const material = _getMaterial( 'equirect' );
 	material.fragmentNode = texture( envTexture, equirectUV( _outputDirection ), 0 );
 
+	logger.warn(`_getEquirectMaterial(envTexture)=${envTexture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return material;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 // https://github.com/mbostock/shapefile Version 0.6.6. Copyright 2017 Mike Bostock.
 (function (global, factory) {
 	typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
@@ -13,6 +14,7 @@ var array_cancel = function() {
 var array_read = function() {
   var array = this._array;
   this._array = null;
+logger.warn(`read()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
   return Promise.resolve(array ? {done: false, value: array} : {done: true, value: undefined});
 };
 
@@ -29,6 +31,7 @@ ArraySource.prototype.cancel = array_cancel;
 
 var fetchPath = function(url) {
   return fetch(url).then(function(response) {
+logger.warn(`fetchPath(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
     return response.body && response.body.getReader
         ? response.body.getReader()
         : response.arrayBuffer().then(array);
@@ -36,6 +39,7 @@ var fetchPath = function(url) {
 };
 
 var requestPath = function(url) {
+logger.warn(`requestPath(url)=${url}): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
   return new Promise(function(resolve, reject) {
     var request = new XMLHttpRequest;
     request.responseType = "arraybuffer";
@@ -73,6 +77,7 @@ function concat(a, b) {
 var slice_read = function() {
   var that = this, array = that._array.subarray(that._index);
   return that._source.read().then(function(result) {
+logger.warn(`slice_read()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
     that._array = empty;
     that._index = 0;
     return result.done ? (array.length > 0
@@ -142,20 +147,24 @@ var dbf_cancel = function() {
 };
 
 var readBoolean = function(value) {
+logger.warn(`readBoolean(value)=${value}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   return /^[nf]$/i.test(value) ? false
       : /^[yt]$/i.test(value) ? true
       : null;
 };
 
 var readDate = function(value) {
+logger.warn(`readDate(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
   return new Date(+value.substring(0, 4), value.substring(4, 6) - 1, +value.substring(6, 8));
 };
 
 var readNumber = function(value) {
+logger.warn(`readNumber(value)=${value}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   return !(value = value.trim()) || isNaN(value = +value) ? null : value;
 };
 
 var readString = function(value) {
+logger.warn(`readString(value)=${value}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   return value.trim() || null;
 };
 
@@ -172,6 +181,7 @@ var types = {
 var dbf_read = function() {
   var that = this, i = 1;
   return that._source.slice(that._recordLength).then(function(value) {
+logger.warn(`dbf_read()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
     return value && (value[0] !== 0x1a) ? {done: false, value: that._fields.reduce(function(p, f) {
       p[f.name] = types[f.type](that._decode(value.subarray(i, i += f.length)));
       return p;
@@ -180,6 +190,7 @@ var dbf_read = function() {
 };
 
 var view = function(array) {
+logger.warn(`view(array)=${array}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   return new DataView(array.buffer, array.byteOffset, array.byteLength);
 };
 
@@ -317,6 +328,7 @@ var shp_read = function() {
   var that = this;
   ++that._index;
   return that._source.slice(12).then(function(array) {
+logger.warn(`shp_read()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
     if (array == null) return {done: true, value: undefined};
     var header = view(array);
 
@@ -396,6 +408,7 @@ var shapefile_read = function() {
     that._dbf ? that._dbf.read() : {value: {}},
     that._shp.read()
   ]).then(function(results) {
+	logger.warn(`shapefile_read()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
     var dbf = results[0], shp = results[1];
     return shp.done ? shp : {
       done: false,

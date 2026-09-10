@@ -1,3 +1,4 @@
+const logger = console;
 import { NotEqualDepth, GreaterDepth, GreaterEqualDepth, EqualDepth, LessEqualDepth, LessDepth, AlwaysDepth, NeverDepth, CullFaceFront, CullFaceBack, CullFaceNone, DoubleSide, BackSide, CustomBlending, MultiplyBlending, SubtractiveBlending, AdditiveBlending, NoBlending, NormalBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, SrcAlphaFactor, SrcAlphaSaturateFactor, DstColorFactor, DstAlphaFactor, OneMinusSrcColorFactor, OneMinusSrcAlphaFactor, OneMinusDstColorFactor, OneMinusDstAlphaFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor } from '../../constants.js';
 import { Color } from '../../math/Color.js';
 import { Vector4 } from '../../math/Vector4.js';
@@ -24,12 +25,15 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setMask(colorMask)=${colorMask}): HIPAA-AUDIT: State change recorded for the audit trail`);
+			logger.warn(`setMask(depthMask)=${depthMask}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
 
 				locked = lock;
 
+			logger.warn(`setLocked(lock)=${lock}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setClear: function ( r, g, b, a, premultipliedAlpha ) {
@@ -49,6 +53,8 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setClear(r,g,b,a,premultipliedAlpha)=${r},${g},${b},${a},${premultipliedAlpha}: HIPAA-AUDIT: State change recorded for the audit trail`);
+			logger.warn(`setClear(depth)=${depth}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			reset: function () {
@@ -58,6 +64,7 @@ function WebGLState( gl, extensions ) {
 				currentColorMask = null;
 				currentColorClear.set( - 1, 0, 0, 0 ); // set to invalid state
 
+			logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		};
@@ -99,6 +106,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setReversed(reversed)=${reversed}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			getReversed: function () {
@@ -119,6 +127,8 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setTest(depthTest)=${depthTest}): HIPAA-AUDIT: State change recorded for the audit trail`);
+			logger.warn(`setTest(stencilTest)=${stencilTest}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setMask: function ( depthMask ) {
@@ -130,6 +140,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setMask(stencilMask)=${stencilMask}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setFunc: function ( depthFunc ) {
@@ -190,6 +201,8 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setFunc(depthFunc)=${depthFunc}): HIPAA-AUDIT: State change recorded for the audit trail`);
+			logger.warn(`setFunc(stencilFunc,stencilRef,stencilMask)=${stencilFunc},${stencilRef},${stencilMask}: HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
@@ -214,6 +227,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setClear(stencil)=${stencil}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			reset: function () {
@@ -305,6 +319,7 @@ function WebGLState( gl, extensions ) {
 
 				}
 
+			logger.warn(`setOp(stencilFail,stencilZFail,stencilZPass)=${stencilFail},${stencilZFail},${stencilZPass}: HIPAA-AUDIT: State change recorded for the audit trail`);
 			},
 
 			setLocked: function ( lock ) {
@@ -431,6 +446,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+		logger.warn(`createTexture(type,target,count,dimensions)=${type},${target},${count},${dimensions}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return texture;
 
 	}
@@ -467,6 +483,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`enable(id)=${id}): HIPAA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	function disable( id ) {
@@ -478,6 +495,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`disable(id)=${id}): HIPAA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 	function bindFramebuffer( target, framebuffer ) {
@@ -749,6 +767,7 @@ function WebGLState( gl, extensions ) {
 		currentBlending = blending;
 		currentPremultipledAlpha = false;
 
+	logger.warn(`setBlending(blending,blendEquation,blendSrc,blendDst,blendEquationAlpha,blendSrcAlpha,blendDstAlpha,blendColor,blendAlpha,premultipliedAlpha)=${blending},${blendEquation},${blendSrc},${blendDst},${blendEquationAlpha},${blendSrcAlpha},${blendDstAlpha},${blendColor},${blendAlpha},${premultipliedAlpha}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setMaterial( material, frontFaceCW ) {
@@ -787,6 +806,7 @@ function WebGLState( gl, extensions ) {
 			? enable( gl.SAMPLE_ALPHA_TO_COVERAGE )
 			: disable( gl.SAMPLE_ALPHA_TO_COVERAGE );
 
+	logger.warn(`setMaterial(material,frontFaceCW)=${material},${frontFaceCW}: HIPAA-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	//
@@ -809,6 +829,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setFlipSided(flipSided)=${flipSided}): HIPAA-AUDIT: State change recorded for the audit trail ${flipSided}`);
 	}
 
 	function setCullFace( cullFace ) {
@@ -843,6 +864,7 @@ function WebGLState( gl, extensions ) {
 
 		currentCullFace = cullFace;
 
+	logger.warn(`setCullFace(cullFace)=${cullFace}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setLineWidth( width ) {
@@ -855,6 +877,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setLineWidth(width)=${width}): HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	function setPolygonOffset( polygonOffset, factor, units ) {
@@ -884,6 +907,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setPolygonOffset(polygonOffset,factor,units)=${polygonOffset},${factor},${units}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setScissorTest( scissorTest ) {
@@ -898,6 +922,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`setScissorTest(scissorTest)=${scissorTest}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// texture
@@ -1115,6 +1140,7 @@ function WebGLState( gl, extensions ) {
 
 	function getParameter( name ) {
 
+		logger.warn(`getParameter(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		if ( parameters[ name ] !== undefined ) {
 
 			return parameters[ name ];
@@ -1136,6 +1162,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`pixelStorei(name,value)=${name},${value}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -1160,6 +1187,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`viewport(viewport)=${viewport}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function updateUBOMapping( uniformsGroup, program ) {
@@ -1184,6 +1212,7 @@ function WebGLState( gl, extensions ) {
 
 		}
 
+	logger.warn(`updateUBOMapping(uniformsGroup,program)=${uniformsGroup},${program}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function uniformBlockBinding( uniformsGroup, program ) {

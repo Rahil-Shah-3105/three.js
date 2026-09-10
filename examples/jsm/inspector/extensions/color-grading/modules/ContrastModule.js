@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -59,6 +60,7 @@ export class ContrastModule extends Module {
 		target[ 0 ] = contrastPivot + ( r - contrastPivot ) * contrast;
 		target[ 1 ] = contrastPivot + ( g - contrastPivot ) * contrast;
 		target[ 2 ] = contrastPivot + ( b - contrastPivot ) * contrast;
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -70,6 +72,7 @@ export class ContrastModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
@@ -77,6 +80,7 @@ export class ContrastModule extends Module {
 		this.contrastControl._setValue( this.params.contrast );
 		this.pivotControl._setValue( this.params.contrastPivot );
 
+	logger.warn(`updateUI()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

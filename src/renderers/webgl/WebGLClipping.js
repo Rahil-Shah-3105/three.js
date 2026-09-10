@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from '../../math/Matrix3.js';
 import { Plane } from '../../math/Plane.js';
 
@@ -118,6 +119,7 @@ function WebGLClipping( properties ) {
 		scope.numPlanes = numGlobalPlanes;
 		scope.numIntersection = 0;
 
+	logger.warn(`resetGlobalState()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function projectPlanes( planes, camera, dstOffset, skipTransform ) {

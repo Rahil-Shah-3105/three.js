@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Mesh,
@@ -122,6 +123,7 @@ class ShadowMesh extends Mesh {
 		sme[ 15 ] = dot - lightPosition4D.w * - plane.constant;
 
 		this.matrix.multiplyMatrices( _shadowMatrix, this.meshMatrix );
+		logger.warn(`update(plane,lightPosition4D)=${plane},${lightPosition4D}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 

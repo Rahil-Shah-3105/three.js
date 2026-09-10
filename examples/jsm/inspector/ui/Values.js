@@ -1,3 +1,4 @@
+const logger = console;
 import { EventDispatcher } from 'three';
 
 class Value extends EventDispatcher {
@@ -47,6 +48,7 @@ class Value extends EventDispatcher {
 
 		this.dispatchEvent( { type: 'change', value: this.getValue() } );
 
+	logger.warn(`dispatchChange()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onChange( callback ) {
@@ -185,6 +187,7 @@ class ValueNumber extends Value {
 
 		} );
 
+	logger.warn(`addDragHandler()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setValue( val ) {

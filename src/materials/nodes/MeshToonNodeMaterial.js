@@ -1,5 +1,6 @@
 import NodeMaterial from './NodeMaterial.js';
 import ToonLightingModel from '../../nodes/functions/ToonLightingModel.js';
+const logger = console;
 
 import { MeshToonMaterial } from '../MeshToonMaterial.js';
 
@@ -57,6 +58,7 @@ class MeshToonNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new ToonLightingModel();
 
 	}

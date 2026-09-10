@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -82,8 +83,10 @@ class GCodeLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -133,6 +136,7 @@ class GCodeLoader extends Loader {
 
 			}
 
+		logger.warn(`addSegment(p1,p2)=${p1},${p2}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function delta( v1, v2 ) {
@@ -262,6 +266,7 @@ class GCodeLoader extends Loader {
 			segments.name = 'layer' + i;
 			object.add( segments );
 
+		logger.warn(`addObject(vertex,extruding,i)=${vertex},${extruding},${i}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		const object = new Group();

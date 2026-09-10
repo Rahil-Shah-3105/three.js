@@ -1,4 +1,5 @@
 import UniformBuffer from './UniformBuffer.js';
+const logger = console;
 import { GPU_CHUNK_BYTES } from './Constants.js';
 import { error } from '../../utils.js';
 
@@ -92,6 +93,7 @@ class UniformsGroup extends UniformBuffer {
 		this._addedIndices.add( index );
 		this.updateRanges.push( range );
 
+	logger.warn(`addUniformUpdateRange(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -103,6 +105,7 @@ class UniformsGroup extends UniformBuffer {
 
 		super.clearUpdateRanges();
 
+	logger.warn(`clearUpdateRanges()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -115,6 +118,7 @@ class UniformsGroup extends UniformBuffer {
 
 		this.uniforms.push( uniform );
 
+		logger.warn(`addUniform(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -135,6 +139,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`removeUniform(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -245,6 +250,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -279,6 +285,7 @@ class UniformsGroup extends UniformBuffer {
 
 		error( 'WebGPUUniformsGroup: Unsupported uniform type.', uniform );
 
+	logger.warn(`updateByType(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -307,6 +314,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`updateNumber(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -339,6 +347,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`updateVector2(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -372,6 +381,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`updateVector3(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -406,6 +416,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`updateVector4(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -438,6 +449,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`updateColor(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -478,6 +490,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`updateMatrix3(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -507,6 +520,7 @@ class UniformsGroup extends UniformBuffer {
 
 		}
 
+		logger.warn(`updateMatrix4(uniform)=${uniform}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return updated;
 
 	}
@@ -544,6 +558,7 @@ function setArray( a, b, offset ) {
 
 	}
 
+logger.warn(`setArray(a,b,offset)=${a},${b},${offset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**

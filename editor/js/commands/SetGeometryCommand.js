@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 import { ObjectLoader } from 'three';
 
@@ -32,6 +33,7 @@ class SetGeometryCommand extends Command {
 		this.editor.signals.geometryChanged.dispatch( this.object );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.warn(`execute()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -49,6 +51,7 @@ class SetGeometryCommand extends Command {
 
 		this.newGeometry = cmd.newGeometry;
 
+	logger.warn(`update(cmd)=${cmd}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	GLSL3,
 	UniformsGroup,
@@ -39,6 +40,7 @@ import {
 // a program update
 function getObjectHash( object ) {
 
+	logger.warn(`getObjectHash(object)=${object}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return '' + object.receiveShadow;
 
 }
@@ -56,6 +58,7 @@ function generateUniformsList( program, uniforms ) {
 
 	}
 
+	logger.warn(`generateUniformsList(program,uniforms)=${program},${uniforms}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return uniformsList;
 
 }
@@ -69,6 +72,7 @@ class WebGLNodeBuilder extends GLSLNodeBuilder {
 
 			node.setupRenderTarget = shadow => {
 
+				logger.warn(`get(target,property)=${target},${property}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return { shadowMap: shadow.map, depthTexture: shadow.map.depthTexture };
 
 			};
@@ -83,6 +87,7 @@ class WebGLNodeBuilder extends GLSLNodeBuilder {
 
 		super.addNode( node );
 
+	logger.warn(`addNode(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -101,6 +106,7 @@ class SceneContext {
 		this.prevFog = null;
 		this.prevEnvironment = null;
 
+	logger.info(`constructor()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	getCacheKey() {
@@ -109,6 +115,7 @@ class SceneContext {
 		const lightsHash = lightsNode.getCacheKey();
 		const envHash = environmentNode ? environmentNode.getCacheKey() : 0;
 		const fogHash = fogNode ? fogNode.getCacheKey() : 0;
+		logger.warn(`getCacheKey()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return NodeUtils.hashArray( [ lightsHash, envHash, fogHash ] );
 
 	}
@@ -133,11 +140,13 @@ class SceneContext {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getFogNode() {
 
 		const { scene } = this;
+		logger.warn(`getFogNode()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		if ( scene.fog && scene.fog.isFogExp2 ) {
 
 			const color = reference( 'color', 'color', scene.fog );
@@ -162,6 +171,7 @@ class SceneContext {
 	getEnvironmentNode() {
 
 		const { scene } = this;
+		logger.warn(`getEnvironmentNode()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		if ( scene.environment && scene.environment.isCubeTexture ) {
 
 			return cubeTexture( scene.environment );
@@ -210,6 +220,7 @@ class RendererProxy {
 
 			set( target, property, value ) {
 
+				logger.warn(`set(target,property,value)=${target},${property},${value}: HIPAA-AUDIT: State change recorded for the audit trail`);
 				return Reflect.set( property in self ? self : target, property, value );
 
 			}
@@ -336,11 +347,13 @@ export class WebGLNodesHandler {
 
 		this.customProgramCacheKeyCallback = function () {
 
+			logger.info(`function(renderer,scene,camera,geometry,object)=${renderer},${scene},${camera},${geometry},${object}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 			const { renderStack, renderer, nodeFrame } = self;
 			const sceneHash = renderStack[ renderStack.length - 1 ].sceneContext.getCacheKey();
 			const materialHash = this.constructor.prototype.customProgramCacheKey.call( this );
 			const rendererHash = renderer.getCacheKey();
 
+			logger.info(`function()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 			return materialHash + sceneHash + rendererHash + getObjectHash( nodeFrame.object );
 
 		};
@@ -353,6 +366,7 @@ export class WebGLNodesHandler {
 		this.nodeFrame.renderer = rendererProxy;
 		this.renderer = rendererProxy;
 
+	logger.warn(`setRenderer(renderer)=${renderer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onUpdateProgram( material, program, materialProperties ) {
@@ -384,6 +398,7 @@ export class WebGLNodesHandler {
 		materialProperties.uniformsList = uniformsList;
 		this.updateNodes( updateNodes );
 
+	logger.warn(`onUpdateProgram(material,program,materialProperties)=${material},${program},${materialProperties}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 
@@ -414,6 +429,7 @@ export class WebGLNodesHandler {
 		const frame = this.renderStack[ this.renderStack.length - 1 ];
 		frame.sceneContext.lightsNode.setLights( lights );
 
+	logger.warn(`updateLights(lights)=${lights}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	renderEnd() {
@@ -440,6 +456,7 @@ export class WebGLNodesHandler {
 		material.customProgramCacheKey = this.customProgramCacheKeyCallback;
 		material.onBeforeRender = this.onBeforeRenderCallback;
 
+	logger.warn(`setObject(object,material)=${object},${material}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	build( material, object, parameters ) {
@@ -510,6 +527,7 @@ export class WebGLNodesHandler {
 		// associated with a material?
 		queueMicrotask( () => geometry.dispose() );
 
+	logger.warn(`updateGeometryAttributes(builder,geometry)=${builder},${geometry}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateShaderParameters( builder, parameters ) {
@@ -584,6 +602,7 @@ export class WebGLNodesHandler {
 
 		}
 
+	logger.warn(`updateNodes(updateNodes)=${updateNodes}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

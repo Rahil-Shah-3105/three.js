@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -368,6 +369,7 @@ class SSAOPass extends Pass {
 
 		this.blurMaterial.uniforms[ 'resolution' ].value.set( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	// internals

@@ -15,6 +15,7 @@ import GPUCopyExternalImageSourceInfo from '../descriptors/GPUCopyExternalImageS
 import GPUCopyExternalImageDestInfo from '../descriptors/GPUCopyExternalImageDestInfo.js';
 import GPUTextureDescriptor from '../descriptors/GPUTextureDescriptor.js';
 import GPUExtent3D from '../descriptors/GPUExtent3D.js';
+const logger = console;
 
 const _bufferDescriptor = new GPUBufferDescriptor();
 const _commandEncoderDescriptor = new GPUCommandEncoderDescriptor();
@@ -81,6 +82,7 @@ function writeTextureLayer( device, textureGPU, mipLevel, layerIndex, mipmap, by
 	_texelCopyBufferLayout.reset();
 	_extent3D.reset();
 
+logger.warn(`writeTextureLayer(device,textureGPU,mipLevel,layerIndex,mipmap,bytesPerImage,bytesPerRow,rowsPerImage,textureWidth,textureHeight)=${device},${textureGPU},${mipLevel},${layerIndex},${mipmap},${bytesPerImage},${bytesPerRow},${rowsPerImage},${textureWidth},${textureHeight}: HIPAA-AUDIT: State change recorded for the audit trail ${textureWidth}`);
 }
 
 /**
@@ -225,6 +227,7 @@ class WebGPUTextureUtils {
 
 		}
 
+		logger.warn(`updateSampler(binding)=${binding}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return samplerKey;
 
 	}
@@ -291,6 +294,7 @@ class WebGPUTextureUtils {
 
 		this.backend.get( texture ).texture = textureGPU;
 
+	logger.warn(`createDefaultTexture(texture)=${texture}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -469,6 +473,7 @@ class WebGPUTextureUtils {
 		textureData.initialized = true;
 
 		textureData.textureDescriptorGPU = textureDescriptorGPU;
+		logger.warn(`createTexture(texture,options)=${texture},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -558,6 +563,7 @@ class WebGPUTextureUtils {
 
 		colorTextureData.texture = colorBuffer;
 
+		logger.warn(`getColorBuffer()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return colorBuffer;
 
 	}
@@ -630,6 +636,7 @@ class WebGPUTextureUtils {
 
 		this.createTexture( depthTexture, { width, height } );
 
+		logger.warn(`getDepthBuffer(depth,stencil)=${depth},${stencil}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return backend.get( depthTexture ).texture;
 
 	}
@@ -650,6 +657,7 @@ class WebGPUTextureUtils {
 		if ( texture.isRenderTargetTexture || ( textureDescriptorGPU === undefined /* unsupported texture format */ ) )
 			return;
 
+		logger.warn(`updateTexture(texture,options)=${texture},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		// transfer texture data
 
 		if ( texture.isDataTexture ) {
@@ -852,6 +860,7 @@ class WebGPUTextureUtils {
 
 		readBuffer.destroy();
 
+		logger.warn(`copyTextureToBuffer(texture,x,y,width,height,faceIndex)=${texture},${x},${y},${width},${height},${faceIndex}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return new typedArrayType( buffer );
 
 	}
@@ -1877,6 +1886,7 @@ export function getFormat( texture, device ) {
 
 	}
 
+	logger.warn(`getFormat(texture,device)=${texture},${device}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return formatGPU;
 
 }

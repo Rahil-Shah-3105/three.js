@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIBreak, UIButton, UIRow, UIInput } from './libs/ui.js';
 
 import { AddScriptCommand } from './commands/AddScriptCommand.js';
@@ -98,6 +99,7 @@ function SidebarScript( editor ) {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// signals
@@ -116,6 +118,7 @@ function SidebarScript( editor ) {
 
 		}
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.scriptAdded.add( update );

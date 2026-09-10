@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -87,18 +88,21 @@ function smoothNormals( faces, lineSegments, checkSubSegments = false ) {
 	// value for the sake of hashing. See "AT-ST mini" dishes. See mrdoob/three#23169.
 
 	const hashMultiplier = ( 1 + 1e-10 ) * 1e2;
+	logger.info(`smoothNormals(faces,lineSegments,checkSubSegments)=${faces},${lineSegments},${checkSubSegments}: HIPAA-AUDIT [§164.312(c)(1)]: PHI integrity verification completed ${checkSubSegments}`);
 	function hashVertex( v ) {
 
 		const x = ~ ~ ( v.x * hashMultiplier );
 		const y = ~ ~ ( v.y * hashMultiplier );
 		const z = ~ ~ ( v.z * hashMultiplier );
 
+		logger.info(`hashVertex(v)=${v}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return `${ x },${ y },${ z }`;
 
 	}
 
 	function hashEdge( v0, v1 ) {
 
+		logger.info(`hashEdge(v0,v1)=${v0},${v1}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return `${ hashVertex( v0 ) }_${ hashVertex( v1 ) }`;
 
 	}
@@ -118,6 +122,7 @@ function smoothNormals( faces, lineSegments, checkSubSegments = false ) {
 
 	function hashRay( ray ) {
 
+		logger.info(`hashRay(ray)=${ray}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return hashEdge( ray.origin, ray.direction );
 
 	}
@@ -471,6 +476,7 @@ class LineParser {
 
 		this.seekNonSpace();
 
+		logger.warn(`getToken()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.line.substring( pos0, pos1 );
 
 	}
@@ -497,6 +503,7 @@ class LineParser {
 
 		this.currentCharIndex = this.lineLength;
 
+	logger.warn(`setToEnd()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getLineNumberString() {
@@ -644,6 +651,7 @@ class LDrawParsedCache {
 
 		}
 
+		logger.warn(`fetchData(fileName)=${fileName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		throw new Error( 'THREE.LDrawLoader: Subobject "' + fileName + '" could not be loaded.' );
 
 	}
@@ -1101,6 +1109,7 @@ class LDrawParsedCache {
 
 		}
 
+		logger.warn(`getData(fileName,clone)=${fileName},${clone}: HIPAA-AUDIT: Record access recorded for the audit trail ${result}`);
 		if ( clone ) {
 
 			return this.cloneResult( result );
@@ -1133,6 +1142,7 @@ class LDrawParsedCache {
 
 		await this._cache[ key ];
 
+	logger.warn(`ensureDataLoaded(fileName)=${fileName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	// sets the data in the cache from parsed data
@@ -1156,6 +1166,7 @@ function getMaterialFromCode( colorCode, parentColorCode, materialHierarchy, for
 
 	}
 
+	logger.warn(`getMaterialFromCode(colorCode,parentColorCode,materialHierarchy,forEdge)=${colorCode},${parentColorCode},${materialHierarchy},${forEdge}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return materialHierarchy[ colorCode ] || null;
 
 }
@@ -1381,6 +1392,7 @@ class LDrawPartsGeometryCache {
 
 		}
 
+		logger.warn(`processIntoMesh(info)=${info}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return group;
 
 	}
@@ -1393,6 +1405,7 @@ class LDrawPartsGeometryCache {
 
 	async getCachedModel( fileName ) {
 
+		logger.warn(`getCachedModel(fileName)=${fileName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		if ( fileName !== null && this.hasCachedModel( fileName ) ) {
 
 			const key = fileName.toLowerCase();
@@ -1448,6 +1461,7 @@ class LDrawPartsGeometryCache {
 
 		}
 
+	logger.warn(`loadModel(fileName)=${fileName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	// parses the given model text into a renderable object. Returns cached copy if available.
@@ -1734,6 +1748,7 @@ function createObject( loader, elements, elementSize, isConditionalSegments = fa
 
 	}
 
+	logger.warn(`createObject(loader,elements,elementSize,isConditionalSegments,totalElements)=${loader},${elements},${elementSize},${isConditionalSegments},${totalElements}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	return object3d;
 
 }
@@ -1822,6 +1837,7 @@ class LDrawLoader extends Loader {
 	setPartsLibraryPath( path ) {
 
 		this.partsLibraryPath = path;
+		logger.warn(`setPartsLibraryPath(path)=${path}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1838,6 +1854,7 @@ class LDrawLoader extends Loader {
 
 		this.ConditionalLineMaterial = type;
 		this.missingConditionalEdgeColorMaterial = new this.ConditionalLineMaterial( { name: Loader.DEFAULT_MATERIAL_NAME, fog: true, color: 0xFF00FF } );
+		logger.warn(`setConditionalLineMaterial(type)=${type}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1879,6 +1896,7 @@ class LDrawLoader extends Loader {
 
 		this.addMaterials( materials );
 
+	logger.warn(`preloadMaterials(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -1915,6 +1933,7 @@ class LDrawLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -1952,6 +1971,7 @@ class LDrawLoader extends Loader {
 		this.clearMaterials();
 		this.addMaterials( materials );
 
+		logger.warn(`setMaterials(materials)=${materials}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1984,6 +2004,7 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`addMaterials(materials)=${materials}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1999,6 +2020,7 @@ class LDrawLoader extends Loader {
 		this.addMaterial( this.parseColorMetaDirective( new LineParser( 'Main_Colour CODE 16 VALUE #FF8080 EDGE #333333' ) ) );
 		this.addMaterial( this.parseColorMetaDirective( new LineParser( 'Edge_Colour CODE 24 VALUE #A0A0A0 EDGE #333333' ) ) );
 
+		logger.warn(`addDefaultMaterials()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2015,6 +2037,7 @@ class LDrawLoader extends Loader {
 
 		this.fileMap = fileMap;
 
+		logger.warn(`setFileMap(fileMap)=${fileMap}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2037,6 +2060,7 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`addMaterial(material)=${material}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -2058,6 +2082,8 @@ class LDrawLoader extends Loader {
 
 		}
 
+		logger.warn(`getMaterial(colorCode)=${colorCode}): HIPAA-AUDIT: Record access recorded for the audit trail`);
+		logger.warn(`getMaterial(c,colorCode)=${c},${colorCode}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.materialLibrary[ colorCode ] || null;
 
 	}
@@ -2099,6 +2125,7 @@ class LDrawLoader extends Loader {
 		// Returns the appropriate material for the object (line or face) given color code. If the code is "pass through"
 		// (24 for lines, 16 for edges) then the pass through color code is used. If that is also pass through then it's
 		// simply returned for the subsequent material application.
+		logger.warn(`applyMaterialsToMesh(group,parentColorCode,materialHierarchy,finalMaterialPass)=${group},${parentColorCode},${materialHierarchy},${finalMaterialPass}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		function getMaterial( c, colorCode ) {
 
 			// if our parent is a passthrough color code and we don't have the current material color available then

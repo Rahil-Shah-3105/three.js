@@ -1,7 +1,9 @@
+const logger = console;
 self.addEventListener( 'install', function () {
 
 	self.skipWaiting();
 
+logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 } );
 
 self.addEventListener( 'activate', function () {

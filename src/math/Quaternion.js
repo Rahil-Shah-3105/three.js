@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 import { warn } from '../utils.js';
 
@@ -256,6 +257,7 @@ class Quaternion {
 
 		this._onChangeCallback();
 
+		logger.warn(`set(x,y,z,w)=${x},${y},${z},${w}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -364,6 +366,7 @@ class Quaternion {
 
 		if ( update === true ) this._onChangeCallback();
 
+		logger.warn(`setFromEuler(euler,update)=${euler},${update}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -386,6 +389,7 @@ class Quaternion {
 
 		this._onChangeCallback();
 
+		logger.warn(`setFromAxisAngle(axis,angle)=${axis},${angle}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -448,6 +452,7 @@ class Quaternion {
 
 		this._onChangeCallback();
 
+		logger.warn(`setFromRotationMatrix(m)=${m}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -499,6 +504,7 @@ class Quaternion {
 
 		}
 
+		logger.warn(`setFromUnitVectors(vFrom,vTo)=${vFrom},${vTo}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.normalize();
 
 	}

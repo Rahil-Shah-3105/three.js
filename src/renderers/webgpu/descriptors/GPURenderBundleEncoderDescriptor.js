@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createRenderBundleEncoder()`.
  *
@@ -67,6 +68,7 @@ class GPURenderBundleEncoderDescriptor {
 		this.depthReadOnly = false;
 		this.stencilReadOnly = false;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

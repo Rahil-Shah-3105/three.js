@@ -1,4 +1,5 @@
 import SpotLightNode from './SpotLightNode.js';
+const logger = console;
 
 import { float, Fn, If, vec2 } from '../tsl/TSLCore.js';
 import { length, min, max, saturate, acos } from '../math/MathNode.js';
@@ -53,6 +54,7 @@ class ProjectorLightNode extends SpotLightNode {
 
 		}
 
+	logger.warn(`update(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -82,6 +84,7 @@ class ProjectorLightNode extends SpotLightNode {
 
 		} );
 
+		logger.warn(`getSpotAttenuation(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return attenuation;
 
 	}

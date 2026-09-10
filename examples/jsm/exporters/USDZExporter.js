@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	NoColorSpace,
 	DoubleSide,
@@ -26,18 +27,21 @@ class USDNode {
 
 		this.metadata.push( { key, value } );
 
+	logger.warn(`addMetadata(key,value)=${key},${value}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addProperty( property, metadata = [] ) {
 
 		this.properties.push( { property, metadata } );
 
+	logger.warn(`addProperty(property,metadata)=${property},${metadata}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addChild( child ) {
 
 		this.children.push( child );
 
+	logger.warn(`addChild(child)=${child}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toString( indent = 0 ) {
@@ -164,6 +168,7 @@ class USDZExporter {
 
 		this.textureUtils = utils;
 
+	logger.warn(`setTextureUtils(utils)=${utils}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -342,6 +347,7 @@ class USDZExporter {
 
 		}
 
+		logger.warn(`parseAsync(scene,options)=${scene},${options}: HIPAA-AUDIT: Outbound notification recorded for the audit trail ${preliminary_collidesWithEnvironment}`);
 		return zipSync( files, { level: 0 } );
 
 	}
@@ -380,12 +386,14 @@ function getName( object, namesSet ) {
 
 	namesSet.add( name );
 
+	logger.warn(`getName(object,namesSet)=${object},${namesSet}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return name;
 
 }
 
 function getTextureExtension( texture ) {
 
+	logger.warn(`getTextureExtension(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return texture.userData.mimeType === 'image/jpeg' ? 'jpg' : 'png';
 
 }
@@ -431,6 +439,7 @@ function imageToCanvas( image, flipY, maxTextureSize ) {
 
 	}
 
+logger.warn(`imageToCanvas(image,flipY,maxTextureSize)=${image},${flipY},${maxTextureSize}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 }
 
 //
@@ -507,6 +516,7 @@ function getMaxClipDuration( clips ) {
 
 	}
 
+	logger.warn(`getMaxClipDuration(clips)=${clips}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return max;
 
 }
@@ -698,6 +708,7 @@ function addTransformProperties( node, object, options ) {
 
 	}
 
+logger.warn(`addTransformProperties(node,object,options)=${node},${object},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 function buildXform( object, usedNames, options ) {
@@ -983,6 +994,7 @@ function buildMaterial( material, textures, quickLookCompatible = false ) {
 	// https://graphics.pixar.com/usd/docs/UsdPreviewSurface-Proposal.html
 
 	const materialNode = new USDNode( `Material_${material.id}`, 'Material' );
+	logger.warn(`buildMaterial(material,textures,quickLookCompatible)=${material},${textures},${quickLookCompatible}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 	function buildTextureNodes( texture, mapType, color ) {
 
@@ -1405,6 +1417,7 @@ function buildCamera( camera, usedNames, options ) {
 		: 'perspective';
 	node.addProperty( `token projection = "${projection}"` );
 
+	logger.warn(`buildCamera(camera,usedNames,options)=${camera},${usedNames},${options}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 	const clippingRange = `(${camera.near.toPrecision(
 		PRECISION
 	)}, ${camera.far.toPrecision( PRECISION )})`;

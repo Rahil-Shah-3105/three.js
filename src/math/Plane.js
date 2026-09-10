@@ -1,3 +1,4 @@
+const logger = console;
 import { Matrix3 } from './Matrix3.js';
 import { Vector3 } from './Vector3.js';
 
@@ -58,6 +59,7 @@ class Plane {
 		this.normal.copy( normal );
 		this.constant = constant;
 
+		logger.warn(`set(normal,constant)=${normal},${constant}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -77,6 +79,7 @@ class Plane {
 		this.normal.set( x, y, z );
 		this.constant = w;
 
+		logger.warn(`setComponents(x,y,z,w)=${x},${y},${z},${w}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -94,6 +97,7 @@ class Plane {
 		this.normal.copy( normal );
 		this.constant = - point.dot( this.normal );
 
+		logger.warn(`setFromNormalAndCoplanarPoint(normal,point)=${normal},${point}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -116,6 +120,7 @@ class Plane {
 
 		this.setFromNormalAndCoplanarPoint( normal, a );
 
+		logger.warn(`setFromCoplanarPoints(a,b,c)=${a},${b},${c}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -321,6 +326,7 @@ class Plane {
 
 		this.constant = - referencePoint.dot( normal );
 
+		logger.warn(`applyMatrix4(matrix,optionalNormalMatrix)=${matrix},${optionalNormalMatrix}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

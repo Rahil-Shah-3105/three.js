@@ -1,3 +1,4 @@
+const logger = console;
 import { PlaneGeometry } from '../../geometries/PlaneGeometry.js';
 import { ShaderMaterial } from '../../materials/ShaderMaterial.js';
 import { Mesh } from '../../objects/Mesh.js';
@@ -125,6 +126,7 @@ class WebXRDepthSensing {
 
 		}
 
+		logger.warn(`getMesh(cameraXR)=${cameraXR}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.mesh;
 
 	}
@@ -137,6 +139,7 @@ class WebXRDepthSensing {
 		this.texture = null;
 		this.mesh = null;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

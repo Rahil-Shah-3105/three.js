@@ -1,3 +1,4 @@
+const logger = console;
 class Block {
 
 	constructor( node, parent = null ) {
@@ -13,6 +14,7 @@ class Block {
 
 		this.properties[ name ] = value;
 
+	logger.warn(`setProperty(name,value)=${name},${value}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getProperty( name ) {
@@ -25,6 +27,7 @@ class Block {
 
 		}
 
+		logger.warn(`getProperty(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -43,6 +46,7 @@ class Linker {
 
 		this.block = new Block( node, this.block );
 
+	logger.warn(`addBlock(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	removeBlock( node ) {
@@ -55,6 +59,7 @@ class Linker {
 
 		this.block = this.block.parent;
 
+	logger.warn(`removeBlock(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processVariables( node ) {
@@ -67,18 +72,21 @@ class Linker {
 
 		}
 
+	logger.warn(`processVariables(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processUniform( node ) {
 
 		this.block.setProperty( node.name, node );
 
+	logger.warn(`processUniform(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processVarying( node ) {
 
 		this.block.setProperty( node.name, node );
 
+	logger.warn(`processVarying(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	evalProperty( node ) {
@@ -217,6 +225,7 @@ class Linker {
 
 		}
 
+	logger.warn(`processExpression(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processBody( body ) {
@@ -227,6 +236,7 @@ class Linker {
 
 		}
 
+	logger.warn(`processBody(body)=${body}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processConditional( node ) {
@@ -250,6 +260,7 @@ class Linker {
 
 		}
 
+	logger.warn(`processConditional(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processForWhile( node ) {
@@ -260,6 +271,7 @@ class Linker {
 
 		this.processBody( node.body );
 
+	logger.warn(`processForWhile(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processSwitch( switchNode ) {
@@ -282,6 +294,7 @@ class Linker {
 
 		}
 
+	logger.warn(`processSwitch(switchNode)=${switchNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	processFunction( node ) {
@@ -298,6 +311,7 @@ class Linker {
 
 		this.removeBlock( node );
 
+	logger.warn(`processFunction(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	process( ast ) {
@@ -320,6 +334,7 @@ class Linker {
 
 		this.removeBlock( ast );
 
+	logger.warn(`process(ast)=${ast}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

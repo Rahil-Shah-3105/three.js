@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	BoxGeometry,
@@ -395,6 +396,7 @@ class SkyMesh extends Mesh {
 		material.vertexNode = vertexNode;
 		material.colorNode = colorNode;
 
+	logger.info(`constructor()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 }

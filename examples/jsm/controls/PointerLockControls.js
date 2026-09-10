@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Euler,
@@ -149,6 +150,7 @@ class PointerLockControls extends Controls {
 	 */
 	getDirection( v ) {
 
+		logger.warn(`getDirection(v)=${v}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return v.set( 0, 0, - 1 ).applyQuaternion( this.object.quaternion );
 
 	}
@@ -253,6 +255,7 @@ function onPointerlockChange() {
 
 	}
 
+logger.warn(`onPointerlockChange()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 function onPointerlockError() {

@@ -1,4 +1,5 @@
-﻿import { IntType } from '../../constants.js';
+﻿const logger = console;
+import { IntType } from '../../constants.js';
 
 function WebGLBindingStates( gl, attributes ) {
 
@@ -47,10 +48,12 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.warn(`setup(object,material,program,geometry,index)=${object},${material},${program},${geometry},${index}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function createVertexArrayObject() {
 
+		logger.warn(`createVertexArrayObject()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return gl.createVertexArray();
 
 	}
@@ -63,6 +66,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 	function deleteVertexArrayObject( vao ) {
 
+		logger.warn(`deleteVertexArrayObject(vao)=${vao}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return gl.deleteVertexArray( vao );
 
 	}
@@ -110,6 +114,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.warn(`getBindingState(object,geometry,program,material)=${object},${geometry},${program},${material}: HIPAA-AUDIT: Record access recorded for the audit trail ${objectId}`);
 		return state;
 
 	}
@@ -128,6 +133,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+		logger.warn(`createBindingState(vao)=${vao}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return {
 
 			// for backward compatibility on non-VAO support browser
@@ -187,6 +193,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		if ( currentState.index !== index ) return true;
 
+		logger.warn(`needsUpdate(object,geometry,program,index)=${object},${geometry},${program},${index}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -236,6 +243,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		currentState.index = index;
 
+	logger.warn(`saveCache(object,geometry,program,index)=${object},${geometry},${program},${index}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function initAttributes() {
@@ -254,6 +262,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		enableAttributeAndDivisor( attribute, 0 );
 
+	logger.warn(`enableAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function enableAttributeAndDivisor( attribute, meshPerAttribute ) {
@@ -278,6 +287,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.warn(`enableAttributeAndDivisor(attribute,meshPerAttribute)=${attribute},${meshPerAttribute}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function disableUnusedAttributes() {
@@ -296,6 +306,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		}
 
+	logger.warn(`disableUnusedAttributes()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function vertexAttribPointer( index, size, type, normalized, stride, offset, integer ) {
@@ -481,6 +492,7 @@ function WebGLBindingStates( gl, attributes ) {
 
 		disableUnusedAttributes();
 
+	logger.warn(`setupVertexAttributes(object,material,program,geometry)=${object},${material},${program},${geometry}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function dispose() {
@@ -632,6 +644,7 @@ function WebGLBindingStates( gl, attributes ) {
 		currentState = defaultState;
 		bindVertexArrayObject( currentState.object );
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// for backward-compatibility
@@ -642,6 +655,7 @@ function WebGLBindingStates( gl, attributes ) {
 		defaultState.program = null;
 		defaultState.wireframe = false;
 
+	logger.warn(`resetDefaultState()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return {

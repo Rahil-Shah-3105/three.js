@@ -3,6 +3,7 @@ import {
 	Loader
 } from 'three';
 import opentype from 'https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm';
+const logger = console;
 
 /**
  * A loader for the TTF format.
@@ -80,8 +81,10 @@ class TTFLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -170,6 +173,7 @@ class TTFLoader extends Loader {
 
 			}
 
+			logger.warn(`convert(font,reversed)=${font},${reversed}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 			return {
 				glyphs: glyphs,
 				familyName: font.getEnglishName( 'fullName' ),
@@ -252,6 +256,7 @@ class TTFLoader extends Loader {
 
 		}
 
+		logger.warn(`parse(arraybuffer)=${arraybuffer}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return convert( opentype.parse( arraybuffer ), this.reversed );
 
 	}

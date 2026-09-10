@@ -1,5 +1,6 @@
 
 import Node from './Node.js';
+const logger = console;
 import { getAlignmentFromType, getMemoryLengthFromType } from './NodeUtils.js';
 
 /**
@@ -13,6 +14,7 @@ import { getAlignmentFromType, getMemoryLengthFromType } from './NodeUtils.js';
 function getMembersLayout( members ) {
 
 	return Object.entries( members ).map( ( [ name, value ] ) => {
+	logger.warn(`getMembersLayout(members)=${members}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 		if ( typeof value === 'string' ) {
 
@@ -110,6 +112,7 @@ class StructTypeNode extends Node {
 
 		}
 
+		logger.warn(`getLength()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return ( Math.ceil( offset / maxAlignment ) * maxAlignment ); // ensure length is a multiple of maxAlignment
 
 	}
@@ -118,6 +121,7 @@ class StructTypeNode extends Node {
 
 		const member = this.membersLayout.find( m => m.name === name );
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return member ? member.type : 'void';
 
 	}
@@ -135,6 +139,7 @@ class StructTypeNode extends Node {
 		builder.getStructTypeFromNode( this, this.membersLayout, this.name );
 		builder.addInclude( this );
 
+	logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	generate( builder ) {

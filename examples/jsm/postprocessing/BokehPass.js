@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	HalfFloatType,
@@ -187,6 +188,7 @@ class BokehPass extends Pass {
 
 		this._renderTargetDepth.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

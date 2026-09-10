@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { varying } from '../tsl/TSLBase.js';
 import { warn } from '../../utils.js';
 
@@ -39,6 +40,7 @@ class AttributeNode extends Node {
 
 	getHash( builder ) {
 
+		logger.warn(`getHash(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getAttributeName( builder );
 
 	}
@@ -81,6 +83,7 @@ class AttributeNode extends Node {
 
 		this._attributeName = attributeName;
 
+		logger.warn(`setAttributeName(attributeName)=${attributeName}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

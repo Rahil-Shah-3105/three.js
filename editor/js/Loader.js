@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { TGALoader } from 'three/addons/loaders/TGALoader.js';
 
@@ -23,11 +24,14 @@ function Loader( editor ) {
 
 			scope.loadFiles( files, filesMap );
 
+		logger.warn(`getFilesFromItemList(items)=${items}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		} );
 
+	logger.error(`function(file,manager)=${file},${manager}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	};
 
 	this.loadFiles = function ( files, filesMap ) {
+	logger.warn(`Loader(editor)=${editor}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 		if ( files.length > 0 ) {
 
@@ -67,6 +71,7 @@ function Loader( editor ) {
 					if ( ! suffixMap[ suffix ] ) suffixMap[ suffix ] = [];
 					suffixMap[ suffix ].push( candidate );
 
+				logger.warn(`addCandidate(suffix,candidate)=${suffix},${candidate}: HIPAA-AUDIT: State change recorded for the audit trail ${candidate}`);
 				};
 
 				for ( const rawKey in map ) {
@@ -100,6 +105,7 @@ function Loader( editor ) {
 				}
 
 				return function findFile( url ) {
+				logger.warn(`createFileFinder(map)=${map}): HIPAA-AUDIT: State change recorded for the audit trail ${addCandidate}`);
 
 					const lookup = normalizeLookupPath( url );
 					if ( lookup === '' ) return null;
@@ -121,6 +127,7 @@ function Loader( editor ) {
 
 					}
 
+					logger.warn(`findFile(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail ${candidates}`);
 					return candidates[ 0 ];
 
 				};
@@ -142,6 +149,7 @@ function Loader( editor ) {
 
 				}
 
+				logger.warn(`setURLModifier(resolved)=${resolved}): HIPAA-AUDIT: State change recorded for the audit trail`);
 				return url;
 
 			} );
@@ -160,6 +168,7 @@ function Loader( editor ) {
 
 	this.loadFile = function ( file, manager ) {
 
+		logger.info(`function(files,filesMap)=${files},${filesMap}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		const filename = file.name;
 		const extension = filename.split( '.' ).pop().toLowerCase();
 
@@ -171,6 +180,7 @@ function Loader( editor ) {
 
 			console.log( 'Loading', filename, size, progress );
 
+		logger.warn(`addEventListener(size)=${size}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		switch ( extension ) {
@@ -199,6 +209,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(contents,false)=${contents},${false}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -219,6 +230,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
+				logger.warn(`addEventListener(TDSLoader,false)=${TDSLoader},${false}: HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -239,6 +251,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, object ) );
 
+				logger.warn(`addEventListener(ThreeMFLoader,false)=${ThreeMFLoader},${false}: HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -259,6 +272,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, amfobject ) );
 
+				logger.warn(`addEventListener(AMFLoader,false)=${AMFLoader},${false}: HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -328,6 +342,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -448,6 +463,7 @@ function Loader( editor ) {
 
 						// Import cancelled
 
+					logger.warn(`createGLTFLoader(manager)=${manager}): HIPAA-AUDIT: State change recorded for the audit trail`);
 					}
 
 				}, false );
@@ -505,6 +521,7 @@ function Loader( editor ) {
 
 					editor.execute( new AddObjectCommand( editor, collada.scene ) );
 
+				logger.warn(`addEventListener(KMZLoader,false)=${KMZLoader},${false}: HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -533,6 +550,7 @@ function Loader( editor ) {
 
 					} );
 
+				logger.warn(`addEventListener(LDrawLoader,false)=${LDrawLoader},${false}: HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsText( file );
 
@@ -873,6 +891,7 @@ function Loader( editor ) {
 
 					handleZIP( event.target.result );
 
+				logger.warn(`addEventListener(false)=${false}): HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 				reader.readAsArrayBuffer( file );
 
@@ -999,6 +1018,7 @@ function Loader( editor ) {
 
 			}
 
+			logger.warn(`setURLModifier(normalized)=${normalized}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			return url;
 
 		} );

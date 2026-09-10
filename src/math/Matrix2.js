@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Represents a 2x2 matrix.
  *
@@ -100,6 +101,7 @@ export class Matrix2 {
 
 		}
 
+		logger.warn(`set(n11,n12,n21,n22)=${n11},${n12},${n21},${n22}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

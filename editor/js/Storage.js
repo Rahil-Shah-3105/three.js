@@ -1,3 +1,4 @@
+const logger = console;
 function Storage() {
 
 	const indexedDB = window.indexedDB;
@@ -59,6 +60,7 @@ function Storage() {
 
 			};
 
+		logger.warn(`get(callback)=${callback}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		},
 
 		set: function ( data ) {
@@ -74,6 +76,7 @@ function Storage() {
 
 			};
 
+		logger.warn(`set(data)=${data}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		clear: function () {

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 
 /**
  * Base class for representing element access on an array-like
@@ -70,6 +71,7 @@ class ArrayElementNode extends Node { // @TODO: If extending from TempNode it br
 	 */
 	getMemberType( builder, name ) {
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.node.getMemberType( builder, name );
 
 	}

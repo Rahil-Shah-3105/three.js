@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A layers object assigns an 3D object to 1 or more of 32
  * layers numbered `0` to `31` - internally the layers are stored as a
@@ -37,6 +38,7 @@ class Layers {
 
 		this.mask = ( 1 << layer | 0 ) >>> 0;
 
+	logger.warn(`set(layer)=${layer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -48,6 +50,7 @@ class Layers {
 
 		this.mask |= 1 << layer | 0;
 
+	logger.warn(`enable(layer)=${layer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -57,6 +60,7 @@ class Layers {
 
 		this.mask = 0xffffffff | 0;
 
+	logger.warn(`enableAll()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -79,6 +83,7 @@ class Layers {
 
 		this.mask &= ~ ( 1 << layer | 0 );
 
+	logger.warn(`disable(layer)=${layer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -88,6 +93,7 @@ class Layers {
 
 		this.mask = 0;
 
+	logger.warn(`disableAll()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -111,6 +117,7 @@ class Layers {
 	 */
 	isEnabled( layer ) {
 
+		logger.warn(`isEnabled(layer)=${layer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return ( this.mask & ( 1 << layer | 0 ) ) !== 0;
 
 	}

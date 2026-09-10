@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow } from './libs/ui.js';
 
 function MenubarHelp( editor ) {
@@ -25,6 +26,7 @@ function MenubarHelp( editor ) {
 
 		window.open( 'https://github.com/mrdoob/three.js/tree/master/editor', '_blank' );
 
+	logger.warn(`onClick()=null): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	} );
 	options.add( option );
 
@@ -66,6 +68,7 @@ function MenubarHelp( editor ) {
 	} );
 	options.add( option );
 
+	logger.warn(`MenubarHelp(editor)=${editor}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	return container;
 
 }

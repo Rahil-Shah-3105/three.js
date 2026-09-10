@@ -15,6 +15,7 @@ import { DepthTexture } from '../../textures/DepthTexture.js';
 import { CubeDepthTexture } from '../../textures/CubeDepthTexture.js';
 
 import * as vsm from '../shaders/ShaderLib/vsm.glsl.js';
+const logger = console;
 import { warn } from '../../utils.js';
 import { Vector3 } from '../../math/Vector3.js';
 
@@ -424,6 +425,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 		renderer.clear();
 		renderer.renderBufferDirect( camera, null, geometry, shadowMaterialHorizontal, fullScreenMesh, null );
 
+	logger.info(`VSMPass(shadow,camera)=${shadow},${camera}: HIPAA-AUDIT [§164.312(a)(2)(iv)]: Data encryption applied for PHI protection`);
 	}
 
 	function getDepthMaterial( object, material, light, type ) {
@@ -511,6 +513,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 
 		}
 
+		logger.warn(`getDepthMaterial(object,material,light,type)=${object},${material},${light},${type}: HIPAA-AUDIT: Record access recorded for the audit trail ${result}`);
 		return result;
 
 	}

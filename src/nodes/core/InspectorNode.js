@@ -1,5 +1,6 @@
 import Node from './Node.js';
 import InspectorBase from '../../renderers/common/InspectorBase.js';
+const logger = console;
 import { addMethodChaining, nodeObject } from '../tsl/TSLCore.js';
 import { NodeUpdateType } from './constants.js';
 import { warnOnce } from '../../utils.js';
@@ -64,6 +65,7 @@ class InspectorNode extends Node {
 
 		frame.renderer.inspector.inspect( this );
 
+	logger.warn(`update(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -100,6 +102,7 @@ class InspectorNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return node;
 
 	}

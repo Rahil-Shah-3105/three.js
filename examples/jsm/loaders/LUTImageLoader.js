@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Loader,
 	TextureLoader,
@@ -96,6 +97,7 @@ export class LUTImageLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

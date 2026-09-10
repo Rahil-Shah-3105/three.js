@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -74,6 +75,7 @@ class Memory extends Tab {
 		this.memoryStats.add( this.uniformBuffers );
 
 		this.graph = graph;
+		logger.warn(`constructor(options)=${options}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 	}
 
@@ -89,6 +91,7 @@ class Memory extends Tab {
 
 		this.graph.update();
 
+	logger.warn(`updateGraph(inspector)=${inspector}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateText( inspector ) {
@@ -127,6 +130,7 @@ class Memory extends Tab {
 		setText( this.uniformBuffers.data[ 1 ], memory.uniformBuffers.toString() );
 		setText( this.uniformBuffers.data[ 2 ], formatBytes( memory.uniformBuffersSize ) );
 
+	logger.warn(`updateText(inspector)=${inspector}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

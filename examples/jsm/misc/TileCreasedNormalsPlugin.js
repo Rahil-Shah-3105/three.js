@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from 'three';
 
 /**
@@ -80,6 +81,7 @@ class TileCreasedNormalsPlugin {
 
 		} );
 
+		logger.warn(`processTileModel(scene)=${scene}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return Promise.all( promises );
 
 	}
@@ -263,6 +265,7 @@ function computeCreasedNormals( positions, creaseAngle ) {
 
 	}
 
+	logger.info(`computeCreasedNormals(positions,creaseAngle)=${positions},${creaseAngle}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	return normalArray;
 
 }

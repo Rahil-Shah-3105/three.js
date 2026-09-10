@@ -1,3 +1,4 @@
+const logger = console;
 import { SampledTexture } from '../SampledTexture.js';
 
 /**
@@ -63,6 +64,7 @@ class NodeSampledTexture extends SampledTexture {
 
 		}
 
+		logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.update();
 
 	}

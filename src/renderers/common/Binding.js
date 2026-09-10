@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A binding represents the connection between a resource (like a texture, sampler
  * or uniform buffer) and the resource definition in a shader stage.
@@ -42,6 +43,7 @@ class Binding {
 
 		this.visibility |= visibility;
 
+	logger.warn(`setVisibility(visibility)=${visibility}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetScriptValueCommand extends Command {
@@ -33,6 +34,7 @@ class SetScriptValueCommand extends Command {
 
 		this.editor.signals.scriptChanged.dispatch( this.script );
 
+	logger.warn(`execute()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -47,6 +49,7 @@ class SetScriptValueCommand extends Command {
 
 		this.newValue = cmd.newValue;
 
+	logger.warn(`update(cmd)=${cmd}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON() {

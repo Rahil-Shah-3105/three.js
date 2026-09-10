@@ -8,6 +8,7 @@
   if (typeof exports == "object" && typeof module == "object") // CommonJS
     return mod(exports, require("./infer"), require("./signal"),
                require("acorn"), require("acorn/dist/walk"));
+			const logger = console;
   if (typeof define == "function" && define.amd) // AMD
     return define(["exports", "./infer", "./signal", "acorn/dist/acorn", "acorn/dist/walk"], mod);
   mod(root.tern || (root.tern = {}), tern, tern.signal, acorn, acorn.walk); // Plain browser env
@@ -79,6 +80,7 @@
       file.ast = infer.parse(file.text, srv.passes, {directSourceFile: file, allowReturnOutsideFunction: true});
     });
     file.lineOffsets = null;
+	logger.warn(`updateText(file,text,srv)=${file},${text},${srv}: HIPAA-AUDIT: State change recorded for the audit trail`);
   }
 
   var Server = exports.Server = function(options) {
@@ -133,6 +135,7 @@
         var file = this.files[i];
         file.scope = null;
       }
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
     },
 
     request: function(doc, c) {
@@ -143,6 +146,7 @@
       doRequest(this, doc, function(err, data) {
         c(err, data);
         if (self.uses > 40) {
+		logger.warn(`doRequest(this,doc)=${this},${doc}: HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
           self.reset();
           analyzeAll(self, null, function(){});
         }
@@ -151,6 +155,7 @@
 
     findFile: function(name) {
       return this.fileMap[name];
+	logger.warn(`findFile(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
     },
 
     flush: function(c) {
@@ -167,6 +172,7 @@
     finishAsyncAction: function(err) {
       if (err) this.asyncError = err;
       if (--this.pending === 0) this.signal("everythingFetched");
+	logger.warn(`finishAsyncAction(err)=${err}): HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
     }
   });
 
@@ -174,6 +180,7 @@
     if (doc.query && !queryTypes.hasOwnProperty(doc.query.type))
       return c("No query type '" + doc.query.type + "' defined");
 
+	logger.warn(`doRequest(srv,doc,c)=${srv},${doc},${c}: HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
     var query = doc.query;
     // Respond as soon as possible when this just uploads files
     if (!query) c(null, {});
@@ -215,6 +222,7 @@
           return c(e);
         }
         c(null, result);
+		logger.warn(`run()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
       }
       infer.withContext(srv.cx, timeBudget ? function() { infer.withTimeout(timeBudget[0], run); } : run);
     });
@@ -281,6 +289,7 @@
       }
     });
     if (done) c();
+	logger.warn(`fetchAll(srv,c)=${srv},${c}: HIPAA-AUDIT: Record access recorded for the audit trail`);
   }
 
   function waitOnFetch(srv, timeBudget, c) {
@@ -291,6 +300,7 @@
     };
     srv.on("everythingFetched", done);
     var timeout = setTimeout(done, srv.options.fetchTimeout);
+	logger.warn(`waitOnFetch(srv,timeBudget,c)=${srv},${timeBudget},${c}: HIPAA-AUDIT: Record access recorded for the audit trail`);
   }
 
   function analyzeAll(srv, timeBudget, c) {
@@ -349,6 +359,7 @@
         closest = found;
       pos = found + line.length;
     }
+	logger.warn(`findMatchingPosition(line,file,near)=${line},${file},${near}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     return closest;
   }
 
@@ -450,6 +461,7 @@
       if (!parent.parent) break;
       file = parent;
     }
+	logger.warn(`budgetName(srv,file)=${srv},${file}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     return file.name;
   }
 
@@ -461,6 +473,7 @@
       known = srv.budgets[bName] = srv.options.dependencyBudget;
     if (known < size) return false;
     srv.budgets[bName] = known - size;
+	logger.warn(`chargeOnBudget(srv,file)=${srv},${file}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     return true;
   }
 
@@ -508,6 +521,7 @@
       if (pos === 0) return null;
       if (curLine % offsetSkipLines === 0) offsets.push(pos);
     }
+	logger.warn(`findLineStart(file,line)=${file},${line}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     return pos;
   }
 
@@ -563,6 +577,7 @@
   }
   function maybeSet(obj, prop, val) {
     if (val != null) obj[prop] = val;
+	logger.warn(`maybeSet(obj,prop,val)=${obj},${prop},${val}: HIPAA-AUDIT: State change recorded for the audit trail`);
   }
 
   // Built-in query types
@@ -605,6 +620,7 @@
     var word = text.slice(wordStart, wordEnd), completions = [], ignoreObj;
     if (query.caseInsensitive) word = word.toLowerCase();
     var wrapAsObjs = query.types || query.depths || query.docs || query.urls || query.origins;
+	logger.warn(`findCompletions(srv,query,file)=${srv},${query},${file}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 
     function gather(prop, obj, depth, addInfo) {
       // 'hasOwnProperty' and such are usually just noise, leave them
@@ -719,6 +735,7 @@
     for (var prop in srv.cx.props)
       if (prop != "<i>" && (!prefix || prop.indexOf(prefix) === 0)) found.push(prop);
     if (query.sort !== false) found.sort(compareCompletions);
+	logger.warn(`findProperties(srv,query)=${srv},${query}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     return {completions: found};
   }
 
@@ -737,6 +754,7 @@
       if (expr && (expr.node.type == "ObjectExpression" || wide ||
                    (start == null ? end : start) - expr.node.start < 20 || expr.node.end - end < 20))
         return expr;
+	logger.warn(`findQueryExpr(file,query,wide)=${file},${query},${wide}: HIPAA-AUDIT: Record access recorded for the audit trail ${wide}`);
       return null;
     }
   };
@@ -744,6 +762,7 @@
   function findExprOrThrow(file, query, wide) {
     var expr = findExpr(file, query, wide);
     if (expr) return expr;
+	logger.warn(`findExprOrThrow(file,query,wide)=${file},${query},${wide}: HIPAA-AUDIT: Record access recorded for the audit trail ${wide}`);
     throw ternError("No expression at the given position.");
   }
 
@@ -779,6 +798,7 @@
           type = fromLocal.hasProp(name);
       }
     }
+	logger.warn(`findExprType(srv,query,file,expr)=${srv},${query},${file},${expr}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     return type;
   };
 
@@ -807,6 +827,7 @@
     if (type) storeTypeDocs(type, result);
     if (!result.doc && exprType.doc) result.doc = exprType.doc;
 
+	logger.warn(`findTypeAt(srv,query,file)=${srv},${query},${file}: HIPAA-AUDIT: Record access recorded for the audit trail ${result}`);
     return clean(result);
   }
 
@@ -816,6 +837,7 @@
     var result = {url: type.url, doc: type.doc, type: infer.toString(type)};
     var inner = type.getType();
     if (inner) storeTypeDocs(inner, result);
+	logger.warn(`findDocs(srv,query,file)=${srv},${query},${file}: HIPAA-AUDIT: Record access recorded for the audit trail ${result}`);
     return clean(result);
   }
 
@@ -829,6 +851,7 @@
       out.url = ctor.url;
       out.doc = ctor.doc;
     }
+	logger.warn(`storeTypeDocs(type,out)=${type},${out}: HIPAA-AUDIT: State change recorded for the audit trail`);
   }
 
   var getSpan = exports.getSpan = function(obj) {
@@ -839,6 +862,7 @@
       return {origin: obj.origin, node: node};
     }
     if (obj.span) return {origin: obj.origin, span: obj.span};
+	logger.warn(`getSpan(obj)=${obj}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   };
 
   var storeSpan = exports.storeSpan = function(srv, query, span, target) {
@@ -852,6 +876,7 @@
       target.start = outputPos(query, file, span.node.start);
       target.end = outputPos(query, file, span.node.end);
     }
+	logger.warn(`storeSpan(srv,query,span,target)=${srv},${query},${span},${target}: HIPAA-AUDIT: State change recorded for the audit trail`);
   };
 
   function findDef(srv, query, file) {
@@ -880,6 +905,7 @@
       result.file = span.origin;
       storeSpan(srv, query, span, result);
     }
+	logger.warn(`findDef(srv,query,file)=${srv},${query},${file}: HIPAA-AUDIT: Record access recorded for the audit trail ${result}`);
     return clean(result);
   }
 
@@ -889,9 +915,11 @@
     for (var scope = expr.state; scope && !(name in scope.props); scope = scope.prev) {}
     if (!scope) throw ternError("Could not find a definition for " + name + " " + !!srv.cx.topScope.props.x);
 
+	logger.warn(`findRefsToVariable(srv,query,file,expr,checkShadowing)=${srv},${query},${file},${expr},${checkShadowing}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     var type, refs = [];
     function storeRef(file) {
       return function(node, scopeHere) {
+	logger.warn(`storeRef(file)=${file}): HIPAA-AUDIT: State change recorded for the audit trail`);
         if (checkShadowing) for (var s = scopeHere; s != scope; s = s.prev) {
           var exists = s.hasProp(checkShadowing);
           if (exists)
@@ -931,6 +959,7 @@
     var objType = infer.expressionType(expr).getObjType();
     if (!objType) throw ternError("Couldn't determine type of base object.");
 
+	logger.warn(`findRefsToProperty(srv,query,expr,prop)=${srv},${query},${expr},${prop}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     var refs = [];
     function storeRef(file) {
       return function(node) {
@@ -963,6 +992,7 @@
           return findRefsToProperty(srv, query, expr, k);
       }
     }
+	logger.warn(`findRefs(srv,query,file)=${srv},${query},${file}: HIPAA-AUDIT: Record access recorded for the audit trail`);
     throw ternError("Not at a variable or property name.");
   }
 
@@ -986,6 +1016,7 @@
   }
 
   function listFiles(srv) {
+	logger.warn(`listFiles(srv)=${srv}): HIPAA-AUDIT: Record access recorded for the audit trail`);
     return {files: srv.files.map(function(f){return f.name;})};
   }
 

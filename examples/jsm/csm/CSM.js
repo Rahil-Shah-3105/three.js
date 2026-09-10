@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector2,
 	Vector3,
@@ -405,6 +406,7 @@ export class CSM {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -454,6 +456,7 @@ export class CSM {
 		};
 
 		shaders.set( material, null );
+		logger.warn(`setupMaterial(material)=${material}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -530,6 +533,7 @@ export class CSM {
 		this._initCascades();
 		this._updateShadowBounds();
 		this._updateUniforms();
+		logger.warn(`updateFrustums()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -545,6 +549,7 @@ export class CSM {
 
 		}
 
+	logger.warn(`remove()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

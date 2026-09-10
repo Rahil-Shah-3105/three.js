@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Texture,
 	RepeatWrapping,
@@ -89,6 +90,7 @@ function mxIdentityUv( uvNode ) {
 function getBottomLeftUvSpaceHelpers( uvSpace ) {
 
 	const helper = uvSpace === 'top-left' ? mxFlipUvY : mxIdentityUv;
+	logger.warn(`getBottomLeftUvSpaceHelpers(uvSpace)=${uvSpace}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return {
 		mxToBottomLeftUvSpace: helper,
 		mxFromBottomLeftUvSpace: helper,
@@ -116,6 +118,7 @@ function normalizeTextureAddressMode( value ) {
 	if ( value === null || value === undefined || value === '' ) return 'periodic';
 
 	const mode = value.trim().toLowerCase();
+	logger.warn(`normalizeTextureAddressMode(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return mode in TEXTURE_ADDRESS_MODE_WRAPPING ? mode : null;
 
 }
@@ -150,6 +153,7 @@ function invertConstantMatrixValues( values, size ) {
 
 function getOutputChannel( outputName ) {
 
+	logger.warn(`getOutputChannel(outputName)=${outputName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return OUTPUT_CHANNELS[ outputName ] || 0;
 
 }
@@ -224,6 +228,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getNodeGraph()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeX;
 
 	}
@@ -237,6 +242,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getRoot()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeX;
 
 	}
@@ -286,6 +292,7 @@ class MaterialXNode {
 		const csTarget = this.getRoot().getAttribute( 'colorspace' );
 		if ( ! csSource || ! csTarget ) return null;
 		const nodeName = `mx_${csSource}_to_${csTarget}`;
+		logger.warn(`getColorSpaceNode()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return colorSpaceLib[ nodeName ] || null;
 
 	}
@@ -301,12 +308,14 @@ class MaterialXNode {
 			`Unsupported texture address mode "${rawMode}" on input "${inputName}". Expected constant, clamp, periodic, or mirror.`,
 			this.name,
 		);
+		logger.warn(`getTextureAddressMode(inputName)=${inputName}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return 'periodic';
 
 	}
 
 	getTextureAddressModes() {
 
+		logger.warn(`getTextureAddressModes()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return {
 			u: this.getTextureAddressMode( 'uaddressmode' ),
 			v: this.getTextureAddressMode( 'vaddressmode' ),
@@ -355,12 +364,14 @@ class MaterialXNode {
 
 		} );
 
+		logger.warn(`getTexture()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return textureNode;
 
 	}
 
 	getClassFromType( type ) {
 
+		logger.warn(`getClassFromType(type)=${type}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return NODE_CLASS_BY_TYPE[ type ] || null;
 
 	}
@@ -516,6 +527,7 @@ class MaterialXNode {
 		}
 
 		this.node = node;
+		logger.warn(`getNode(out)=${out}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return node;
 
 	}
@@ -528,6 +540,7 @@ class MaterialXNode {
 
 		}
 
+	logger.warn(`getChildByName(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	getNodes() {
@@ -540,6 +553,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getNodes()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodes;
 
 	}
@@ -547,6 +561,7 @@ class MaterialXNode {
 	getNodeByName( name ) {
 
 		const child = this.getChildByName( name );
+		logger.warn(`getNodeByName(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return child ? child.getNode( child.output ) : undefined;
 
 	}
@@ -554,6 +569,7 @@ class MaterialXNode {
 	getInputValueByName( name ) {
 
 		const child = this.getChildByName( name );
+		logger.warn(`getInputValueByName(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return child ? child.value : null;
 
 	}
@@ -568,6 +584,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getNodesByNames(names)=${names}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodes;
 
 	}
@@ -587,6 +604,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getVector()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return vector;
 
 	}
@@ -610,6 +628,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getMatrix(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return size === 3 ? mat3( ...reordered ) : mat4( ...reordered );
 
 	}
@@ -623,6 +642,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getAttribute(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -636,6 +656,7 @@ class MaterialXNode {
 
 		}
 
+		logger.warn(`getRecursiveAttribute(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return attribute;
 
 	}
@@ -657,6 +678,7 @@ class MaterialXNode {
 
 		}
 
+	logger.warn(`setMaterial(material)=${material}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toBasicMaterial() {
@@ -776,6 +798,7 @@ class MaterialXNode {
 		materialXNode.parent = this;
 		this.children.push( materialXNode );
 
+	logger.warn(`add(materialXNode)=${materialXNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -830,10 +853,12 @@ class MaterialXDocument {
 
 		this.nodesXLib.set( materialXNode.nodePath, materialXNode );
 
+	logger.warn(`addMaterialXNode(materialXNode)=${materialXNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getMaterialXNode( ...names ) {
 
+		logger.warn(`getMaterialXNode(names)=${names}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.nodesXLib.get( names.join( '/' ) );
 
 	}

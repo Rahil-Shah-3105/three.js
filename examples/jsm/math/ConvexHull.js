@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Line3,
 	Plane,
@@ -76,6 +77,7 @@ class ConvexHull {
 
 		}
 
+		logger.warn(`setFromPoints(points)=${points}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -119,6 +121,7 @@ class ConvexHull {
 
 		} );
 
+		logger.warn(`setFromObject(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.setFromPoints( points );
 
 	}
@@ -226,6 +229,7 @@ class ConvexHull {
 
 		}
 
+		logger.warn(`intersectRay(ray,target)=${ray},${target}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return target;
 
 	}
@@ -1149,6 +1153,7 @@ class Face {
 
 		face.edge = e0;
 
+		logger.warn(`create(a,b,c)=${a},${b},${c}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return face.compute();
 
 	}
@@ -1178,6 +1183,7 @@ class Face {
 
 		}
 
+		logger.warn(`getEdge(i)=${i}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return edge;
 
 	}
@@ -1361,6 +1367,7 @@ class HalfEdge {
 		this.twin = edge;
 		edge.twin = this;
 
+		logger.warn(`setTwin(edge)=${edge}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1515,6 +1522,7 @@ class VertexList {
 
 		target.prev = vertex;
 
+		logger.warn(`insertBefore(target,vertex)=${target},${vertex}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1544,6 +1552,7 @@ class VertexList {
 
 		target.next = vertex;
 
+		logger.warn(`insertAfter(target,vertex)=${target},${vertex}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1640,6 +1649,7 @@ class VertexList {
 
 		}
 
+		logger.warn(`remove(vertex)=${vertex}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -1674,6 +1684,7 @@ class VertexList {
 
 		}
 
+		logger.warn(`removeSubList(a,b)=${a},${b}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

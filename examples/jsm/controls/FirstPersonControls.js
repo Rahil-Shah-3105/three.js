@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	MathUtils,
@@ -351,6 +352,7 @@ class FirstPersonControls extends Controls {
 		_targetPosition.setFromSphericalCoords( 1, phi, theta ).add( position );
 
 		this.object.lookAt( _targetPosition );
+		logger.warn(`update(delta)=${delta}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 
 	}
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, NoColorSpace, LinearTransfer, SRGBTransfer } from '../../../constants.js';
 import { ColorManagement } from '../../../math/ColorManagement.js';
 import { getByteLength } from '../../../extras/TextureUtils.js';
@@ -148,6 +149,7 @@ class WebGLTextureUtils {
 
 		}
 
+		logger.warn(`getGLTextureType(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return glTextureType;
 
 	}
@@ -311,6 +313,7 @@ class WebGLTextureUtils {
 
 		}
 
+		logger.warn(`getInternalFormat(internalFormatName,glFormat,glType,normalized,colorSpace,forceLinearTransfer)=${internalFormatName},${glFormat},${glType},${normalized},${colorSpace},${forceLinearTransfer}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return internalFormat;
 
 	}
@@ -381,6 +384,7 @@ class WebGLTextureUtils {
 
 		}
 
+	logger.warn(`setTextureParameters(textureType,texture)=${textureType},${texture}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -417,6 +421,7 @@ class WebGLTextureUtils {
 			glTextureType
 		} );
 
+	logger.warn(`createDefaultTexture(texture)=${texture}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -476,6 +481,7 @@ class WebGLTextureUtils {
 			glInternalFormat
 		} );
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -535,6 +541,7 @@ class WebGLTextureUtils {
 		if ( texture.isRenderTargetTexture || ( textureGPU === undefined /* unsupported texture format */ ) )
 			return;
 
+		logger.warn(`updateTexture(texture,options)=${texture},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		this.backend.state.bindTexture( glTextureType, textureGPU );
 
 		this.setTextureParameters( glTextureType, texture );
@@ -1222,6 +1229,7 @@ class WebGLTextureUtils {
 
 		gl.bindRenderbuffer( gl.RENDERBUFFER, null );
 
+	logger.warn(`setupRenderBufferStorage(renderbuffer,renderContext,samples,useMultisampledRTT)=${renderbuffer},${renderContext},${samples},${useMultisampledRTT}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1373,6 +1381,7 @@ function getImage( source ) {
 
 	}
 
+	logger.warn(`getImage(source)=${source}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return source.data;
 
 }

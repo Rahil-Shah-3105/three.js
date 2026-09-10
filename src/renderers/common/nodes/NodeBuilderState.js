@@ -1,4 +1,5 @@
 import BindGroup from '../BindGroup.js';
+const logger = console;
 
 /**
  * This module represents the state of a node builder after it was
@@ -151,6 +152,7 @@ class NodeBuilderState {
 
 		}
 
+		logger.warn(`createBindings()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return bindings;
 
 	}

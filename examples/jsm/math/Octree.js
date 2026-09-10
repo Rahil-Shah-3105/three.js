@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Line3,
@@ -174,6 +175,7 @@ class Octree {
 
 		this.triangles.push( triangle );
 
+		logger.warn(`addTriangle(triangle)=${triangle}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -311,6 +313,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getRayTriangles(ray,triangles)=${ray},${triangles}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -510,6 +513,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getSphereTriangles(sphere,triangles)=${sphere},${triangles}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -542,6 +546,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getBoxTriangles(box,triangles)=${box},${triangles}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -574,6 +579,7 @@ class Octree {
 
 		}
 
+	logger.warn(`getCapsuleTriangles(capsule,triangles)=${capsule},${triangles}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

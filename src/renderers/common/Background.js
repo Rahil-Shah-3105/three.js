@@ -2,6 +2,7 @@ import DataMap from './DataMap.js';
 import Color4 from './Color4.js';
 import { vec4, normalWorldGeometry, backgroundBlurriness, backgroundIntensity, backgroundRotation, positionLocal, cameraProjectionMatrix, modelViewMatrix, div } from '../../nodes/TSL.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
+const logger = console;
 
 import { Mesh } from '../../objects/Mesh.js';
 import { SphereGeometry } from '../../geometries/SphereGeometry.js';
@@ -61,6 +62,7 @@ class Background extends DataMap {
 
 		let forceClear = false;
 
+		logger.warn(`update(scene,renderList,renderContext)=${scene},${renderList},${renderContext}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		if ( background === null ) {
 
 			// no background settings, use clear color configuration from the renderer

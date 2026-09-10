@@ -1,3 +1,4 @@
+const logger = console;
 import { unzipSync } from '../../libs/fflate.module.js';
 
 const _textDecoder = new TextDecoder();
@@ -52,6 +53,7 @@ function readMtlxArchive( buffer ) {
 	}
 
 	const text = _textDecoder.decode( fileMap.get( mtlxPath ) );
+	logger.warn(`readMtlxArchive(buffer)=${buffer}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return { text, mtlxPath, files: fileMap };
 
 }
@@ -101,6 +103,7 @@ function createArchiveResolver( files ) {
 
 	};
 
+	logger.warn(`createArchiveResolver(files)=${files}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return { resolve, dispose };
 
 }

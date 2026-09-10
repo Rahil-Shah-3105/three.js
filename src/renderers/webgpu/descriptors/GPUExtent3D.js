@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUExtent3D` in its dictionary form, used by
  * `GPUQueue.writeTexture()`, `GPUQueue.copyExternalImageToTexture()` and
@@ -44,6 +45,7 @@ class GPUExtent3D {
 		this.height = 1;
 		this.depthOrArrayLayers = 1;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

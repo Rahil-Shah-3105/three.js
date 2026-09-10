@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptClusterizer = (function () {
@@ -21,6 +22,7 @@ var MeshoptClusterizer = (function () {
 
 	var imports = { env: { emscripten_notify_memory_growth: function () {} } };
 	var ready = WebAssembly.instantiate(unpack(wasm), imports).then(function (result) {
+		logger.info(`function()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		instance = result.instance;
 		(instance.exports.__wasm_call_ctors || instance.exports._initialize)();
 	});

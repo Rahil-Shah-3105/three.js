@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Object3D } from '../core/Object3D.js';
 
@@ -135,6 +136,7 @@ class LOD extends Object3D {
 
 		this.add( object );
 
+		logger.warn(`addLevel(object,distance,hysteresis)=${object},${distance},${hysteresis}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -163,6 +165,7 @@ class LOD extends Object3D {
 
 		}
 
+		logger.warn(`removeLevel(distance)=${distance}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return false;
 
 	}
@@ -215,6 +218,7 @@ class LOD extends Object3D {
 
 		}
 
+		logger.warn(`getObjectForDistance(distance)=${distance}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -295,6 +299,7 @@ class LOD extends Object3D {
 
 		}
 
+	logger.warn(`update(camera)=${camera}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	toJSON( meta ) {

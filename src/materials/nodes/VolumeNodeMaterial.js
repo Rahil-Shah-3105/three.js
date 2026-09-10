@@ -1,5 +1,6 @@
 import NodeMaterial from './NodeMaterial.js';
 import VolumetricLightingModel from '../../nodes/functions/VolumetricLightingModel.js';
+const logger = console;
 import { BackSide } from '../../constants.js';
 
 /**
@@ -72,6 +73,7 @@ class VolumeNodeMaterial extends NodeMaterial {
 
 	setupLightingModel() {
 
+		logger.warn(`setupLightingModel()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new VolumetricLightingModel();
 
 	}

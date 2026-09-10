@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIInput, UIButton, UIColor, UICheckbox, UIInteger, UITextArea, UIText, UINumber } from './libs/ui.js';
 import { UIBoolean } from './libs/ui.three.js';
@@ -629,6 +630,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 	}
 
 	function updateRows( object ) {
@@ -687,6 +689,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`updateRows(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateTransformRows( object ) {
@@ -703,6 +706,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`updateTransformRows(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// events
@@ -722,6 +726,7 @@ function SidebarObject( editor ) {
 
 		}
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.objectChanged.add( function ( object ) {
@@ -883,6 +888,7 @@ function SidebarObject( editor ) {
 
 		updateTransformRows( object );
 
+	logger.warn(`updateUI(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	return container;
