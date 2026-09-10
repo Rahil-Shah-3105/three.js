@@ -1,5 +1,6 @@
 import { Lighting, LightsNode } from 'three/webgpu';
 import DynamicLightsNode from '../tsl/lighting/DynamicLightsNode.js';
+const logger = console;
 
 const _defaultLights = /*@__PURE__*/ new LightsNode();
 
@@ -50,6 +51,7 @@ export class DynamicLighting extends Lighting {
 	 */
 	createNode( lights = [] ) {
 
+		logger.warn(`createNode(lights)=${lights}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new DynamicLightsNode( this.options ).setLights( lights );
 
 	}
@@ -73,6 +75,7 @@ export class DynamicLighting extends Lighting {
 
 		}
 
+		logger.warn(`getNode(scene)=${scene}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return node;
 
 	}

@@ -1,5 +1,6 @@
 import ChainMap from './ChainMap.js';
 import RenderList from './RenderList.js';
+const logger = console;
 
 const _chainKeys = [];
 
@@ -76,6 +77,7 @@ class RenderLists {
 		list.frameId = this._frameId;
 		this._activeLists.add( list );
 
+		logger.warn(`get(scene,camera,lighting)=${scene},${camera},${lighting}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return list;
 
 	}
@@ -106,6 +108,7 @@ class RenderLists {
 
 		}
 
+	logger.warn(`update(frameId)=${frameId}): HIPAA-AUDIT: State change recorded for the audit trail ${frameId}`);
 	}
 
 	/**

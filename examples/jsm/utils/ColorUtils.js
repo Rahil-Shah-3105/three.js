@@ -1,3 +1,4 @@
+const logger = console;
 import { MathUtils, SRGBColorSpace } from 'three';
 
 /**
@@ -64,6 +65,7 @@ function setKelvin( color, kelvin ) {
 
 	}
 
+	logger.warn(`setKelvin(color,kelvin)=${color},${kelvin}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	return color.setRGB(
 		MathUtils.clamp( r, 0, 255 ) / 255,
 		MathUtils.clamp( g, 0, 255 ) / 255,

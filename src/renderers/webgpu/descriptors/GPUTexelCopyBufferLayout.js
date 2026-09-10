@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUTexelCopyBufferLayout`, the data-layout argument
  * to `GPUQueue.writeTexture()`.
@@ -41,6 +42,7 @@ class GPUTexelCopyBufferLayout {
 		this.bytesPerRow = undefined;
 		this.rowsPerImage = undefined;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

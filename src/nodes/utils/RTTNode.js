@@ -5,6 +5,7 @@ import { uv } from '../accessors/UV.js';
 import { context } from '../core/ContextNode.js';
 import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
+const logger = console;
 
 import { RenderTarget } from '../../core/RenderTarget.js';
 import { Vector2 } from '../../math/Vector2.js';
@@ -146,6 +147,7 @@ class RTTNode extends TextureNode {
 		this._quadMesh.material.name = 'RTT';
 		this._quadMesh.material.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}
@@ -165,6 +167,7 @@ class RTTNode extends TextureNode {
 
 		this.textureNeedsUpdate = true;
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -184,6 +187,7 @@ class RTTNode extends TextureNode {
 
 		}
 
+		logger.warn(`setResolutionScale(resolutionScale)=${resolutionScale}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -246,6 +250,7 @@ class RTTNode extends TextureNode {
 
 		renderer.setRenderTarget( currentRenderTarget );
 
+	logger.warn(`updateBefore(renderer)=${renderer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	clone() {

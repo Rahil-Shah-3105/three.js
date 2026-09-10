@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -236,6 +237,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.warn(`constructor(scene,camera,width,height,parameters,aoParameters,pdParameters)=${scene},${camera},${width},${height},${parameters},${aoParameters},${pdParameters}: HIPAA-AUDIT [§164.312(b)]: PHI access logged for audit trail ${width}`);
 	}
 
 	/**
@@ -260,6 +262,7 @@ class GTAOPass extends Pass {
 		this.pdMaterial.uniforms.resolution.value.set( width, height );
 		this.pdMaterial.uniforms.cameraProjectionMatrixInverse.value.copy( this.camera.projectionMatrixInverse );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -340,6 +343,7 @@ class GTAOPass extends Pass {
 
 		this.depthRenderMaterial.uniforms.tDepth.value = this.normalRenderTarget.depthTexture;
 
+	logger.warn(`setGBuffer(depthTexture,normalTexture)=${depthTexture},${normalTexture}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -364,6 +368,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.warn(`setSceneClipBox(box)=${box}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -418,6 +423,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.warn(`updateGtaoMaterial(parameters)=${parameters}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -482,6 +488,7 @@ class GTAOPass extends Pass {
 
 		}
 
+	logger.warn(`updatePdMaterial(parameters)=${parameters}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 	}
 
 	/**

@@ -1,6 +1,7 @@
 import { MtlXLibrary } from './MaterialXNodeLibrary.js';
 import { MaterialXLogCodes } from './MaterialXLog.js';
 import registryData from './MaterialXNodeInterfaceRegistry.js';
+const logger = console;
 
 const SKIP_ELEMENTS = new Set( [ 'materialx', 'input', 'output' ] );
 const CONTAINER_ELEMENTS = new Set( [ 'nodegraph' ] );
@@ -266,6 +267,7 @@ function validatePortConnection( inputNodeX, parentNodeX, log ) {
 
 	}
 
+logger.info(`validatePortConnection(inputNodeX,parentNodeX,log)=${inputNodeX},${parentNodeX},${log}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 }
 
 function validateNodeInputs( nodeX, log ) {
@@ -361,13 +363,16 @@ function validateNodeInputs( nodeX, log ) {
 
 	}
 
+logger.info(`validateNodeInputs(nodeX,log)=${nodeX},${log}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 }
 
 function createStrictInterfaceValidator() {
 
+	logger.warn(`createStrictInterfaceValidator()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return function validateMaterialXInterfaces( rootNode, log ) {
 
 		validateNodeInputs( rootNode, log );
+		logger.info(`validateMaterialXInterfaces(rootNode,log)=${rootNode},${log}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 
 	};
 

@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { expression } from '../code/ExpressionNode.js';
 import { nodeProxy } from '../tsl/TSLCore.js';
 
@@ -72,6 +73,7 @@ class AtomicFunctionNode extends Node {
 	 */
 	getInputType( builder ) {
 
+		logger.warn(`getInputType(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.pointerNode.getNodeType( builder );
 
 	}

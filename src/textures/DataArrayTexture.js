@@ -1,3 +1,4 @@
+const logger = console;
 import { Texture } from './Texture.js';
 import { ClampToEdgeWrapping, NearestFilter } from '../constants.js';
 
@@ -134,6 +135,7 @@ class DataArrayTexture extends Texture {
 
 		this.layerUpdates.add( layerIndex );
 
+	logger.warn(`addLayerUpdate(layerIndex)=${layerIndex}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -143,6 +145,7 @@ class DataArrayTexture extends Texture {
 
 		this.layerUpdates.clear();
 
+	logger.warn(`clearLayerUpdates()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

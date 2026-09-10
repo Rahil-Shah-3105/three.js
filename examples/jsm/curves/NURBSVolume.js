@@ -2,6 +2,7 @@ import {
 	Vector4
 } from 'three';
 import * as NURBSUtils from '../curves/NURBSUtils.js';
+const logger = console;
 
 /**
  * This class represents a NURBS volume.
@@ -75,6 +76,7 @@ class NURBSVolume {
 
 		NURBSUtils.calcVolumePoint( this.degree1, this.degree2, this.degree3, this.knots1, this.knots2, this.knots3, this.controlPoints, u, v, w, target );
 
+	logger.warn(`getPoint(t1,t2,t3,target)=${t1},${t2},${t3},${target}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

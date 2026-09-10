@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AddEquation,
 	Color,
@@ -178,6 +179,7 @@ class SSRPass extends Pass {
 
 				}
 
+			logger.warn(`set(val)=${val}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 		} );
 
@@ -709,6 +711,7 @@ class SSRPass extends Pass {
 
 		this.blurMaterial.uniforms[ 'resolution' ].value.set( effectiveWidth, effectiveHeight );
 		this.blurMaterial2.uniforms[ 'resolution' ].value.set( effectiveWidth, effectiveHeight );
+		logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 

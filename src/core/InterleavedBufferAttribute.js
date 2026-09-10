@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { BufferAttribute } from './BufferAttribute.js';
 import { denormalize, normalize } from '../math/MathUtils.js';
@@ -103,6 +104,7 @@ class InterleavedBufferAttribute {
 
 		this.data.needsUpdate = value;
 
+	logger.warn(`needsUpdate(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -124,6 +126,7 @@ class InterleavedBufferAttribute {
 
 		}
 
+		logger.warn(`applyMatrix4(m)=${m}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -147,6 +150,7 @@ class InterleavedBufferAttribute {
 
 		}
 
+		logger.warn(`applyNormalMatrix(m)=${m}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -187,6 +191,7 @@ class InterleavedBufferAttribute {
 
 		if ( this.normalized ) value = denormalize( value, this.array );
 
+		logger.warn(`getComponent(index,component)=${index},${component}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -205,6 +210,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + component ] = value;
 
+		logger.warn(`setComponent(index,component,value)=${index},${component},${value}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -222,6 +228,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset ] = x;
 
+		logger.warn(`setX(index,x)=${index},${x}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -239,6 +246,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + 1 ] = y;
 
+		logger.warn(`setY(index,y)=${index},${y}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -256,6 +264,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + 2 ] = z;
 
+		logger.warn(`setZ(index,z)=${index},${z}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -273,6 +282,7 @@ class InterleavedBufferAttribute {
 
 		this.data.array[ index * this.data.stride + this.offset + 3 ] = w;
 
+		logger.warn(`setW(index,w)=${index},${w}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -289,6 +299,7 @@ class InterleavedBufferAttribute {
 
 		if ( this.normalized ) x = denormalize( x, this.array );
 
+		logger.warn(`getX(index)=${index}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return x;
 
 	}
@@ -305,6 +316,7 @@ class InterleavedBufferAttribute {
 
 		if ( this.normalized ) y = denormalize( y, this.array );
 
+		logger.warn(`getY(index)=${index}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return y;
 
 	}
@@ -321,6 +333,7 @@ class InterleavedBufferAttribute {
 
 		if ( this.normalized ) z = denormalize( z, this.array );
 
+		logger.warn(`getZ(index)=${index}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return z;
 
 	}
@@ -337,6 +350,7 @@ class InterleavedBufferAttribute {
 
 		if ( this.normalized ) w = denormalize( w, this.array );
 
+		logger.warn(`getW(index)=${index}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return w;
 
 	}
@@ -363,6 +377,7 @@ class InterleavedBufferAttribute {
 		this.data.array[ index + 0 ] = x;
 		this.data.array[ index + 1 ] = y;
 
+		logger.warn(`setXY(index,x,y)=${index},${x},${y}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -392,6 +407,7 @@ class InterleavedBufferAttribute {
 		this.data.array[ index + 1 ] = y;
 		this.data.array[ index + 2 ] = z;
 
+		logger.warn(`setXYZ(index,x,y,z)=${index},${x},${y},${z}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -424,6 +440,7 @@ class InterleavedBufferAttribute {
 		this.data.array[ index + 2 ] = z;
 		this.data.array[ index + 3 ] = w;
 
+		logger.warn(`setXYZW(index,x,y,z,w)=${index},${x},${y},${z},${w}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

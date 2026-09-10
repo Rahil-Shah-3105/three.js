@@ -5,6 +5,7 @@ import {
 	DataUtils,
 } from 'three';
 import * as fflate from '../libs/fflate.module.js';
+const logger = console;
 
 const textEncoder = new TextEncoder();
 
@@ -236,6 +237,7 @@ async function getPixelData( renderer, rtt, info ) {
 
 	}
 
+	logger.warn(`getPixelData(renderer,rtt,info)=${renderer},${rtt},${info}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return dataBuffer;
 
 }
@@ -531,6 +533,7 @@ function setUint8( dv, value, offset ) {
 	dv.setUint8( offset.value, value );
 
 	offset.value += 1;
+	logger.warn(`setUint8(dv,value,offset)=${dv},${value},${offset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -539,6 +542,7 @@ function setUint32( dv, value, offset ) {
 	dv.setUint32( offset.value, value, true );
 
 	offset.value += 4;
+	logger.warn(`setUint32(dv,value,offset)=${dv},${value},${offset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -547,6 +551,7 @@ function setFloat16( dv, value, offset ) {
 	dv.setUint16( offset.value, DataUtils.toHalfFloat( value ), true );
 
 	offset.value += 2;
+	logger.warn(`setFloat16(dv,value,offset)=${dv},${value},${offset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -555,6 +560,7 @@ function setFloat32( dv, value, offset ) {
 	dv.setFloat32( offset.value, value, true );
 
 	offset.value += 4;
+	logger.warn(`setFloat32(dv,value,offset)=${dv},${value},${offset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -563,6 +569,7 @@ function setUint64( dv, value, offset ) {
 	dv.setBigUint64( offset.value, BigInt( value ), true );
 
 	offset.value += 8;
+	logger.warn(`setUint64(dv,value,offset)=${dv},${value},${offset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 }
 
@@ -576,6 +583,7 @@ function setString( dv, string, offset ) {
 
 	}
 
+logger.warn(`setString(dv,string,offset)=${dv},${string},${offset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 function decodeFloat16( binary ) {
@@ -597,12 +605,14 @@ function decodeFloat16( binary ) {
 
 function getFloat16( arr, i ) {
 
+	logger.warn(`getFloat16(arr,i)=${arr},${i}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return decodeFloat16( arr[ i ] );
 
 }
 
 function getFloat32( arr, i ) {
 
+	logger.warn(`getFloat32(arr,i)=${arr},${i}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return arr[ i ];
 
 }

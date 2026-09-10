@@ -1,3 +1,4 @@
+const logger = console;
 function painterSortStable( a, b ) {
 
 	if ( a.groupOrder !== b.groupOrder ) {
@@ -59,6 +60,7 @@ function WebGLRenderList() {
 	const opaque = [];
 	const transmissive = [];
 	const transparent = [];
+	logger.warn(`WebGLRenderList()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 	function init() {
 
@@ -115,6 +117,7 @@ function WebGLRenderList() {
 
 		renderItemsIndex ++;
 
+		logger.warn(`getNextRenderItem(object,geometry,material,groupOrder,z,group)=${object},${geometry},${material},${groupOrder},${z},${group}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return renderItem;
 
 	}
@@ -210,6 +213,7 @@ function WebGLRenderList() {
 function WebGLRenderLists() {
 
 	let lists = new WeakMap();
+	logger.warn(`WebGLRenderLists()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 	function get( scene, renderCallDepth ) {
 
@@ -236,6 +240,7 @@ function WebGLRenderLists() {
 
 		}
 
+		logger.warn(`get(scene,renderCallDepth)=${scene},${renderCallDepth}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return list;
 
 	}

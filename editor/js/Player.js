@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel } from './libs/ui.js';
 import { APP } from './libs/app.js';
 
@@ -19,12 +20,14 @@ function Player( editor ) {
 
 		player.setSize( container.dom.clientWidth, container.dom.clientHeight );
 
+	logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.windowResize.add( function () {
 
 		player.setSize( container.dom.clientWidth, container.dom.clientHeight );
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.startPlayer.add( async function () {

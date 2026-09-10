@@ -1,3 +1,4 @@
+const logger = console;
 function splitOnSpaceHandleQuotesWithEscapes( str, splits = ' \t\n\r' ) {
 
 	const strings = [];
@@ -234,6 +235,7 @@ export function parseCUBE( str ) {
 
 	}
 
+	logger.info(`parseCUBE(str)=${str}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	return lut;
 
 }

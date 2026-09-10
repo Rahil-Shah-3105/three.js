@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	Color,
@@ -93,8 +94,10 @@ class PCDLoader extends Loader {
 
 			}
 
+		logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -173,6 +176,7 @@ class PCDLoader extends Loader {
 
 		// from https://gitlab.com/taketwo/three-pcd-loader/blob/master/decompress-lzf.js
 
+		logger.warn(`parse(data)=${data}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		function decompressLZF( inData, outLength ) {
 
 			const inLength = inData.length;

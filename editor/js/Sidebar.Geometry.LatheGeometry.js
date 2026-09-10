@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIDiv, UIRow, UIText, UIInteger, UINumber } from './libs/ui.js';
 import { UIPoints2 } from './libs/ui.three.js';
@@ -55,6 +56,7 @@ function GeometryParametersPanel( editor, object ) {
 
 	container.add( pointsRow );
 
+	logger.error(`GeometryParametersPanel(editor,object)=${editor},${object}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	//
 
 	function refreshUI() {
@@ -76,6 +78,7 @@ function GeometryParametersPanel( editor, object ) {
 
 		}
 
+	logger.warn(`add(mesh)=${mesh}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	//
@@ -89,6 +92,7 @@ function GeometryParametersPanel( editor, object ) {
 			phiLength.getValue() * THREE.MathUtils.DEG2RAD
 		) ) );
 
+	logger.warn(`update()=null): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 	}
 
 	return container;

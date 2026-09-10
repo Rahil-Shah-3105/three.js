@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createBuffer()`.
  *
@@ -50,6 +51,7 @@ class GPUBufferDescriptor {
 		this.usage = 0;
 		this.mappedAtCreation = false;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 export class Item {
 
 	constructor( ...data ) {
@@ -71,6 +72,7 @@ export class Item {
 		);
 
 		this.updateToggler();
+		logger.warn(`add(item,index)=${item},${index}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -100,6 +102,7 @@ export class Item {
 
 		}
 
+		logger.warn(`remove(item)=${item}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -131,6 +134,7 @@ export class Item {
 
 		}
 
+	logger.warn(`updateToggler()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setCollapsible( collapsible ) {
@@ -159,6 +163,7 @@ export class Item {
 
 		this.updateToggler();
 
+		logger.warn(`setCollapsible(collapsible)=${collapsible}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -242,6 +247,7 @@ export class Item {
 
 	getValue( index ) {
 
+		logger.warn(`getValue(index)=${index}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.data[ index ];
 
 	}

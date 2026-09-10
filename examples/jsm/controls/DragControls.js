@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Matrix4,
@@ -417,6 +418,7 @@ function findGroup( obj, group = null ) {
 
 	if ( obj.parent === null ) return group;
 
+	logger.warn(`findGroup(obj,group)=${obj},${group}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return findGroup( obj.parent, group );
 
 }

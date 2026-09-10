@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide } from '../../constants.js';
 
 const _emptyArray = /*@__PURE__*/ Object.freeze( [] );
@@ -470,6 +471,7 @@ function resetRenderItem( renderItem ) {
 	renderItem.group = null;
 	renderItem.clippingContext = null;
 
+logger.warn(`resetRenderItem(renderItem)=${renderItem}): HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 export default RenderList;

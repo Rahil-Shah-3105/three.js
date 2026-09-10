@@ -1,5 +1,6 @@
 import Node from '../core/Node.js';
 import TextureNode from '../accessors/TextureNode.js';
+const logger = console;
 import { NodeUpdateType } from '../core/constants.js';
 import { screenUV } from '../display/ScreenNode.js';
 
@@ -113,6 +114,7 @@ class ReflectorNode extends TextureNode {
 	 */
 	get target() {
 
+		logger.warn(`target()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this._reflectorBaseNode.target;
 
 	}
@@ -140,6 +142,7 @@ class ReflectorNode extends TextureNode {
 
 		}
 
+		logger.warn(`getDepthNode()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this._depthNode;
 
 	}
@@ -149,6 +152,7 @@ class ReflectorNode extends TextureNode {
 		// ignore if used in post-processing
 		if ( ! builder.object.isQuadMesh ) this._reflectorBaseNode.build( builder );
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.setup( builder );
 
 	}
@@ -396,6 +400,7 @@ class ReflectorBaseNode extends Node {
 
 		}
 
+		logger.warn(`getVirtualCamera(camera)=${camera}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return virtualCamera;
 
 	}
@@ -432,6 +437,7 @@ class ReflectorBaseNode extends Node {
 
 		}
 
+		logger.warn(`getRenderTarget(camera)=${camera}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return renderTarget;
 
 	}
@@ -586,6 +592,7 @@ class ReflectorBaseNode extends Node {
 
 		this.forceUpdate = false;
 
+	logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

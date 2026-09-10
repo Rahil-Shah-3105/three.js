@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { vectorComponents } from '../core/constants.js';
 
 const _stringVectorComponents = vectorComponents.join( '' );
@@ -72,6 +73,7 @@ class SplitNode extends Node {
 
 		}
 
+		logger.warn(`getVectorLength()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return vectorLength;
 
 	}
@@ -84,6 +86,7 @@ class SplitNode extends Node {
 	 */
 	getComponentType( builder ) {
 
+		logger.warn(`getComponentType(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return builder.getComponentType( this.node.getNodeType( builder ) );
 
 	}

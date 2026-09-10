@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AnimationClip,
 	Bone,
@@ -101,8 +102,10 @@ class BVHLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -170,6 +173,7 @@ class BVHLoader extends Loader {
 
 			}
 
+			logger.warn(`readBvh(lines)=${lines}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return list;
 
 		}
@@ -248,6 +252,7 @@ class BVHLoader extends Loader {
 
 			}
 
+		logger.warn(`readFrameData(data,frameTime,bone)=${data},${frameTime},${bone}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		/*
@@ -352,6 +357,7 @@ class BVHLoader extends Loader {
 
 			}
 
+		logger.warn(`readNode(lines,firstline,list)=${lines},${firstline},${list}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		/*

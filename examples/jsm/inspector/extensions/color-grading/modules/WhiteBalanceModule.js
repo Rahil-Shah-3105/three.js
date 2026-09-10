@@ -1,3 +1,4 @@
+const logger = console;
 import { Module } from './Module.js';
 
 const _tempRgb = [ 0, 0, 0 ];
@@ -63,6 +64,7 @@ export class WhiteBalanceModule extends Module {
 		target[ 1 ] = g - t * 0.1;
 		target[ 2 ] = b - temp * 0.1;
 
+		logger.warn(`applyPixel(r,g,b,target)=${r},${g},${b},${target}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return target;
 
 	}
@@ -74,6 +76,7 @@ export class WhiteBalanceModule extends Module {
 		this.updateUI();
 		this.onParamChange();
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	updateUI() {
@@ -81,6 +84,7 @@ export class WhiteBalanceModule extends Module {
 		this.temperatureControl._setValue( this.params.temperature );
 		this.tintControl._setValue( this.params.tint );
 
+	logger.warn(`updateUI()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

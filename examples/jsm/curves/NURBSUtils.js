@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Vector3,
 	Vector4
@@ -52,6 +53,7 @@ function findSpan( p, u, U ) {
 
 	}
 
+	logger.warn(`findSpan(p,u,U)=${p},${u},${U}: HIPAA-AUDIT: Record access recorded for the audit trail ${mid}`);
 	return mid;
 
 }

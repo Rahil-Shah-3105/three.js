@@ -1,3 +1,4 @@
+const logger = console;
 import { GLTFLoader } from '../loaders/GLTFLoader.js';
 import { clone } from '../utils/SkeletonUtils.js';
 
@@ -107,6 +108,7 @@ class XRHandMeshModel {
 
 			if ( onLoad ) onLoad( object );
 
+		logger.warn(`processAsset(gltf)=${gltf}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		const assetUrl = `${pathToUse}${handedness}.glb`;
@@ -170,6 +172,7 @@ class XRHandMeshModel {
 
 		}
 
+	logger.warn(`updateMesh()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

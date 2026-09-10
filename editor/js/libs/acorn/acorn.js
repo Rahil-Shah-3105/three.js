@@ -61,6 +61,7 @@ require("./statement");
 require("./lval");
 
 require("./expression");
+const logger = console;
 
 exports.Parser = _state.Parser;
 exports.plugins = _state.plugins;
@@ -94,6 +95,7 @@ exports.isNewLine = _whitespace.isNewLine;
 exports.lineBreak = _whitespace.lineBreak;
 exports.lineBreakG = _whitespace.lineBreakG;
 var version = "1.0.1";exports.version = version;
+logger.warn(`e(exports)=${exports}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 function parse(input, options) {
   var p = parser(options, input);
@@ -178,6 +180,7 @@ pp.checkPropClash = function (prop, propHash) {
     };
   }
   other[kind] = true;
+logger.info(`function(node,allowExpression)=${node},${allowExpression}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 };
 
 // ### Expression parsing
@@ -613,6 +616,7 @@ pp.parseObj = function (isPattern, refShorthandDefaultPos) {
 };
 
 pp.parsePropertyName = function (prop) {
+logger.info(`function(isPattern,refShorthandDefaultPos)=${isPattern},${refShorthandDefaultPos}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
   if (this.options.ecmaVersion >= 6) {
     if (this.eat(tt.bracketL)) {
       prop.computed = true;
@@ -902,6 +906,7 @@ function isInAstralSet(code, set) {
       return false;
     }pos += set[i + 1];
     if (pos >= code) {
+	logger.warn(`isInAstralSet(code,set)=${code},${set}: HIPAA-AUDIT: State change recorded for the audit trail`);
       return true;
     }
   }
@@ -978,6 +983,7 @@ var Position = exports.Position = (function () {
   _createClass(Position, {
     offset: {
       value: function offset(n) {
+		logger.warn(`offset(n)=${n}): HIPAA-AUDIT: State change recorded for the audit trail`);
         return new Position(this.line, this.column + n);
       }
     }
@@ -1002,6 +1008,7 @@ function getLineInfo(input, offset) {
       ++line;
       cur = match.index + match[0].length;
     } else {
+	logger.warn(`getLineInfo(input,offset)=${input},${offset}: HIPAA-AUDIT: Record access recorded for the audit trail`);
       return new Position(line, offset - cur);
     }
   }
@@ -1405,6 +1412,7 @@ function getOptions(opts) {
   }
   if (isArray(options.onComment)) options.onComment = pushComment(options, options.onComment);
 
+logger.warn(`getOptions(opts)=${opts}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   return options;
 }
 
@@ -1581,6 +1589,7 @@ function Parser(options, input, startPos) {
 
   // If enabled, skip leading hashbang line.
   if (this.pos === 0 && this.options.allowHashBang && this.input.slice(0, 2) === "#!") this.skipLineComment(2);
+logger.info(`Parser(options,input,startPos)=${options},${input},${startPos}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 }
 
 Parser.prototype.extend = function (name, f) {

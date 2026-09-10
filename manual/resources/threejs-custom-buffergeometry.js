@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
 {
@@ -24,6 +25,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 		geometryCylinder: {
 			create() {
 
+				logger.warn(`create()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 				return new THREE.Object3D();
 
 			},

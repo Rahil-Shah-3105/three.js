@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject, vec4 } from '../tsl/TSLCore.js';
 import { premultiplyAlpha, unpremultiplyAlpha } from './PremultiplyAlphaFunctions.js';
 
@@ -90,6 +91,7 @@ class RenderOutputNode extends TempNode {
 
 		this._toneMapping = value;
 
+		logger.warn(`setToneMapping(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -136,6 +138,7 @@ class RenderOutputNode extends TempNode {
 		// premultiply in output color space
 		outputNode = premultiplyAlpha( outputNode );
 
+		logger.warn(`setup(context)=${context}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

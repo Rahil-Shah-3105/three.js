@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIRow, UIInput } from './libs/ui.js';
 
 import { MultiCmdsCommand } from './commands/MultiCmdsCommand.js';
@@ -8,6 +9,7 @@ function SidebarSettingsShortcuts( editor ) {
 	const strings = editor.strings;
 
 	const IS_MAC = navigator.platform.toUpperCase().indexOf( 'MAC' ) >= 0;
+	logger.warn(`SidebarSettingsShortcuts(editor)=${editor}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	function isValidKeyBinding( key ) {
 
@@ -51,6 +53,7 @@ function SidebarSettingsShortcuts( editor ) {
 
 			shortcutInput.dom.select();
 
+		logger.warn(`addEventListener()=null): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		} );
 
 		// If the value of the input field is invalid, revert the input field
@@ -87,6 +90,7 @@ function SidebarSettingsShortcuts( editor ) {
 		shortcutRow.add( shortcutInput );
 
 		container.add( shortcutRow );
+		logger.warn(`createShortcutInput(name)=${name}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 

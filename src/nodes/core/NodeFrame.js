@@ -1,3 +1,4 @@
+const logger = console;
 import { NodeUpdateType } from './constants.js';
 
 /**
@@ -191,6 +192,7 @@ class NodeFrame {
 
 		}
 
+	logger.warn(`updateBeforeNode(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -240,6 +242,7 @@ class NodeFrame {
 
 		}
 
+	logger.warn(`updateAfterNode(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -289,6 +292,7 @@ class NodeFrame {
 
 		}
 
+	logger.warn(`updateNode(node)=${node}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -307,6 +311,7 @@ class NodeFrame {
 
 		this.time += this.deltaTime;
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

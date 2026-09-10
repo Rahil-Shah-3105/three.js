@@ -1,3 +1,4 @@
+const logger = console;
 import { FXAAShader } from '../shaders/FXAAShader.js';
 import { ShaderPass } from './ShaderPass.js';
 
@@ -33,6 +34,7 @@ class FXAAPass extends ShaderPass {
 
 		this.material.uniforms[ 'resolution' ].value.set( 1 / width, 1 / height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 }

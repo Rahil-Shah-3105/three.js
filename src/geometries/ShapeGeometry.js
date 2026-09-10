@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { Shape } from '../extras/core/Shape.js';
@@ -156,6 +157,7 @@ class ShapeGeometry extends BufferGeometry {
 
 			}
 
+		logger.warn(`addShape(shape)=${shape}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	}

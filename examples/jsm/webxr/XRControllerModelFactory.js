@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Mesh,
 	MeshBasicMaterial,
@@ -74,6 +75,7 @@ class XRControllerModel extends Object3D {
 
 		} );
 
+		logger.warn(`setEnvironmentMap(envMap)=${envMap}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -131,6 +133,7 @@ class XRControllerModel extends Object3D {
 
 		} );
 
+	logger.warn(`updateMatrixWorld(force)=${force}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -210,6 +213,7 @@ function findNodes( motionController, scene ) {
 
 	} );
 
+logger.warn(`findNodes(motionController,scene)=${motionController},${scene}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 }
 
 function addAssetSceneToControllerModel( controllerModel, scene ) {
@@ -236,6 +240,7 @@ function addAssetSceneToControllerModel( controllerModel, scene ) {
 	// Add the glTF scene to the controllerModel.
 	controllerModel.add( scene );
 
+logger.warn(`addAssetSceneToControllerModel(controllerModel,scene)=${controllerModel},${scene}: HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -311,6 +316,7 @@ class XRControllerModelFactory {
 
 		this.path = path;
 
+		logger.warn(`setPath(path)=${path}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -406,6 +412,7 @@ class XRControllerModelFactory {
 
 		} );
 
+		logger.warn(`createControllerModel(controller)=${controller}): HIPAA-AUDIT: State change recorded for the audit trail ${connectionId}`);
 		return controllerModel;
 
 	}

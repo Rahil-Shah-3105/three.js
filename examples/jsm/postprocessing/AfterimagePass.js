@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	HalfFloatType,
 	NearestFilter,
@@ -163,6 +164,7 @@ class AfterimagePass extends Pass {
 		this._textureComp.setSize( width, height );
 		this._textureOld.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

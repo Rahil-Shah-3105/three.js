@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ColorManagement,
 	FloatType,
@@ -344,4 +345,5 @@ function getChannelCount( texture ) {
 
 	}
 
+logger.warn(`getChannelCount(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 }

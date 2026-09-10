@@ -1,3 +1,4 @@
+const logger = console;
 const MaterialXLogCodes = {
 	UNSUPPORTED_NODE: {
 		label: 'unsupported-node',
@@ -68,6 +69,7 @@ class MaterialXLog {
 
 		this.entries.push( entry );
 
+	logger.warn(`add(code,message,nodeName)=${code},${message},${nodeName}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

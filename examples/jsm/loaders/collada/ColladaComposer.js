@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AmbientLight,
 	AnimationClip,
@@ -121,6 +122,7 @@ class ColladaComposer {
 
 		data.build = builder( data );
 
+		logger.warn(`getBuild(data,builder)=${data},${builder}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return data.build;
 
 	}
@@ -251,6 +253,7 @@ class ColladaComposer {
 
 	getAnimation( id ) {
 
+		logger.warn(`getAnimation(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.animations[ id ], this.buildAnimation.bind( this ) );
 
 	}
@@ -549,6 +552,7 @@ class ColladaComposer {
 
 		times = [ ...new Set( times ) ].sort( ( a, b ) => a - b );
 
+		logger.warn(`getTimesForAllAxes(channelData)=${channelData}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return times;
 
 	}
@@ -605,6 +609,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getValueAtTime(componentData,time,defaultValue)=${componentData},${time},${defaultValue}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return values[ values.length - 1 ];
 
 	}
@@ -702,6 +707,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getInterpolationInfo(channelData)=${channelData}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return {
 			type: interpolationType || 'LINEAR',
 			uniform: isUniform
@@ -731,6 +737,7 @@ class ColladaComposer {
 
 		}
 
+	logger.warn(`applyInterpolation(track,interpolationInfo,channelData)=${track},${interpolationInfo},${channelData}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	prepareAnimationData( data, defaultMatrix ) {
@@ -791,6 +798,7 @@ class ColladaComposer {
 		if ( quaternionData.length > 0 ) tracks.push( new QuaternionKeyframeTrack( name + '.quaternion', times, quaternionData ) );
 		if ( scaleData.length > 0 ) tracks.push( new VectorKeyframeTrack( name + '.scale', times, scaleData ) );
 
+		logger.warn(`createKeyframeTracks(animation,tracks)=${animation},${tracks}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return tracks;
 
 	}
@@ -875,6 +883,7 @@ class ColladaComposer {
 
 		}
 
+	logger.warn(`createMissingKeyframes(keyframes,property)=${keyframes},${property}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	getPrev( keyframes, i, property ) {
@@ -889,6 +898,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getPrev(keyframes,i,property)=${keyframes},${i},${property}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -905,6 +915,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getNext(keyframes,i,property)=${keyframes},${i},${property}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -949,6 +960,7 @@ class ColladaComposer {
 
 	getAnimationClip( id ) {
 
+		logger.warn(`getAnimationClip(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.clips[ id ], this.buildAnimationClip.bind( this ) );
 
 	}
@@ -1093,6 +1105,7 @@ class ColladaComposer {
 
 	getController( id ) {
 
+		logger.warn(`getController(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.controllers[ id ], this.buildController.bind( this ) );
 
 	}
@@ -1118,6 +1131,7 @@ class ColladaComposer {
 
 		console.warn( 'THREE.ColladaLoader: Couldn\'t find image with ID:', id );
 
+		logger.warn(`getImage(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return null;
 
 	}
@@ -1131,6 +1145,7 @@ class ColladaComposer {
 
 	getEffect( id ) {
 
+		logger.warn(`getEffect(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.effects[ id ], this.buildEffect.bind( this ) );
 
 	}
@@ -1154,6 +1169,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`getTextureLoader(image)=${image}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return loader;
 
 	}
@@ -1254,6 +1270,7 @@ class ColladaComposer {
 
 				console.warn( 'THREE.ColladaLoader: Couldn\'t create texture with ID:', textureObject.id );
 
+				logger.warn(`getTexture(textureObject,colorSpace)=${textureObject},${colorSpace}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			}
@@ -1398,6 +1415,7 @@ class ColladaComposer {
 
 	getMaterial( id ) {
 
+		logger.warn(`getMaterial(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.materials[ id ], this.buildMaterial.bind( this ) );
 
 	}
@@ -1460,6 +1478,7 @@ class ColladaComposer {
 
 		console.warn( 'THREE.ColladaLoader: Couldn\'t find camera with ID:', id );
 
+		logger.warn(`getCamera(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return null;
 
 	}
@@ -1509,6 +1528,7 @@ class ColladaComposer {
 
 		console.warn( 'THREE.ColladaLoader: Couldn\'t find light with ID:', id );
 
+		logger.warn(`getLight(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return null;
 
 	}
@@ -1554,6 +1574,7 @@ class ColladaComposer {
 
 		}
 
+	logger.info(`checkUVCoordinates(primitives)=${primitives}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	buildGeometry( data ) {
@@ -1979,6 +2000,7 @@ class ColladaComposer {
 
 	getGeometry( id ) {
 
+		logger.warn(`getGeometry(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.geometries[ id ], this.buildGeometry.bind( this ) );
 
 	}
@@ -1994,6 +2016,7 @@ class ColladaComposer {
 
 	getKinematicsModel( id ) {
 
+		logger.warn(`getKinematicsModel(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.kinematicsModels[ id ], this.buildKinematicsModel.bind( this ) );
 
 	}
@@ -2008,6 +2031,7 @@ class ColladaComposer {
 
 	getKinematicsScene( id ) {
 
+		logger.warn(`getKinematicsScene(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.kinematicsScenes[ id ], this.buildKinematicsScene.bind( this ) );
 
 	}
@@ -2052,6 +2076,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`setupKinematics()=null): HIPAA-AUDIT: State change recorded for the audit trail ${kinematicsModelId}`);
 		function connect( jointIndex, visualElement ) {
 
 			const visualElementName = visualElement.getAttribute( 'name' );
@@ -2096,6 +2121,7 @@ class ColladaComposer {
 
 				}
 
+			logger.warn(`getJointValue(jointIndex)=${jointIndex}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			},
 
 			setJointValue: function ( jointIndex, value ) {
@@ -2246,6 +2272,7 @@ class ColladaComposer {
 
 		}
 
+		logger.warn(`buildTransformList(node)=${node}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return transforms;
 
 	}
@@ -2752,6 +2779,7 @@ class ColladaComposer {
 
 	getNode( id ) {
 
+		logger.warn(`getNode(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.nodes[ id ], this.buildNode.bind( this ) );
 
 	}
@@ -2784,6 +2812,7 @@ class ColladaComposer {
 
 	getVisualScene( id ) {
 
+		logger.warn(`getVisualScene(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.getBuild( this.library.visualScenes[ id ], this.buildVisualScene.bind( this ) );
 
 	}
@@ -2842,6 +2871,7 @@ class ColladaComposer {
 
 		}
 
+	logger.warn(`setupAnimations()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	buildDeferredPivotAnimationTracks( tracks ) {

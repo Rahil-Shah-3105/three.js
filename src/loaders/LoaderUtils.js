@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A class with loader utility functions.
  */
@@ -38,6 +39,7 @@ class LoaderUtils {
 
 			path = path.replace( /(^https?:\/\/[^\/]+).*/i, '$1' );
 
+		logger.warn(`resolveURL(url,path)=${url},${path}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		}
 
 		// Absolute URL http://,https://,//

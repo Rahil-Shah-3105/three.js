@@ -1,5 +1,6 @@
 import NodeMaterial from './NodeMaterial.js';
 import ShadowMaskModel from '../../nodes/functions/ShadowMaskModel.js';
+const logger = console;
 
 import { ShadowMaterial } from '../ShadowMaterial.js';
 
@@ -67,6 +68,7 @@ class ShadowNodeMaterial extends NodeMaterial {
 	 */
 	setupLightingModel( /*builder*/ ) {
 
+		logger.warn(`setupLightingModel()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new ShadowMaskModel();
 
 	}

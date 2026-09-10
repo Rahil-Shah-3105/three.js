@@ -2,6 +2,7 @@ import { GLSLNodeParser, NodeBuilder, TextureNode, vectorComponents, CodeNode } 
 
 import NodeUniformBuffer from '../../common/nodes/NodeUniformBuffer.js';
 import NodeUniformsGroup from '../../common/nodes/NodeUniformsGroup.js';
+const logger = console;
 
 import { NodeSampledTexture, NodeSampledCubeTexture, NodeSampledTexture3D } from '../../common/nodes/NodeSampledTexture.js';
 
@@ -264,6 +265,7 @@ class GLSLNodeBuilder extends NodeBuilder {
 
 		}
 
+		logger.warn(`getMethod(method)=${method}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return glslMethods[ method ] || method;
 
 	}
@@ -277,6 +279,7 @@ class GLSLNodeBuilder extends NodeBuilder {
 	 */
 	getBitcastMethod( type, inputType ) {
 
+		logger.warn(`getBitcastMethod(type,inputType)=${type},${inputType}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getMethod( `bitcast_${ inputType }_${ type }` );
 
 	}
@@ -290,6 +293,7 @@ class GLSLNodeBuilder extends NodeBuilder {
 	 */
 	getFloatPackingMethod( encoding, layout = '2x16' ) {
 
+		logger.warn(`getFloatPackingMethod(encoding,layout)=${encoding},${layout}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getMethod( `floatpack_${ encoding }_${ layout }` );
 
 	}
@@ -303,6 +307,7 @@ class GLSLNodeBuilder extends NodeBuilder {
 	 */
 	getFloatUnpackingMethod( encoding, layout = '2x16' ) {
 
+		logger.warn(`getFloatUnpackingMethod(encoding,layout)=${encoding},${layout}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getMethod( `floatunpack_${ encoding }_${ layout }` );
 
 	}
@@ -317,6 +322,7 @@ class GLSLNodeBuilder extends NodeBuilder {
 	 */
 	getTernary( condSnippet, ifSnippet, elseSnippet ) {
 
+		logger.warn(`getTernary(condSnippet,ifSnippet,elseSnippet)=${condSnippet},${ifSnippet},${elseSnippet}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return `${condSnippet} ? ${ifSnippet} : ${elseSnippet}`;
 
 	}
@@ -440,6 +446,7 @@ ${ flowData.code }
 
 		}
 
+	logger.warn(`setupPBO(storageBufferNode)=${storageBufferNode}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -457,6 +464,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getPropertyName(node,shaderStage)=${node},${shaderStage}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return super.getPropertyName( node, shaderStage );
 
 	}
@@ -611,6 +619,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`generateTextureLoad(texture,textureProperty,uvIndexSnippet,levelSnippet,depthSnippet,offsetSnippet)=${texture},${textureProperty},${uvIndexSnippet},${levelSnippet},${depthSnippet},${offsetSnippet}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -1015,6 +1024,7 @@ ${ flowData.code }
 
 		output += bindingSnippets.join( '\n' );
 
+		logger.warn(`getUniforms(shaderStage)=${shaderStage}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return output;
 
 	}
@@ -1045,6 +1055,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getTypeFromAttribute(attribute)=${attribute}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return nodeType;
 
 	}
@@ -1073,6 +1084,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getAttributes(shaderStage)=${shaderStage}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -1093,6 +1105,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getStructMembers(struct)=${struct}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return snippets.join( '\n' );
 
 	}
@@ -1138,6 +1151,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getStructs(shaderStage)=${shaderStage}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return '\n' + outputSnippet.join( '\n' ) + '\n\n' + snippets.join( '\n' );
 
 	}
@@ -1223,6 +1237,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getVaryings(shaderStage)=${shaderStage}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -1261,6 +1276,7 @@ ${ flowData.code }
 
 		const size = workgroupSize.reduce( ( acc, curr ) => acc * curr, 1 );
 
+		logger.warn(`getInvocationLocalIndex()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return `uint( gl_InstanceID ) % ${size}u`;
 
 	}
@@ -1301,6 +1317,7 @@ ${ flowData.code }
 
 		const extensions = this.renderer.backend.extensions;
 
+		logger.warn(`getDrawIndex()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		if ( extensions.has( 'WEBGL_multi_draw' ) ) {
 
 			return 'uint( gl_DrawID )';
@@ -1366,6 +1383,7 @@ ${ flowData.code }
 
 		}
 
+	logger.warn(`enableExtension(name,behavior,shaderStage)=${name},${behavior},${shaderStage}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1403,6 +1421,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getExtensions(shaderStage)=${shaderStage}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return snippets.join( '\n' );
 
 	}
@@ -1489,6 +1508,7 @@ ${ flowData.code }
 
 		this.builtins[ 'vertex' ].push( `out float gl_ClipDistance[ ${ planeCount } ]` );
 
+	logger.warn(`enableHardwareClipping(planeCount)=${planeCount}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1501,6 +1521,7 @@ ${ flowData.code }
 
 		this.builtins[ 'vertex' ].push( 'layout(num_views = 2) in' );
 
+	logger.warn(`enableMultiview()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1513,6 +1534,7 @@ ${ flowData.code }
 
 		this.transforms.push( { varyingName, attributeNode } );
 
+	logger.warn(`registerTransform(varyingName,attributeNode)=${varyingName},${attributeNode}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1536,6 +1558,7 @@ ${ flowData.code }
 
 		}
 
+		logger.warn(`getTransforms()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return snippet;
 
 	}
@@ -1856,6 +1879,7 @@ void main() {
 
 		}
 
+		logger.warn(`getUniformFromNode(node,type,shaderStage,name)=${node},${type},${shaderStage},${name}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return uniformNode;
 
 	}

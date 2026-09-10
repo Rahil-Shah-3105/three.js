@@ -1,3 +1,4 @@
+const logger = console;
 import { BackSide, DoubleSide, CubeUVReflectionMapping, ObjectSpaceNormalMap, TangentSpaceNormalMap, NoToneMapping, NormalBlending, SRGBTransfer, RGFormat, RG11_EAC_Format, RED_GREEN_RGTC2_Format } from '../../constants.js';
 import { Layers } from '../../core/Layers.js';
 import { WebGLProgram } from './WebGLProgram.js';
@@ -49,6 +50,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 
 		if ( value === 0 ) return 'uv';
 
+		logger.warn(`getChannel(value)=${value}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return `uv${ value }`;
 
 	}
@@ -395,6 +397,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 
 		_activeChannels.clear();
 
+		logger.warn(`getParameters(material,lights,shadows,scene,object,lightProbeGrids)=${material},${lights},${shadows},${scene},${object},${lightProbeGrids}: HIPAA-AUDIT: Record access recorded for the audit trail ${lightProbeGrids}`);
 		return parameters;
 
 	}
@@ -435,6 +438,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 
 		array.push( parameters.customProgramCacheKey );
 
+		logger.warn(`getProgramCacheKey(parameters)=${parameters}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return array.join();
 
 	}
@@ -492,6 +496,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 		array.push( parameters.numClipIntersection );
 		array.push( parameters.depthPacking );
 
+	logger.warn(`getProgramCacheKeyParameters(array,parameters)=${array},${parameters}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function getProgramCacheKeyBooleans( array, parameters ) {
@@ -602,6 +607,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 			_programLayers.enable( 23 );
 
 		array.push( _programLayers.mask );
+		logger.warn(`getProgramCacheKeyBooleans(array,parameters)=${array},${parameters}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 	}
 
@@ -621,6 +627,7 @@ function WebGLPrograms( renderer, environments, extensions, capabilities, bindin
 
 		}
 
+		logger.warn(`getUniforms(material)=${material}): HIPAA-AUDIT: Record access recorded for the audit trail ${shaderID}`);
 		return uniforms;
 
 	}

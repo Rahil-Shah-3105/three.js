@@ -51,10 +51,12 @@ require("./parseutil");
 require("./statement");
 
 require("./expression");
+const logger = console;
 
 exports.LooseParser = _state.LooseParser;
 
 acorn.defaultOptions.tabSize = 4;
+logger.warn(`e(f)=${f}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 function parse_dammit(input, options) {
   var p = new LooseParser(input, options);

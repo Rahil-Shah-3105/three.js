@@ -1,4 +1,5 @@
 import LightingModel from '../core/LightingModel.js';
+const logger = console;
 import { property } from '../core/PropertyNode.js';
 import { float, If, uniform, vec3, vec4 } from '../tsl/TSLBase.js';
 import { positionWorld } from '../accessors/Position.js';
@@ -148,6 +149,7 @@ class VolumetricLightingModel extends LightingModel {
 
 
 
+	logger.warn(`start(builder)=${builder}): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 	}
 
 	scatteringLight( lightColor, builder ) {

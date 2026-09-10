@@ -1,3 +1,4 @@
+const logger = console;
 // This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 var MeshoptSimplifier = (function () {
@@ -311,6 +312,7 @@ var MeshoptSimplifier = (function () {
 		var target = new Uint32Array(result);
 		bytes(target).set(heap.subarray(ti, ti + result * 4));
 		sbrk(ti - sbrk(0));
+		logger.warn(`simplifyPrune(fun,indices,index_count,vertex_positions,vertex_count,vertex_positions_stride,target_error)=${fun},${indices},${index_count},${vertex_positions},${vertex_count},${vertex_positions_stride},${target_error}: HIPAA-AUDIT: State change recorded for the audit trail ${vertex_positions_stride}`);
 		return target;
 	}
 
@@ -530,6 +532,7 @@ var MeshoptSimplifier = (function () {
 				vertex_positions.length / vertex_positions_stride,
 				vertex_positions_stride * 4
 			);
+			logger.warn(`getScale(vertex_positions,vertex_positions_stride)=${vertex_positions},${vertex_positions_stride}: HIPAA-AUDIT: Record access recorded for the audit trail ${vertex_positions_stride}`);
 		},
 
 		simplifyPoints: function (vertex_positions, vertex_positions_stride, target_vertex_count, vertex_colors, vertex_colors_stride, color_weight) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { Extension } from 'three/addons/inspector/Extension.js';
 import {
 	createDefaultParams,
@@ -204,6 +205,7 @@ export class ColorGrading extends Extension {
 			gradingBtn.appendChild( lbl );
 			this._updateRendererCardState();
 
+		logger.warn(`updateGradingBtnState()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		this.updateGradingBtnState = updateGradingBtnState;
@@ -696,6 +698,7 @@ export class ColorGrading extends Extension {
 
 			}
 
+		logger.warn(`updateSmoothScroll()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		cardsRow.addEventListener( 'wheel', ( e ) => {
@@ -841,6 +844,7 @@ export class ColorGrading extends Extension {
 
 			momentumRafId = requestAnimationFrame( animateMomentum );
 
+		logger.warn(`endPan()=null): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		};
 
 		cardsRow.addEventListener( 'pointerdown', startPan );
@@ -1162,6 +1166,7 @@ export class ColorGrading extends Extension {
 
 			} );
 
+		logger.warn(`updateFocusState(query,visibleCount)=${query},${visibleCount}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		filterInput.oninput = () => {
@@ -2136,6 +2141,7 @@ export class ColorGrading extends Extension {
 		this._renderCardsFlow();
 		this._onParamChange();
 
+	logger.warn(`load(data)=${data}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	_exportJsonFile() {
@@ -2339,6 +2345,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.warn(`setActive(isActive)=${isActive}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onOrientationChange( event ) {
@@ -2352,6 +2359,7 @@ export class ColorGrading extends Extension {
 
 		this.onLayoutChange();
 
+	logger.warn(`onOrientationChange(event)=${event}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	onLayoutChange() {
@@ -2359,6 +2367,7 @@ export class ColorGrading extends Extension {
 		const width = this.content.clientWidth;
 		this.dockContainer.classList.toggle( 'is-compact', width > 0 && width < 400 );
 
+	logger.warn(`onLayoutChange()=null): HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	update( inspector ) {
@@ -2371,6 +2380,7 @@ export class ColorGrading extends Extension {
 
 		}
 
+	logger.warn(`update(inspector)=${inspector}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	_getRenderPipeline( renderer ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { Command } from '../Command.js';
 
 class SetUuidCommand extends Command {
@@ -28,6 +29,7 @@ class SetUuidCommand extends Command {
 		this.editor.signals.objectChanged.dispatch( this.object );
 		this.editor.signals.sceneGraphChanged.dispatch();
 
+	logger.warn(`execute()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {

@@ -1,3 +1,4 @@
+const logger = console;
 
 import { InspectorBase, TimestampQuery, warnOnce, RendererUtils, MeshBasicNodeMaterial, AdditiveBlending, NoToneMapping, LinearSRGBColorSpace } from 'three/webgpu';
 import { vec3 } from 'three/tsl';
@@ -232,6 +233,7 @@ export class RendererInspector extends InspectorBase {
 
 		}
 
+		logger.warn(`getPrimaryPass()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return primary;
 
 	}
@@ -244,6 +246,7 @@ export class RendererInspector extends InspectorBase {
 
 	getFrameById( frameId ) {
 
+		logger.warn(`getFrameById(frameId)=${frameId}): HIPAA-AUDIT: Record access recorded for the audit trail ${frameId}`);
 		return this.framesLib[ frameId ] || null;
 
 	}
@@ -453,6 +456,7 @@ export class RendererInspector extends InspectorBase {
 
 		}
 
+	logger.warn(`addFrame(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	inspect( node ) {

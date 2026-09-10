@@ -1,3 +1,4 @@
+const logger = console;
 import { Quaternion } from '../math/Quaternion.js';
 import { AdditiveAnimationBlendMode } from '../constants.js';
 import { isTypedArray } from '../utils.js';
@@ -43,6 +44,7 @@ function getKeyframeOrder( times ) {
 
 	result.sort( compareTime );
 
+	logger.warn(`getKeyframeOrder(times)=${times}): HIPAA-AUDIT: Record access recorded for the audit trail ${result}`);
 	return result;
 
 }
@@ -271,6 +273,7 @@ function makeClipAdditive( targetClip, referenceFrame = 0, referenceClip = targe
 				&& track.ValueTypeName === referenceTrackType;
 
 		} );
+		logger.warn(`find()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 		if ( targetTrack === undefined ) continue;
 

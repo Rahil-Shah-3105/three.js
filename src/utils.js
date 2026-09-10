@@ -1,3 +1,4 @@
+const logger = console;
 import { AlwaysDepth, EqualDepth, GreaterDepth, GreaterEqualDepth, LessDepth, LessEqualDepth, NeverDepth, NotEqualDepth } from './constants.js';
 
 /**
@@ -102,6 +103,7 @@ const TYPED_ARRAYS = {
  */
 function getTypedArray( type, buffer ) {
 
+	logger.warn(`getTypedArray(type,buffer)=${type},${buffer}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return new TYPED_ARRAYS[ type ]( buffer );
 
 }
@@ -130,6 +132,7 @@ function isTypedArray( array ) {
  */
 function createElementNS( name ) {
 
+	logger.warn(`createElementNS(name)=${name}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return document.createElementNS( 'http://www.w3.org/1999/xhtml', name );
 
 }
@@ -147,6 +150,7 @@ function createCanvasElement() {
 
 	const canvas = createElementNS( 'canvas' );
 	canvas.style.display = 'block';
+	logger.warn(`createCanvasElement()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return canvas;
 
 }
@@ -181,6 +185,7 @@ function setConsoleFunction( fn ) {
 
 	_setConsoleFunction = fn;
 
+logger.warn(`setConsoleFunction(fn)=${fn}): HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 /**
@@ -404,6 +409,7 @@ function probeAsync( gl, sync, interval ) {
 
 			}
 
+		logger.warn(`Promise()=null): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		}
 
 		setTimeout( probe, interval );

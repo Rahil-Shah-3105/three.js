@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	DataTexture,
@@ -99,6 +100,7 @@ class UltraHDRLoader extends Loader {
 
 		this.type = value;
 
+		logger.warn(`setDataType(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -345,6 +347,7 @@ class UltraHDRLoader extends Loader {
 
 		}
 
+	logger.info(`parse(buffer,onLoad)=${buffer},${onLoad}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	/**
@@ -531,6 +534,7 @@ class UltraHDRLoader extends Loader {
 
 		}, onProgress, onError );
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}

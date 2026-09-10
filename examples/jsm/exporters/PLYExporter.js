@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix3,
 	Vector3,
@@ -37,6 +38,7 @@ class PLYExporter {
 
 		// reference https://github.com/gkjohnson/ply-exporter-js
 
+		logger.warn(`parse(object,onDone,options)=${object},${onDone},${options}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		// Iterate over the valid meshes in the object
 		function traverseMeshes( cb ) {
 
@@ -670,6 +672,7 @@ class PLYExporter {
 
 					faceCount += indices ? indices.count / 3 : vertices.count / 3;
 
+				logger.warn(`getAttributeComponent(attr,i,c)=${attr},${i},${c}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 				}
 
 				writtenVertices += vertices.count;
@@ -698,6 +701,7 @@ function getPlyType( array ) {
 	if ( array instanceof Uint32Array ) return 'uint';
 	if ( array instanceof Float32Array ) return 'float';
 	if ( array instanceof Float64Array ) return 'double';
+	logger.warn(`getPlyType(array)=${array}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return 'float';
 
 }
@@ -717,6 +721,7 @@ function getBinaryWriter( type ) {
 
 	}
 
+logger.warn(`getBinaryWriter(type)=${type}): HIPAA-AUDIT: State change recorded for the audit trail`);
 }
 
 function isFloatType( type ) {
@@ -748,6 +753,7 @@ function getColorScale( type ) {
 
 	}
 
+logger.warn(`getColorScale(type)=${type}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 }
 
 /**

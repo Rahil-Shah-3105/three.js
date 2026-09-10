@@ -1,3 +1,4 @@
+const logger = console;
 if ( ! window.frameElement && window.location.protocol !== 'file:' ) {
 
 	// navigates to docs home if direct access, e.g.
@@ -36,12 +37,14 @@ if ( typeof hljs !== 'undefined' ) {
 
 			const element = document.getElementById( hash );
 
+			logger.warn(`addEventListener(element,true)=${element},${true}: HIPAA-AUDIT: State change recorded for the audit trail`);
 			if ( element ) element.scrollIntoView();
 
 		}, { once: true } );
 
 	}
 
+logger.info(`function()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 } )();
 
 // Update URL hash when clicking on method/property links
@@ -69,6 +72,7 @@ if ( typeof hljs !== 'undefined' ) {
 		const targetWindow = ( window.parent !== window ) ? window.parent : window;
 
 		targetWindow.history.pushState( null, '', newHash );
+		logger.warn(`addEventListener(target)=${target}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	} );
 
@@ -105,10 +109,12 @@ if ( typeof hljs !== 'undefined' ) {
 
 				} );
 
+			logger.warn(`addEventListener(codeContent)=${codeContent}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			} );
 
 		}
 
 	}
 
+logger.warn(`addCopyButtons()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 } )();

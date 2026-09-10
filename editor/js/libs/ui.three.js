@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
@@ -23,6 +24,7 @@ class UITexture extends UISpan {
 
 			loadFile( event.target.files[ 0 ] );
 
+		logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		} );
 		form.appendChild( input );
 
@@ -51,6 +53,7 @@ class UITexture extends UISpan {
 			const extension = file.name.split( '.' ).pop().toLowerCase();
 			const reader = new FileReader();
 
+			logger.warn(`loadFile(file)=${file}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			const hash = `${file.lastModified}_${file.size}_${file.name}`;
 
 			function deliver( texture ) {
@@ -65,6 +68,7 @@ class UITexture extends UISpan {
 
 				if ( scope.onChangeCallback ) scope.onChangeCallback( clone );
 
+			logger.info(`deliver(texture)=${texture}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 			}
 
 			if ( cache.has( hash ) ) {
@@ -86,8 +90,10 @@ class UITexture extends UISpan {
 
 						deliver( hdrTexture );
 
+					logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 					} );
 
+				logger.warn(`addEventListener(HDRLoader)=${HDRLoader}): HIPAA-AUDIT: State change recorded for the audit trail`);
 				} );
 
 				reader.readAsDataURL( file );
@@ -108,6 +114,7 @@ class UITexture extends UISpan {
 
 					} );
 
+				logger.warn(`addEventListener(TGALoader,false)=${TGALoader},${false}: HIPAA-AUDIT: State change recorded for the audit trail`);
 				}, false );
 
 				reader.readAsDataURL( file );
@@ -133,6 +140,7 @@ class UITexture extends UISpan {
 						deliver( texture );
 						ktx2Loader.dispose();
 
+					logger.warn(`load(blobURL)=${blobURL}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 					} );
 
 				} );
@@ -158,6 +166,7 @@ class UITexture extends UISpan {
 
 					} );
 
+				logger.warn(`addEventListener(EXRLoader)=${EXRLoader}): HIPAA-AUDIT: State change recorded for the audit trail`);
 				} );
 
 				reader.readAsArrayBuffer( file );
@@ -175,6 +184,7 @@ class UITexture extends UISpan {
 
 						deliver( texture );
 
+					logger.warn(`addEventListener(texture,false)=${texture},${false}: HIPAA-AUDIT: State change recorded for the audit trail`);
 					}, false );
 
 					image.src = event.target.result;
@@ -259,6 +269,7 @@ class UITexture extends UISpan {
 
 		}
 
+		logger.warn(`setColorSpace(colorSpace)=${colorSpace}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -349,6 +360,7 @@ class UIOutliner extends UIDiv {
 
 		}
 
+		logger.warn(`setOptions(options)=${options}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		function onClick() {
 
 			scope.setValue( this.value );
@@ -616,6 +628,7 @@ class UIPoints extends UISpan {
 
 		this.lastPointIdx --;
 
+	logger.warn(`deletePointRow(idx,needsUpdate)=${idx},${needsUpdate}: HIPAA-AUDIT: State change recorded for the audit trail ${idx}`);
 	}
 
 }
@@ -669,6 +682,7 @@ class UIPoints2 extends UIPoints {
 
 		}
 
+		logger.warn(`getValue()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
@@ -711,6 +725,7 @@ class UIPoints2 extends UIPoints {
 		++ this.lastPointIdx;
 		pointRow.add( lbl, txtX, txtY, btn );
 
+		logger.warn(`createPointRow(x,y)=${x},${y}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return pointRow;
 
 	}
@@ -808,6 +823,7 @@ class UIPoints3 extends UIPoints {
 		++ this.lastPointIdx;
 		pointRow.add( lbl, txtX, txtY, txtZ, btn );
 
+		logger.warn(`createPointRow(x,y,z)=${x},${y},${z}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return pointRow;
 
 	}

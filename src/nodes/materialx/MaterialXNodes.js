@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	mx_perlin_noise_float, mx_perlin_noise_vec3,
 	mx_worley_noise_float_2d as worley_noise_float_2d, mx_worley_noise_float_3d as worley_noise_float_3d,
@@ -166,6 +167,7 @@ export const mx_place2d = (
 	if ( typeof operationorder === 'number' ) return Math.abs( operationorder ) > Number.EPSILON ? trs : srt;
 
 	return mix( srt, trs, step( 0.5, float( operationorder ) ) );
+	logger.warn(`mx_add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 };
 

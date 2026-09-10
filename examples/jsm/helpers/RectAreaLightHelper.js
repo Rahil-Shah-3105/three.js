@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BackSide,
 	BufferGeometry,
@@ -98,6 +99,7 @@ class RectAreaLightHelper extends Line {
 
 		this.children[ 0 ].matrixWorld.copy( this.matrixWorld );
 
+	logger.warn(`updateMatrixWorld()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

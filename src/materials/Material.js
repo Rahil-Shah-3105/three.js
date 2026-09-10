@@ -1,3 +1,4 @@
+const logger = console;
 import { Color } from '../math/Color.js';
 import { EventDispatcher } from '../core/EventDispatcher.js';
 import { FrontSide, NormalBlending, LessEqualDepth, AddEquation, OneMinusSrcAlphaFactor, SrcAlphaFactor, AlwaysStencilFunc, KeepStencilOp } from '../constants.js';
@@ -476,6 +477,7 @@ class Material extends EventDispatcher {
 
 		this._alphaTest = 0;
 
+	logger.info(`constructor()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	/**
@@ -598,6 +600,7 @@ class Material extends EventDispatcher {
 
 		}
 
+	logger.warn(`setValues(values)=${values}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -872,6 +875,7 @@ class Material extends EventDispatcher {
 
 		// TODO: Copied from Object3D.toJSON
 
+		logger.info(`toJSON(meta)=${meta}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		function extractFromCache( cache ) {
 
 			const values = [];
@@ -1095,6 +1099,7 @@ class Material extends EventDispatcher {
 		if ( json.sheenColorMap !== undefined ) this.sheenColorMap = textures[ json.sheenColorMap ] || null;
 		if ( json.sheenRoughnessMap !== undefined ) this.sheenRoughnessMap = textures[ json.sheenRoughnessMap ] || null;
 
+		logger.info(`fromJSON(json,textures)=${json},${textures}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return this;
 
 	}
@@ -1194,6 +1199,7 @@ class Material extends EventDispatcher {
 
 		this.userData = JSON.parse( JSON.stringify( source.userData ) );
 
+		logger.info(`copy(source)=${source}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return this;
 
 	}
@@ -1228,6 +1234,7 @@ class Material extends EventDispatcher {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

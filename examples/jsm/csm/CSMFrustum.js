@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3, Matrix4 } from 'three';
 
 const inverseProjectionMatrix = new Matrix4();
@@ -123,6 +124,7 @@ class CSMFrustum {
 
 		} );
 
+		logger.warn(`setFromProjectionMatrix(projectionMatrix,maxFar)=${projectionMatrix},${maxFar}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.vertices;
 
 	}

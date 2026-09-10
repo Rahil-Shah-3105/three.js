@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { property } from '../core/PropertyNode.js';
 import { addMethodChaining, nodeProxy } from '../tsl/TSLCore.js';
 import { warn } from '../../utils.js';
@@ -120,6 +121,7 @@ class ConditionalNode extends Node {
 		properties.ifNode = isUniformFlow ? ifNode : ifNode.context( { nodeBlock: ifNode } );
 		properties.elseNode = elseNode ? ( isUniformFlow ? elseNode : elseNode.context( { nodeBlock: elseNode } ) ) : null;
 
+	logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	generate( builder, output ) {
@@ -182,6 +184,7 @@ class ConditionalNode extends Node {
 
 			}
 
+		logger.warn(`addFlowCode()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		builder.removeFlowTab().addFlowCode( builder.tab + '\t' + ifSnippet + '\n\n' + builder.tab + '}' );

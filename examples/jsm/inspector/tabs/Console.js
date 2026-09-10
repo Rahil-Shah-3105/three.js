@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 
 class Console extends Tab {
@@ -122,6 +123,7 @@ class Console extends Tab {
 
 		} );
 
+	logger.warn(`applyFilters()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	copyAll( button ) {

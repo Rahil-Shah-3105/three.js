@@ -1,4 +1,5 @@
 import Node from './Node.js';
+const logger = console;
 import { getValueType, getValueFromType, arrayBufferToBase64 } from './NodeUtils.js';
 import { warn } from '../../utils.js';
 
@@ -75,6 +76,7 @@ class InputNode extends Node {
 	 */
 	getInputType( builder ) {
 
+		logger.warn(`getInputType(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getNodeType( builder );
 
 	}
@@ -91,6 +93,7 @@ class InputNode extends Node {
 
 		this.precision = precision;
 
+		logger.warn(`setPrecision(precision)=${precision}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

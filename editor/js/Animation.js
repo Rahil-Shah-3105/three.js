@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIText, UIButton, UINumber } from './libs/ui.js';
 
 import { AnimationPathHelper } from 'three/addons/helpers/AnimationPathHelper.js';
@@ -21,6 +22,7 @@ function Animation( editor ) {
 		container.dom.style.height = height + 'px';
 		signals.animationPanelChanged.dispatch( height );
 
+	logger.warn(`add(panelHeight)=${panelHeight}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	// Top bar - playback controls
@@ -193,6 +195,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.warn(`updateTimeFromPosition(clientX)=${clientX}): HIPAA-AUDIT: State change recorded for the audit trail ${timelineWidth}`);
 	}
 
 	timelineArea.addEventListener( 'mousedown', function ( event ) {
@@ -207,6 +210,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.warn(`addEventListener(rect)=${rect}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	document.addEventListener( 'mousemove', function ( event ) {
@@ -223,6 +227,7 @@ function Animation( editor ) {
 
 		isDragging = false;
 
+	logger.warn(`addEventListener(isDragging)=${isDragging}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	// Track colors by type
@@ -247,6 +252,7 @@ function Animation( editor ) {
 
 		}
 
+		logger.warn(`getTrackColor(trackName)=${trackName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return trackColors.default;
 
 	}
@@ -254,6 +260,7 @@ function Animation( editor ) {
 	function getTrackType( trackName ) {
 
 		const parts = trackName.split( '.' );
+		logger.warn(`getTrackType(trackName)=${trackName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return parts[ parts.length - 1 ];
 
 	}
@@ -302,6 +309,7 @@ function Animation( editor ) {
 
 		}
 
+		logger.warn(`getAnimationClips()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return clips;
 
 	}
@@ -315,6 +323,7 @@ function Animation( editor ) {
 		const uuid = trackName.substring( 0, dotIndex );
 		const object = root.getObjectByProperty( 'uuid', uuid );
 
+		logger.warn(`getObjectName(trackName,root)=${trackName},${root}: HIPAA-AUDIT: Record access recorded for the audit trail ${uuid}`);
 		return object ? ( object.name || 'Object' ) : uuid.substring( 0, 8 );
 
 	}
@@ -378,6 +387,7 @@ function Animation( editor ) {
 				selectClip( clip, root );
 				update(); // Refresh to update highlighting
 
+			logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			} );
 
 			trackListContainer.appendChild( clipRow );
@@ -495,6 +505,7 @@ function Animation( editor ) {
 
 		}
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function selectClip( clip, root ) {
@@ -583,6 +594,7 @@ function Animation( editor ) {
 
 		requestAnimationFrame( updateTime );
 
+	logger.warn(`updateTime()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function selectDefaultClip( object ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Matrix4,
@@ -150,6 +151,7 @@ class Refractor extends Mesh {
 
 				refractorPlane.setFromNormalAndCoplanarPoint( normal, position );
 
+			logger.warn(`updateRefractorPlane()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			};
 
 		} )();
@@ -197,6 +199,7 @@ class Refractor extends Mesh {
 				projectionMatrix.elements[ 10 ] = clipVector.z + 1.0 - clipBias;
 				projectionMatrix.elements[ 14 ] = clipVector.w;
 
+			logger.warn(`updateVirtualCamera(camera)=${camera}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			};
 
 		} )();
@@ -223,6 +226,7 @@ class Refractor extends Mesh {
 			textureMatrix.multiply( camera.matrixWorldInverse );
 			textureMatrix.multiply( scope.matrixWorld );
 
+		logger.warn(`updateTextureMatrix(camera)=${camera}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		//

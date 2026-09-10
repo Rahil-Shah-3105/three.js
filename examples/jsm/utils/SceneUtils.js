@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -48,6 +49,7 @@ function createMeshesFromInstancedMesh( instancedMesh ) {
 	group.copy( instancedMesh );
 	group.updateMatrixWorld(); // ensure correct world matrices of meshes
 
+	logger.warn(`createMeshesFromInstancedMesh(instancedMesh)=${instancedMesh}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return group;
 
 }
@@ -126,6 +128,7 @@ function createMeshesFromMultiMaterialMesh( mesh ) {
 
 	}
 
+	logger.warn(`createMeshesFromMultiMaterialMesh(mesh)=${mesh}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return object;
 
 }
@@ -150,6 +153,7 @@ function createMultiMaterialObject( geometry, materials ) {
 
 	}
 
+	logger.warn(`createMultiMaterialObject(geometry,materials)=${geometry},${materials}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	return group;
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	HalfFloatType,
@@ -174,6 +175,7 @@ class BloomPass extends Pass {
 		this._renderTargetX.setSize( width, height );
 		this._renderTargetY.setSize( width, height );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

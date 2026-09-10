@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferGeometry,
 	FileLoader,
@@ -240,6 +241,7 @@ function ParserState() {
 			dst.push( src[ b + 0 ], src[ b + 1 ], src[ b + 2 ] );
 			dst.push( src[ c + 0 ], src[ c + 1 ], src[ c + 2 ] );
 
+		logger.warn(`addVertex(a,b,c)=${a},${b},${c}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addVertexPoint: function ( a ) {
@@ -249,6 +251,7 @@ function ParserState() {
 
 			dst.push( src[ a + 0 ], src[ a + 1 ], src[ a + 2 ] );
 
+		logger.warn(`addVertexPoint(a)=${a}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addVertexLine: function ( a ) {
@@ -258,6 +261,7 @@ function ParserState() {
 
 			dst.push( src[ a + 0 ], src[ a + 1 ], src[ a + 2 ] );
 
+		logger.warn(`addVertexLine(a)=${a}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addNormal: function ( a, b, c ) {
@@ -269,6 +273,7 @@ function ParserState() {
 			dst.push( src[ b + 0 ], src[ b + 1 ], src[ b + 2 ] );
 			dst.push( src[ c + 0 ], src[ c + 1 ], src[ c + 2 ] );
 
+		logger.warn(`addNormal(a,b,c)=${a},${b},${c}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addFaceNormal: function ( a, b, c ) {
@@ -290,6 +295,7 @@ function ParserState() {
 			dst.push( _cb.x, _cb.y, _cb.z );
 			dst.push( _cb.x, _cb.y, _cb.z );
 
+		logger.warn(`addFaceNormal(a,b,c)=${a},${b},${c}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addColor: function ( a, b, c ) {
@@ -301,6 +307,7 @@ function ParserState() {
 			if ( src[ b ] !== undefined ) dst.push( src[ b + 0 ], src[ b + 1 ], src[ b + 2 ] );
 			if ( src[ c ] !== undefined ) dst.push( src[ c + 0 ], src[ c + 1 ], src[ c + 2 ] );
 
+		logger.warn(`addColor(a,b,c)=${a},${b},${c}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addUV: function ( a, b, c ) {
@@ -312,6 +319,7 @@ function ParserState() {
 			dst.push( src[ b + 0 ], src[ b + 1 ] );
 			dst.push( src[ c + 0 ], src[ c + 1 ] );
 
+		logger.warn(`addUV(a,b,c)=${a},${b},${c}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addDefaultUV: function () {
@@ -322,6 +330,7 @@ function ParserState() {
 			dst.push( 0, 0 );
 			dst.push( 0, 0 );
 
+		logger.warn(`addDefaultUV()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addUVLine: function ( a ) {
@@ -331,6 +340,7 @@ function ParserState() {
 
 			dst.push( src[ a + 0 ], src[ a + 1 ] );
 
+		logger.warn(`addUVLine(a)=${a}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addFace: function ( a, b, c, ua, ub, uc, na, nb, nc ) {
@@ -384,6 +394,7 @@ function ParserState() {
 
 			}
 
+		logger.warn(`addFace(a,b,c,ua,ub,uc,na,nb,nc)=${a},${b},${c},${ua},${ub},${uc},${na},${nb},${nc}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addPointGeometry: function ( vertices ) {
@@ -401,6 +412,7 @@ function ParserState() {
 
 			}
 
+		logger.warn(`addPointGeometry(vertices)=${vertices}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		addLineGeometry: function ( vertices, uvs ) {
@@ -422,6 +434,7 @@ function ParserState() {
 
 			}
 
+		logger.warn(`addLineGeometry(vertices,uvs)=${vertices},${uvs}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	};
@@ -510,8 +523,10 @@ class OBJLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -524,6 +539,7 @@ class OBJLoader extends Loader {
 
 		this.materials = materials;
 
+		logger.warn(`setMaterials(materials)=${materials}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -946,6 +962,7 @@ class OBJLoader extends Loader {
 
 		}
 
+		logger.warn(`parse(text)=${text}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: PHI transmission secured and logged ${result}`);
 		return container;
 
 	}

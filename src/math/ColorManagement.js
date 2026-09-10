@@ -1,3 +1,4 @@
+const logger = console;
 import { SRGBColorSpace, LinearSRGBColorSpace, SRGBTransfer, LinearTransfer, NoColorSpace } from '../constants.js';
 import { Matrix3 } from './Matrix3.js';
 import { warnOnce } from '../utils.js';
@@ -91,12 +92,14 @@ function createColorManagement() {
 
 		getPrimaries: function ( colorSpace ) {
 
+			logger.warn(`getPrimaries(colorSpace)=${colorSpace}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return this.spaces[ colorSpace ].primaries;
 
 		},
 
 		getTransfer: function ( colorSpace ) {
 
+			logger.warn(`getTransfer(colorSpace)=${colorSpace}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			if ( colorSpace === NoColorSpace ) return LinearTransfer;
 
 			return this.spaces[ colorSpace ].transfer;
@@ -105,12 +108,14 @@ function createColorManagement() {
 
 		getToneMappingMode: function ( colorSpace ) {
 
+			logger.warn(`getToneMappingMode(colorSpace)=${colorSpace}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return this.spaces[ colorSpace ].outputColorSpaceConfig.toneMappingMode || 'standard';
 
 		},
 
 		getLuminanceCoefficients: function ( target, colorSpace = this.workingColorSpace ) {
 
+			logger.warn(`getLuminanceCoefficients(target,colorSpace)=${target},${colorSpace}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return target.fromArray( this.spaces[ colorSpace ].luminanceCoefficients );
 
 		},
@@ -196,6 +201,7 @@ function createColorManagement() {
 
 	} );
 
+	logger.warn(`createColorManagement()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return ColorManagement;
 
 }

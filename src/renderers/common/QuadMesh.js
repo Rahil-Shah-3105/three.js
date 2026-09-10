@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../../core/BufferAttribute.js';
 import { Mesh } from '../../objects/Mesh.js';
@@ -102,6 +103,7 @@ class QuadMesh extends Mesh {
 
 		renderer.render( this, _camera );
 
+	logger.warn(`renderAsync(renderer)=${renderer}): HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**

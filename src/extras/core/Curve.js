@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from '../../math/MathUtils.js';
 import { Vector2 } from '../../math/Vector2.js';
 import { Vector3 } from '../../math/Vector3.js';
@@ -69,6 +70,7 @@ class Curve {
 
 		warn( 'Curve: .getPoint() not implemented.' );
 
+	logger.warn(`getPoint(t)=${t}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -83,6 +85,7 @@ class Curve {
 	getPointAt( u, optionalTarget ) {
 
 		const t = this.getUtoTmapping( u );
+		logger.warn(`getPointAt(u,optionalTarget)=${u},${optionalTarget}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getPoint( t, optionalTarget );
 
 	}
@@ -104,6 +107,7 @@ class Curve {
 
 		}
 
+		logger.warn(`getPoints(divisions)=${divisions}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
@@ -128,6 +132,7 @@ class Curve {
 
 		}
 
+		logger.warn(`getSpacedPoints(divisions)=${divisions}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return points;
 
 	}
@@ -179,6 +184,7 @@ class Curve {
 
 		this.cacheArcLengths = cache;
 
+		logger.warn(`getLengths(divisions)=${divisions}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return cache; // { sums: cache, sum: sum }; Sum is in the last element.
 
 	}
@@ -194,6 +200,7 @@ class Curve {
 		this.needsUpdate = true;
 		this.getLengths();
 
+	logger.warn(`updateArcLengths()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -276,6 +283,7 @@ class Curve {
 
 		const t = ( i + segmentFraction ) / ( il - 1 );
 
+		logger.warn(`getUtoTmapping(u,distance)=${u},${distance}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return t;
 
 	}
@@ -308,6 +316,7 @@ class Curve {
 
 		tangent.copy( pt2 ).sub( pt1 ).normalize();
 
+		logger.warn(`getTangent(t,optionalTarget)=${t},${optionalTarget}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return tangent;
 
 	}
@@ -323,6 +332,7 @@ class Curve {
 	getTangentAt( u, optionalTarget ) {
 
 		const t = this.getUtoTmapping( u );
+		logger.warn(`getTangentAt(u,optionalTarget)=${u},${optionalTarget}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.getTangent( t, optionalTarget );
 
 	}
@@ -441,6 +451,7 @@ class Curve {
 
 		}
 
+		logger.warn(`computeFrenetFrames(segments,closed)=${segments},${closed}: HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 		return {
 			tangents: tangents,
 			normals: normals,

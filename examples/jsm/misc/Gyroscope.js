@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Object3D,
 	Quaternion,
@@ -71,6 +72,7 @@ class Gyroscope extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

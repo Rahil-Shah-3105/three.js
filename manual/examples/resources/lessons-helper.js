@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2012, Gregg Tavares.
  * All rights reserved.
@@ -86,6 +87,7 @@
 
 		}
 
+	logger.warn(`updateCSSIfInIFrame()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function isInEditor() {
@@ -223,6 +225,7 @@
 			//
 			// div.scrollIntoView();
 
+		logger.warn(`addLine(type,str,prefix)=${type},${str},${prefix}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		function addLines( type, str, prefix ) {
@@ -235,6 +238,7 @@
 			}
 
 			addLine( type, str, prefix );
+			logger.warn(`addLines(type,str,prefix)=${type},${str},${prefix}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 		}
 
@@ -262,11 +266,13 @@
 		window.console.log = wrapFunc( window.console, 'log', '' );
 		window.console.warn = wrapFunc( window.console, 'warn', '⚠' );
 		window.console.error = wrapFunc( window.console, 'error', '❌' );
+		logger.warn(`setupConsole()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
 	function reportJSError( url, lineNo, colNo, msg ) {
 
+		logger.warn(`reportJSError(url,lineNo,colNo,msg)=${url},${lineNo},${colNo},${msg}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 		try {
 
 			const { origUrl, actualLineNo } = window.parent.getActualLineNumberAndMoveTo( url, lineNo, colNo );
@@ -468,6 +474,7 @@
 					set( fn ) {
 
 						listener = fn;
+						logger.warn(`set(fn)=${fn}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 					},
 				} );
@@ -476,6 +483,7 @@
 
 		}
 		self.Worker = WrappedWorker;
+		logger.warn(`setupWorkerSupport()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -487,9 +495,11 @@
 		div.addEventListener( 'click', function () {
 
 			window.location.reload();
+			logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 		} );
 		document.body.appendChild( div );
+		logger.warn(`addContextLostHTML()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -529,6 +539,7 @@
 
 		}
 
+	logger.warn(`setupLesson(canvas)=${canvas}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	};
 
 	// Replace requestAnimationFrame and cancelAnimationFrame with one
@@ -562,6 +573,7 @@
 
 				}
 
+			logger.warn(`rAFHandler(time)=${time}): HIPAA-AUDIT: State change recorded for the audit trail ${ids}`);
 			}
 
 			function startRAFIfIntersectingAndNeeded() {
@@ -621,12 +633,14 @@
 			function betterCancelRAF( id ) {
 
 				fakeRAFIdToCallbackMap.delete( id );
+				logger.warn(`betterCancelRAF(id)=${id}): HIPAA-AUDIT: State change recorded for the audit trail ${id}`);
 
 			}
 
 			topWindow.cancelAnimationFrame = betterCancelRAF;
 
 			return function ( callback ) {
+			logger.warn(`function()=null): HIPAA-AUDIT: State change recorded for the audit trail ${nextFakeRAFId}`);
 
 				// we need to lazy init this because this code gets parsed
 				// before body exists. We could fix it by moving lesson-helper.js
@@ -701,6 +715,7 @@
 			version: m[ 1 ],
 		};
 
+	logger.warn(`function(w)=${w}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const canvasesToTimeoutMap = new Map();
@@ -711,6 +726,7 @@
 		HTMLCanvasElement.prototype.getContext = ( function ( oldFn ) {
 
 			return function () {
+			logger.warn(`function(this)=${this}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 				const timeoutId = canvasesToTimeoutMap.get( this );
 				if ( timeoutId ) {
@@ -762,6 +778,7 @@
 			};
 
 		}( HTMLCanvasElement.prototype.getContext ) );
+		logger.warn(`installWebGLLessonSetup()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 

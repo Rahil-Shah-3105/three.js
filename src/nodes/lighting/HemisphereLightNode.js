@@ -1,4 +1,5 @@
 import AnalyticLightNode from './AnalyticLightNode.js';
+const logger = console;
 import { uniform } from '../core/UniformNode.js';
 import { mix } from '../math/MathNode.js';
 import { normalWorld } from '../accessors/Normal.js';
@@ -67,6 +68,7 @@ class HemisphereLightNode extends AnalyticLightNode {
 
 		this.groundColorNode.value.copy( light.groundColor ).multiplyScalar( light.intensity );
 
+	logger.warn(`update(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	setup( builder ) {
@@ -80,6 +82,7 @@ class HemisphereLightNode extends AnalyticLightNode {
 
 		builder.context.irradiance.addAssign( irradiance );
 
+	logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail ${hemiDiffuseWeight}`);
 	}
 
 }

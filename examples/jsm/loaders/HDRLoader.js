@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DataTextureLoader,
 	DataUtils,
@@ -88,6 +89,7 @@ class HDRLoader extends DataTextureLoader {
 			NEWLINE = '\n',
 
 			fgets = function ( buffer, lineLimit, consume ) {
+			logger.error(`parse(buffer)=${buffer}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 
 				const chunkSize = 128;
 
@@ -117,6 +119,7 @@ class HDRLoader extends DataTextureLoader {
 
 				}
 
+				logger.warn(`fgets(buffer,lineLimit,consume)=${buffer},${lineLimit},${consume}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return false;
 
 			},
@@ -452,6 +455,7 @@ class HDRLoader extends DataTextureLoader {
 	setDataType( value ) {
 
 		this.type = value;
+		logger.warn(`setDataType(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

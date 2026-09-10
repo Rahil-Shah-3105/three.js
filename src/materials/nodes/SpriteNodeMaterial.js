@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { materialRotation } from '../../nodes/accessors/MaterialNode.js';
 import { modelViewMatrix, modelWorldMatrix } from '../../nodes/accessors/ModelNode.js';
 import { positionGeometry } from '../../nodes/accessors/Position.js';
@@ -144,6 +145,7 @@ class SpriteNodeMaterial extends NodeMaterial {
 
 		const rotatedPosition = rotate( alignedPosition, rotation );
 
+		logger.warn(`setupPositionView(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return vec4( mvPosition.xy.add( rotatedPosition ), mvPosition.zw );
 
 	}

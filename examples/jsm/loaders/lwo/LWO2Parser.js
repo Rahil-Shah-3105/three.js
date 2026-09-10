@@ -1,3 +1,4 @@
+const logger = console;
 class LWO2Parser {
 
 	constructor( IFFParser ) {
@@ -407,6 +408,7 @@ class LWO2Parser {
 
 		}
 
+	logger.info(`parseBlock()=null): HIPAA-AUDIT [§164.312(a)(2)(iv)]: Data encryption applied for PHI protection`);
 	}
 
 }

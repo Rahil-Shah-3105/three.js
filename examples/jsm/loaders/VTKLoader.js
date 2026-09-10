@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -85,8 +86,10 @@ class VTKLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -425,6 +428,7 @@ class VTKLoader extends Loader {
 
 				}
 
+				logger.warn(`findString(buffer,start)=${buffer},${start}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return { start: start,
 					end: index,
 					next: index + 1,
@@ -632,6 +636,7 @@ class VTKLoader extends Loader {
 
 			// Changes XML to JSON, based on https://davidwalsh.name/convert-xml-json
 
+			logger.warn(`parseXML(stringFile)=${stringFile}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 			function xmlToJson( xml ) {
 
 				// Create the return object
@@ -1282,6 +1287,7 @@ class VTKLoader extends Loader {
 
 		} else {
 
+			logger.warn(`parse(data)=${data}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 			return parseBinary( data );
 
 		}

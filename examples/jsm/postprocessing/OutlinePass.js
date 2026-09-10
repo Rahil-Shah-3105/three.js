@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Color,
@@ -233,6 +234,7 @@ class OutlinePass extends Pass {
 
 			const type = camera.isPerspectiveCamera ? 'perspective' : 'orthographic';
 
+			logger.warn(`replaceDepthToViewZ(string,camera)=${string},${camera}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 			return string.replace( /DEPTH_TO_VIEW_Z/g, type + 'DepthToViewZ' );
 
 		}
@@ -291,6 +293,7 @@ class OutlinePass extends Pass {
 
 		this.separableBlurMaterial2.uniforms[ 'texSize' ].value.set( resx, resy );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -530,6 +533,7 @@ class OutlinePass extends Pass {
 
 			}
 
+		logger.warn(`VisibilityChangeCallBack(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		this.renderScene.traverse( VisibilityChangeCallBack );

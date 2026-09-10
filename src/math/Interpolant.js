@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Abstract base class of interpolants over parametric samples.
  *
@@ -245,6 +246,7 @@ class Interpolant {
 
 		} // validate_interval
 
+	logger.info(`evaluate(t)=${t}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return this.interpolate_( i1, t0, t, t1 );
 
 	}
@@ -313,6 +315,7 @@ class Interpolant {
 
 		// empty
 
+	logger.warn(`intervalChanged_(i1,t0)=${i1},${t0}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

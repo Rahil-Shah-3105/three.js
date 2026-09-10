@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { GLTFLoader } from '../../examples/jsm/loaders/GLTFLoader.js';
 import { threejsLessonUtils } from './threejs-lesson-utils.js';
 
@@ -129,6 +130,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 	function createLightDarkFogUpdater( fog ) {
 
 		return function () {
+		logger.warn(`createLightDarkFogUpdater(fog)=${fog}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 			const isDarkMode = darkMatcher.matches;
 			const colors = isDarkMode ? darkColors : lightColors;
@@ -147,6 +149,7 @@ import { threejsLessonUtils } from './threejs-lesson-utils.js';
 				const near = 12;
 				const far = 18;
 				const fog = new THREE.Fog( color, near, far );
+				logger.warn(`create(props)=${props}): HIPAA-AUDIT: State change recorded for the audit trail`);
 				return fogExample( scene, fog, createLightDarkFogUpdater( fog ) );
 
 			},

@@ -2,6 +2,7 @@ import { GPUInputStepMode } from './WebGPUConstants.js';
 import { submit } from './WebGPUUtils.js';
 import GPUBufferDescriptor from '../descriptors/GPUBufferDescriptor.js';
 import GPUCommandEncoderDescriptor from '../descriptors/GPUCommandEncoderDescriptor.js';
+const logger = console;
 
 import { Float16BufferAttribute } from '../../../core/BufferAttribute.js';
 import { isTypedArray, error } from '../../../utils.js';
@@ -175,6 +176,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+	logger.warn(`createAttribute(attribute,usage)=${attribute},${usage}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -273,6 +275,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+	logger.warn(`updateAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -340,6 +343,7 @@ class WebGPUAttributeUtils {
 
 		}
 
+		logger.warn(`createShaderVertexBuffers(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return Array.from( vertexBuffers.values() );
 
 	}
@@ -494,6 +498,7 @@ class WebGPUAttributeUtils {
 			const arrayBuffer = readBufferGPU.getMappedRange( 0, byteLength );
 			new Uint8Array( target ).set( new Uint8Array( arrayBuffer ) );
 			readBufferGPU.destroy();
+			logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 			return target;
 
 		}

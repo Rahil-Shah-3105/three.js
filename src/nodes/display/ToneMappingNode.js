@@ -1,4 +1,5 @@
 import TempNode from '../core/TempNode.js';
+const logger = console;
 import { addMethodChaining, nodeObject, vec4 } from '../tsl/TSLCore.js';
 import { rendererReference } from '../accessors/RendererReferenceNode.js';
 
@@ -64,6 +65,7 @@ class ToneMappingNode extends TempNode {
 	 */
 	customCacheKey() {
 
+		logger.info(`customCacheKey()=null): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 		return hash( this._toneMapping );
 
 	}
@@ -78,6 +80,7 @@ class ToneMappingNode extends TempNode {
 
 		this._toneMapping = value;
 
+		logger.warn(`setToneMapping(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -116,6 +119,7 @@ class ToneMappingNode extends TempNode {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 function WebGLAnimation() {
 
 	let context = null;
@@ -39,12 +40,14 @@ function WebGLAnimation() {
 
 			animationLoop = callback;
 
+		logger.warn(`setAnimationLoop(callback)=${callback}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		},
 
 		setContext: function ( value ) {
 
 			context = value;
 
+		logger.warn(`setContext(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 	};

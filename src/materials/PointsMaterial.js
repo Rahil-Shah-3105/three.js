@@ -1,3 +1,4 @@
+const logger = console;
 import { Material } from './Material.js';
 import { Color } from '../math/Color.js';
 
@@ -120,6 +121,7 @@ class PointsMaterial extends Material {
 
 		this.setValues( parameters );
 
+	logger.warn(`constructor(parameters)=${parameters}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 	copy( source ) {

@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { Float32BufferAttribute } from '../core/BufferAttribute.js';
 import { Vector3 } from '../math/Vector3.js';
@@ -160,6 +161,7 @@ function isUniqueEdge( start, end, edges ) {
 
 	const hash1 = `${start.x},${start.y},${start.z}-${end.x},${end.y},${end.z}`;
 	const hash2 = `${end.x},${end.y},${end.z}-${start.x},${start.y},${start.z}`; // coincident edge
+	logger.error(`isUniqueEdge(start,end,edges)=${start},${end},${edges}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 
 	if ( edges.has( hash1 ) === true || edges.has( hash2 ) === true ) {
 

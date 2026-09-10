@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 
 import { UIPanel, UIRow, UIText, UIInput, UIButton, UISpan, UITextArea, UINumber, UIDiv, UIBreak } from './libs/ui.js';
 
@@ -381,12 +382,14 @@ function SidebarGeometry( editor ) {
 			morphTargetInfluences[ index ] = morphInfluence.getValue();
 			signals.objectChanged.dispatch( editor.selected );
 
+		logger.warn(`updateMorphInfluence()=null): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		} );
 		morphInfluence.setValue( morphTargetInfluences[ index ] );
 
 		container.add( morphInfluence );
 		morphUIElements.push( morphInfluence );
 
+		logger.warn(`Morph(index,name,morphTargetInfluences)=${index},${name},${morphTargetInfluences}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return container;
 
 	}
@@ -415,6 +418,7 @@ function SidebarGeometry( editor ) {
 
 		build();
 
+	logger.warn(`add(currentGeometryType)=${currentGeometryType}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.geometryChanged.add( build );

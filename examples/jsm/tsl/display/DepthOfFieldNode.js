@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode, NodeMaterial, NodeUpdateType, RenderTarget, Vector2, HalfFloatType, RedFormat, QuadMesh, RendererUtils } from 'three/webgpu';
 import { convertToTexture, nodeObject, Fn, uniform, smoothstep, step, texture, max, uniformArray, outputStruct, property, vec4, vec3, uv, Loop, min, mix, float, context } from 'three/tsl';
 import { gaussianBlur } from './GaussianBlurNode.js';
@@ -256,6 +257,7 @@ class DepthOfFieldNode extends TempNode {
 		this._blur16NearRT.setSize( halfResX, halfResY );
 		this._blur16FarRT.setSize( halfResX, halfResY );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -349,6 +351,7 @@ class DepthOfFieldNode extends TempNode {
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
 
+	logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -483,6 +486,7 @@ class DepthOfFieldNode extends TempNode {
 		this._compositeMaterial.fragmentNode = composite();
 		this._compositeMaterial.needsUpdate = true;
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this._textureNode;
 
 	}

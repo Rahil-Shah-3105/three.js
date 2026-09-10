@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	MathUtils,
@@ -90,6 +91,7 @@ class OBB {
 		this.halfSize = halfSize;
 		this.rotation = rotation;
 
+		logger.warn(`set(center,halfSize,rotation)=${center},${halfSize},${rotation}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -129,6 +131,7 @@ class OBB {
 	 */
 	getSize( target ) {
 
+		logger.warn(`getSize(target)=${target}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return target.copy( this.halfSize ).multiplyScalar( 2 );
 
 	}
@@ -524,6 +527,7 @@ class OBB {
 		v1.setFromMatrixPosition( matrix );
 		this.center.add( v1 );
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

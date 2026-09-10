@@ -1,3 +1,4 @@
+const logger = console;
 import { Cache } from './Cache.js';
 import { Loader } from './Loader.js';
 import { createElementNS } from '../utils.js';
@@ -57,11 +58,13 @@ class ImageLoader extends Loader {
 			if ( cached.complete === true ) {
 
 				scope.manager.itemStart( url );
+				logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 				setTimeout( function () {
 
 					if ( onLoad ) onLoad( cached );
 
+					logger.warn(`setTimeout()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 					scope.manager.itemEnd( url );
 
 				}, 0 );
@@ -108,6 +111,7 @@ class ImageLoader extends Loader {
 
 			scope.manager.itemEnd( url );
 
+		logger.warn(`onImageLoad()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}
 
 		function onImageError( event ) {
@@ -142,6 +146,7 @@ class ImageLoader extends Loader {
 			image.removeEventListener( 'load', onImageLoad, false );
 			image.removeEventListener( 'error', onImageError, false );
 
+		logger.warn(`removeEventListeners()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		image.addEventListener( 'load', onImageLoad, false );

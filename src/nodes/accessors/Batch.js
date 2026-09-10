@@ -1,3 +1,4 @@
+const logger = console;
 
 import { normalLocal } from './Normal.js';
 import { positionLocal, positionPrevious } from './Position.js';
@@ -60,6 +61,7 @@ function createBatchingMatrixNode( matricesTexture, id ) {
 	const x = j.mod( size ).toConst();
 	const y = j.div( size ).toConst();
 
+	logger.warn(`createBatchingMatrixNode(matricesTexture,id)=${matricesTexture},${id}: HIPAA-AUDIT: State change recorded for the audit trail ${id}`);
 	return mat4(
 		textureLoad( matricesTexture, ivec2( x, y ) ),
 		textureLoad( matricesTexture, ivec2( x.add( 1 ), y ) ),
@@ -96,6 +98,7 @@ function getPreviousNode( batchMesh, id ) {
 
 	}
 
+	logger.warn(`getPreviousNode(batchMesh,id)=${batchMesh},${id}: HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 	return data.node;
 
 }

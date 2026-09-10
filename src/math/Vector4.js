@@ -1,3 +1,4 @@
+const logger = console;
 import { clamp } from './MathUtils.js';
 
 /**
@@ -129,6 +130,7 @@ class Vector4 {
 		this.z = z;
 		this.w = w;
 
+		logger.warn(`set(x,y,z,w)=${x},${y},${z},${w}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -146,6 +148,7 @@ class Vector4 {
 		this.z = scalar;
 		this.w = scalar;
 
+		logger.warn(`setScalar(scalar)=${scalar}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -160,6 +163,7 @@ class Vector4 {
 
 		this.x = x;
 
+		logger.warn(`setX(x)=${x}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -174,6 +178,7 @@ class Vector4 {
 
 		this.y = y;
 
+		logger.warn(`setY(y)=${y}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -188,6 +193,7 @@ class Vector4 {
 
 		this.z = z;
 
+		logger.warn(`setZ(z)=${z}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -202,6 +208,7 @@ class Vector4 {
 
 		this.w = w;
 
+		logger.warn(`setW(w)=${w}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -226,6 +233,7 @@ class Vector4 {
 
 		}
 
+		logger.warn(`setComponent(index,value)=${index},${value}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -249,6 +257,7 @@ class Vector4 {
 
 		}
 
+	logger.warn(`getComponent(index)=${index}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -292,6 +301,7 @@ class Vector4 {
 		this.z += v.z;
 		this.w += v.w;
 
+		logger.warn(`add(v)=${v}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -309,6 +319,7 @@ class Vector4 {
 		this.z += s;
 		this.w += s;
 
+		logger.warn(`addScalar(s)=${s}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -327,6 +338,7 @@ class Vector4 {
 		this.z = a.z + b.z;
 		this.w = a.w + b.w;
 
+		logger.warn(`addVectors(a,b)=${a},${b}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -345,6 +357,7 @@ class Vector4 {
 		this.z += v.z * s;
 		this.w += v.w * s;
 
+		logger.warn(`addScaledVector(v,s)=${v},${s}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -451,6 +464,7 @@ class Vector4 {
 		this.z = e[ 2 ] * x + e[ 6 ] * y + e[ 10 ] * z + e[ 14 ] * w;
 		this.w = e[ 3 ] * x + e[ 7 ] * y + e[ 11 ] * z + e[ 15 ] * w;
 
+		logger.warn(`applyMatrix4(m)=${m}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -513,6 +527,7 @@ class Vector4 {
 
 		}
 
+		logger.warn(`setAxisAngleFromQuaternion(q)=${q}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -648,6 +663,7 @@ class Vector4 {
 		this.z = ( m21 - m12 ) / s;
 		this.w = Math.acos( ( m11 + m22 + m33 - 1 ) / 2 );
 
+		logger.warn(`setAxisAngleFromRotationMatrix(m)=${m}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -668,6 +684,7 @@ class Vector4 {
 		this.z = e[ 14 ];
 		this.w = e[ 15 ];
 
+		logger.warn(`setFromMatrixPosition(m)=${m}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -919,6 +936,7 @@ class Vector4 {
 	 */
 	setLength( length ) {
 
+		logger.warn(`setLength(length)=${length}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.normalize().multiplyScalar( length );
 
 	}

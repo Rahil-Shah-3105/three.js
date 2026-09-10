@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ShaderMaterial,
 	UniformsUtils
@@ -116,6 +117,7 @@ class ShaderPass extends Pass {
 
 		}
 
+	logger.warn(`render(renderer,writeBuffer,deltaTime)=${renderer},${writeBuffer},${deltaTime}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 	/**

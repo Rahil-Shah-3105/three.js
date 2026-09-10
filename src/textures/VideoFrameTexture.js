@@ -1,3 +1,4 @@
+const logger = console;
 import { VideoTexture } from './VideoTexture.js';
 
 /**
@@ -65,6 +66,7 @@ class VideoFrameTexture extends VideoTexture {
 		this.image = frame;
 		this.needsUpdate = true;
 
+	logger.warn(`setFrame(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

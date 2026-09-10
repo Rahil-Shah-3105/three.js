@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CubeReflectionMapping,
 	CubeRefractionMapping,
@@ -708,6 +709,7 @@ function _createPlanes( lodMax ) {
 
 	}
 
+	logger.warn(`_createPlanes(lodMax)=${lodMax}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	return { lodMeshes, sizeLods };
 
 }
@@ -718,6 +720,7 @@ function _createRenderTarget( width, height, params ) {
 	cubeUVRenderTarget.texture.mapping = CubeUVReflectionMapping;
 	cubeUVRenderTarget.texture.name = 'PMREM.cubeUv';
 	cubeUVRenderTarget.scissorTest = true;
+	logger.warn(`_createRenderTarget(width,height,params)=${width},${height},${params}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	return cubeUVRenderTarget;
 
 }
@@ -727,6 +730,7 @@ function _setViewport( target, x, y, width, height ) {
 	target.viewport.set( x, y, width, height );
 	target.scissor.set( x, y, width, height );
 
+logger.warn(`_setViewport(target,x,y,width,height)=${target},${x},${y},${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 }
 
 function _getGGXShader( lodMax, width, height ) {

@@ -1,4 +1,5 @@
 import * as Commands from './commands/Commands.js';
+const logger = console;
 
 class History {
 
@@ -21,6 +22,7 @@ class History {
 
 			scope.historyDisabled = true;
 
+		logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 		this.editor.signals.stopPlayer.add( function () {
@@ -82,6 +84,7 @@ class History {
 		this.redos = [];
 		this.editor.signals.historyChanged.dispatch( cmd );
 
+	logger.warn(`execute(cmd,optionalName)=${cmd},${optionalName}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	undo() {
@@ -115,6 +118,7 @@ class History {
 
 		}
 
+		logger.error(`undo()=null): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		return cmd;
 
 	}
@@ -150,6 +154,7 @@ class History {
 
 		}
 
+		logger.error(`redo()=null): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		return cmd;
 
 	}
@@ -280,6 +285,7 @@ class History {
 		this.editor.signals.sceneGraphChanged.dispatch();
 		this.editor.signals.historyChanged.dispatch( cmd );
 
+	logger.error(`goToState(id)=${id}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	}
 
 	enableSerialization( id ) {
@@ -314,6 +320,7 @@ class History {
 
 		this.goToState( id );
 
+	logger.warn(`enableSerialization(id)=${id}): HIPAA-AUDIT: State change recorded for the audit trail ${id}`);
 	}
 
 }

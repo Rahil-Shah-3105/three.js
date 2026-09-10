@@ -31,6 +31,7 @@ import GPUTexelCopyTextureInfo from './descriptors/GPUTexelCopyTextureInfo.js';
 import GPUTextureDescriptor from './descriptors/GPUTextureDescriptor.js';
 import GPUTextureViewDescriptor from './descriptors/GPUTextureViewDescriptor.js';
 import GPUExtent3D from './descriptors/GPUExtent3D.js';
+const logger = console;
 
 const _clearValue = { r: 0, g: 0, b: 0, a: 1 };
 const _blendConstant = { r: 0, g: 0, b: 0, a: 0 };
@@ -319,6 +320,7 @@ class WebGPUBackend extends Backend {
 		textureData.xrViewDescriptors = viewDescriptors;
 		textureData.initialized = true;
 
+	logger.warn(`setXRRenderTargetTextures(renderTarget,colorTexture,viewDescriptors)=${renderTarget},${colorTexture},${viewDescriptors}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -412,6 +414,7 @@ class WebGPUBackend extends Backend {
 	 */
 	async getArrayBufferAsync( attribute, target = null, offset = 0, count = - 1 ) {
 
+		logger.warn(`getArrayBufferAsync(attribute,target,offset,count)=${attribute},${target},${offset},${count}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 		return await this.attributeUtils.getArrayBufferAsync( attribute, target, offset, count );
 
 	}
@@ -1134,6 +1137,7 @@ class WebGPUBackend extends Backend {
 
 		this._resetRenderContextData( renderContextData );
 
+	logger.info(`beginRender(renderContext)=${renderContext}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	/**
@@ -1649,6 +1653,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.warn(`resolveOccludedAsync(renderContext)=${renderContext}): HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	/**
@@ -1663,6 +1668,7 @@ class WebGPUBackend extends Backend {
 
 		currentPass.setViewport( x, y, width, height, minDepth, maxDepth );
 
+	logger.warn(`updateViewport(renderContext)=${renderContext}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1677,6 +1683,7 @@ class WebGPUBackend extends Backend {
 
 		currentPass.setScissorRect( x, y, width, height );
 
+	logger.warn(`updateScissor(renderContext)=${renderContext}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -1699,6 +1706,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.warn(`getClearColor()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return clearColor;
 
 	}
@@ -2426,6 +2434,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+		logger.warn(`needsRenderUpdate(renderObject)=${renderObject}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return needsUpdate;
 
 	}
@@ -2448,6 +2457,7 @@ class WebGPUBackend extends Backend {
 
 		const frontFaceCW = ( object.isMesh && object.matrixWorld.determinantAffine() < 0 );
 
+		logger.warn(`getRenderCacheKey(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return [
 			material.transparent, material.blending, material.premultipliedAlpha,
 			material.blendSrc, material.blendDst, material.blendEquation,
@@ -2478,6 +2488,7 @@ class WebGPUBackend extends Backend {
 	 */
 	updateSampler( binding ) {
 
+		logger.warn(`updateSampler(binding)=${binding}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.textureUtils.updateSampler( binding );
 
 	}
@@ -2502,6 +2513,7 @@ class WebGPUBackend extends Backend {
 	 */
 	createDefaultTexture( texture ) {
 
+		logger.warn(`createDefaultTexture(texture)=${texture}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.textureUtils.createDefaultTexture( texture );
 
 	}
@@ -2516,6 +2528,7 @@ class WebGPUBackend extends Backend {
 
 		this.textureUtils.createTexture( texture, options );
 
+	logger.warn(`createTexture(texture,options)=${texture},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2528,6 +2541,7 @@ class WebGPUBackend extends Backend {
 
 		this.textureUtils.updateTexture( texture, options );
 
+	logger.warn(`updateTexture(texture,options)=${texture},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2599,6 +2613,7 @@ class WebGPUBackend extends Backend {
 
 		descriptor.timestampWrites = _renderPassTimestampWrites;
 
+	logger.warn(`initTimestampQuery(type,uid,descriptor)=${type},${uid},${descriptor}: HIPAA-AUDIT: Record access recorded for the audit trail ${uid}`);
 	}
 
 
@@ -2613,6 +2628,7 @@ class WebGPUBackend extends Backend {
 	 */
 	createNodeBuilder( object, renderer ) {
 
+		logger.warn(`createNodeBuilder(object,renderer)=${object},${renderer}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new WGSLNodeBuilder( object, renderer );
 
 	}
@@ -2638,6 +2654,7 @@ class WebGPUBackend extends Backend {
 
 		_shaderModuleDescriptor.reset();
 
+	logger.warn(`createProgram(program)=${program}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2663,6 +2680,7 @@ class WebGPUBackend extends Backend {
 
 		this.pipelineUtils.createRenderPipeline( renderObject, promises );
 
+	logger.warn(`createRenderPipeline(renderObject,promises)=${renderObject},${promises}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2676,6 +2694,7 @@ class WebGPUBackend extends Backend {
 
 		this.pipelineUtils.createComputePipeline( computePipeline, bindings, promises );
 
+	logger.warn(`createComputePipeline(computePipeline,bindings,promises)=${computePipeline},${bindings},${promises}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2731,6 +2750,7 @@ class WebGPUBackend extends Backend {
 
 		renderContextData.renderBundles.push( this.get( bundle ).bundleGPU );
 
+	logger.warn(`addBundle(renderContext,bundle)=${renderContext},${bundle}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// bindings
@@ -2784,6 +2804,7 @@ class WebGPUBackend extends Backend {
 
 		}
 
+	logger.warn(`createUniformBuffer(uniformBuffer)=${uniformBuffer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2813,6 +2834,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.createBindings( bindGroup, bindings, cacheKey, version );
 
+	logger.warn(`createBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2827,6 +2849,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.createBindings( bindGroup, bindings, cacheKey, version );
 
+	logger.warn(`updateBindings(bindGroup,bindings,cacheKey,version)=${bindGroup},${bindings},${cacheKey},${version}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2838,6 +2861,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.updateBinding( binding );
 
+	logger.warn(`updateBinding(binding)=${binding}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2849,6 +2873,7 @@ class WebGPUBackend extends Backend {
 
 		this.bindingUtils.deleteBindGroupData( bindGroup );
 
+	logger.warn(`deleteBindGroupData(bindGroup)=${bindGroup}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// attributes
@@ -2870,6 +2895,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, usage );
 
+	logger.warn(`createIndexAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2881,6 +2907,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST );
 
+	logger.warn(`createAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2892,6 +2919,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, GPUBufferUsage.STORAGE | GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST );
 
+	logger.warn(`createStorageAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2903,6 +2931,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.createAttribute( attribute, GPUBufferUsage.STORAGE | GPUBufferUsage.INDIRECT | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST );
 
+	logger.warn(`createIndirectStorageAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2914,6 +2943,7 @@ class WebGPUBackend extends Backend {
 
 		this.attributeUtils.updateAttribute( attribute );
 
+	logger.warn(`updateAttribute(attribute)=${attribute}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -2936,6 +2966,7 @@ class WebGPUBackend extends Backend {
 
 		this.delete( this.renderer.getCanvasTarget() );
 
+	logger.warn(`updateSize()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// utils public

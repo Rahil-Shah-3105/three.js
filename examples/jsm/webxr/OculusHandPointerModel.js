@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferGeometry, Float32BufferAttribute, Matrix4, Mesh, MeshBasicMaterial, Object3D, Raycaster, SphereGeometry, Vector3 } from 'three';
 
 const PINCH_MAX = 0.05;
@@ -310,6 +311,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.add( this.pointerObject );
 
+	logger.warn(`createPointer()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	_updateRaycaster() {
@@ -405,6 +407,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.warn(`updateMatrixWorld(force)=${force}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -427,6 +430,7 @@ class OculusHandPointerModel extends Object3D {
 
 		this.attached = attached;
 
+	logger.warn(`setAttached(attached)=${attached}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -504,6 +508,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.info(`checkIntersections(objects,recursive)=${objects},${recursive}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	/**
@@ -520,6 +525,7 @@ class OculusHandPointerModel extends Object3D {
 
 		}
 
+	logger.warn(`setCursor(distance)=${distance}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

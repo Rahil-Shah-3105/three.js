@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 
 /**
@@ -53,6 +54,7 @@ class SphericalHarmonics3 {
 
 		}
 
+		logger.warn(`set(coefficients)=${coefficients}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -104,6 +106,7 @@ class SphericalHarmonics3 {
 		target.addScaledVector( coeff[ 7 ], 1.092548 * ( x * z ) );
 		target.addScaledVector( coeff[ 8 ], 0.546274 * ( x * x - y * y ) );
 
+		logger.warn(`getAt(normal,target)=${normal},${target}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -139,6 +142,7 @@ class SphericalHarmonics3 {
 		target.addScaledVector( coeff[ 7 ], 2.0 * 0.429043 * x * z );
 		target.addScaledVector( coeff[ 8 ], 0.429043 * ( x * x - y * y ) ); // ( π / 4 ) * 0.546274
 
+		logger.warn(`getIrradianceAt(normal,target)=${normal},${target}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -157,6 +161,7 @@ class SphericalHarmonics3 {
 
 		}
 
+		logger.warn(`add(sh)=${sh}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -177,6 +182,7 @@ class SphericalHarmonics3 {
 
 		}
 
+		logger.warn(`addScaledSH(sh,s)=${sh},${s}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -334,6 +340,7 @@ class SphericalHarmonics3 {
 		shBasis[ 7 ] = 1.092548 * x * z;
 		shBasis[ 8 ] = 0.546274 * ( x * x - y * y );
 
+	logger.warn(`getBasisAt(normal,shBasis)=${normal},${shBasis}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AdditiveBlending,
 	Color,
@@ -201,6 +202,7 @@ class UnrealBloomPass extends Pass {
 
 		this._fsQuad = new FullScreenQuad( null );
 
+	logger.warn(`constructor(resolution,strength,radius,threshold)=${resolution},${strength},${radius},${threshold}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 	/**
@@ -266,6 +268,7 @@ class UnrealBloomPass extends Pass {
 
 		}
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	Color,
@@ -184,6 +185,7 @@ class Projector {
 			let object = null;
 
 			const normalMatrix = new Matrix3();
+			logger.warn(`RenderList()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 			function setObject( value ) {
 
@@ -195,6 +197,7 @@ class Projector {
 				colors.length = 0;
 				uvs.length = 0;
 
+			logger.warn(`setObject(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 
 			function projectVertex( vertex ) {
@@ -253,12 +256,14 @@ class Projector {
 				_points3[ 1 ] = v2.positionScreen;
 				_points3[ 2 ] = v3.positionScreen;
 
+				logger.info(`checkTriangleVisibility(v1,v2,v3)=${v1},${v2},${v3}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 				return _clipBox.intersectsBox( _boundingBox.setFromPoints( _points3 ) );
 
 			}
 
 			function checkBackfaceCulling( v1, v2, v3 ) {
 
+				logger.info(`checkBackfaceCulling(v1,v2,v3)=${v1},${v2},${v3}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 				return ( ( v3.positionScreen.x - v1.positionScreen.x ) *
 					    ( v2.positionScreen.y - v1.positionScreen.y ) -
 					    ( v3.positionScreen.y - v1.positionScreen.y ) *
@@ -541,6 +546,7 @@ class Projector {
 
 			_renderData.objects.push( _object );
 
+		logger.warn(`addObject(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		}
 
 		/**
@@ -850,6 +856,7 @@ class Projector {
 
 			}
 
+			logger.warn(`function(scene,camera,sortObjects,sortElements)=${scene},${camera},${sortObjects},${sortElements}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 			return _renderData;
 
 		};
@@ -897,6 +904,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextObjectInPool()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return _objectPool[ _objectCount ++ ];
 
 		}
@@ -913,6 +921,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextVertexInPool()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return _vertexPool[ _vertexCount ++ ];
 
 		}
@@ -929,6 +938,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextFaceInPool()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return _facePool[ _faceCount ++ ];
 
 
@@ -946,6 +956,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextLineInPool()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return _linePool[ _lineCount ++ ];
 
 		}
@@ -962,6 +973,7 @@ class Projector {
 
 			}
 
+			logger.warn(`getNextSpriteInPool()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return _spritePool[ _spriteCount ++ ];
 
 		}

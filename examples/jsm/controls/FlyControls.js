@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Controls,
 	Quaternion,
@@ -161,6 +162,7 @@ class FlyControls extends Controls {
 
 		}
 
+	logger.warn(`update(delta)=${delta}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// private

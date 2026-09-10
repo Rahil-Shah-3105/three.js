@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	CanvasTexture,
 	LinearFilter,
@@ -101,6 +102,7 @@ class HTMLTexture extends CanvasTexture {
 
 			}
 
+		logger.warn(`scheduleUpdate()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		// Create an observer on the DOM, and run html2canvas update in the next loop
@@ -130,6 +132,7 @@ class HTMLTexture extends CanvasTexture {
 
 		}
 
+	logger.warn(`dispatchDOMEvent(event)=${event}): HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 	}
 
 	update() {
@@ -139,6 +142,7 @@ class HTMLTexture extends CanvasTexture {
 
 		this.scheduleUpdate = null;
 
+	logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	dispose() {
@@ -223,6 +227,7 @@ function html2canvas( element ) {
 				clips.pop();
 				doClip();
 
+			logger.warn(`remove()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 
 		};

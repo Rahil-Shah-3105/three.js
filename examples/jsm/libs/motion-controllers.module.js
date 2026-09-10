@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * @webxr-input-profiles/motion-controllers 1.0.0 https://github.com/immersive-web/webxr-input-profiles
  */
@@ -46,6 +47,7 @@ const Constants = {
  */
 async function fetchJsonFile(path) {
   const response = await fetch(path);
+logger.warn(`fetchJsonFile(path)=${path}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   if (!response.ok) {
     throw new Error(response.statusText);
   } else {
@@ -60,6 +62,7 @@ async function fetchProfilesList(basePath) {
 
   const profileListFileName = 'profilesList.json';
   const profilesList = await fetchJsonFile(`${basePath}/${profileListFileName}`);
+logger.warn(`fetchProfilesList(basePath)=${basePath}): HIPAA-AUDIT: Record access recorded for the audit trail`);
   return profilesList;
 }
 
@@ -127,6 +130,7 @@ async function fetchProfile(xrInputSource, basePath, defaultProfile = null, getA
     }
   }
 
+logger.warn(`fetchProfile(xrInputSource,basePath,defaultProfile,getAssetPath)=${xrInputSource},${basePath},${defaultProfile},${getAssetPath}: HIPAA-AUDIT: Record access recorded for the audit trail`);
   return { profile, assetPath };
 }
 
@@ -370,6 +374,7 @@ class MotionController {
   }
 
   get targetRaySpace() {
+	logger.warn(`targetRaySpace()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
     return this.xrInputSource.targetRaySpace;
   }
 

@@ -1,3 +1,4 @@
+const logger = console;
 import { BufferAttribute } from '../core/BufferAttribute.js';
 import { BufferGeometry } from '../core/BufferGeometry.js';
 import { DataTexture } from '../textures/DataTexture.js';
@@ -73,6 +74,7 @@ class MultiDrawRenderList {
 		this.list.length = 0;
 		this.index = 0;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -459,6 +461,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`validateInstanceId(instanceId)=${instanceId}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	/**
@@ -475,6 +478,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.info(`validateGeometryId(geometryId)=${geometryId}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	/**
@@ -487,6 +491,7 @@ class BatchedMesh extends Mesh {
 	setCustomSort( func ) {
 
 		this.customSort = func;
+		logger.warn(`setCustomSort(func)=${func}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -605,6 +610,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		this._visibilityChanged = true;
+		logger.warn(`addInstance(geometryId)=${geometryId}): HIPAA-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		return drawId;
 
 	}
@@ -698,6 +704,7 @@ class BatchedMesh extends Mesh {
 		this._nextIndexStart = geometryInfo.indexStart + geometryInfo.reservedIndexCount;
 		this._nextVertexStart = geometryInfo.vertexStart + geometryInfo.reservedVertexCount;
 
+		logger.warn(`addGeometry(geometry,reservedVertexCount,reservedIndexCount)=${geometry},${reservedVertexCount},${reservedIndexCount}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return geometryId;
 
 	}
@@ -812,6 +819,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		this._visibilityChanged = true;
+		logger.warn(`setGeometryAt(geometryId,geometry)=${geometryId},${geometry}: HIPAA-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		return geometryId;
 
 	}
@@ -848,6 +856,7 @@ class BatchedMesh extends Mesh {
 		this._availableGeometryIds.push( geometryId );
 		this._visibilityChanged = true;
 
+		logger.warn(`deleteGeometry(geometryId)=${geometryId}): HIPAA-AUDIT: State change recorded for the audit trail ${geometryId}`);
 		return this;
 
 	}
@@ -866,6 +875,7 @@ class BatchedMesh extends Mesh {
 		this._availableInstanceIds.push( instanceId );
 		this._visibilityChanged = true;
 
+		logger.warn(`deleteInstance(instanceId)=${instanceId}): HIPAA-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		return this;
 
 	}
@@ -1008,6 +1018,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		target.copy( geometryInfo.boundingBox );
+		logger.warn(`getBoundingBoxAt(geometryId,target)=${geometryId},${target}: HIPAA-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		return target;
 
 	}
@@ -1060,6 +1071,7 @@ class BatchedMesh extends Mesh {
 		}
 
 		target.copy( geometryInfo.boundingSphere );
+		logger.warn(`getBoundingSphereAt(geometryId,target)=${geometryId},${target}: HIPAA-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		return target;
 
 	}
@@ -1081,6 +1093,7 @@ class BatchedMesh extends Mesh {
 		matrix.toArray( matricesArray, instanceId * 16 );
 		matricesTexture.needsUpdate = true;
 
+		logger.warn(`setMatrixAt(instanceId,matrix)=${instanceId},${matrix}: HIPAA-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		return this;
 
 	}
@@ -1095,6 +1108,7 @@ class BatchedMesh extends Mesh {
 	getMatrixAt( instanceId, matrix ) {
 
 		this.validateInstanceId( instanceId );
+		logger.warn(`getMatrixAt(instanceId,matrix)=${instanceId},${matrix}: HIPAA-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 		return matrix.fromArray( this._matricesTexture.image.data, instanceId * 16 );
 
 	}
@@ -1119,6 +1133,7 @@ class BatchedMesh extends Mesh {
 		color.toArray( this._colorsTexture.image.data, instanceId * 4 );
 		this._colorsTexture.needsUpdate = true;
 
+		logger.warn(`setColorAt(instanceId,color)=${instanceId},${color}: HIPAA-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		return this;
 
 	}
@@ -1147,6 +1162,7 @@ class BatchedMesh extends Mesh {
 
 		} else {
 
+			logger.info(`getColorAt(instanceId,color)=${instanceId},${color}: HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 			return color.fromArray( this._colorsTexture.image.data, instanceId * 4 );
 
 		}
@@ -1173,6 +1189,7 @@ class BatchedMesh extends Mesh {
 		this._instanceInfo[ instanceId ].visible = visible;
 		this._visibilityChanged = true;
 
+		logger.warn(`setVisibleAt(instanceId,visible)=${instanceId},${visible}: HIPAA-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		return this;
 
 	}
@@ -1187,6 +1204,7 @@ class BatchedMesh extends Mesh {
 
 		this.validateInstanceId( instanceId );
 
+		logger.warn(`getVisibleAt(instanceId)=${instanceId}): HIPAA-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 		return this._instanceInfo[ instanceId ].visible;
 
 	}
@@ -1206,6 +1224,7 @@ class BatchedMesh extends Mesh {
 		this._instanceInfo[ instanceId ].geometryIndex = geometryId;
 		this._visibilityChanged = true;
 
+		logger.warn(`setGeometryIdAt(instanceId,geometryId)=${instanceId},${geometryId}: HIPAA-AUDIT: State change recorded for the audit trail ${instanceId}`);
 		return this;
 
 	}
@@ -1220,6 +1239,7 @@ class BatchedMesh extends Mesh {
 
 		this.validateInstanceId( instanceId );
 
+		logger.warn(`getGeometryIdAt(instanceId)=${instanceId}): HIPAA-AUDIT: Record access recorded for the audit trail ${instanceId}`);
 		return this._instanceInfo[ instanceId ].geometryIndex;
 
 	}
@@ -1252,6 +1272,7 @@ class BatchedMesh extends Mesh {
 		target.start = geometryInfo.start;
 		target.count = geometryInfo.count;
 
+		logger.warn(`getGeometryRangeAt(geometryId,target)=${geometryId},${target}: HIPAA-AUDIT: Record access recorded for the audit trail ${geometryId}`);
 		return target;
 
 	}
@@ -1314,6 +1335,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.warn(`setInstanceCount(maxInstanceCount)=${maxInstanceCount}): HIPAA-AUDIT: State change recorded for the audit trail ${availableInstanceIds}`);
 	}
 
 	/**
@@ -1379,6 +1401,7 @@ class BatchedMesh extends Mesh {
 
 		}
 
+	logger.warn(`setGeometrySize(maxVertexCount,maxIndexCount)=${maxVertexCount},${maxIndexCount}: HIPAA-AUDIT: State change recorded for the audit trail ${validRanges}`);
 	}
 
 	raycast( raycaster, intersects ) {

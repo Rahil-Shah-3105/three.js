@@ -1,3 +1,4 @@
+const logger = console;
 import { createElementNS, warn } from '../utils.js';
 import { SRGBToLinear } from '../math/ColorManagement.js';
 
@@ -60,6 +61,7 @@ class ImageUtils {
 
 		}
 
+		logger.warn(`getDataURL(image,type)=${image},${type}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return canvas.toDataURL( type );
 
 	}

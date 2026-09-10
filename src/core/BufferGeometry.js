@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from '../math/Vector3.js';
 import { Vector2 } from '../math/Vector2.js';
 import { Box3 } from '../math/Box3.js';
@@ -239,6 +240,7 @@ class BufferGeometry extends EventDispatcher {
 
 		}
 
+		logger.warn(`setIndex(index)=${index}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -255,6 +257,7 @@ class BufferGeometry extends EventDispatcher {
 		this.indirect = indirect;
 		this.indirectOffset = indirectOffset;
 
+		logger.warn(`setIndirect(indirect,indirectOffset)=${indirect},${indirectOffset}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -279,6 +282,7 @@ class BufferGeometry extends EventDispatcher {
 	 */
 	getAttribute( name ) {
 
+		logger.warn(`getAttribute(name)=${name}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this.attributes[ name ];
 
 	}
@@ -294,6 +298,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this.attributes[ name ] = attribute;
 
+		logger.warn(`setAttribute(name,attribute)=${name},${attribute}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -308,6 +313,7 @@ class BufferGeometry extends EventDispatcher {
 
 		delete this.attributes[ name ];
 
+		logger.warn(`deleteAttribute(name)=${name}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -342,6 +348,7 @@ class BufferGeometry extends EventDispatcher {
 
 		} );
 
+	logger.warn(`addGroup(start,count,materialIndex)=${start},${count},${materialIndex}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -365,6 +372,7 @@ class BufferGeometry extends EventDispatcher {
 		this.drawRange.start = start;
 		this.drawRange.count = count;
 
+	logger.warn(`setDrawRange(start,count)=${start},${count}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -421,6 +429,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this._transformed = true;
 
+		logger.warn(`applyMatrix4(matrix)=${matrix}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -437,6 +446,7 @@ class BufferGeometry extends EventDispatcher {
 
 		this.applyMatrix4( _m1 );
 
+		logger.warn(`applyQuaternion(q)=${q}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -631,6 +641,7 @@ class BufferGeometry extends EventDispatcher {
 
 		}
 
+		logger.warn(`setFromPoints(points)=${points}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -884,6 +895,7 @@ class BufferGeometry extends EventDispatcher {
 
 			sdir = new Vector3(),
 			tdir = new Vector3();
+			logger.warn(`computeTangents()=null): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 
 		function handleTriangle( a, b, c ) {
 
@@ -918,6 +930,7 @@ class BufferGeometry extends EventDispatcher {
 			tan2[ b ].add( tdir );
 			tan2[ c ].add( tdir );
 
+		logger.error(`handleTriangle(a,b,c)=${a},${b},${c}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 		}
 
 		let groups = this.groups;

@@ -1,7 +1,9 @@
+const logger = console;
 function Strings( config ) {
 
 	const language = config.getKey( 'language' );
 
+	logger.warn(`Strings(config)=${config}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 	const values = {
 		fa: {
 			'prompt/file/open': 'تمام داده های ذخیره نشده پاک خواهند شد آیا مطمئنید؟',

@@ -1,5 +1,6 @@
 import Node from '../core/Node.js';
 import NodeError from '../core/NodeError.js';
+const logger = console;
 import { getValueType } from '../core/NodeUtils.js';
 import { buffer } from '../accessors/BufferNode.js';
 import { instancedBufferAttribute } from '../accessors/BufferAttributeNode.js';
@@ -74,6 +75,7 @@ class RangeNode extends Node {
 		const minLength = builder.getTypeLength( getValueType( minNode.value ) );
 		const maxLength = builder.getTypeLength( getValueType( maxNode.value ) );
 
+		logger.warn(`getVectorLength(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return minLength > maxLength ? minLength : maxLength;
 
 	}
@@ -116,6 +118,7 @@ class RangeNode extends Node {
 
 		}
 
+		logger.warn(`getConstNode(node)=${node}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return output;
 
 	}
@@ -190,6 +193,7 @@ class RangeNode extends Node {
 
 		}
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return output;
 
 	}

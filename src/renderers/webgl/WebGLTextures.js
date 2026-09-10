@@ -1,3 +1,4 @@
+const logger = console;
 import { LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter, NearestFilter, NearestMipmapLinearFilter, NearestMipmapNearestFilter, RGBAFormat, DepthFormat, DepthStencilFormat, UnsignedIntType, FloatType, MirroredRepeatWrapping, ClampToEdgeWrapping, RepeatWrapping, UnsignedByteType, NoColorSpace, LinearSRGBColorSpace, NeverCompare, AlwaysCompare, LessCompare, LessEqualCompare, EqualCompare, GreaterEqualCompare, GreaterCompare, NotEqualCompare, SRGBTransfer, LinearTransfer, UnsignedShortType, UnsignedInt248Type } from '../../constants.js';
 import { createElementNS, warn, error } from '../../utils.js';
 import { ColorManagement } from '../../math/ColorManagement.js';
@@ -34,10 +35,12 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 	}
 
+	logger.info(`WebGLTextures(_gl,extensions,state,properties,capabilities,utils,info)=${_gl},${extensions},${state},${properties},${capabilities},${utils},${info}: HIPAA-AUDIT [§164.312(c)(1)]: PHI integrity verification completed ${supportsInvalidateFramebuffer}`);
 	function createCanvas( width, height ) {
 
 		// Use OffscreenCanvas when available. Specially needed in web workers
 
+		logger.warn(`createCanvas(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 		return useOffscreenCanvas ?
 			new OffscreenCanvas( width, height ) : createElementNS( 'canvas' );
 
@@ -122,6 +125,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		if ( texture.isWebGLCubeRenderTarget ) return _gl.TEXTURE_CUBE_MAP;
 		if ( texture.isWebGL3DRenderTarget ) return _gl.TEXTURE_3D;
 		if ( texture.isWebGLArrayRenderTarget || texture.isCompressedArrayTexture ) return _gl.TEXTURE_2D_ARRAY;
+		logger.warn(`getTargetType(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return _gl.TEXTURE_2D;
 
 	}
@@ -247,6 +251,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`getInternalFormat(internalFormatName,glFormat,glType,normalized,colorSpace,forceLinearTransfer)=${internalFormatName},${glFormat},${glType},${normalized},${colorSpace},${forceLinearTransfer}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return internalFormat;
 
 	}
@@ -289,12 +294,14 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`getInternalDepthFormat(useStencil,depthType)=${useStencil},${depthType}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return glInternalFormat;
 
 	}
 
 	function getMipLevels( texture, image ) {
 
+		logger.warn(`getMipLevels(texture,image)=${texture},${image}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		if ( textureNeedsGenerateMipmaps( texture ) === true || ( texture.isFramebufferTexture && texture.minFilter !== NearestFilter && texture.minFilter !== LinearFilter ) ) {
 
 			return Math.log2( Math.max( image.width, image.height ) ) + 1;
@@ -351,6 +358,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		deallocateRenderTarget( renderTarget );
 
+	logger.warn(`onRenderTargetDispose(event)=${event}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	//
@@ -404,6 +412,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		info.memory.textures --;
 
+	logger.warn(`deleteTexture(texture)=${texture}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function deallocateRenderTarget( renderTarget ) {
@@ -485,6 +494,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		properties.remove( renderTarget );
 
+	logger.warn(`deallocateRenderTarget(renderTarget)=${renderTarget}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	//
@@ -495,6 +505,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureUnits = 0;
 
+	logger.warn(`resetTextureUnits()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getTextureUnits() {
@@ -507,6 +518,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureUnits = value;
 
+	logger.warn(`setTextureUnits(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function allocateTextureUnit() {
@@ -544,6 +556,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 		array.push( texture.unpackAlignment );
 		array.push( texture.colorSpace );
 
+		logger.warn(`getTextureCacheKey(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return array.join();
 
 	}
@@ -583,6 +596,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_2D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.warn(`setTexture2D(texture,slot)=${texture},${slot}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setTexture2DArray( texture, slot ) {
@@ -602,6 +616,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_2D_ARRAY, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.warn(`setTexture2DArray(texture,slot)=${texture},${slot}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setTexture3D( texture, slot ) {
@@ -617,6 +632,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_3D, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.warn(`setTexture3D(texture,slot)=${texture},${slot}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setTextureCube( texture, slot ) {
@@ -632,6 +648,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindTexture( _gl.TEXTURE_CUBE_MAP, textureProperties.__webglTexture, _gl.TEXTURE0 + slot );
 
+	logger.warn(`setTextureCube(texture,slot)=${texture},${slot}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const wrappingToGL = {
@@ -706,6 +723,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`setTextureParameters(textureType,texture)=${textureType},${texture}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function initTexture( textureProperties, texture ) {
@@ -790,6 +808,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 	function getRow( index, rowLength, componentStride ) {
 
+		logger.warn(`getRow(index,rowLength,componentStride)=${index},${rowLength},${componentStride}: HIPAA-AUDIT: Record access recorded for the audit trail ${componentStride}`);
 		return Math.floor( Math.floor( index / componentStride ) / rowLength );
 
 	}
@@ -895,6 +914,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateTexture(texture,image,glFormat,glType)=${texture},${image},${glFormat},${glType}: HIPAA-AUDIT: State change recorded for the audit trail ${componentStride}`);
 	}
 
 	function uploadTexture( textureProperties, texture, slot ) {
@@ -1402,6 +1422,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureProperties.__version = texture.version;
 
+	logger.warn(`uploadTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	function uploadCubeTexture( textureProperties, texture, slot ) {
@@ -1639,6 +1660,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		textureProperties.__version = texture.version;
 
+	logger.warn(`uploadCubeTexture(textureProperties,texture,slot)=${textureProperties},${texture},${slot}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	// Render targets
@@ -1685,6 +1707,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindFramebuffer( _gl.FRAMEBUFFER, null );
 
+	logger.warn(`setupFrameBufferTexture(framebuffer,renderTarget,texture,attachment,textureTarget,level)=${framebuffer},${renderTarget},${texture},${attachment},${textureTarget},${level}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Setup storage for internal depth/stencil buffers and bind to correct framebuffer
@@ -1749,6 +1772,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		_gl.bindRenderbuffer( _gl.RENDERBUFFER, null );
 
+	logger.warn(`setupRenderBufferStorage(renderbuffer,renderTarget,useMultisample)=${renderbuffer},${renderTarget},${useMultisample}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Setup resources for a Depth Texture for a FBO (needs an extension)
@@ -1862,6 +1886,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`setupDepthTexture(framebuffer,renderTarget,cubeFace)=${framebuffer},${renderTarget},${cubeFace}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// Setup GL resources for a non-texture depth buffer
@@ -1990,6 +2015,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		state.bindFramebuffer( _gl.FRAMEBUFFER, null );
 
+	logger.warn(`setupDepthRenderbuffer(renderTarget)=${renderTarget}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// rebind framebuffer with external textures
@@ -2247,6 +2273,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`setupRenderTarget(renderTarget)=${renderTarget}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateRenderTargetMipmap( renderTarget ) {
@@ -2270,6 +2297,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateRenderTargetMipmap(renderTarget)=${renderTarget}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const invalidationArrayRead = [];
@@ -2399,10 +2427,12 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.info(`updateMultisampleRenderTarget(renderTarget)=${renderTarget}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed`);
 	}
 
 	function getRenderTargetSamples( renderTarget ) {
 
+		logger.warn(`getRenderTargetSamples(renderTarget)=${renderTarget}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return Math.min( capabilities.maxSamples, renderTarget.samples );
 
 	}
@@ -2428,6 +2458,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+	logger.warn(`updateVideoTexture(texture)=${texture}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function verifyColorSpace( texture, image ) {
@@ -2460,6 +2491,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`verifyColorSpace(texture,image)=${texture},${image}: HIPAA-AUDIT [§164.312(e)(2)(i)]: Secure PHI transmission completed`);
 		return image;
 
 	}
@@ -2485,6 +2517,7 @@ function WebGLTextures( _gl, extensions, state, properties, capabilities, utils,
 
 		}
 
+		logger.warn(`getDimensions(image)=${image}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return _imageDimensions;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry
@@ -130,6 +131,7 @@ class SimplifyModifier {
 
 		simplifiedGeometry.setIndex( new BufferAttribute( indices, 1 ) );
 
+		logger.warn(`modify(geometry,count)=${geometry},${count}: HIPAA-AUDIT: State change recorded for the audit trail ${attributeStride}`);
 		return simplifiedGeometry;
 
 	}

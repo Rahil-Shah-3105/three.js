@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Matrix4,
 	Object3D,
@@ -79,6 +80,7 @@ class CSS2DObject extends Object3D {
 
 			} );
 
+		logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}
@@ -292,6 +294,7 @@ class CSS2DRenderer {
 			_a.setFromMatrixPosition( object1.matrixWorld );
 			_b.setFromMatrixPosition( object2.matrixWorld );
 
+			logger.warn(`getDistanceToSquared(object1,object2)=${object1},${object2}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return _a.distanceToSquared( _b );
 
 		}

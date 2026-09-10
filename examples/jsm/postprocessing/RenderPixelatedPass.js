@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	WebGLRenderTarget,
 	MeshNormalMaterial,
@@ -132,6 +133,7 @@ class RenderPixelatedPass extends Pass {
 		this._normalRenderTarget.setSize( x, y );
 		this._fsQuad.material.uniforms.resolution.value.set( x, y, 1 / x, 1 / y );
 
+	logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	/**
@@ -144,6 +146,7 @@ class RenderPixelatedPass extends Pass {
 		this.pixelSize = pixelSize;
 		this.setSize( this._resolution.x, this._resolution.y );
 
+	logger.warn(`setPixelSize(pixelSize)=${pixelSize}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

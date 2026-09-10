@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Box3,
 	MathUtils,
@@ -197,6 +198,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`enableShadows(enable)=${enable}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -213,6 +215,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setVisible(enable)=${enable}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -270,6 +273,7 @@ class MD2CharacterComplex {
 	loadParts( config ) {
 
 		const scope = this;
+		logger.warn(`loadParts(config)=${config}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 		function loadTextures( baseUrl, textureUrls ) {
 
@@ -285,6 +289,7 @@ class MD2CharacterComplex {
 
 			}
 
+			logger.warn(`loadTextures(baseUrl,textureUrls)=${baseUrl},${textureUrls}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 			return textures;
 
 		}
@@ -292,6 +297,7 @@ class MD2CharacterComplex {
 		function checkLoadingComplete() {
 
 			scope.loadCounter -= 1;
+			logger.warn(`checkLoadingComplete()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 			if ( scope.loadCounter === 0 ) 	scope.onLoadComplete();
 
 		}
@@ -331,6 +337,7 @@ class MD2CharacterComplex {
 
 			checkLoadingComplete();
 
+		logger.warn(`load(boundingBox)=${boundingBox}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		} );
 
 		// WEAPONS
@@ -375,6 +382,7 @@ class MD2CharacterComplex {
 		if ( this.meshBody ) this.meshBody.duration = this.meshBody.baseDuration / rate;
 		if ( this.meshWeapon ) this.meshWeapon.duration = this.meshWeapon.baseDuration / rate;
 
+	logger.warn(`setPlaybackRate(rate)=${rate}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -396,6 +404,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setWireframe(wireframeEnabled)=${wireframeEnabled}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -413,6 +422,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setSkin(index)=${index}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -441,6 +451,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`setWeapon(index)=${index}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -472,6 +483,7 @@ class MD2CharacterComplex {
 		}
 
 
+	logger.warn(`setAnimation(animationName)=${animationName}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	update( delta ) {
@@ -485,6 +497,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`update(delta)=${delta}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -521,6 +534,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`updateAnimations(delta)=${delta}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -633,6 +647,7 @@ class MD2CharacterComplex {
 
 		}
 
+	logger.warn(`updateBehaviors()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -708,6 +723,7 @@ class MD2CharacterComplex {
 
 		this.root.rotation.y = this.bodyOrientation;
 
+	logger.warn(`updateMovementModel(delta)=${delta}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// internal

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+const logger = console;
 import { PMREMGenerator } from 'three/webgpu';
 
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
@@ -81,6 +82,7 @@ function Viewport( editor ) {
 
 		if ( editor.viewportShading !== 'realistic' ) render();
 
+	logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 	transformControls.addEventListener( 'objectChange', function () {
 
@@ -97,6 +99,7 @@ function Viewport( editor ) {
 
 		controls.enabled = false;
 
+	logger.warn(`addEventListener(object)=${object}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 	transformControls.addEventListener( 'mouseUp', function () {
 
@@ -152,6 +155,7 @@ function Viewport( editor ) {
 
 	// events
 
+	logger.warn(`Viewport(editor)=${editor}): HIPAA-AUDIT: Record access recorded for the audit trail ${grid}`);
 	function updateAspectRatio() {
 
 		for ( const uuid in editor.cameras ) {
@@ -180,6 +184,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updateAspectRatio()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	const onDownPosition = new THREE.Vector2();
@@ -189,6 +194,7 @@ function Viewport( editor ) {
 	function getMousePosition( dom, x, y ) {
 
 		const rect = dom.getBoundingClientRect();
+		logger.warn(`getMousePosition(dom,x,y)=${dom},${x},${y}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return [ ( x - rect.left ) / rect.width, ( y - rect.top ) / rect.height ];
 
 	}
@@ -300,6 +306,7 @@ function Viewport( editor ) {
 
 		signals.sceneEnvironmentChanged.dispatch( editor.environmentType );
 
+	logger.warn(`add()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.transformModeChanged.add( function ( mode ) {
@@ -714,6 +721,7 @@ function Viewport( editor ) {
 		initPT();
 		render();
 
+	logger.warn(`add(viewportCamera)=${viewportCamera}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.viewportShadingChanged.add( function () {
@@ -757,6 +765,7 @@ function Viewport( editor ) {
 
 		render();
 
+	logger.warn(`add(renderer)=${renderer}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 
 	signals.showHelpersChanged.add( function ( appearanceStates ) {
@@ -907,6 +916,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTBackground()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePTEnvironment() {
@@ -917,6 +927,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTEnvironment()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePTMaterials() {
@@ -927,6 +938,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePTMaterials()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updatePT() {
@@ -938,6 +950,7 @@ function Viewport( editor ) {
 
 		}
 
+	logger.warn(`updatePT()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	//
@@ -978,6 +991,7 @@ function updateGridColors( grid1, grid2, colors ) {
 	grid1.material.color.setHex( colors[ 0 ] );
 	grid2.material.color.setHex( colors[ 1 ] );
 
+logger.warn(`updateGridColors(grid1,grid2,colors)=${grid1},${grid2},${colors}: HIPAA-AUDIT: State change recorded for the audit trail ${grid1}`);
 }
 
 export { Viewport };

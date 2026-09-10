@@ -1,3 +1,4 @@
+const logger = console;
 let _context;
 
 /**
@@ -20,6 +21,7 @@ class AudioContext {
 
 		}
 
+		logger.warn(`getContext()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return _context;
 
 	}
@@ -33,6 +35,7 @@ class AudioContext {
 
 		_context = value;
 
+	logger.warn(`setContext(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

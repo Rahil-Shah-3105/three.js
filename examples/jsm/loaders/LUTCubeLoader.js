@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	ClampToEdgeWrapping,
 	Data3DTexture,
@@ -53,6 +54,7 @@ export class LUTCubeLoader extends Loader {
 
 		this.type = type;
 
+		logger.warn(`setType(type)=${type}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -95,6 +97,7 @@ export class LUTCubeLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**

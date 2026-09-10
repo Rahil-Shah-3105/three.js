@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Data structure for the renderer. It allows defining values
  * with chained, hierarchical keys. Keys are meant to be
@@ -64,6 +65,7 @@ class ChainMap {
 
 		}
 
+		logger.warn(`get(keys)=${keys}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return map.get( keys[ keys.length - 1 ] );
 
 	}
@@ -91,6 +93,7 @@ class ChainMap {
 
 		map.set( keys[ keys.length - 1 ], value );
 
+		logger.warn(`set(keys,value)=${keys},${value}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -113,6 +116,7 @@ class ChainMap {
 
 		}
 
+		logger.warn(`delete(keys)=${keys}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return map.delete( keys[ keys.length - 1 ] );
 
 	}

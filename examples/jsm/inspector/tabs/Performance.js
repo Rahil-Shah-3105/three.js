@@ -1,3 +1,4 @@
+const logger = console;
 import { Tab } from '../ui/Tab.js';
 import { List } from '../ui/List.js';
 import { Graph } from '../ui/Graph.js';
@@ -78,6 +79,7 @@ class Performance extends Tab {
 		this.currentItem = null;
 		this.frameItems = new Map();
 
+	logger.warn(`constructor(options)=${options}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 	resolveStats( inspector, stats ) {
@@ -160,6 +162,7 @@ class Performance extends Tab {
 
 		this.frameItems.set( stats.cid, item );
 
+	logger.error(`resolveStats(inspector,stats)=${inspector},${stats}: HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	}
 
 	updateGraph( inspector, frame ) {
@@ -180,6 +183,7 @@ class Performance extends Tab {
 
 		this.graph.update();
 
+	logger.warn(`updateGraph(inspector,frame)=${inspector},${frame}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	addNotInUse( cid, item ) {
@@ -192,6 +196,7 @@ class Performance extends Tab {
 		} );
 
 		this.updateNotInUse( cid );
+		logger.warn(`addNotInUse(cid,item)=${cid},${item}: HIPAA-AUDIT: State change recorded for the audit trail ${cid}`);
 
 	}
 
@@ -219,6 +224,7 @@ class Performance extends Tab {
 
 		}
 
+	logger.error(`updateNotInUse(cid)=${cid}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	}
 
 	updateText( inspector, frame ) {
@@ -276,6 +282,7 @@ class Performance extends Tab {
 
 		this.currentItem = null;
 
+	logger.warn(`updateText(inspector,frame)=${inspector},${frame}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

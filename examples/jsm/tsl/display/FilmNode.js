@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode } from 'three/webgpu';
 import { rand, Fn, fract, time, uv, clamp, mix, vec4, nodeProxy } from 'three/tsl';
 
@@ -80,6 +81,7 @@ class FilmNode extends TempNode {
 
 		const outputNode = film();
 
+		logger.warn(`setup()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return outputNode;
 
 	}

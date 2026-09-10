@@ -1,4 +1,5 @@
 import DataMap from './DataMap.js';
+const logger = console;
 
 import { Vector3 } from '../../math/Vector3.js';
 import { DepthTexture } from '../../textures/DepthTexture.js';
@@ -191,6 +192,7 @@ class Textures extends DataMap {
 
 		}
 
+	logger.warn(`updateRenderTarget(renderTarget,activeMipmapLevel)=${renderTarget},${activeMipmapLevel}: HIPAA-AUDIT: State change recorded for the audit trail ${mipWidth}`);
 	}
 
 	/**
@@ -415,6 +417,7 @@ class Textures extends DataMap {
 
 		textureData.version = texture.version;
 
+	logger.warn(`updateTexture(texture,options)=${texture},${options}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -431,6 +434,7 @@ class Textures extends DataMap {
 	 */
 	updateSampler( binding ) {
 
+		logger.warn(`updateSampler(binding)=${binding}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.backend.updateSampler( binding );
 
 	}
@@ -487,6 +491,7 @@ class Textures extends DataMap {
 
 		}
 
+		logger.warn(`getSize(texture,target)=${texture},${target}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -525,6 +530,7 @@ class Textures extends DataMap {
 
 		}
 
+		logger.warn(`getMipLevels(texture,width,height)=${texture},${width},${height}: HIPAA-AUDIT: Record access recorded for the audit trail ${width}`);
 		return mipLevelCount;
 
 	}

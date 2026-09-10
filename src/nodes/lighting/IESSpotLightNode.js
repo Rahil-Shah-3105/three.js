@@ -1,4 +1,5 @@
 import SpotLightNode from './SpotLightNode.js';
+const logger = console;
 import { texture } from '../accessors/TextureNode.js';
 import { vec2 } from '../tsl/TSLBase.js';
 
@@ -61,6 +62,7 @@ class IESSpotLightNode extends SpotLightNode {
 
 		}
 
+		logger.warn(`getSpotAttenuation(builder,angleCosine)=${builder},${angleCosine}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return spotAttenuation;
 
 	}
@@ -80,6 +82,7 @@ class IESSpotLightNode extends SpotLightNode {
 
 		}
 
+	logger.warn(`update(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

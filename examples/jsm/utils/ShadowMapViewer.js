@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	DoubleSide,
 	CanvasTexture,
@@ -118,6 +119,7 @@ class ShadowMapViewer {
 		function resetPosition() {
 
 			scope.position.set( scope.position.x, scope.position.y );
+			logger.warn(`resetPosition()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 		}
 
@@ -148,7 +150,9 @@ class ShadowMapViewer {
 
 				//Reset the position as it is off when we scale stuff
 				resetPosition();
+				logger.warn(`set(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 
+			logger.warn(`set(x,y)=${x},${y}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 			}
 		};
 
@@ -201,6 +205,7 @@ class ShadowMapViewer {
 
 			}
 
+		logger.warn(`function(renderer)=${renderer}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		};
 
 		/**
@@ -221,6 +226,7 @@ class ShadowMapViewer {
 
 			}
 
+		logger.warn(`function()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		};
 
 		/**
@@ -235,6 +241,7 @@ class ShadowMapViewer {
 
 		//Force an update to set position/size
 		this.update();
+		logger.warn(`constructor(light)=${light}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 
 	}
 

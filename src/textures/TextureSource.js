@@ -1,3 +1,4 @@
+const logger = console;
 import { ImageUtils } from '../extras/ImageUtils.js';
 import { generateUUID } from '../math/MathUtils.js';
 import { warn, warnOnce } from '../utils.js';
@@ -102,6 +103,7 @@ class TextureSource {
 
 		}
 
+		logger.warn(`getSize(target)=${target}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return target;
 
 	}
@@ -119,6 +121,7 @@ class TextureSource {
 
 		if ( value === true ) this.version ++;
 
+	logger.warn(`needsUpdate(value)=${value}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

@@ -1,4 +1,5 @@
 import * as THREE from '../../../build/three.module.js';
+const logger = console;
 
 let camera, scene, renderer, group;
 
@@ -48,6 +49,7 @@ function init( canvas, width, height, pixelRatio, path ) {
 
 		animate();
 
+	logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	} );
 
 }

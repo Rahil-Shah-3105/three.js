@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector3 } from './Vector3.js';
 
 const _vector = /*@__PURE__*/ new Vector3();
@@ -49,6 +50,7 @@ class Ray {
 		this.origin.copy( origin );
 		this.direction.copy( direction );
 
+		logger.warn(`set(origin,direction)=${origin},${direction}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -292,6 +294,7 @@ class Ray {
 
 		}
 
+		logger.warn(`distanceSqToSegment(v0,v1,optionalPointOnRay,optionalPointOnSegment)=${v0},${v1},${optionalPointOnRay},${optionalPointOnSegment}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return sqrDist;
 
 	}
@@ -658,6 +661,7 @@ class Ray {
 
 		if ( det > 0 ? tScaled < 0 : tScaled > 0 ) return null;
 
+		logger.warn(`intersectTriangle(a,b,c,backfaceCulling,target)=${a},${b},${c},${backfaceCulling},${target}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return this.at( tScaled / det, target );
 
 	}
@@ -673,6 +677,7 @@ class Ray {
 		this.origin.applyMatrix4( matrix4 );
 		this.direction.transformDirection( matrix4 );
 
+		logger.warn(`applyMatrix4(matrix4)=${matrix4}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

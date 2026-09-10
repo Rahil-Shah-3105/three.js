@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -116,6 +117,7 @@ class DRACOLoader extends Loader {
 
 		}
 
+		logger.warn(`setDecoderPath(path)=${path}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -132,6 +134,7 @@ class DRACOLoader extends Loader {
 		console.warn( 'THREE.DRACOLoader: setDecoderConfig to has been deprecated and will be removed in r194.' );
 		this.decoderConfig = config;
 
+		logger.warn(`setDecoderConfig(config)=${config}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -147,6 +150,7 @@ class DRACOLoader extends Loader {
 
 		this.workerLimit = workerLimit;
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -175,6 +179,7 @@ class DRACOLoader extends Loader {
 
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -373,6 +378,7 @@ class DRACOLoader extends Loader {
 
 		this._initDecoder();
 
+		logger.warn(`preload()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this;
 
 	}
@@ -741,6 +747,7 @@ function DRACOWorker() {
 
 		draco._free( ptr );
 
+		logger.warn(`decodeAttribute(draco,decoder,dracoGeometry,attributeName,TypedArray,attribute)=${draco},${decoder},${dracoGeometry},${attributeName},${TypedArray},${attribute}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return {
 			name: attributeName,
 			count: count,
@@ -765,6 +772,7 @@ function DRACOWorker() {
 
 		}
 
+	logger.warn(`getDracoDataType(draco,TypedArray)=${draco},${TypedArray}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 }

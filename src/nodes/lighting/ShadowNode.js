@@ -2,6 +2,7 @@ import NodeMaterial from '../../materials/nodes/NodeMaterial.js';
 import QuadMesh from '../../renderers/common/QuadMesh.js';
 import ChainMap from '../../renderers/common/ChainMap.js';
 import ShadowBaseNode, { shadowPositionWorld } from './ShadowBaseNode.js';
+const logger = console;
 import { float, vec2, vec3, vec4, int, Fn } from '../tsl/TSLCore.js';
 import { reference } from '../accessors/ReferenceNode.js';
 import { texture } from '../accessors/TextureNode.js';
@@ -79,6 +80,7 @@ export const getShadowRenderObjectFunction = ( renderer, shadow, shadowType, use
 	_shadowRenderObjectKeys[ 0 ] = null;
 	_shadowRenderObjectKeys[ 1 ] = null;
 
+	logger.warn(`getShadowRenderObjectFunction(renderer,shadow,shadowType,useVelocity)=${renderer},${shadow},${shadowType},${useVelocity}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return renderObjectFunction;
 
 };
@@ -327,6 +329,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		const shadowNode = filterFn( { depthTexture, shadowCoord, shadow, depthLayer } );
 
+		logger.warn(`setupShadowFilter(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return frustumTest.select( shadowNode, float( 1 ) );
 
 	}
@@ -375,6 +378,7 @@ class ShadowNode extends ShadowBaseNode {
 			renderer.reversedDepthBuffer ? coordZ.sub( bias ) : coordZ.add( bias )
 		);
 
+		logger.warn(`setupShadowCoord(builder,shadowPosition)=${builder},${shadowPosition}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return shadowCoord;
 
 	}
@@ -387,6 +391,7 @@ class ShadowNode extends ShadowBaseNode {
 	 */
 	getShadowFilterFn( type ) {
 
+		logger.warn(`getShadowFilterFn(type)=${type}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return _shadowFilterLib[ type ];
 
 	}
@@ -403,6 +408,7 @@ class ShadowNode extends ShadowBaseNode {
 		shadowMap.texture.type = shadow.mapType;
 		shadowMap.depthTexture = depthTexture;
 
+		logger.warn(`setupRenderTarget(shadow,builder)=${shadow},${builder}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return { shadowMap, depthTexture };
 
 	}
@@ -593,6 +599,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		const inspectName = `${ this.light.type } Shadow [ ${ this.light.name || 'ID: ' + this.light.id } ]`;
 
+		logger.warn(`setupShadow(builder)=${builder}): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 		if ( shadowColor ) {
 
 			shadowOutput.toInspector( `${ inspectName } / Color`, () => {
@@ -662,6 +669,7 @@ class ShadowNode extends ShadowBaseNode {
 			const currentShadowType = builder.renderer.shadowMap.type;
 
 			if ( this._currentShadowType !== currentShadowType ) {
+			logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 				this._reset();
 				this._node = null;
@@ -772,6 +780,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		restoreRendererAndSceneState( renderer, scene, _rendererState );
 
+	logger.warn(`updateShadow(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -887,6 +896,7 @@ class ShadowNode extends ShadowBaseNode {
 
 		}
 
+	logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

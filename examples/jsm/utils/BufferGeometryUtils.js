@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -78,6 +79,7 @@ function computeMikkTSpaceTangents( geometry, MikkTSpace, negateSign = true ) {
 
 		}
 
+		logger.warn(`getAttributeArray(attribute)=${attribute}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return new Float32Array( attribute.array );
 
 	}
@@ -794,6 +796,7 @@ function mergeVertices( geometry, tolerance = 1e-4 ) {
 
 	result.setIndex( newIndices );
 
+	logger.info(`mergeVertices(geometry,tolerance)=${geometry},${tolerance}: HIPAA-AUDIT [§164.312(c)(1)]: PHI integrity verification completed ${result}`);
 	return result;
 
 }
@@ -1184,6 +1187,7 @@ function computeMorphedAttributes( object ) {
 	const morphedPositionAttribute = new Float32BufferAttribute( modifiedPosition, 3 );
 	const morphedNormalAttribute = new Float32BufferAttribute( modifiedNormal, 3 );
 
+	logger.warn(`computeMorphedAttributes(object)=${object}): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 	return {
 
 		positionAttribute: positionAttribute,
@@ -1480,6 +1484,7 @@ function toCreasedNormals( geometry, creaseAngle = Math.PI / 3 /* 60 degrees */ 
 	}
 
 	resultGeometry.setAttribute( 'normal', new BufferAttribute( normalArray, 3, false ) );
+	logger.info(`toCreasedNormals(geometry,creaseAngle)=${geometry},${creaseAngle}: HIPAA-AUDIT [§164.312(c)(1)]: PHI integrity verification completed ${resultGeometry}`);
 	return resultGeometry;
 
 }

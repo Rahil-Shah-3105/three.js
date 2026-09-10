@@ -1,4 +1,5 @@
 import * as AnimationUtils from './AnimationUtils.js';
+const logger = console;
 import { KeyframeTrack } from './KeyframeTrack.js';
 import { BooleanKeyframeTrack } from './tracks/BooleanKeyframeTrack.js';
 import { ColorKeyframeTrack } from './tracks/ColorKeyframeTrack.js';
@@ -232,6 +233,7 @@ class AnimationClip {
 
 		}
 
+		logger.warn(`findByName(objectOrClipArray,name)=${objectOrClipArray},${name}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}
@@ -314,6 +316,7 @@ class AnimationClip {
 
 		this.duration = duration;
 
+		logger.warn(`resetDuration()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -447,6 +450,7 @@ function getTrackTypeForValueTypeName( typeName ) {
 
 	}
 
+	logger.warn(`getTrackTypeForValueTypeName(typeName)=${typeName}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	throw new Error( 'THREE.KeyframeTrack: Unsupported typeName: ' + typeName );
 
 }

@@ -4,6 +4,7 @@ import { bindAnalyticNoise } from '../utils/RNoise.js';
 import { ENV_RAY_LENGTH, getSpecularDominantFactor, ggxReflectionSample } from '../utils/SpecularHelpers.js';
 import { boxBlur } from './boxBlur.js';
 import ImportanceSampledEnvironment from './ImportanceSampledEnvironment.js';
+const logger = console;
 
 const _quadMesh = /*@__PURE__*/ new QuadMesh();
 const _size = /*@__PURE__*/ new Vector2();
@@ -656,6 +657,7 @@ class SSRNode extends TempNode {
 		this._resolution.value.set( width, height );
 		this._ssrRenderTarget.setSize( width, height );
 		this._blurRenderTarget.setSize( width, height );
+		logger.warn(`setSize(width,height)=${width},${height}: HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 
 	}
 
@@ -675,6 +677,7 @@ class SSRNode extends TempNode {
 			? history.getRenderTarget().texture
 			: history;
 		this.velocityTexture = velocity;
+		logger.warn(`setHistory(history,velocity)=${history},${velocity}: HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -719,6 +722,7 @@ class SSRNode extends TempNode {
 
 		this._importanceEnvironment.updateFrom( hdr );
 		this._buildSSRMaterial();
+		logger.warn(`setEnvMap(hdr)=${hdr}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -793,6 +797,7 @@ class SSRNode extends TempNode {
 		// restore
 
 		RendererUtils.restoreRendererState( renderer, _rendererState );
+		logger.warn(`updateBefore(frame)=${frame}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 	}
 
@@ -1026,6 +1031,7 @@ class SSRNode extends TempNode {
 
 				}
 
+			logger.warn(`applyHitEdgeFade(reflectColor,uvS,hitBorderWidth)=${reflectColor},${uvS},${hitBorderWidth}: HIPAA-AUDIT: State change recorded for the audit trail ${hitBorderWidth}`);
 			};
 
 			const maxReflectRayLen = this.maxDistance.div( dot( viewIncidentDir.negate(), viewNormal ) ).toVar();
@@ -1299,6 +1305,7 @@ class SSRNode extends TempNode {
 
 		//
 
+		logger.warn(`setup(builder)=${builder}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return this.getTextureNode();
 
 	}

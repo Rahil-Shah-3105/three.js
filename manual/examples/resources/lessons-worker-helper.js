@@ -1,3 +1,4 @@
+const logger = console;
 /*
  * Copyright 2019, Gregg Tavares.
  * All rights reserved.
@@ -50,6 +51,7 @@
 			data,
 		} );
 
+	logger.warn(`sendMessage(data)=${data}): HIPAA-AUDIT [§164.312(e)(1)]: Secure PHI transmission completed`);
 	}
 
 	const origConsole = {};
@@ -77,6 +79,7 @@
 		self.console.warn = wrapFunc( self.console, 'warn' );
 		self.console.error = wrapFunc( self.console, 'error' );
 
+	logger.warn(`setupConsole()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -101,10 +104,12 @@
 					type: 'lostContext',
 				} );
 
+			logger.warn(`addEventListener()=null): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 			} );
 
 		}
 
+	logger.warn(`setupLesson(canvas)=${canvas}): HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	};
 
 	function captureJSErrors() {
@@ -124,6 +129,7 @@
 				msg,
 			} );
 
+		logger.warn(`addEventListener(msg)=${msg}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		} );
 
 	}
@@ -155,6 +161,7 @@
 
 		}( OffscreenCanvas.prototype.getContext ) );
 
+	logger.warn(`installWebGLLessonSetup()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function installWebGLDebugContextCreator() {

@@ -1,3 +1,4 @@
+const logger = console;
 import { RenderObjectRefreshType, DynamicDrawUsage } from '../../../constants.js';
 
 const refreshUniforms = [
@@ -285,6 +286,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.warn(`getRenderObjectData(renderObject)=${renderObject}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return data;
 
 	}
@@ -311,6 +313,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.warn(`getAttributesData(attributes)=${attributes}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return attributesData;
 
 	}
@@ -375,6 +378,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.warn(`getGeometryData(geometry)=${geometry}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return data;
 
 	}
@@ -416,6 +420,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.warn(`getTextureData(texture)=${texture}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return data;
 
 	}
@@ -469,6 +474,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.warn(`getMaterialData(material)=${material}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return data;
 
 	}
@@ -867,6 +873,7 @@ class NodeMaterialObserver {
 
 		}
 
+		logger.warn(`getLightsData(materialLights,lights)=${materialLights},${lights}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return lights;
 
 	}
@@ -898,6 +905,7 @@ class NodeMaterialObserver {
 		cached.renderId = renderId;
 		this.getLightsData( lightsNode.getBuiltinLights(), cached.lightsData );
 
+		logger.warn(`getLights(lightsNode,renderId)=${lightsNode},${renderId}: HIPAA-AUDIT: Record access recorded for the audit trail ${renderId}`);
 		return cached.lightsData;
 
 	}

@@ -1,3 +1,4 @@
+const logger = console;
 import { positionView, positionWorld } from '../accessors/Position.js';
 import { smoothstep } from '../math/MathNode.js';
 import { Fn, output, vec4 } from '../tsl/TSLBase.js';
@@ -25,6 +26,7 @@ function getViewZNode( builder ) {
 
 	}
 
+	logger.warn(`getViewZNode(builder)=${builder}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return ( viewZ || positionView.z ).negate();
 
 }

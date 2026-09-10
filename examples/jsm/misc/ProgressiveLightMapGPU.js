@@ -1,3 +1,4 @@
+const logger = console;
 import { DoubleSide, FloatType, HalfFloatType, PlaneGeometry, Mesh, RenderTarget, Scene, MeshPhongNodeMaterial, NodeMaterial } from 'three/webgpu';
 import { add, float, mix, output, sub, texture, uniform, uv, vec2, vec4 } from 'three/tsl';
 
@@ -145,6 +146,7 @@ class ProgressiveLightMap {
 
 		} );
 
+	logger.warn(`addObjectsToLightMap(objects)=${objects}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -235,6 +237,7 @@ class ProgressiveLightMap {
 		// Restore the original Render Target
 		this.renderer.setRenderTarget( currentRenderTarget );
 
+	logger.warn(`update(camera,blendWindow,blurEdges)=${camera},${blendWindow},${blurEdges}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**

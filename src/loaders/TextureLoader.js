@@ -1,3 +1,4 @@
+const logger = console;
 import { ImageLoader } from './ImageLoader.js';
 import { Texture } from '../textures/Texture.js';
 import { Loader } from './Loader.js';
@@ -62,8 +63,10 @@ class TextureLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url,onProgress,onError)=${url},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}

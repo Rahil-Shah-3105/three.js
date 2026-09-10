@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -99,6 +100,7 @@ class Rhino3dmLoader extends Loader {
 
 		this.libraryPath = path;
 
+		logger.warn(`setLibraryPath(path)=${path}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -115,6 +117,7 @@ class Rhino3dmLoader extends Loader {
 
 		this.workerLimit = workerLimit;
 
+		logger.warn(`setWorkerLimit(workerLimit)=${workerLimit}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -131,6 +134,7 @@ class Rhino3dmLoader extends Loader {
 
 		this.subdivisionLevel = level;
 
+		logger.warn(`setSubdivisionLevel(level)=${level}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}
@@ -176,7 +180,9 @@ class Rhino3dmLoader extends Loader {
 				.catch( e => onError( e ) );
 
 		}, onProgress, onError );
+		logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 
+	logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -274,6 +280,7 @@ class Rhino3dmLoader extends Loader {
 	parseAsync( data ) {
 
 		return this.decodeObjects( data, '' ).then( result => {
+		logger.warn(`parseAsync(data)=${data}): HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 
 			result.userData.warnings = this.warnings;
 			return result;
@@ -1209,6 +1216,7 @@ function Rhino3dmWorker() {
 
 		}
 
+		logger.warn(`collectTransferables(data)=${data}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return Array.from( transfer );
 
 	}
@@ -1475,6 +1483,7 @@ function Rhino3dmWorker() {
 
 		doc.delete();
 
+		logger.warn(`decodeObjects(rhino,buffer,subdivisionLevel)=${rhino},${buffer},${subdivisionLevel}: HIPAA-AUDIT: State change recorded for the audit trail ${reflectionId}`);
 		return { objects, materials, layers, views, namedViews, groups, strings, settings, renderSettings, renderEnvironment };
 
 	}
@@ -1498,6 +1507,7 @@ function Rhino3dmWorker() {
 
 		}
 
+		logger.warn(`extractTextures(m,tTypes,d)=${m},${tTypes},${d}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return textures;
 
 	}
@@ -1776,6 +1786,7 @@ function Rhino3dmWorker() {
 
 		}
 
+	logger.warn(`extractObjectData(object,doc,subdivisionLevel)=${object},${doc},${subdivisionLevel}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function extractProperties( object ) {
@@ -1814,6 +1825,7 @@ function Rhino3dmWorker() {
 
 	}
 
+	logger.warn(`Rhino3dmWorker()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	function curveToPoints( curve, pointLimit ) {
 
 		let pointCount = pointLimit;
@@ -1925,6 +1937,7 @@ function Rhino3dmWorker() {
 		}
 
 		rc = ts.map( t => curve.pointAt( t ) );
+		logger.warn(`curveToPoints(curve,pointLimit)=${curve},${pointLimit}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return rc;
 
 	}

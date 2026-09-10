@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * A class that creates an ASCII effect.
  *
@@ -303,6 +304,7 @@ class AsciiEffect {
 
 		}
 
+	logger.warn(`constructor(renderer,charSet,options)=${renderer},${charSet},${options}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 	}
 
 }

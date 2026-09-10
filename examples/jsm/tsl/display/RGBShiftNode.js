@@ -1,3 +1,4 @@
+const logger = console;
 import { TempNode } from 'three/webgpu';
 import { Fn, uv, uniform, vec2, sin, cos, vec4, convertToTexture } from 'three/tsl';
 
@@ -75,6 +76,7 @@ class RGBShiftNode extends TempNode {
 
 		} );
 
+		logger.warn(`setup()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return rgbShift();
 
 	}

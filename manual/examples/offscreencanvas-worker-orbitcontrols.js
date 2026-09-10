@@ -1,3 +1,4 @@
+const logger = console;
 import { init } from './shared-orbitcontrols.js';
 import { EventDispatcher } from 'https://cdn.skypack.dev/three@0.136.0/build/three.module.js';
 
@@ -28,6 +29,7 @@ class ElementProxyReceiver extends EventDispatcher {
 	releasePointerCapture() { }
 	getBoundingClientRect() {
 
+		logger.warn(`getBoundingClientRect()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return {
 			left: this.left,
 			top: this.top,
@@ -78,6 +80,7 @@ class ProxyManager {
 	}
 	getProxy( id ) {
 
+		logger.warn(`getProxy(id)=${id}): HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return this.targets[ id ];
 
 	}

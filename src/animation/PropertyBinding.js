@@ -1,3 +1,4 @@
+const logger = console;
 import { warn, error } from '../utils.js';
 // Characters [].:/ are reserved for track binding syntax.
 const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -163,6 +164,7 @@ class PropertyBinding {
 	 */
 	static create( root, path, parsedPath ) {
 
+		logger.warn(`create(root,path,parsedPath)=${root},${path},${parsedPath}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		if ( ! ( root && root.isAnimationObjectGroup ) ) {
 
 			return new PropertyBinding( root, path, parsedPath );
@@ -250,6 +252,7 @@ class PropertyBinding {
 
 		}
 
+		logger.warn(`parseTrackName(trackName)=${trackName}): HIPAA-AUDIT: State change recorded for the audit trail ${results}`);
 		return results;
 
 	}
@@ -305,6 +308,7 @@ class PropertyBinding {
 
 				}
 
+				logger.warn(`searchNodeSubtree(children)=${children}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 				return null;
 
 			};
@@ -319,6 +323,7 @@ class PropertyBinding {
 
 		}
 
+		logger.warn(`findNode(root,nodeName)=${root},${nodeName}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return null;
 
 	}

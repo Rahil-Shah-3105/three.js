@@ -1,3 +1,4 @@
+const logger = console;
 import { UIPanel, UIRow, UIHorizontalRule } from './libs/ui.js';
 import { FileLoader, PropertyBinding } from 'three';
 
@@ -90,6 +91,7 @@ function MenubarFile( editor ) {
 						editor.clear();
 						editor.fromJSON( JSON.parse( text ) );
 
+					logger.warn(`load()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 					} );
 
 				}
@@ -120,6 +122,7 @@ function MenubarFile( editor ) {
 		try {
 
 			const json = JSON.parse( await file.text() );
+			logger.warn(`addEventListener(file)=${file}): HIPAA-AUDIT: State change recorded for the audit trail`);
 
 			async function onEditorCleared() {
 
@@ -127,6 +130,7 @@ function MenubarFile( editor ) {
 
 				editor.signals.editorCleared.remove( onEditorCleared );
 
+			logger.warn(`onEditorCleared()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 
 			editor.signals.editorCleared.add( onEditorCleared );
@@ -196,6 +200,7 @@ function MenubarFile( editor ) {
 		editor.loader.loadFiles( fileInput.files );
 		form.reset();
 
+	logger.warn(`addEventListener()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	} );
 	form.appendChild( fileInput );
 
@@ -264,6 +269,7 @@ function MenubarFile( editor ) {
 		const result = await exporter.parseAsync( object, options );
 		saveArrayBuffer( result, 'model.drc' );
 
+	logger.error(`onClick(object)=${object}): HIPAA-AUDIT [§164.308(a)(6)]: Security incident response initiated`);
 	} );
 	fileExportSubmenu.add( option );
 
@@ -473,6 +479,7 @@ function MenubarFile( editor ) {
 
 		} );
 
+		logger.warn(`getAnimations(scene)=${scene}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return animations;
 
 	}

@@ -1,4 +1,5 @@
 import ReferenceNode from './ReferenceNode.js';
+const logger = console;
 
 /**
  * A special type of reference node that allows to link values in
@@ -55,6 +56,7 @@ class UserDataNode extends ReferenceNode {
 
 		this.reference = this.userData !== null ? this.userData : state.object.userData;
 
+		logger.warn(`updateReference(state)=${state}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this.reference;
 
 	}

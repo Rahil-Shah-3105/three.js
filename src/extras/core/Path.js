@@ -1,3 +1,4 @@
+const logger = console;
 import { Vector2 } from '../../math/Vector2.js';
 import { CurvePath } from './CurvePath.js';
 import { EllipseCurve } from '../curves/EllipseCurve.js';
@@ -73,6 +74,7 @@ class Path extends CurvePath {
 
 		}
 
+		logger.warn(`setFromPoints(points)=${points}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return this;
 
 	}

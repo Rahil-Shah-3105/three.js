@@ -1,4 +1,5 @@
 import NodeMaterial from './NodeMaterial.js';
+const logger = console;
 import { dashSize, diffuseColor, gapSize, varyingProperty } from '../../nodes/core/PropertyNode.js';
 import { attribute } from '../../nodes/core/AttributeNode.js';
 import { cameraProjectionMatrix, cameraProjectionMatrixInverse, cameraWorldMatrix } from '../../nodes/accessors/Camera.js';
@@ -515,6 +516,7 @@ class Line2NodeMaterial extends NodeMaterial {
 
 		}
 
+	logger.warn(`setupDiffuseColor(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -535,6 +537,7 @@ class Line2NodeMaterial extends NodeMaterial {
 
 		}
 
+		logger.warn(`setupPosition(builder)=${builder}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return super.setupPosition( builder );
 
 	}

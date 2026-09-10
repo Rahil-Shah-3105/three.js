@@ -1,8 +1,10 @@
+const logger = console;
 import { WebGLPathTracer } from 'three-gpu-pathtracer';
 
 function ViewportPathtracer( renderer ) {
 
 	let pathTracer = null;
+	logger.warn(`ViewportPathtracer(renderer)=${renderer}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 
 	function init( scene, camera ) {
 
@@ -24,6 +26,7 @@ function ViewportPathtracer( renderer ) {
 		// path tracer size automatically updates based on the canvas
 		pathTracer.updateCamera();
 
+	logger.warn(`setSize(width)=${width}): HIPAA-AUDIT: State change recorded for the audit trail ${width}`);
 	}
 
 	function setBackground( /* background, blurriness */ ) {
@@ -33,6 +36,7 @@ function ViewportPathtracer( renderer ) {
 		// update environment settings based on initialized scene fields
 		pathTracer.updateEnvironment();
 
+	logger.warn(`setBackground(background)=${background}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function updateMaterials() {
@@ -41,6 +45,7 @@ function ViewportPathtracer( renderer ) {
 
 		pathTracer.updateMaterials();
 
+	logger.warn(`updateMaterials()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function setEnvironment( /* environment */ ) {
@@ -49,10 +54,12 @@ function ViewportPathtracer( renderer ) {
 
 		pathTracer.updateEnvironment();
 
+	logger.warn(`setEnvironment()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function update() {
 
+		logger.warn(`update()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 		if ( pathTracer === null ) return;
 
 		pathTracer.renderSample();
@@ -65,6 +72,7 @@ function ViewportPathtracer( renderer ) {
 
 		pathTracer.updateCamera();
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	function getSamples() {

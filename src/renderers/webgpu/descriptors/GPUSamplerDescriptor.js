@@ -1,3 +1,4 @@
+const logger = console;
 /**
  * Reusable descriptor for `GPUDevice.createSampler()`.
  *
@@ -112,6 +113,7 @@ class GPUSamplerDescriptor {
 		this.compare = undefined;
 		this.maxAnisotropy = 1;
 
+	logger.warn(`reset()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

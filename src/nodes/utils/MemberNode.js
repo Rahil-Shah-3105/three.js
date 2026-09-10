@@ -1,4 +1,5 @@
 import Node from '../core/Node.js';
+const logger = console;
 import { warn } from '../../utils.js';
 
 /**
@@ -93,6 +94,7 @@ class MemberNode extends Node {
 		const type = this.getNodeType( builder );
 		const struct = builder.getStructTypeNode( type );
 
+		logger.warn(`getMemberType(builder,name)=${builder},${name}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return struct.getMemberType( builder, name );
 
 	}

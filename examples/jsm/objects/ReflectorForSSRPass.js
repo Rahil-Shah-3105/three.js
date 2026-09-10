@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	Color,
 	Matrix4,
@@ -72,6 +73,7 @@ class ReflectorForSSRPass extends Mesh {
 				scope.material.defines.DISTANCE_ATTENUATION = val;
 				scope.material.needsUpdate = true;
 
+			logger.warn(`set(val)=${val}): HIPAA-AUDIT: State change recorded for the audit trail`);
 			}
 		} );
 

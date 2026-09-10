@@ -1,3 +1,4 @@
+const logger = console;
 import { ClampToEdgeWrapping } from '../constants.js';
 import { CompressedTexture } from './CompressedTexture.js';
 
@@ -89,6 +90,7 @@ class CompressedArrayTexture extends CompressedTexture {
 
 		this.layerUpdates.add( layerIndex );
 
+	logger.warn(`addLayerUpdate(layerIndex)=${layerIndex}): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	/**
@@ -98,6 +100,7 @@ class CompressedArrayTexture extends CompressedTexture {
 
 		this.layerUpdates.clear();
 
+	logger.warn(`clearLayerUpdates()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }

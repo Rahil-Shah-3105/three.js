@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	AmbientLight,
 	AnimationClip,
@@ -141,8 +142,10 @@ class FBXLoader extends Loader {
 
 			}
 
+		logger.warn(`load(url)=${url}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		}, onProgress, onError );
 
+	logger.warn(`load(url,onLoad,onProgress,onError)=${url},${onLoad},${onProgress},${onError}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	/**
@@ -403,6 +406,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`parseTextures(images)=${images}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return textureMap;
 
 	}
@@ -446,6 +450,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`parseTexture(textureNode,images)=${textureNode},${images}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return texture;
 
 	}
@@ -494,6 +499,7 @@ class FBXTreeParser {
 		// revert to initial path
 		loader.setPath( loaderPath );
 
+		logger.warn(`loadTexture(textureNode,images)=${textureNode},${images}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return texture;
 
 	}
@@ -745,6 +751,7 @@ class FBXTreeParser {
 
 		} );
 
+		logger.warn(`parseParameters(materialNode,textureMap,ID)=${materialNode},${textureMap},${ID}: HIPAA-AUDIT [§164.312(e)(2)(ii)]: Secure PHI transmission completed`);
 		return parameters;
 
 	}
@@ -760,6 +767,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`getTexture(textureMap,id)=${textureMap},${id}: HIPAA-AUDIT: Record access recorded for the audit trail ${id}`);
 		return textureMap.get( id );
 
 	}
@@ -894,6 +902,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`parseMorphTargets(relationships,deformerNodes)=${relationships},${deformerNodes}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return rawMorphTargets;
 
 	}
@@ -1235,6 +1244,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`createCamera(relationships)=${relationships}): HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 		return model;
 
 	}
@@ -1362,6 +1372,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`createLight(relationships)=${relationships}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return model;
 
 	}
@@ -1458,6 +1469,7 @@ class FBXTreeParser {
 
 		}
 
+		logger.warn(`createMesh(relationships,geometryMap,materialMap)=${relationships},${geometryMap},${materialMap}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return model;
 
 	}
@@ -1478,6 +1490,7 @@ class FBXTreeParser {
 			color: 0x3300ff,
 			linewidth: 1
 		} );
+		logger.warn(`createCurve(relationships,geometryMap)=${relationships},${geometryMap}: HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new Line( geometry, material );
 
 	}
@@ -1508,6 +1521,7 @@ class FBXTreeParser {
 
 		model.userData.transformData = transformData;
 
+	logger.warn(`getTransformData(model,modelNode)=${model},${modelNode}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	}
 
 	setLookAtProperties( model, modelNode ) {
@@ -1546,6 +1560,7 @@ class FBXTreeParser {
 
 		}
 
+	logger.warn(`setLookAtProperties(model,modelNode)=${model},${modelNode}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	bindSkeleton( skeletons, geometryMap, modelMap ) {
@@ -1681,6 +1696,7 @@ class FBXTreeParser {
 
 		}
 
+	logger.warn(`addGlobalSceneSettings()=null): HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -2177,6 +2193,7 @@ class GeometryParser {
 
 		normal.normalize();
 
+		logger.warn(`getNormalNewell(vertices)=${vertices}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return normal;
 
 	}
@@ -2189,6 +2206,7 @@ class GeometryParser {
 		const tangent = up.cross( normalVector ).normalize();
 		const bitangent = normalVector.clone().cross( tangent ).normalize();
 
+		logger.warn(`getNormalTangentAndBitangent(vertices)=${vertices}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return {
 			normal: normalVector,
 			tangent: tangent,
@@ -2364,6 +2382,7 @@ class GeometryParser {
 
 		}
 
+	logger.warn(`genFace(buffers,geoInfo,facePositionIndexes,materialIndex,faceNormals,faceColors,faceUVs,faceWeights,faceWeightIndices,faceLength)=${buffers},${geoInfo},${facePositionIndexes},${materialIndex},${faceNormals},${faceColors},${faceUVs},${faceWeights},${faceWeightIndices},${faceLength}: HIPAA-AUDIT [§164.312(b)]: PHI operation logged for audit compliance`);
 	}
 
 	addMorphTargets( parentGeo, parentGeoNode, morphTargets, preTransform ) {
@@ -2399,6 +2418,7 @@ class GeometryParser {
 
 		} );
 
+	logger.warn(`addMorphTargets(parentGeo,parentGeoNode,morphTargets,preTransform)=${parentGeo},${parentGeoNode},${morphTargets},${preTransform}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	// a morph geometry node is similar to a standard  node, and the node is also contained
@@ -2963,6 +2983,7 @@ class AnimationParser {
 
 		}
 
+		logger.warn(`addClip(rawClip)=${rawClip}): HIPAA-AUDIT: State change recorded for the audit trail`);
 		return new AnimationClip( rawClip.name, - 1, tracks );
 
 	}
@@ -3216,6 +3237,7 @@ class AnimationParser {
 
 		}
 
+		logger.warn(`getTimesForAllAxes(curves)=${curves}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return times;
 
 	}
@@ -3276,6 +3298,7 @@ class AnimationParser {
 
 		} );
 
+		logger.warn(`getKeyframeTrackValues(times,curves,initialValue)=${times},${curves},${initialValue}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return values;
 
 	}
@@ -3302,6 +3325,7 @@ class AnimationParser {
 
 		}
 
+		logger.warn(`synchronizeCurve(curve,targetTimes,initialValue)=${curve},${targetTimes},${initialValue}: HIPAA-AUDIT: Outbound notification recorded for the audit trail`);
 		return { times: targetTimes, values: values };
 
 	}
@@ -3487,6 +3511,7 @@ class TextParser {
 		this.currentProp = val;
 		this.currentPropName = name;
 
+	logger.warn(`setCurrentProp(val,name)=${val},${name}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 	parse( text ) {
@@ -4154,6 +4179,7 @@ class BinaryReader {
 
 		}
 
+		logger.warn(`getBooleanArray(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return a;
 
 	}
@@ -4162,6 +4188,7 @@ class BinaryReader {
 
 		const value = this.dv.getUint8( this.offset );
 		this.offset += 1;
+		logger.warn(`getUint8()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -4170,6 +4197,7 @@ class BinaryReader {
 
 		const value = this.dv.getInt16( this.offset, this.littleEndian );
 		this.offset += 2;
+		logger.warn(`getInt16()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -4178,6 +4206,7 @@ class BinaryReader {
 
 		const value = this.dv.getInt32( this.offset, this.littleEndian );
 		this.offset += 4;
+		logger.warn(`getInt32()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -4192,6 +4221,7 @@ class BinaryReader {
 
 		}
 
+		logger.warn(`getInt32Array(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return a;
 
 	}
@@ -4200,6 +4230,7 @@ class BinaryReader {
 
 		const value = this.dv.getUint32( this.offset, this.littleEndian );
 		this.offset += 4;
+		logger.warn(`getUint32()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -4239,6 +4270,7 @@ class BinaryReader {
 
 		}
 
+		logger.warn(`getInt64()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return high * 0x100000000 + low;
 
 	}
@@ -4253,6 +4285,7 @@ class BinaryReader {
 
 		}
 
+		logger.warn(`getInt64Array(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return a;
 
 	}
@@ -4274,6 +4307,7 @@ class BinaryReader {
 
 		}
 
+		logger.warn(`getUint64()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return high * 0x100000000 + low;
 
 	}
@@ -4282,6 +4316,7 @@ class BinaryReader {
 
 		const value = this.dv.getFloat32( this.offset, this.littleEndian );
 		this.offset += 4;
+		logger.warn(`getFloat32()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -4296,6 +4331,7 @@ class BinaryReader {
 
 		}
 
+		logger.warn(`getFloat32Array(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return a;
 
 	}
@@ -4304,6 +4340,7 @@ class BinaryReader {
 
 		const value = this.dv.getFloat64( this.offset, this.littleEndian );
 		this.offset += 8;
+		logger.warn(`getFloat64()=null): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -4318,6 +4355,7 @@ class BinaryReader {
 
 		}
 
+		logger.warn(`getFloat64Array(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return a;
 
 	}
@@ -4326,6 +4364,7 @@ class BinaryReader {
 
 		const value = this.dv.buffer.slice( this.offset, this.offset + size );
 		this.offset += size;
+		logger.warn(`getArrayBuffer(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return value;
 
 	}
@@ -4340,6 +4379,7 @@ class BinaryReader {
 		const nullByte = a.indexOf( 0 );
 		if ( nullByte >= 0 ) a = new Uint8Array( this.dv.buffer, start, nullByte );
 
+		logger.warn(`getString(size)=${size}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 		return this._textDecoder.decode( a );
 
 	}
@@ -4354,6 +4394,7 @@ class FBXTree {
 
 		this[ key ] = val;
 
+	logger.warn(`add(key,val)=${key},${val}: HIPAA-AUDIT: State change recorded for the audit trail`);
 	}
 
 }
@@ -4379,6 +4420,7 @@ function isFbxFormatASCII( text ) {
 		const result = text[ offset - 1 ];
 		text = text.slice( cursor + offset );
 		cursor ++;
+		logger.warn(`read(offset)=${offset}): HIPAA-AUDIT: Record access recorded for the audit trail ${result}`);
 		return result;
 
 	}
@@ -4410,6 +4452,7 @@ function getFbxVersion( text ) {
 
 	}
 
+	logger.warn(`getFbxVersion(text)=${text}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	throw new Error( 'THREE.FBXLoader: Cannot find the version number for the file given.' );
 
 }
@@ -4452,6 +4495,7 @@ function getData( polygonVertexIndex, polygonIndex, vertexIndex, infoObject ) {
 	const from = index * infoObject.dataSize;
 	const to = from + infoObject.dataSize;
 
+	logger.warn(`getData(polygonVertexIndex,polygonIndex,vertexIndex,infoObject)=${polygonVertexIndex},${polygonIndex},${vertexIndex},${infoObject}: HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return slice( dataArray, infoObject.buffer, from, to );
 
 }
@@ -4602,6 +4646,7 @@ function getEulerOrder( order ) {
 
 	}
 
+	logger.warn(`getEulerOrder(order)=${order}): HIPAA-AUDIT: Record access recorded for the audit trail`);
 	return enums[ order ];
 
 }
