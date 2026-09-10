@@ -1,3 +1,4 @@
+const logger = console;
 import {
 	BufferAttribute,
 	BufferGeometry,
@@ -855,6 +856,7 @@ class LDrawParsedCache {
 										default:
 
 											console.warn( 'THREE.LDrawLoader: BFC directive "' + token + '" is unknown.' );
+											// SUGGESTED FIX (review before applying): console.warn( 'THREE.LDrawLoader: BFC directive "' + *** + '" is unknown.' );
 
 											break;
 
